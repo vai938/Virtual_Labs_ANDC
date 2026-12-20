@@ -2,277 +2,310 @@
 <html lang="en">
 
 <head>
-    <link href="https://vjs.zencdn.net/7.17.0/video-js.css" rel="stylesheet" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="shortcut icon" href="../../../images/vlab-logo.png" type="image/x-icon">
-    <title>
-        To determine value of Boltzmann's constant by studying forward characteristic.
-    </title>
-    <link rel="stylesheet" href="css/boltz.css?v=1" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Boltzmann’s constant | Electronics | V-Lab @ ANDC</title>
+    <meta name="description" content="Determine Boltzmann’s constant from the forward characteristic of a p-n junction diode: principle, apparatus, procedure, observation table, calculation and an interactive diode circuit simulation.">
+    <link rel="canonical" href="https://vai938.github.io/Virtual_Labs_ANDC/phySc/electronics/boltzmanC/boltzmanF.html">
+    <meta name="theme-color" content="#ffffff">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="V-Lab @ ANDC">
+    <meta property="og:title" content="Boltzmann’s constant | V-Lab @ ANDC">
+    <meta property="og:description" content="Measure the forward current of a p-n junction diode against voltage and find Boltzmann’s constant from the slope of log I against V.">
+    <meta property="og:url" content="https://vai938.github.io/Virtual_Labs_ANDC/phySc/electronics/boltzmanC/boltzmanF.html">
+    <meta property="og:image" content="https://vai938.github.io/Virtual_Labs_ANDC/images/logo.png">
+    <link rel="icon" href="../../../images/vlab-logo.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap">
+    <link rel="stylesheet" href="../../../assets/css/portal.css">
+    <link rel="stylesheet" href="../../../assets/css/experiment.css">
+    <script>document.documentElement.classList.add("js");</script>
+    <script src="../../../assets/js/portal.js" defer></script>
+    <script src="../../../assets/js/experiment.js" defer></script>
 </head>
 
 <body>
-    <header>
-        <div>
-            <img class="logo" src="../../../images/logo.png">
-            <h1>V-Lab @ ANDC</h1>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="wrap site-header__inner">
+            <a class="brand" href="../../../index.html" aria-label="V-Lab @ ANDC home">
+                <img src="../../../images/optimized/vlab-logo.webp" width="40" height="38" alt="">
+                <span class="brand__text">
+                    <span class="brand__name">V-Lab @ ANDC</span>
+                    <span class="brand__sub">Acharya Narendra Dev College, University of Delhi</span>
+                </span>
+            </a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+                <span class="nav-toggle__bars" aria-hidden="true"></span>Menu
+            </button>
+            <nav id="site-nav" class="site-nav" aria-label="Main">
+                <ul>
+                    <li><a href="../../../index.html#labs_section" aria-current="true">Experiments</a></li>
+                    <li><a href="../../../index.html#about">About</a></li>
+                    <li><a href="../../../team.html">Team</a></li>
+                    <li><a href="../../../index.html#resources">Resources</a></li>
+                </ul>
+            </nav>
         </div>
-        <ul class="navigation">
-            <li><a href="../../../index.html">Home</a></li>
-            <li><a href="../../../index.html#labs_section">Labs</a></li>
-            <li><a href="../../../index.html#team">Team</a></li>
-            <li><a href="https://www.andcollege.du.ac.in/" target="_blank" rel="noopener noreferrer">College Website</a>
-            </li>
-        </ul>
     </header>
-    <div class="exp-heading">
-        <h1>To determine value of Boltzmann's constant by studying forward characteristic.</h1>
-    </div>
-    <nav>
-        <div class="boxq">
-            <a class="internal_link" href="#aim">
-                <img class="icon"
-                    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBmpbB3jSjMF-FDgIL1E-eRN6eeCDLSsvoAQ&usqp=CAU"><br>
-                Aim</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#theory">
-                <img class="icon" src="https://cdn-icons-png.flaticon.com/512/1648/1648697.png"><br>
-                Theory</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#procedure">
-                <img class="icon"
-                    src="https://cdn4.iconfinder.com/data/icons/project-management-1-11/65/23-512.png"><br>
-                Procedure</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#animation">
-                <img class="icon"
-                    src="https://static.rfstat.com/renderforest/images/v2/landing-pics/logo-animation/editable-minimal.png?v=6"><br>
-                Animation</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#simulator">
-                <img class="icon"
-                    src="https://thumbs.dreamstime.com/b/computer-simulation-icon-flat-style-vr-device-vector-illustration-black-round-background-long-shadow-technology-149360530.jpg"><br>
-                Simulator</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#observation">
-                <img class="icon"
-                    src="https://img.freepik.com/free-vector/business-management-vector_53876-44131.jpg?size=338&ext=jpg"><br>
-                Observations</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#result">
-                <img class="icon"
-                    src="https://cdn4.iconfinder.com/data/icons/collection-of-online-business-icons/64/Board_Chart_Results_Business-512.png"><br>
-                Result</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#precaution">
-                <img class="icon" src="https://cdn-icons-png.flaticon.com/512/2698/2698937.png"><br>
-                Precaution</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#references">
-                <img class="icon" src="https://image.pngaaa.com/134/5592134-middle.png"><br>
-                References</a>
-        </div>
-    </nav>
-    <section id="exp">
-        <div class="container">
-            <div class="box" id="aim">
-                <div class="title">
-                    <h2 class="heading">Aim</h2>
-                </div>
-                <div class="desc1">
-                    <p class="desc"> To determine value of Boltzmann's constant by studying forward characteristic.</p>
-                </div>
-            </div>
 
-            <div class="box" id="apparatus">
-                <h1 class="heading">Apparatus</h1>
-                <ol class="desc">
-                    <li>A p-n junction diode</li>
-                    <li>DC power supply (5 volts)</li>
-                    <li>A rheostat</li>
-                    <li>A milliammeter (0-20 mA)</li>
-                    <li>A voltmeter (0-2 volt)</li>
-                    <li>Connecting wires</li>
+    <main id="main">
+        <header class="xp-head graph-paper">
+            <div class="wrap xp-head__inner">
+                <nav class="breadcrumb" aria-label="Breadcrumb">
+                    <ol>
+                        <li><a href="../../../index.html">Home</a></li>
+                        <li><a href="../../electronics.html">Electronics</a></li>
+                        <li><span aria-current="page">Boltzmann’s constant</span></li>
+                    </ol>
+                </nav>
+                <h1>Boltzmann’s constant</h1>
+                <p class="xp-head__lede">Measure the forward current of a p-n junction diode against the voltage across it, and find Boltzmann’s constant from the slope of the graph of log<sub>10</sub> <var>I</var> against <var>V</var>.</p>
+                <div class="xp-head__actions">
+                    <a class="button" href="boltzman-sim.html">Open the simulation</a>
+                    <a class="button button--quiet" href="#theory">Read the principle</a>
+                </div>
+                <dl class="xp-meta">
+                    <div><dt>Paper</dt><dd>Electronics</dd></div>
+                    <div><dt>Apparatus</dt><dd>p-n junction diode, DC supply, rheostat, milliammeter, voltmeter</dd></div>
+                    <div><dt>Simulation</dt><dd>Forward-biased diode circuit with live meters and a fitted log I graph</dd></div>
+                </dl>
+            </div>
+        </header>
+
+        <div class="wrap xp-layout">
+            <nav class="xp-toc" aria-label="On this page">
+                <p class="xp-toc__title">On this page</p>
+                <ol>
+                    <li><a href="#aim">Aim</a></li>
+                    <li><a href="#apparatus">Apparatus</a></li>
+                    <li><a href="#theory">Principle</a></li>
+                    <li><a href="#procedure">Procedure</a></li>
+                    <li><a href="#simulation">Simulation</a></li>
+                    <li><a href="#observations">Observations</a></li>
+                    <li><a href="#result">Result</a></li>
+                    <li><a href="#precautions">Precautions</a></li>
+                    <li><a href="#references">References</a></li>
                 </ol>
-            </div>
-            <div class="box" id="theory">
-                <div class="title">
-                    <h1 class="heading">Principle</h1>
-                </div>
-                <div class="desc1">
-                    <p class="desc">
-                        Boltzmann constant gives relationship between the temperature T of the particle and the
-           equivalent thermal energy.<br>
-           <b>E = Thermal Energy of a particle = kT</b><br>
-           Theoretical value of Boltzmann Constant ( k ) =1.38 x 10^-23 J/K.<br>
-           At room Temperature, <br> T=300K, <br> <b>E = 0.02586 eV</b><br><br> </p>
-           <h3>Role of Boltzmann's Constant in Forward Biasing of Semiconductor Diode.</h3>
-           <p class="desc">
-           Forward Biasing is done by providing positive potential to p side of P-N Junction diode.
-           This reduces the existing depletion layer and electron can easily travel through the depletion layer.
-           Since minority carriers are not given by external power source and amount of majority carriers is higher than
-           minority carriers in case of Forward Biasing.<br>
-           The current due to forward Biasing also depends on Temperature of system. As Temperature varies ,energy of
-           electron also changes. Hence the role of Boltzmann Constant is vital in relation of Saturation current and 
-           Voltage. <br><br>
+                <p class="xp-toc__sim"><a class="button button--small" href="boltzman-sim.html">Open the simulation</a></p>
+            </nav>
 
-           This shows characteristic between Current and Voltage different than one formed due
-           to Ohm's Law but with:-<br>
-           <b><p class="desc">I=I<sub>s</sub>(e<sup>qV/nkT</sup>-1) <br>
-            where n=1 for Germanium Diode<br>
-            n=2 for Silicon Diode.<br></p></b><br>
-         
-           <img src="images/formula.png" width="30%" height="30%"><br>
-           <b class="desc">  The above equation is in form of straight line in form of y = mx+c</b> <br><br>
-           <img src="images/formula1.png" width="30%" height="10%"><br><br>
-           <b class="desc">Forward characteristic for Silicon Diode can be plotted on graph using Voltage and Current values</b><br>
-           <img src="images/graph.png" width="30%" height="10%">
-                    </p>
-                </div>
-            </div>
-            <div class="box" id="procedure">
-                <div class="title">
-                    <h2 class="heading">Procedure</h2>
-                </div>
-                <div class="desc1">
-                    <ol class="desc">
-                        <li>Make the connections as shown in the figure with p-n diode in the forward bias mode.</li>
-                        <li>Slowly increase the input voltage from zero in convenient steps, and note the voltage V across the diode and the current I through it. Take readings till the current is about 20mA. To get a large number of readings voltmeter and milliammeter should be of low least counts. A digital multimeter can be used for the purpose. </li>
-                        <li>Plot the graph between V along x-axis and log10 i along y-axis.</li>
-                    </ol>
-                </div>
-            </div>
-            <div class="box" id="animation">
-                <div class="title">
-                    <h2 class="heading">Animation</h2>
-                </div>
-                <div class="desc1">
-                    <p class="desc">Animation of the experiment:--</p>
-                </div>
-                <!-- <video id="my-video" class="video-js" controls width="600" poster="images/poster-dna.jpg"
-                    data-setup="{}">
-                    <source src="anime/dna-extract.mp4" type="video/mp4" />
-                </video> -->
-            </div>
-            <div class="box" id="simulator">
-                <div class="title">
-                    <h2 class="heading">Simulator</h2>
-                </div>
-                <a href="boltzman-sim.html">
-                    <div class="desc1">
-                        <p class="desc">Click here to perform the simulation</p>
+            <article class="xp-body">
+                <section class="xp-section" id="aim" aria-labelledby="aim-title">
+                    <h2 id="aim-title">Aim</h2>
+                    <div class="xp-prose">
+                        <p class="xp-lead">To determine the value of Boltzmann’s constant by studying the forward characteristic of a p-n junction diode.</p>
                     </div>
-                </a>
-            </div>
-            <div class="box" id="observation">
-                <div class="title">
-                    <h2 class="heading">Observation and calculation</h2>
-                </div> <br>
-                <div class="desc1">
-                    <p class="desc"> 
-                        Temperature T= ...° K <br>
-                        <table border="2" class="tbl">
-                            <tr>
-                                <th>S.No.</th>
-                                <th>Voltage, V (volts)</th>
-                                <th>Current (mA)</th>
-                                <th>Current I, (in Amphere)</th>
-                                <th>log10 I </th>
-                            </tr>
-                            <tr>
-                                <td>1</td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                            </tr>
-                            <tr>
-                                <td>2</td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                            </tr>
-                            <tr>
-                                <td>3</td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                            </tr>
-                            <tr>
-                                <td>4</td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                            </tr>
+                </section>
+
+                <section class="xp-section" id="apparatus" aria-labelledby="apparatus-title">
+                    <h2 id="apparatus-title">Apparatus</h2>
+                    <ul class="xp-list xp-list--cols">
+                        <li>A p-n junction diode</li>
+                        <li>A DC power supply (5 V)</li>
+                        <li>A rheostat</li>
+                        <li>A milliammeter (0–20 mA)</li>
+                        <li>A voltmeter (0–2 V)</li>
+                        <li>Connecting wires</li>
+                    </ul>
+                </section>
+
+                <section class="xp-section" id="theory" aria-labelledby="theory-title">
+                    <h2 id="theory-title">Principle</h2>
+                    <div class="xp-prose">
+                        <p>Boltzmann’s constant <var>k</var> relates the temperature <var>T</var> of a particle to its equivalent thermal energy:</p>
+                    </div>
+                    <div class="xp-eq" role="math" aria-label="E equals k T">
+                        <span class="xp-eq__body"><var>E</var> = <var>k</var><var>T</var></span>
+                        <span class="xp-eq__tag">(1)</span>
+                    </div>
+                    <div class="xp-prose">
+                        <p>The accepted value is <span class="m"><var>k</var> = 1.380649 × 10<sup>−23</sup> J K<sup>−1</sup></span>. At room temperature, <span class="m"><var>T</var> = 300 K</span>, the thermal energy is <span class="m"><var>k</var><var>T</var> ≈ 0.02585 eV</span>.</p>
+
+                        <h3>Boltzmann’s constant in a forward-biased diode</h3>
+                        <p>A p-n junction diode is forward biased when the p side is made positive with respect to the n side. The applied voltage lowers the potential barrier and narrows the depletion layer, so majority carriers cross the junction easily and the current rises steeply with voltage. The number of carriers able to cross the barrier depends on their thermal energy <var>k</var><var>T</var>, so the current also depends on temperature. The current is not proportional to the voltage, as Ohm’s law would require, but follows the diode equation:</p>
+                    </div>
+                    <div class="xp-eq" role="math" aria-label="I equals I s times, exp of q V over n k T, minus 1">
+                        <span class="xp-eq__body"><var>I</var> = <var>I</var><sub>s</sub> [exp(<span class="frac"><span><var>q</var><var>V</var></span><span><var>n</var><var>k</var><var>T</var></span></span>) − 1]</span>
+                        <span class="xp-eq__tag">(2)</span>
+                    </div>
+                    <dl class="xp-symbols">
+                        <dt><var>I</var></dt><dd>forward current through the diode</dd>
+                        <dt><var>I</var><sub>s</sub></dt><dd>reverse saturation current</dd>
+                        <dt><var>V</var></dt><dd>voltage across the diode</dd>
+                        <dt><var>q</var></dt><dd>electronic charge, 1.602 × 10<sup>−19</sup> C</dd>
+                        <dt><var>T</var></dt><dd>absolute temperature of the diode</dd>
+                        <dt><var>n</var></dt><dd>ideality factor, between 1 and 2. The usual textbook approximation, used here, takes <span class="m"><var>n</var> = 1</span> for a germanium diode and <span class="m"><var>n</var> = 2</span> for a silicon diode.</dd>
+                    </dl>
+                    <div class="xp-prose">
+                        <p>When the diode conducts, <span class="m"><var>q</var><var>V</var> ≫ <var>n</var><var>k</var><var>T</var></span>, the exponential is very much larger than 1 and the −1 can be neglected. Taking logarithms to base 10,</p>
+                    </div>
+                    <div class="xp-eq" role="math" aria-label="log 10 of I equals log 10 of I s plus, q over 2.303 n k T, times V">
+                        <span class="xp-eq__body">log<sub>10</sub> <var>I</var> = log<sub>10</sub> <var>I</var><sub>s</sub> + <span class="frac"><span><var>q</var></span><span>2.303 <var>n</var><var>k</var><var>T</var></span></span> <var>V</var></span>
+                        <span class="xp-eq__tag">(3)</span>
+                    </div>
+                    <div class="xp-prose">
+                        <p>where 2.303 = ln 10. Equation (3) has the form <span class="m"><var>y</var> = <var>m</var><var>x</var> + <var>c</var></span>: a graph of log<sub>10</sub> <var>I</var> against <var>V</var> is a straight line with intercept log<sub>10</sub> <var>I</var><sub>s</sub> and slope</p>
+                    </div>
+                    <div class="xp-eq" role="math" aria-label="m equals q over 2.303 n k T, so k equals q over 2.303 n T, times 1 over m">
+                        <span class="xp-eq__body"><var>m</var> = <span class="frac"><span><var>q</var></span><span>2.303 <var>n</var><var>k</var><var>T</var></span></span> &nbsp;⇒&nbsp; <var>k</var> = <span class="frac"><span><var>q</var></span><span>2.303 <var>n</var><var>T</var></span></span> × <span class="frac"><span>1</span><span><var>m</var></span></span></span>
+                        <span class="xp-eq__tag">(4)</span>
+                    </div>
+                    <div class="xp-prose">
+                        <p>Figure 1 shows the forward characteristic of a silicon diode. The current stays very small until the voltage reaches about 0.5 V and then rises steeply. Plotted as log<sub>10</sub> <var>I</var> against <var>V</var>, the same readings fall on a straight line.</p>
+                    </div>
+                    <figure class="xp-figure xp-figure--narrow">
+                        <img src="images/graph.png" width="528" height="350" loading="lazy" decoding="async" alt="Measured forward current against voltage for a 1N4001G silicon diode: the current is close to zero up to about 0.5 V and then rises steeply to about 16 mA at 0.67 V.">
+                        <figcaption>Figure 1. Forward V–I characteristic of a silicon diode (1N4001G).</figcaption>
+                    </figure>
+                </section>
+
+                <section class="xp-section" id="procedure" aria-labelledby="procedure-title">
+                    <h2 id="procedure-title">Procedure</h2>
+                    <ol class="xp-steps">
+                        <li><p><strong>Connect the circuit.</strong> Connect the diode in forward bias in series with the rheostat and the milliammeter across the DC supply, with the voltmeter across the diode.</p></li>
+                        <li><p><strong>Note the temperature.</strong> Record the room temperature <var>T</var> in kelvin.</p></li>
+                        <li><p><strong>Take readings.</strong> Increase the input voltage slowly from zero in convenient steps, and note the voltage <var>V</var> across the diode and the current <var>I</var> through it. Take readings until the current is about 20 mA. To get a large number of readings, the voltmeter and milliammeter should have small least counts; a digital multimeter can be used.</p></li>
+                        <li><p><strong>Plot the graph.</strong> Plot <var>V</var> along the x-axis and log<sub>10</sub> <var>I</var> along the y-axis, with <var>I</var> in amperes.</p></li>
+                        <li><p><strong>Find the slope.</strong> Draw the best straight line through the points and find its slope <var>m</var>. Calculate <var>k</var> from equation (4).</p></li>
+                    </ol>
+                </section>
+
+                <section class="xp-section" id="simulation" aria-labelledby="simulation-title">
+                    <h2 id="simulation-title">Simulation</h2>
+                    <div class="xp-launch">
+                        <div class="xp-launch__art graph-paper" aria-hidden="true">
+                            <svg viewBox="0 0 96 72" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 36h26"/><path d="M40 22v28l22-14z"/><path d="M62 22v28"/><path d="M62 36h20"/><path d="M14 58c20-2 40-14 66-44" stroke-opacity=".4" stroke-dasharray="3 3"/></svg>
+                        </div>
+                        <div class="xp-launch__body">
+                            <h3>Forward-biased diode circuit</h3>
+                            <p>Raise the supply voltage and read the diode voltage and current on digital meters.</p>
+                            <ul>
+                                <li>Change the supply voltage, the rheostat, the diode (silicon or germanium) and the temperature</li>
+                                <li>Watch the voltmeter and milliammeter respond, with a warning above 20 mA</li>
+                                <li>Record readings or a full sweep: the table, the V–I and log<sub>10</sub> <var>I</var> graphs, the fitted slope, <var>k</var> and the percentage error, with CSV export</li>
+                            </ul>
+                            <a class="button" href="boltzman-sim.html">Open the simulation</a>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="xp-section" id="observations" aria-labelledby="observations-title">
+                    <h2 id="observations-title">Observations and calculation</h2>
+                    <dl class="xp-symbols">
+                        <dt><var>T</var></dt><dd>Room temperature = ………… K</dd>
+                    </dl>
+                    <div class="xp-table-wrap">
+                        <table class="xp-table xp-table--blank">
+                            <caption>Table 1. Forward voltage and current of the diode</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">S. no.</th>
+                                    <th scope="col">Voltage <var>V</var><span class="t-unit">V</span></th>
+                                    <th scope="col">Current<span class="t-unit">mA</span></th>
+                                    <th scope="col">Current <var>I</var><span class="t-unit">A</span></th>
+                                    <th scope="col">log<sub>10</sub> <var>I</var></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>1</td><td></td><td></td><td></td><td></td></tr>
+                                <tr><td>2</td><td></td><td></td><td></td><td></td></tr>
+                                <tr><td>3</td><td></td><td></td><td></td><td></td></tr>
+                                <tr><td>4</td><td></td><td></td><td></td><td></td></tr>
+                                <tr><td>…</td><td></td><td></td><td></td><td></td></tr>
+                            </tbody>
                         </table>
-                       <br> <br>
-                    </p>
-                    <h2 class="heading">Calculation</h2>
-                    <div class="desc1">
-                        <p class="desc">
-                            The graph between V and log10 I is a straight line is shown in the figures. Calculate the slope. [Note: The log10 I are negative values, So the graph actually in the fourth quadrant but the slope remains positive.] <br>
-                            Boltzmann's constant k is calculated from the formula : <br>
-                            k = q/2.303nT * 1/slope <br>
-                            Thus for a silicon diode at 300K <br>
-                            k = 11.59 * 10^-23 / slope <br>
-                            = ... JK^-1
-                        </p>
+                    </div>
+                    <div class="xp-prose">
+                        <h3>Calculation</h3>
+                        <p>The graph of log<sub>10</sub> <var>I</var> against <var>V</var> is a straight line. Calculate its slope <var>m</var>. Because <var>I</var> is less than 1 A, the values of log<sub>10</sub> <var>I</var> are negative and the graph lies in the fourth quadrant, but the slope is still positive.</p>
+                        <p>Boltzmann’s constant follows from equation (4). For a silicon diode (<span class="m"><var>n</var> = 2</span>) at 300 K,</p>
+                    </div>
+                    <div class="xp-eq" role="math" aria-label="k equals q over 2.303 times 2 times 300, times 1 over m, equals 11.59 times 10 to the minus 23, over m">
+                        <span class="xp-eq__body"><var>k</var> = <span class="frac"><span>1.602 × 10<sup>−19</sup></span><span>2.303 × 2 × 300</span></span> × <span class="frac"><span>1</span><span><var>m</var></span></span> = <span class="frac"><span>11.59 × 10<sup>−23</sup></span><span><var>m</var></span></span> J K<sup>−1</sup></span>
+                        <span class="xp-eq__tag">(5)</span>
+                    </div>
+                    <div class="xp-prose">
+                        <p>with <var>m</var> in V<sup>−1</sup>. At any other temperature, or for a germanium diode, use equation (4) with the measured <var>T</var> and the right <var>n</var>.</p>
+                    </div>
+                </section>
+
+                <section class="xp-section" id="result" aria-labelledby="result-title">
+                    <h2 id="result-title">Result and discussion</h2>
+                    <dl class="xp-symbols">
+                        <dt>Experimental value</dt><dd><var>k</var> = ………… J K<sup>−1</sup></dd>
+                        <dt>Standard value</dt><dd><var>k</var> = 1.380649 × 10<sup>−23</sup> J K<sup>−1</sup></dd>
+                        <dt>Percentage error</dt><dd>………… %</dd>
+                    </dl>
+                    <div class="xp-prose">
+                        <p>Discuss the sources of error. The result depends directly on the value of <var>n</var> assumed: a real silicon diode has an ideality factor that may differ from 2, which changes <var>k</var> in the same proportion.</p>
+                    </div>
+                </section>
+
+                <section class="xp-section" id="precautions" aria-labelledby="precautions-title">
+                    <h2 id="precautions-title">Precautions</h2>
+                    <div class="xp-prose">
+                        <ol>
+                            <li>Make sure the p side is positive with respect to the n side.</li>
+                            <li>Increase the supply voltage slowly from zero, and do not let the voltage across the diode rise too far: the safe forward voltage for a BY127 diode is about 2 V. Otherwise the diode current becomes large enough to damage it.</li>
+                            <li>Note the temperature <var>T</var> in kelvin.</li>
+                            <li>Remember that the approximation used takes <span class="m"><var>n</var> = 1</span> for a germanium diode and <span class="m"><var>n</var> = 2</span> for a silicon diode.</li>
+                        </ol>
+                    </div>
+                    <p class="xp-note xp-note--warn"><strong>Current limit.</strong> Always keep the rheostat in series with the diode. Without it, a small rise in supply voltage can drive a destructive current through the forward-biased junction.</p>
+                </section>
+
+                <section class="xp-section" id="references" aria-labelledby="references-title">
+                    <h2 id="references-title">References</h2>
+                    <ol class="xp-refs">
+                        <li><span><a href="https://byjus.com/physics/boltzmann-constant/" target="_blank" rel="noopener noreferrer">Boltzmann constant<span class="visually-hidden"> (opens in a new tab)</span></a>, BYJU’S.</span></li>
+                        <li><span><a href="https://en.wikipedia.org/wiki/Boltzmann_constant" target="_blank" rel="noopener noreferrer">Boltzmann constant<span class="visually-hidden"> (opens in a new tab)</span></a>, Wikipedia.</span></li>
+                    </ol>
+                </section>
+
+                <nav class="xp-end" aria-label="Experiment navigation">
+                    <a href="../../electronics.html">All electronics experiments</a>
+                    <a href="boltzman-sim.html">Open the simulation</a>
+                </nav>
+            </article>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="site-footer__grid">
+                <div class="college">
+                    <img src="../../../images/optimized/andc-seal.webp" width="64" height="64" loading="lazy" alt="Acharya Narendra Dev College seal">
+                    <div>
+                        <h2>Acharya Narendra Dev College</h2>
+                        <address>University of Delhi<br>Govindpuri, Kalkaji, New Delhi 110019</address>
+                        <p>Accredited ‘A’ grade by NAAC with a score of 3.31. DBT Star College.</p>
                     </div>
                 </div>
-
-            </div>
-            <div class="box" id="result">
-                <div class="title">
-                    <h2 class="heading">Result & Discussion</h2>
+                <div>
+                    <h2 class="footer-title">V-Lab @ ANDC</h2>
+                    <ul>
+                        <li><a href="../../../index.html#labs_section">All experiments</a></li>
+                        <li><a href="../../../index.html#about">About the virtual lab</a></li>
+                        <li><a href="../../../team.html">Team</a></li>
+                    </ul>
                 </div>
-                <div class="desc1">
-                    <p class="desc">
-                        The experimentally obtained value of Boltzmann's constant = ...JK^-1 <br>
-                        Standard value = ... 1.38 * 10^-23 JK^-1 <br>
-                        % Error = ...%
-                    </p>
-                </div>
-
-            </div>
-            <div class="box">
-                <div class="title" id="precaution">
-                    <h2 class="heading">Precaution</h2>
-                </div>
-                <div class="desc1">
-                    <ol class="desc">
-                        <li>Ensure that p-side is made positive w.r.t the n-side.</li>
-                        <li>Increase the supply voltage slowly from zero. Take care that input voltage does not increase excessively; the safe value for BY 127 is about 2V. Otherwise, the diode current will be harmfully large. </li>
-                        <li>The temperature T should be noted down in Kelvin.</li>
-                        <li>It should be remembered that n=1 for Germanium diode and 2 for Silicon diode.</li>
-                    </ol>
+                <div>
+                    <h2 class="footer-title">College</h2>
+                    <ul>
+                        <li><a href="https://www.andcollege.du.ac.in/" target="_blank" rel="noopener noreferrer">College website<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://www.andcollege.du.ac.in/contact" target="_blank" rel="noopener noreferrer">Contact<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                    </ul>
                 </div>
             </div>
-            <div class="box">
-                <div class="title" id="references">
-                    <h2 class="heading">References</h2>
-                </div>
-                <div class="desc1">
-                    <ol class="desc">
-                        <li><a href="https://byjus.com/physics/boltzmann-constant/#:~:text=Boltzmann%20constant%20kB%3D%201.3806452%20%C3%97%2010%2D23J%2FK.">Boltzmann's constant (Byju's)</a></li>
-                        <li><a href="https://en.wikipedia.org/wiki/Boltzmann_constant">Boltzmann's constant (wikipedia)</a></li>
-                    </ol>
-                </div>
+            <div class="site-footer__base">
+                <p>&copy; 2026 V-Lab @ ANDC. All rights reserved.</p>
+                <p>Created and maintained by Vaibhav Thapliyal</p>
             </div>
         </div>
-    </section>
-    <!-- VideoJS to beautify video player -->
-    <script src="https://vjs.zencdn.net/7.17.0/video.min.js"></script>
+    </footer>
 </body>
 
 </html>
