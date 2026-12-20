@@ -1,0 +1,325 @@
+/*
+ * Redox titration simulation: drawing styles for the bench (balance,
+ * measuring flask, burette, conical flask, spot tile), the step list and the
+ * step card. Layout, controls and tables come from assets/css/experiment.css.
+ */
+
+.bench {
+  position: relative;
+  padding-bottom: 1.6rem;
+}
+
+.bench svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.bench__label {
+  position: absolute;
+  bottom: 0;
+  left: var(--x);
+  transform: translateX(-50%);
+  color: var(--ink-soft);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.bench__top {
+  stroke: var(--ink-soft);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+/* Balance */
+.balance__body {
+  fill: #e9eeee;
+  stroke: var(--rule-strong);
+  stroke-width: 1.5;
+}
+
+.balance__screen {
+  fill: var(--ink);
+}
+
+.balance__text,
+.balance__unit {
+  fill: #d9f2e6;
+  font-family: var(--font);
+  font-size: 15px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.balance__unit {
+  fill: var(--ink);
+  font-size: 13px;
+}
+
+.balance__stem,
+.balance__pan {
+  fill: #9aa7ad;
+}
+
+.bottle__glass {
+  fill: rgba(255, 255, 255, 0.7);
+  stroke: var(--ink-soft);
+  stroke-width: 1.5;
+}
+
+.bottle__salt {
+  fill: #b9d7b0;
+  transition: height 0.3s var(--ease), y 0.3s var(--ease);
+}
+
+/* Measuring flask */
+.vflask__glass {
+  fill: rgba(255, 255, 255, 0.75);
+  stroke: var(--ink-soft);
+  stroke-width: 1.5;
+}
+
+.vflask__liquid {
+  fill: #e4f1dc;
+  opacity: 0;
+  transition: opacity 0.5s var(--ease);
+}
+
+.vflask.is-full .vflask__liquid {
+  opacity: 1;
+}
+
+.vflask__mark {
+  stroke: var(--ink-soft);
+  stroke-width: 1;
+}
+
+/* Stand and burette */
+.stand {
+  fill: #6b7a82;
+}
+
+.burette__glass {
+  fill: none;
+  stroke: var(--ink-soft);
+  stroke-width: 1.5;
+}
+
+.burette__liquid {
+  fill: #e5862a;
+  fill-opacity: 0.8;
+  transition: y 0.15s linear, height 0.15s linear;
+}
+
+.burette__tick {
+  stroke: var(--ink-soft);
+  stroke-width: 0.8;
+}
+
+.burette__tick--major {
+  stroke-width: 1.2;
+}
+
+.burette__num {
+  fill: var(--muted);
+  font-family: var(--font);
+  font-size: 9px;
+}
+
+.burette__tip {
+  fill: rgba(255, 255, 255, 0.8);
+  stroke: var(--ink-soft);
+  stroke-width: 1.2;
+}
+
+.burette__cock {
+  fill: var(--ink-soft);
+}
+
+.burette__handle {
+  fill: var(--ink);
+  transform-box: fill-box;
+  transform-origin: 0 50%;
+  transition: transform 0.2s var(--ease);
+}
+
+.burette__handle.is-open {
+  transform: rotate(90deg);
+}
+
+.drop {
+  fill: #e5862a;
+  opacity: 0;
+}
+
+.drop.is-falling {
+  animation: fall 0.45s ease-in;
+}
+
+.drop.is-running {
+  animation: fall 0.3s linear infinite;
+}
+
+@keyframes fall {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(40px); opacity: 0.2; }
+}
+
+/* Conical flask */
+.flask__glass {
+  fill: none;
+  stroke: var(--ink-soft);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.flask__liquid {
+  fill: transparent;
+  transition: fill 0.35s var(--ease);
+}
+
+.flask__swirl {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.7);
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: 0;
+}
+
+.flask__swirl.is-on {
+  opacity: 1;
+}
+
+/* Spot tile */
+.tile {
+  fill: #fff;
+  stroke: var(--rule-strong);
+  stroke-width: 1.5;
+}
+
+.well {
+  fill: #f1f3f2;
+  stroke: var(--rule-strong);
+  stroke-width: 1;
+  transition: fill 0.4s var(--ease);
+}
+
+/* Panel */
+.flask-fields {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.pane {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: rx;
+  border-top: 1px solid var(--rule);
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 0.9375rem;
+  counter-increment: rx;
+}
+
+.steps li::before {
+  content: counter(rx);
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 50%;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.steps li[data-state="current"] {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.steps li[data-state="current"]::before {
+  border-color: var(--petrol);
+  background: var(--petrol);
+  color: #fff;
+}
+
+.steps li[data-state="done"] {
+  color: var(--ink-soft);
+}
+
+.steps li[data-state="done"]::before {
+  content: "✓";
+  border-color: var(--petrol);
+  color: var(--petrol);
+}
+
+.step-card {
+  display: grid;
+  gap: 0.85rem;
+  padding: 1rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-m);
+  background: var(--wash);
+}
+
+.step-card h3 {
+  font-size: 1.0625rem;
+}
+
+.step-card > p {
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.verdict {
+  padding: 1rem 1.15rem;
+  border-left: 3px solid var(--ok);
+  background: var(--ok-tint);
+  color: var(--ink);
+  margin-top: 1rem;
+}
+
+.verdict[data-tone="warn"] {
+  border-left-color: var(--warn);
+  background: var(--warn-tint);
+}
+
+@media (max-width: 26rem) {
+  .flask-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bottle__salt,
+  .vflask__liquid,
+  .burette__liquid,
+  .burette__handle,
+  .flask__liquid,
+  .well {
+    transition: none;
+  }
+
+  .drop.is-falling,
+  .drop.is-running {
+    animation: none;
+  }
+}
