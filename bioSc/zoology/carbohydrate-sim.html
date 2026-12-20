@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Qualitative tests for carbohydrates simulation | V-Lab @ ANDC</title>
+    <meta name="description" content="Run the Molisch, Benedict's, Barfoed's and Seliwanoff's tests on a sugar of your choice or on an unknown, set the volumes and the boiling time, read the tube and build the results matrix.">
+    <link rel="canonical" href="https://vai938.github.io/Virtual_Labs_ANDC/bioSc/zoology/carbohydrate-sim.html">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="icon" href="../../images/vlab-logo.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap">
+    <link rel="stylesheet" href="../../assets/css/portal.css">
+    <link rel="stylesheet" href="../../assets/css/experiment.css">
+    <link rel="stylesheet" href="css/carbohydrate-sim.css">
+    <script>document.documentElement.classList.add("js");</script>
+    <script src="../../assets/js/portal.js" defer></script>
+    <script src="../../assets/js/experiment.js" defer></script>
+    <script src="js/carbohydrate-sim.js" defer></script>
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="wrap site-header__inner">
+            <a class="brand" href="../../index.html" aria-label="V-Lab @ ANDC home">
+                <img src="../../images/optimized/vlab-logo.webp" width="40" height="38" alt="">
+                <span class="brand__text">
+                    <span class="brand__name">V-Lab @ ANDC</span>
+                    <span class="brand__sub">Acharya Narendra Dev College, University of Delhi</span>
+                </span>
+            </a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+                <span class="nav-toggle__bars" aria-hidden="true"></span>Menu
+            </button>
+            <nav id="site-nav" class="site-nav" aria-label="Main">
+                <ul>
+                    <li><a href="../../index.html#labs_section" aria-current="true">Experiments</a></li>
+                    <li><a href="../../index.html#about">About</a></li>
+                    <li><a href="../../team.html">Team</a></li>
+                    <li><a href="../../index.html#resources">Resources</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        <header class="sim-head">
+            <div class="wrap sim-head__inner">
+                <nav class="breadcrumb" aria-label="Breadcrumb">
+                    <ol>
+                        <li><a href="../../index.html">Home</a></li>
+                        <li><a href="../zoo.html">Zoology</a></li>
+                        <li><a href="dna-extract.html">Qualitative tests for carbohydrates</a></li>
+                        <li><span aria-current="page">Simulation</span></li>
+                    </ol>
+                </nav>
+                <div class="sim-head__row">
+                    <div>
+                        <h1>Carbohydrate test bench</h1>
+                        <p class="sim-head__sub">Choose a sugar and a test, add the reagents in order, heat the tube for as long as you judge right, and read it.</p>
+                    </div>
+                    <div class="sim-head__links">
+                        <a class="button button--quiet button--small" href="dna-extract.html#theory">Principle</a>
+                        <a class="button button--quiet button--small" href="dna-extract.html#procedure">Procedure</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="wrap sim">
+            <section class="sim__stage" aria-labelledby="stage-title">
+                <div class="sim__stage-bar">
+                    <h2 class="sim__stage-title" id="stage-title">Test tube and water bath</h2>
+                    <span id="stage-note">Empty tube</span>
+                </div>
+                <div class="sim__canvas graph-paper">
+                    <div class="bench-grid">
+                        <figure class="panel">
+                            <svg class="tube" viewBox="0 0 120 260" role="img" aria-labelledby="tube-desc">
+                                <desc id="tube-desc">A test tube in a stand. Reagents fill the tube, a ring may form at the junction of two layers, and a precipitate may settle at the bottom.</desc>
+                                <clipPath id="tube-clip">
+                                    <path d="M44 24h32v186a16 16 0 0 1-32 0z"/>
+                                </clipPath>
+                                <g clip-path="url(#tube-clip)">
+                                    <rect class="tube__air" x="40" y="20" width="40" height="212"/>
+                                    <rect class="tube__lower" id="lower" x="40" y="232" width="40" height="0"/>
+                                    <rect class="tube__upper" id="upper" x="40" y="232" width="40" height="0"/>
+                                    <rect class="tube__ring" id="ring" x="40" y="150" width="40" height="7"/>
+                                    <g id="ppt"></g>
+                                    <g id="bubbles"></g>
+                                </g>
+                                <path class="tube__glass" d="M44 24h32v186a16 16 0 0 1-32 0z"/>
+                                <rect class="tube__lip" x="40" y="20" width="40" height="6" rx="3"/>
+                            </svg>
+                            <figcaption id="tube-cap">Empty tube</figcaption>
+                        </figure>
+                        <figure class="panel">
+                            <svg class="bath" viewBox="0 0 180 160" role="img" aria-labelledby="bath-desc">
+                                <desc id="bath-desc">A boiling water bath with a rack of tubes. The tube being heated stands in the bath; tubes already read stand in the rack.</desc>
+                                <rect class="bath__body" x="14" y="56" width="152" height="86" rx="8"/>
+                                <rect class="bath__water" x="20" y="74" width="140" height="62" rx="5"/>
+                                <g class="bath__boil" id="boil"></g>
+                                <g id="rack"></g>
+                                <path class="bath__stand" d="M10 142h160"/>
+                            </svg>
+                            <figcaption id="bath-cap">Water bath, off</figcaption>
+                        </figure>
+                    </div>
+                    <div class="timer" id="timer" hidden>
+                        <div class="timer__row">
+                            <span class="timer__label" id="timer-label">Boiling</span>
+                            <span class="timer__time" id="timer-time">0 min</span>
+                        </div>
+                        <div class="timer__track"><div class="timer__fill" id="timer-fill"></div></div>
+                    </div>
+                </div>
+                <dl class="readouts" aria-live="polite">
+                    <div class="readout"><dt>Sample</dt><dd id="ro-sample">Glucose</dd></div>
+                    <div class="readout"><dt>Test</dt><dd id="ro-test">Molisch’s</dd></div>
+                    <div class="readout readout--text readout--key"><dt>In the tube</dt><dd id="ro-look">Empty</dd></div>
+                </dl>
+            </section>
+
+            <aside class="sim__panel" aria-labelledby="panel-title">
+                <div class="sim__panel-head">
+                    <h2 id="panel-title">Bench</h2>
+                    <p>Pick the sample and the test, then work down the steps. Volumes and times matter: two of these tests are read against the clock.</p>
+                </div>
+                <div class="sim__panel-body">
+                    <div class="field">
+                        <label class="field__label" for="sample">Sample</label>
+                        <select class="select" id="sample">
+                            <option value="glucose">Glucose</option>
+                            <option value="fructose">Fructose</option>
+                            <option value="maltose">Maltose</option>
+                            <option value="lactose">Lactose</option>
+                            <option value="sucrose">Sucrose</option>
+                            <option value="starch">Starch</option>
+                            <option value="unknownA">Unknown A</option>
+                            <option value="unknownB">Unknown B</option>
+                            <option value="unknownC">Unknown C</option>
+                        </select>
+                        <p class="field__hint">Each unknown is one of the six sugars, the same one every time you open the page.</p>
+                    </div>
+
+                    <div class="field">
+                        <label class="field__label" for="test">Test</label>
+                        <select class="select" id="test">
+                            <option value="molisch">Molisch’s test</option>
+                            <option value="benedict">Benedict’s test</option>
+                            <option value="barfoed">Barfoed’s test</option>
+                            <option value="seliwanoff">Seliwanoff’s test</option>
+                        </select>
+                        <p class="field__hint">Changing the sample or the test starts a clean tube.</p>
+                    </div>
+
+                    <ol class="steps" id="steps"></ol>
+
+                    <div class="step-card" id="step-card">
+                        <h3 id="card-title">Step</h3>
+                        <p id="card-text"></p>
+                        <dl class="step-facts" id="card-facts"></dl>
+
+                        <div class="field" id="f-vol" hidden>
+                            <label class="field__label" for="vol"><span id="vol-label">Volume</span> <output class="field__value" id="vol-out" for="vol">2 mL</output></label>
+                            <input class="range" type="range" id="vol" min="0" max="6" step="0.5" value="2" aria-describedby="vol-hint">
+                            <div class="range-scale" aria-hidden="true"><span>0 mL</span><span>3 mL</span><span>6 mL</span></div>
+                            <p class="field__hint" id="vol-hint">Recommended: 2 mL.</p>
+                        </div>
+
+                        <div class="field" id="f-time" hidden>
+                            <label class="field__label" for="time"><span id="time-label">Boiling time</span> <output class="field__value" id="time-out" for="time">2 min</output></label>
+                            <input class="range" type="range" id="time" min="0" max="15" step="0.5" value="2" aria-describedby="time-hint">
+                            <div class="range-scale" aria-hidden="true"><span id="t-min">0 min</span><span id="t-mid">7.5 min</span><span id="t-max">15 min</span></div>
+                            <p class="field__hint" id="time-hint">Read Barfoed’s tube at 2 to 3 min.</p>
+                        </div>
+
+                        <fieldset class="segmented" id="f-acid" hidden>
+                            <legend class="visually-hidden">How to add the acid</legend>
+                            <label><input type="radio" name="acid" value="side" checked><span>Down the inclined side</span></label>
+                            <label><input type="radio" name="acid" value="shake"><span>Pour in and shake</span></label>
+                        </fieldset>
+
+                        <div class="sim__actions">
+                            <button class="button" type="button" id="apply">Do this step</button>
+                            <button class="button button--quiet" type="button" id="skip">Skip this step</button>
+                        </div>
+                    </div>
+
+                    <p class="sim-status" id="status" role="status"></p>
+
+                    <div class="sim__actions">
+                        <button class="button button--quiet" type="button" id="reset">Clean tube</button>
+                    </div>
+
+                    <hr class="divider">
+
+                    <div class="field">
+                        <label class="field__label" for="guess">Name the unknown</label>
+                        <select class="select" id="guess">
+                            <option value="">Choose a sugar…</option>
+                            <option value="glucose">Glucose</option>
+                            <option value="fructose">Fructose</option>
+                            <option value="maltose">Maltose</option>
+                            <option value="lactose">Lactose</option>
+                            <option value="sucrose">Sucrose</option>
+                            <option value="starch">Starch</option>
+                        </select>
+                        <p class="field__hint" id="guess-hint">Select an unknown above, run the tests you need, then name it.</p>
+                    </div>
+                    <div class="sim__actions">
+                        <button class="button" type="button" id="check" disabled>Check my identification</button>
+                    </div>
+                </div>
+            </aside>
+
+            <div class="sim__results">
+                <section class="sim-block" aria-labelledby="verdict-title">
+                    <div class="sim-block__head">
+                        <h2 id="verdict-title">Identification</h2>
+                        <p>A qualitative model: colours and precipitates follow the standard behaviour of these tests, not measured absorbances.</p>
+                    </div>
+                    <div id="verdict" class="sim-empty">Run the tests on an unknown, then name it to have your reasoning checked.</div>
+                </section>
+
+                <section class="sim-block" aria-labelledby="matrix-title">
+                    <div class="sim-block__head">
+                        <h2 id="matrix-title">Results matrix</h2>
+                        <div class="sim__actions">
+                            <button class="button button--quiet button--small" type="button" id="download" disabled>Download CSV</button>
+                        </div>
+                    </div>
+                    <div class="xp-table-wrap">
+                        <table class="xp-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">S. no.</th>
+                                    <th scope="col" class="t-left">Sample</th>
+                                    <th scope="col" class="t-left">Test</th>
+                                    <th scope="col">Time <span class="t-unit">min</span></th>
+                                    <th scope="col" class="t-left">Observation</th>
+                                    <th scope="col" class="t-left">Inference</th>
+                                </tr>
+                            </thead>
+                            <tbody id="matrix-body">
+                                <tr><td colspan="6" class="t-left"><span class="field__hint">No test has been read yet.</span></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="sim-block" aria-labelledby="log-title">
+                    <div class="sim-block__head">
+                        <h2 id="log-title">Procedure record</h2>
+                        <p>Every step of the tube now on the bench</p>
+                    </div>
+                    <div class="xp-table-wrap">
+                        <table class="xp-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Step</th>
+                                    <th scope="col" class="t-left">Action</th>
+                                    <th scope="col" class="t-left">Reagent and amount</th>
+                                    <th scope="col">Time</th>
+                                    <th scope="col" class="t-left">What you see</th>
+                                </tr>
+                            </thead>
+                            <tbody id="log-body">
+                                <tr><td colspan="5" class="t-left"><span class="field__hint">No steps performed yet.</span></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer site-footer--slim">
+        <div class="wrap">
+            <div class="site-footer__base">
+                <p>&copy; 2026 V-Lab @ ANDC, Acharya Narendra Dev College, University of Delhi.</p>
+                <p><a href="dna-extract.html">Back to the experiment</a></p>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
