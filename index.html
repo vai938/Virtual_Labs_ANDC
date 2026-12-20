@@ -2,393 +2,394 @@
 <html lang="en">
 
 <head>
-    <script src="https://code.jquery.com/jquery-3.6.0.js"></script>
     <meta charset="UTF-8">
-    <link rel="shortcut icon" href="images/vlab-logo.png" type="image/x-icon">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv='cache-control' content='no-cache'>
-    <meta http-equiv='expires' content='0'>
-    <meta http-equiv='pragma' content='no-cache'>
-    <link rel="icon" type="image/x-icon" href="images/FavAndLogo.jpg">
-    <link rel="image preload" as="image" href="images/lab-holder-bg1.jpg">
-    <link rel="image preload" as="image" href="images/study.png">
-    <link rel="image preload" as="image" href="images/about.jpg">
-    <link rel="stylesheet" href="style_index.css?version=1">
-    <title>VLab @ ANDC</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>V-Lab @ ANDC | Virtual Labs at Acharya Narendra Dev College, University of Delhi</title>
+    <meta name="description" content="Virtual laboratory experiments in physics, electronics, chemistry, the biological sciences and computer science from Acharya Narendra Dev College, University of Delhi, part of India's Virtual Labs initiative.">
+    <link rel="canonical" href="https://vai938.github.io/Virtual_Labs_ANDC/">
+    <meta name="theme-color" content="#ffffff">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="V-Lab @ ANDC">
+    <meta property="og:title" content="V-Lab @ ANDC: Virtual Labs at Acharya Narendra Dev College">
+    <meta property="og:description" content="Browse and run virtual lab experiments in physics, electronics, chemistry, the biological sciences and computer science.">
+    <meta property="og:url" content="https://vai938.github.io/Virtual_Labs_ANDC/">
+    <meta property="og:image" content="https://vai938.github.io/Virtual_Labs_ANDC/images/logo.png">
+    <link rel="icon" href="images/vlab-logo.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap">
+    <link rel="stylesheet" href="assets/css/portal.css">
+    <script>document.documentElement.classList.add("js");</script>
+    <script src="assets/js/portal.js" defer></script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5741418764396685" crossorigin="anonymous"></script>
 </head>
 
 <body>
-    <header>
-        <div class="logo-container">
-            <img src="images/logo.png" alt="logo" class="vlab-logo" />
-            <div class="heading-text">
-                <h2 class="logo">V-Lab @ ANDC</h2>
-            </div>
-        </div>
-        <nav>
-            <ul class="nav-links">
-                <li onclick="call(0)" class="active-link"><a>Home</a></li>
-                <li onclick="call(1)"><a>Labs</a></li>
-                <li onclick="call(2)"><a>About</a></li>
-                <li onclick="call(3)"><a>Quick Links</a></li>
-            </ul>
-        </nav>
-        <div class="burger" id="burger-id">
-            <div class="line-1"></div>
-            <div class="line-2"></div>
-            <div class="line-3"></div>
-        </div>
+    <a class="skip-link" href="#main">Skip to content</a>
 
+    <header class="site-header">
+        <div class="wrap site-header__inner">
+            <a class="brand" href="index.html" aria-label="V-Lab @ ANDC home">
+                <img src="images/optimized/vlab-logo.webp" width="40" height="38" alt="">
+                <span class="brand__text">
+                    <span class="brand__name">V-Lab @ ANDC</span>
+                    <span class="brand__sub">Acharya Narendra Dev College, University of Delhi</span>
+                </span>
+            </a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+                <span class="nav-toggle__bars" aria-hidden="true"></span>Menu
+            </button>
+            <nav id="site-nav" class="site-nav" aria-label="Main">
+                <ul>
+                    <li><a href="#labs_section">Experiments</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="team.html">Team</a></li>
+                    <li><a href="#resources">Resources</a></li>
+                </ul>
+            </nav>
+        </div>
     </header>
-    <section class="container showing" id="home">
-        <div class="slider">
-            <!-- fade css -->
-            <div class="myslide fade">
-                <div class="txt">
-                    <h1>Welcome !!</h1>
-                    <p>ANDC's legacy-<br>Never regard study as a duty<br>But as an enviable opportunity to learn…..
+
+    <main id="main">
+        <section class="hero graph-paper" aria-labelledby="hero-title">
+            <div class="wrap hero__inner">
+                <div>
+                    <p class="hero__college">
+                        <img src="images/optimized/andc-seal.webp" width="44" height="44" alt="">
+                        A nodal centre of India’s Virtual Labs initiative
                     </p>
-                </div>
-                <img src="images/Welcome.jpg" style="width: 100%; height: 120%;" class="carousel-image">
-            </div>
+                    <h1 id="hero-title">The virtual laboratory of ANDC</h1>
+                    <p class="hero__lede">Experiments for undergraduate practicals in physics, electronics, chemistry, the biological sciences and computer science. Each one sets out the aim, theory and procedure alongside an interactive simulation, animation or worked code.</p>
 
-            <div class="myslide fade">
-                <div class="txt">
-                <h1>STAR</h1>
-                    <p>College Scheme<br>Science and Innovation</p>
-                </div>
-                <img src="images/dbt star college.jpg" style="width: 100%; height: 100%;" class="carousel-image">
-            </div>
-
-            <div class="myslide fade">
-                <div class="txt">
-                    <h1>Labs</h1>
-                    <p>Cradle of<br>Innovation and tech.</p>
-                </div>
-                <img src="images/college-img3.jpg" style="width: 100%; height: 100%;" class="carousel-image">
-            </div>
-
-            <div class="myslide fade">
-                <div class="txt">
-                    <h1>Team Work</h1>
-                    <p>brings<br>hope of changing trivial methods.</p>
-                </div>
-                <img src="images/college-img4.jpg" style="width: 100%; height: 100%;" class="carousel-image">
-            </div>
-
-            <div class="myslide fade">
-                <div class="txt">
-                    <h1>Excel</h1>
-                    <p>Touch Heights<br>Never stop being creative.</p>
-                </div>
-                <img src="images/chemical-flasks.jpg" style="width: 100%; height: 100%;" class="carousel-image">
-            </div>
-            <!-- /fade css -->
-
-            <!-- onclick js -->
-            <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
-            <a class="next" onclick="plusSlides(1)">&#10095;</a>
-
-            <div class="dotsbox" style="text-align:center">
-                <span class="dot" onclick="currentSlide(1)"></span>
-                <span class="dot" onclick="currentSlide(2)"></span>
-                <span class="dot" onclick="currentSlide(3)"></span>
-                <span class="dot" onclick="currentSlide(4)"></span>
-                <span class="dot" onclick="currentSlide(5)"></span>
-            </div>
-            <!-- /onclick js -->
-        </div>
-    </section>
-    <section class="container" id="lab">
-        <div class="lab-holder">
-            <div class="column-1">
-                <div class="lab">
-                    <div class="logo-holder"><img src="images/physical science.jpg" alt="physical science"
-                            class="dom-logo">
-                    </div>
-                    <div class="text-holder">
-                        <h3>Physical Sciences</h3>
-                        <p>The systamatic study of the inorganic world. <br>
-                        <div class="dm_holder">
-                            <a class="dm" href="./phySc/physics.html" target="_blank" rel="noopener noreferrer">Physics
-                            </a>
-                            <a class="dm" href="./phySc/electronics.html" target="_blank"
-                                rel="noopener noreferrer">Electronics
-                            </a>
+                    <form class="search" action="index.html" method="get" role="search" data-search-handoff="labs_section">
+                        <label for="hero-search">Find an experiment</label>
+                        <div class="search__field">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                            <input id="hero-search" type="search" name="q" placeholder="Try “Zener diode” or “titration”" autocomplete="off">
+                            <button class="button" type="submit">Search</button>
                         </div>
-                        </p>
-                    </div>
+                    </form>
                 </div>
-                <div class="lab">
-                    <div class="logo-holder"><img src="images/biomedical.jpg" alt="biological science" class="dom-logo">
+
+                <nav class="contents" aria-labelledby="contents-title">
+                    <h2 id="contents-title">Laboratories</h2>
+                    <ol>
+                        <li><a href="phySc/physics.html"><span class="contents__name">Physics</span><span class="contents__leader" aria-hidden="true"></span><span class="contents__count">14<span class="visually-hidden"> experiments</span></span><span class="contents__sub">Mathematical and computational physics</span></a></li>
+                        <li><a href="phySc/electronics.html"><span class="contents__name">Electronics</span><span class="contents__leader" aria-hidden="true"></span><span class="contents__count">4<span class="visually-hidden"> experiments</span></span><span class="contents__sub">Optics and circuits</span></a></li>
+                        <li><a href="chSc/chemistry.html"><span class="contents__name">Chemistry</span><span class="contents__leader" aria-hidden="true"></span><span class="contents__count">1<span class="visually-hidden"> experiment</span></span><span class="contents__sub">Chemical sciences</span></a></li>
+                        <li><a href="bioSc/bms.html"><span class="contents__name">Biomedical science</span><span class="contents__leader" aria-hidden="true"></span><span class="contents__count">1<span class="visually-hidden"> experiment</span></span><span class="contents__sub">Biological sciences</span></a></li>
+                        <li><a href="bioSc/bot.html"><span class="contents__name">Botany</span><span class="contents__leader" aria-hidden="true"></span><span class="contents__count">2<span class="visually-hidden"> experiments</span></span><span class="contents__sub">Biological sciences</span></a></li>
+                        <li><a href="bioSc/zoo.html"><span class="contents__name">Zoology</span><span class="contents__leader" aria-hidden="true"></span><span class="contents__count">7<span class="visually-hidden"> experiments</span></span><span class="contents__sub">Biological sciences</span></a></li>
+                        <li><a href="csSc/comp.html"><span class="contents__name">Computer science</span><span class="contents__leader" aria-hidden="true"></span><span class="contents__count">5<span class="visually-hidden"> experiments</span></span><span class="contents__sub">Data handling and algorithms</span></a></li>
+                    </ol>
+                </nav>
+            </div>
+        </section>
+
+        <section class="section" id="labs_section" aria-labelledby="catalogue-title" data-filter-scope data-filter-noun="experiments">
+            <div class="wrap">
+                <div class="section-head">
+                    <h2 id="catalogue-title">All experiments</h2>
+                    <p>Search by experiment, technique or instrument, or narrow the list to one area. Each entry opens the experiment page.</p>
+                </div>
+
+                <div class="toolbar">
+                    <div class="filter">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                        <label class="visually-hidden" for="catalogue-search">Filter experiments</label>
+                        <input id="catalogue-search" type="search" placeholder="Filter experiments" autocomplete="off" data-filter-input>
                     </div>
-                    <div class="text-holder">
-                        <h3>Biological Sciences</h3>
+                    <div class="chips" role="group" aria-label="Show area">
+                        <button class="chip" type="button" data-filter-chip="all" aria-pressed="true">All</button>
+                        <button class="chip" type="button" data-filter-chip="physical" aria-pressed="false">Physical</button>
+                        <button class="chip" type="button" data-filter-chip="chemical" aria-pressed="false">Chemical</button>
+                        <button class="chip" type="button" data-filter-chip="biological" aria-pressed="false">Biological</button>
+                        <button class="chip" type="button" data-filter-chip="computer" aria-pressed="false">Computer science</button>
+                    </div>
+                    <p class="result-count" aria-live="polite" data-filter-count>All 34 experiments</p>
+                </div>
+
+                <section class="lab-group" id="physical-sciences" data-group="physical" data-filter-container aria-labelledby="g-physical">
+                    <div class="lab-group__aside">
+                        <h3 id="g-physical">Physical sciences</h3>
+                        <p>The systematic study of the inorganic world.</p>
+                        <ul class="lab-group__links">
+                            <li><a href="phySc/physics.html">Physics page</a></li>
+                            <li><a href="phySc/electronics.html">Electronics page</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="paper" data-filter-container>
+                            <h4 class="paper__title">Mathematical physics</h4>
+                            <ul class="exp-list">
+                                <li class="exp" data-filter-item data-keywords="monte carlo pi random physics"><a href="phySc/mpPhy/monteCarlo/monte-main.html"><span class="exp__title">Random number operations</span><span class="exp__desc">Generate pseudo-random numbers and find the value of π using Monte Carlo simulation.</span><svg class="exp__go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
+                                <li class="exp" data-filter-item data-keywords="root finding polynomial numerical"><a href="phySc/mpPhy/bisection/bisection-main.html"><span class="exp__title">Bisection method</span><span class="exp__desc">Find a root of a quadratic or third-degree polynomial.</span><svg class="exp__go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
+                                <li class="exp" data-filter-item data-keywords="root finding diffraction single slit numerical"><a href="phySc/mpPhy/newtonRaphson/newton-main.html"><span class="exp__title">Newton-Raphson method</span><span class="exp__desc">Find the roots of f(x) = x − tan(x) and use them to calculate normalised intensity in single-slit Fraunhofer diffraction.</span><svg class="exp__go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
+                                <li class="exp" data-filter-item data-keywords="root finding regula falsi numerical"><a href="phySc/mpPhy/secant/secant-main.html"><span class="exp__title">Secant method</span><span class="exp__desc">Find a root of a polynomial by successive approximation, in a way similar to regula falsi.</span><svg class="exp__go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
+                                <li class="exp" data-filter-item data-keywords="fixed point iteration root numerical"><a href="phySc/mpPhy/iterative/iterative-main.html"><span class="exp__title">Iterative method</span><span class="exp__desc">Solve an equation by repeated fixed-point iteration.</span><svg class="exp__go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
+                                <li class="exp" data-filter-item data-keywords="integration definite integral numerical"><a href="phySc/mpPhy/trapezoidal/trapezoidal-main.html"><span class="exp__title">Trapezoidal rule</span><span class="exp__desc">Evaluate a definite integral by approximating the area under f(x) with trapezoids.</span><svg class="exp__go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
+                                <li class="exp" data-filter-item data-keywords="simpson integration definite integral numerical"><a href="phySc/mpPhy/simpson1by3/simpson13-main.html"><span class="exp__title">Simpson’s 1/3 rule</span><span class="exp__desc">Evaluate a definite integral numerically with Simpson’s 1/3 rule.</span><svg class="exp__go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
+                                <li class="exp" data-filter-item data-keywords="simpson newton integration definite integral numerical"><a href="phySc/mpPhy/simpson3by8/simpson38-main.html"><span class="exp__title">Simpson’s 3/8 rule</span><span class="exp__desc">Evaluate a definite integral with Simpson’s 3/8 rule, also known as Newton’s 3/8 rule.</span><svg class="exp__go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
+                                <li class="exp" data-filter-item data-keywords="ode differential equation initial value numerical"><a href="phySc/mpPhy/euler%20method/euler-main.html"><span class="exp__title">Euler’s method</span><span class="exp__desc">Solve an ordinary differential equation with a given initial value using the first-order forward Euler method.</span><svg class="exp__go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
+                                <li class="exp" data-filter-item data-keywords="ode differential equation heun numerical"><a href="phySc/mpPhy/modified%20euler%20method/eulerM-main.html"><span class="exp__title">Modified Euler’s method</span><span class="exp__desc">Approximate the next value of y, then improve it using the average slope.</span><svg class="exp__go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
+                                <li class="exp" data-filter-item data-keywords="algorithm loop"><a href="phySc/mpPhy/factorial/fact-main.html"><span class="exp__title">Factorial of a number</span><span class="exp__desc">Design an algorithm to find the factorial of a positive integer.</span><svg class="exp__go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
+                            </ul>
+                        </div>
+                        <div class="paper" data-filter-container>
+                            <h4 class="paper__title">Computational physics</h4>
+                            <ul class="exp-list">
+                                <li class="exp" data-filter-item data-keywords="string algorithm"><a href="phySc/compPhysics/palindrome/palindome.html"><span class="exp__title">Verification of a palindrome</span><span class="exp__desc">Check whether a word, number or phrase reads the same backward as forward.</span><svg class="exp__go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
+                                <li class="exp" data-filter-item data-keywords="lcm least common multiple algorithm"><a href="phySc/compPhysics/lcm/lcm.html"><span class="exp__title">LCM of two numbers</span><span class="exp__desc">Find the least common multiple of two given numbers.</span><svg class="exp__go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
+                                <li class="exp" data-filter-item data-keywords="sequence algorithm"><a href="phySc/compPhysics/fibonacci/fibonacci.html"><span class="exp__title">Fibonacci series</span><span class="exp__desc">Generate the Fibonacci sequence, in which each number is the sum of the two before it.</span><svg class="exp__go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
+                            </ul>
+                        </div>
+                        <div class="paper" data-filter-container>
+                            <h4 class="paper__title">Electronics</h4>
+                            <ul class="exp-list">
+                                <li class="exp" data-filter-item data-keywords="malus polarizer polariser analyser optics light"><a href="phySc/electronics/malus/malusLaw.html"><span class="exp__title">Law of Malus</span><span class="exp__desc">Verify the law of Malus for plane-polarised light.</span><svg class="exp__go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
+                                <li class="exp" data-filter-item data-keywords="boltzmann diode pn junction forward bias"><a href="phySc/electronics/boltzmanC/boltzmanF.html"><span class="exp__title">Boltzmann’s constant</span><span class="exp__desc">Determine the value of Boltzmann’s constant from the forward characteristic of a p-n junction diode.</span><svg class="exp__go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
+                                <li class="exp" data-filter-item data-keywords="op amp opamp operational amplifier ic 741 circuit"><a href="phySc/electronics/low_pass_filter/low_pass_filter.html"><span class="exp__title">First-order low-pass filter</span><span class="exp__desc">Design a first-order low-pass filter using an operational amplifier (IC 741).</span><svg class="exp__go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
+                                <li class="exp" data-filter-item data-keywords="zener diode vi characteristics pn junction reverse bias"><a href="phySc/electronics/zener_diode/zener.html"><span class="exp__title">V-I characteristics of a Zener diode</span><span class="exp__desc">Study the V-I characteristics of a heavily doped p-n junction diode.</span><svg class="exp__go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="lab-group" id="chemical-sciences" data-group="chemical" data-filter-container aria-labelledby="g-chemical">
+                    <div class="lab-group__aside">
+                        <h3 id="g-chemical">Chemical sciences</h3>
+                        <p>The scientific study of the properties and behaviour of matter.</p>
+                        <ul class="lab-group__links">
+                            <li><a href="chSc/chemistry.html">Chemistry page</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="paper" data-filter-container>
+                            <h4 class="paper__title">Chemistry</h4>
+                            <ul class="exp-list">
+                                <li class="exp" data-filter-item data-keywords="oxidation reduction oxidant reductant end point"><a href="chSc/titration/redox-titration.html"><span class="exp__title">Redox titration</span><span class="exp__desc">Titrate an oxidising agent against a reducing agent to a sharp end point.</span><svg class="exp__go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="lab-group" id="biological-sciences" data-group="biological" data-filter-container aria-labelledby="g-biological">
+                    <div class="lab-group__aside">
+                        <h3 id="g-biological">Biological sciences</h3>
                         <p>The study of life, life cycles, adaptations and environment.</p>
-                        <div class="dm_holder1">
-                            <a class="dm1" href="./bioSc/bms.html" target="_blank" rel="noopener noreferrer">BMS
-                            </a>
-                            <a class="dm1" href="./bioSc/bot.html" target="_blank" rel="noopener noreferrer">Botany
-                                <a class="dm1" href="./bioSc/zoo.html" target="_blank" rel="noopener noreferrer">Zoology
-                                </a>
+                        <ul class="lab-group__links">
+                            <li><a href="bioSc/bms.html">Biomedical science page</a></li>
+                            <li><a href="bioSc/bot.html">Botany page</a></li>
+                            <li><a href="bioSc/zoo.html">Zoology page</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="paper" data-filter-container>
+                            <h4 class="paper__title">Biomedical science</h4>
+                            <ul class="exp-list">
+                                <li class="exp" data-filter-item data-keywords="forensic footprint cast evidence bms"><a href="bioSc/bms/plastic_impression.html"><span class="exp__title">Plastic impressions of footprints</span><span class="exp__desc">Cast plastic impressions of footprints and preserve them as physical evidence for forensic records.</span><svg class="exp__go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
+                            </ul>
                         </div>
+                        <div class="paper" data-filter-container>
+                            <h4 class="paper__title">Botany</h4>
+                            <ul class="exp-list">
+                                <li class="exp" data-filter-item data-keywords="dna diphenylamine colorimetry absorbance spectrophotometer"><a href="bioSc/botany/unknown-DNA/quantification.html"><span class="exp__title">Quantification of unknown DNA</span><span class="exp__desc">Quantify unknown DNA with diphenylamine reagent, which forms a blue complex with an absorption peak at 595&nbsp;nm.</span><svg class="exp__go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
+                                <li class="exp" data-filter-item data-keywords="gram stain bacteria microbiology microscope"><a href="bioSc/botany/gram-staining/gram-staining.html"><span class="exp__title">Gram staining</span><span class="exp__desc">Perform Gram staining of a given sample, the most widely used staining technique in microbiology.</span><svg class="exp__go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
+                            </ul>
+                        </div>
+                        <div class="paper" data-filter-container>
+                            <h4 class="paper__title">Zoology</h4>
+                            <ul class="exp-list">
+                                <li class="exp" data-filter-item data-keywords="e coli dh5 alpha genomic dna extraction bacteria"><a href="bioSc/zoology/eColi/dna-extract.html"><span class="exp__title">Isolation of genomic DNA from <i>E. coli</i> DH5α cells</span><span class="exp__desc">Extract genomic DNA, which in prokaryotes is double stranded and circular, from bacterial cells.</span><svg class="exp__go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
+                                <li class="exp" data-filter-item data-keywords="variation statistics population phenotype"><a href="bioSc/zoology/hnw/height.html"><span class="exp__title">Height and weight of 100 individuals</span><span class="exp__desc">Analyse variation in the height and weight of 100 individuals in a population.</span><svg class="exp__go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
+                                <li class="exp" data-filter-item data-keywords="e coli dh5 alpha plasmid dna bacteria"><a href="bioSc/zoology/isolation/plasmid-DNA.html"><span class="exp__title">Isolation of plasmid DNA from <i>E. coli</i> DH5α cells</span><span class="exp__desc">Isolate plasmid DNA, the self-replicating extrachromosomal DNA of a bacterium.</span><svg class="exp__go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
+                                <li class="exp" data-filter-item data-keywords="trypsin tripsin enzyme protease protein"><a href="bioSc/zoology/tripsin/tripsin.html"><span class="exp__title">Enzymatic activity of trypsin</span><span class="exp__desc">Study trypsin, the pancreatic serine protease that breaks dietary proteins down into peptides.</span><svg class="exp__go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
+                                <li class="exp" data-filter-item data-keywords="feulgen nuclear reaction stain staining cytochemistry"><a href="bioSc/zoology/dna/dna.html"><span class="exp__title">Presence of DNA in ciliates</span><span class="exp__desc">Demonstrate DNA in ciliates with the Feulgen nuclear reaction.</span><svg class="exp__go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
+                                <li class="exp" data-filter-item data-keywords="mbb stain staining protein cytochemistry"><a href="bioSc/zoology/mbb/mbb.html"><span class="exp__title">Proteins by mercuric bromophenol blue</span><span class="exp__desc">Fix and stain proteins with mercuric bromophenol blue.</span><svg class="exp__go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
+                                <li class="exp" data-filter-item data-keywords="pas periodic acid schiff carbohydrate polysaccharide stain staining"><a href="bioSc/zoology/pas/pas.html"><span class="exp__title">PAS reaction for mucopolysaccharides</span><span class="exp__desc">Demonstrate carbohydrates with the periodic acid–Schiff reaction.</span><svg class="exp__go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="lab-group" id="computer-science" data-group="computer" data-filter-container aria-labelledby="g-computer">
+                    <div class="lab-group__aside">
+                        <h3 id="g-computer">Computer science</h3>
+                        <p>The study of computers through their theoretical and practical applications.</p>
+                        <ul class="lab-group__links">
+                            <li><a href="csSc/comp.html">Computer science page</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="paper" data-filter-container>
+                            <h4 class="paper__title">Computer science</h4>
+                            <ul class="exp-list">
+                                <li class="exp" data-filter-item data-keywords="python pandas dataframe table"><a href="csSc/dataframe/dataFrame.html"><span class="exp__title">DataFrame, set I</span><span class="exp__desc">Create a DataFrame with the Python library pandas and see arrays presented as a table.</span><svg class="exp__go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
+                                <li class="exp" data-filter-item data-keywords="python pandas dataframe prime square column"><a href="csSc/harsh_df/dataFrame.html"><span class="exp__title">DataFrame, set II</span><span class="exp__desc">Create an empty DataFrame and add columns for prime numbers and their squares.</span><svg class="exp__go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
+                                <li class="exp" data-filter-item data-keywords="python pandas dataframe crud add update delete"><a href="csSc/crud_df/addupdatedelete.html"><span class="exp__title">DataFrame, set III</span><span class="exp__desc">Add, update and delete data in a DataFrame.</span><svg class="exp__go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
+                                <li class="exp" data-filter-item data-keywords="prime nth algorithm python"><a href="csSc/p_num/dataFrame.html"><span class="exp__title">Prime numbers</span><span class="exp__desc">Generate the nth prime number.</span><svg class="exp__go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
+                                <li class="exp" data-filter-item data-keywords="bubble sort sorting algorithm swap"><a href="csSc/bubble_sort/bubble_sorting.html"><span class="exp__title">Bubble sort</span><span class="exp__desc">Sort a list by repeatedly swapping adjacent elements that are in the wrong order.</span><svg class="exp__go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="empty" data-filter-empty hidden>
+                    <h3>No experiments match <span data-filter-empty-query>this filter</span></h3>
+                    <p>Try a technique or instrument name, such as “diode”, “staining” or “integration”, or <button class="link-button" type="button" data-filter-reset>show all experiments</button>.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section--wash" id="about" aria-labelledby="about-title">
+            <div class="wrap about">
+                <div>
+                    <h2 id="about-title">About the virtual lab</h2>
+                    <div class="prose">
+                        <p>Virtual Labs is an initiative of the Ministry of Human Resource Development (MHRD), now the Ministry of Education, under the National Mission on Education through ICT (NMEICT).</p>
+                        <p>Acharya Narendra Dev College is a nodal centre for the initiative, and all seven of its DBT Star departments come under the broad areas of the NMEICT Virtual Lab programme. V-Lab&nbsp;@&nbsp;ANDC collects the experiments built at the college.</p>
+                        <p><a href="https://www.vlab.co.in/" target="_blank" rel="noopener noreferrer">Read about the national Virtual Labs programme<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+                    </div>
+                    <div class="departments">
+                        <h3>DBT Star departments</h3>
+                        <ul>
+                            <li>Biomedical Science</li>
+                            <li>Botany</li>
+                            <li>Chemistry</li>
+                            <li>Computer Science</li>
+                            <li>Electronics</li>
+                            <li>Physics</li>
+                            <li>Zoology</li>
+                        </ul>
+                    </div>
+                </div>
+                <figure class="figure">
+                    <img src="images/optimized/dbt-star-departments.webp" width="800" height="534" loading="lazy" decoding="async" alt="Entrance to Acharya Narendra Dev College under a banner reading DBT Star College, listing its star departments.">
+                    <figcaption>The DBT Star College banner at ANDC, naming the seven star departments.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="section" id="team" aria-labelledby="team-title">
+            <div class="wrap">
+                <div class="section-head">
+                    <h2 id="team-title">People behind V-Lab</h2>
+                    <p>Faculty of the college guide the project, and students build the experiments.</p>
+                </div>
+                <dl class="roster">
+                    <div>
+                        <dt>Patron</dt>
+                        <dd>Prof. Ravi Toteja<span>Officiating Principal</span></dd>
+                    </div>
+                    <div>
+                        <dt>Nodal co-ordinators</dt>
+                        <dd>Prof. Seema Makhija<span>Department of Zoology</span></dd>
+                        <dd>Dr. Sumit Sahni<span>Department of Botany</span></dd>
+                        <dd>Dr. Vineet Singh<span>Department of Botany</span></dd>
+                    </div>
+                    <div>
+                        <dt>Convenors</dt>
+                        <dd>Dr. Sanjeeta Rani<span>Physical sciences</span></dd>
+                        <dd>Dr. Anita Narang<span>Biological sciences</span></dd>
+                        <dd>Dr. Sharanjit Kaur<span>Computer sciences</span></dd>
+                        <dd>Dr. Neeti Misra<span>Chemical sciences</span></dd>
+                    </div>
+                    <div>
+                        <dt>Developers</dt>
+                        <dd>Vaibhav Thapliyal<span>B.Sc. Physics (Hons)</span></dd>
+                        <dd>Ayush Mishra<span>B.Sc. Physics (Hons)</span></dd>
+                    </div>
+                </dl>
+                <p class="section-foot"><a class="button" href="team.html">Meet the team</a></p>
+            </div>
+        </section>
+
+        <section class="section section--wash" id="resources" aria-labelledby="resources-title">
+            <div class="wrap">
+                <div class="section-head">
+                    <h2 id="resources-title">Resources</h2>
+                    <p>College services, other Virtual Labs centres and reading material. These links open in a new tab.</p>
+                </div>
+                <div class="resources">
+                    <div>
+                        <h3>College</h3>
+                        <ul>
+                            <li><a href="https://www.andcollege.du.ac.in/" target="_blank" rel="noopener noreferrer">College website<svg class="ext" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+                            <li><a href="https://www.andcollege.du.ac.in/econtent/covid19" target="_blank" rel="noopener noreferrer">Study materials<svg class="ext" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+                            <li><a href="https://andc-opac.kohacloud.in/" target="_blank" rel="noopener noreferrer">Library catalogue<svg class="ext" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+                            <li><a href="https://nptel.ac.in/" target="_blank" rel="noopener noreferrer">NPTEL<svg class="ext" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+                            <li><a href="https://www.andcollege.du.ac.in/contact" target="_blank" rel="noopener noreferrer">Contact the college<svg class="ext" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+                            <li><a href="https://www.youtube.com/@pluscoder" target="_blank" rel="noopener noreferrer">Coding tutorials<svg class="ext" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>Virtual Labs</h3>
+                        <ul>
+                            <li><a href="https://www.vlab.co.in/" target="_blank" rel="noopener noreferrer">Virtual Labs, India<svg class="ext" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+                            <li><a href="https://vlab.amrita.edu/" target="_blank" rel="noopener noreferrer">Amrita Virtual Labs<svg class="ext" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+                            <li><a href="http://vlabs.iitb.ac.in/vlab/" target="_blank" rel="noopener noreferrer">IIT Bombay Virtual Labs<svg class="ext" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+                            <li><a href="http://vlabs.iitkgp.ac.in/" target="_blank" rel="noopener noreferrer">IIT Kharagpur Virtual Labs<svg class="ext" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+                            <li><a href="https://html-iitd.vlabs.ac.in/" target="_blank" rel="noopener noreferrer">IIT Delhi Virtual Labs<svg class="ext" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+                            <li><a href="https://www.vlab.co.in/participating-institute-iiit-hyderabad" target="_blank" rel="noopener noreferrer">IIIT Hyderabad Virtual Labs<svg class="ext" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>Digital libraries</h3>
+                        <ul>
+                            <li><a href="http://opac.nationallibrary.gov.in/cgi-bin/gw/chameleon" target="_blank" rel="noopener noreferrer">National Library of India<svg class="ext" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+                            <li><a href="https://ndl.iitkgp.ac.in/" target="_blank" rel="noopener noreferrer">National Digital Library, IIT Kharagpur<svg class="ext" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+                            <li><a href="https://dl.acm.org/" target="_blank" rel="noopener noreferrer">ACM Digital Library<svg class="ext" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+                            <li><a href="https://archive.org/" target="_blank" rel="noopener noreferrer">Internet Archive<svg class="ext" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+                            <li><a href="https://www.pdfdrive.com/" target="_blank" rel="noopener noreferrer">PDF Drive<svg class="ext" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>Competitive exams</h3>
+                        <ul>
+                            <li><a href="https://www.gktoday.in/" target="_blank" rel="noopener noreferrer">GK Today<svg class="ext" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+                            <li><a href="https://dailyepaper.in/home-point/" target="_blank" rel="noopener noreferrer">Daily e-Paper<svg class="ext" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+                            <li><a href="https://economictimes.indiatimes.com/" target="_blank" rel="noopener noreferrer">The Economic Times<svg class="ext" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+                            <li><a href="https://www.bbc.com/news/world" target="_blank" rel="noopener noreferrer">BBC World News<svg class="ext" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+                        </ul>
                     </div>
                 </div>
             </div>
-            <div class="column-2">
-                <a href="./csSc/comp.html" target="_blank" rel="noopener noreferrer">
-                    <div class="lab">
-                        <div class="logo-holder"><img src="images/computer.jpg" alt="computer science" class="dom-logo">
-                        </div>
-                        <div class="text-holder">
-                            <h3>Computer Science</h3>
-                            <p>Computational Simulations</p>
-                            <p>The study of computers by their theoretical and practical applications</p>
-                        </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="site-footer__grid">
+                <div class="college">
+                    <img src="images/optimized/andc-seal.webp" width="64" height="64" loading="lazy" alt="Acharya Narendra Dev College seal">
+                    <div>
+                        <h2>Acharya Narendra Dev College</h2>
+                        <address>University of Delhi<br>Govindpuri, Kalkaji, New Delhi 110019</address>
+                        <p>Accredited ‘A’ grade by NAAC with a score of 3.31. DBT Star College.</p>
                     </div>
-                </a>
-                <a href="./chSc/chemistry.html" target="_blank" rel="noopener noreferrer">
-                    <div class="lab">
-                        <div class="logo-holder"><img src="images/chemistry.jpg" alt="chemistry" class="dom-logo"></div>
-                        <div class="text-holder">
-                            <h3>Chemical Sciences</h3>
-                            <p>Chemical Phenomena</p>
-                            <p>The scientific study of the properties and behavior of matter</p>
-                        </div>
-                    </div>
-                </a>
+                </div>
+                <div>
+                    <h2 class="footer-title">V-Lab @ ANDC</h2>
+                    <ul>
+                        <li><a href="#labs_section">All experiments</a></li>
+                        <li><a href="#about">About the virtual lab</a></li>
+                        <li><a href="team.html">Team</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2 class="footer-title">College</h2>
+                    <ul>
+                        <li><a href="https://www.andcollege.du.ac.in/" target="_blank" rel="noopener noreferrer">College website<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://www.andcollege.du.ac.in/contact" target="_blank" rel="noopener noreferrer">Contact<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="site-footer__base">
+                <p>&copy; 2026 V-Lab @ ANDC. All rights reserved.</p>
+                <p>Created and maintained by Vaibhav Thapliyal</p>
             </div>
         </div>
-    </section>
-    <section class="container" id="about">
-        <div class="about-holder">
-            <div class="vlab-det">
-                <div class="heading">
-                    <h3>What is Virtual Lab ?</h3>
-                </div>
-                <div class="details">
-                    <p>An initiative of Ministry of Human Resource & Development <b>(MHRD)</b> <br> under the aegis
-                        of<br> The National Mission on Education through ICT <b>(NMEICT)</b></p>
-                    <p> Since, our college is now a Nodal Centre <br>
-                        All the 7 DBT- STAR Departments are coming <br> under the gamut of <br> Broad Areas of Virtual
-                        Lab Initiative of <b>NMEICT</b>
-                    </p>
-                </div>
-            </div>
-            <div class="footer">
-                <div class="logo-andc">
-                    <img src="images/andc_logo.jpg" alt="">
-                </div>
-                <div class="college-det">
-                    <h2>ACHARYA NARENDRA DEV COLLEGE</h2>
-                    <p>UNIVERSITY OF DELHI<br>Govindpuri, Kalkaji, New Delhi 110019<br>ACCREDITED 'A' GRADE BY NAAC WITH
-                        SCORE OF 3.31
-                        <br>DBT STAR COLLEGE
-                    </p>
-                </div>
-                <div class="team-link">
-                    <img src="images/logo.png" alt="" width=120 height="120">
-                    <a href="team.html">Know the Team &nbsp;<img
-                            src="https://cdnjs.loli.net/ajax/libs/uswds/0.10.0/img/external-link.svg"
-                            style="height: 20px; width:20px;"></a>
-                </div>
-            </div>
-        </div>
-    </section>
-    <section class="container" id="quick-link">
-        <div class="quick-link-holder">
-            <div class="row">
-                <div class="col-1">
-                    <h2><a href="https://www.andcollege.du.ac.in/" target="_blank" rel="noopener noreferrer">College
-                            Website</a></h2>
-                    <p><a href="https://www.andcollege.du.ac.in/econtent/covid19" target="_blank"
-                            rel="noopener noreferrer">Study Materials</a></p>
-                    <p><a href="https://andc-opac.kohacloud.in/" target="_blank" rel="noopener noreferrer">Library</a>
-                    </p>
-                    <p><a href="https://nptel.ac.in/" target="_blank" rel="noopener noreferrer">NPTEL</a></p>
-                    <p><a href="https://www.andcollege.du.ac.in/contact" target="_blank"
-                            rel="noopener noreferrer">Contact College</a></p>
-                    <!-- <p><a href="credits.html" target="_blank"
-                            rel="noopener noreferrer">Students Credits</a></p> -->
-                    <p><a href="https://www.youtube.com/@pluscoder" target="_blank"
-                            rel="noopener noreferrer">Coding Tutorials</a></p>
-                </div>
-                <div class="col-1">
-                    <h2><a href="https://www.vlab.co.in/" target="_blank" rel="noopener noreferrer">Virtual Labs</a>
-                    </h2>
-                    <p><a href="https://vlab.amrita.edu/" target="_blank" rel="noopener noreferrer">Amrita Virtual
-                            Labs</a></p>
-                    <p><a href="http://vlabs.iitb.ac.in/vlab/" target="_blank" rel="noopener noreferrer">IIT Bombay
-                            Virtual Labs</a></p>
-                    <p><a href="http://vlabs.iitkgp.ac.in/" target="_blank" rel="noopener noreferrer">IIT Kharagpur
-                            Virtual Labs</a></p>
-                    <p><a href="https://html-iitd.vlabs.ac.in/" target="_blank" rel="noopener noreferrer">IIT Delhi
-                            Virtual Labs </a>
-                    </p>
-                    <p><a href="https://www.vlab.co.in/participating-institute-iiit-hyderabad" target="_blank"
-                            rel="noopener noreferrer">IIIT Hyderabad Virtual Labs</a>
-                    </p>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-1">
-                    <h2>Digital Libraries</h2>
-                    <p><a href="http://opac.nationallibrary.gov.in/cgi-bin/gw/chameleon" target="_blank"
-                            rel="noopener noreferrer">NDL</a></p>
-                    <p><a href="https://ndl.iitkgp.ac.in/" target="_blank" rel="noopener noreferrer">NDL by IIT KGP</a>
-                    </p>
-                    <p><a href="https://dl.acm.org/" target="_blank" rel="noopener noreferrer">ACM DL</a></p>
-                    <p><a href="https://archive.org/" target="_blank" rel="noopener noreferrer">Internet Archive</a></p>
-                    <p><a href="https://www.pdfdrive.com/" target="_blank" rel="noopener noreferrer">PDF Drive</a></p>
-                </div>
-                <div class="col-1">
-                    <h2>Competetive Exams</h2>
-                    <p><a href="https://www.gktoday.in/" target="_blank" rel="noopener noreferrer">GK Today</a></p>
-                    <p><a href="https://dailyepaper.in/home-point/" target="_blank" rel="noopener noreferrer">Daily
-                            e-Paper</a></p>
-                    <p><a href="https://economictimes.indiatimes.com/" target="_blank"
-                            rel="noopener noreferrer">Economic Times</a></p>
-                    <p><a href="https://www.bbc.com/news/world" target="_blank" rel="noopener noreferrer">BBC World
-                            News</a></p>
-                </div>
-                <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5741418764396685"
-     crossorigin="anonymous"></script>
-            </div>
-            <div class="copyright">
-                <p>&copy; 2026 All Rights Reserved</p>
-                <p>Created and Maintained by</p>
-                <p> Vaibhav Thapliyal</p>
-            </div>
-        </div>
-    </section>
-    <!-- side bar script -->
-    <script defer>
-        const navSlide = () => {
-            const idBurger = document.getElementById("burger-id")
-            const burger = document.querySelector('.burger');
-            const nav = document.querySelector('.nav-links')
-            const navLinks = document.querySelectorAll('.nav-links li')
-            burger.addEventListener('click', () => {
-                nav.addEventListener('click', () => {
-                    idBurger.click()
-                })
-                nav.classList.toggle('nav-active');
-                navLinks.forEach((link, index) => {
-                    if (link.style.animation) {
-                        link.style.animation = ''
-                    }
-                    else {
-                        link.style.animation = `navLinkFade 0.5s ease forwards ${index / 4}s`
-                    }
-                });
-                burger.classList.toggle('rotate-line')
-            })
-        };
-        navSlide();
-    </script>
-    <!-- image slider script -->
-    <script defer>
-        const myslide = document.querySelectorAll('.myslide'),
-            dot = document.querySelectorAll('.dot');
-        let counter = 1;
-        slidefun(counter);
-
-        let timer = setInterval(autoSlide, 8000);
-        function autoSlide() {
-            counter += 1;
-            slidefun(counter);
-        }
-        function plusSlides(n) {
-            counter += n;
-            slidefun(counter);
-            resetTimer();
-        }
-        function currentSlide(n) {
-            counter = n;
-            slidefun(counter);
-            resetTimer();
-        }
-        function resetTimer() {
-            clearInterval(timer);
-            timer = setInterval(autoSlide, 8000);
-        }
-
-        function slidefun(n) {
-
-            let i;
-            for (i = 0; i < myslide.length; i++) {
-                myslide[i].style.display = "none";
-            }
-            for (i = 0; i < dot.length; i++) {
-                dot[i].className = dot[i].className.replace(' active', '');
-            }
-            if (n > myslide.length) {
-                counter = 1;
-            }
-            if (n < 1) {
-                counter = myslide.length;
-            }
-            myslide[counter - 1].style.display = "block";
-            dot[counter - 1].className += " active";
-        }
-    </script>
-    <!-- active nav-link script -->
-    <script type="text/javascript">
-        $(document).on('click', 'ul li', function () {
-            $(this).addClass('active-link').siblings().removeClass('active-link');
-        })
-    </script>
-    <!-- active tab script -->
-    <script defer type="text/javascript">
-        const link = document.querySelectorAll("nav li")
-        const section = document.querySelectorAll("section")
-        var i = 0;
-        function call(n) {
-            for (i = 0; i < section.length; i++) {
-                section[i].style.display = "none"
-            };
-            section[n].style.display = "block"
-        }
-        call(0);
-    </script>
-    <script type="text/javascript">
-        window.reload();
-        // <![CDATA[  <-- For SVG support
-        if ('WebSocket' in window) {
-            (function () {
-                function refreshCSS() {
-                    var sheets = [].slice.call(document.getElementsByTagName("link"));
-                    var head = document.getElementsByTagName("head")[0];
-                    for (var i = 0; i < sheets.length; ++i) {
-                        var elem = sheets[i];
-                        var parent = elem.parentElement || head;
-                        parent.removeChild(elem);
-                        var rel = elem.rel;
-                        if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
-                            var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
-                            elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
-                        }
-                        parent.appendChild(elem);
-                    }
-                }
-                var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
-                var address = protocol + window.location.host + window.location.pathname + '/ws';
-                var socket = new WebSocket(address);
-                socket.onmessage = function (msg) {
-                    if (msg.data == 'reload') window.location.reload();
-                    else if (msg.data == 'refreshcss') refreshCSS();
-                };
-                if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
-                    console.log('Live reload enabled.');
-                    sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
-                }
-            })();
-        }
-        else {
-            console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
-        }
-    </script>
+    </footer>
 </body>
 
 </html>
