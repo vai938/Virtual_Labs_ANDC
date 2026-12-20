@@ -2,231 +2,340 @@
 <html lang="en">
 
 <head>
-    <link href="https://vjs.zencdn.net/7.17.0/video-js.css" rel="stylesheet" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="shortcut icon" href="../../../images/vlab-logo.png" type="image/x-icon">
-    <title>
-        Enzymatic Activity of Trypsin
-    </title>
-    <link rel="stylesheet" href="css/tripsin.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Enzymatic activity of trypsin | Zoology | V-Lab @ ANDC</title>
+    <meta name="description" content="Demonstrate the activity of trypsin by timing how fast it digests the gelatin of exposed photographic film: principle, requirements, procedure, observation table, results and an interactive film-clearing simulation.">
+    <link rel="canonical" href="https://vai938.github.io/Virtual_Labs_ANDC/bioSc/zoology/tripsin/tripsin.html">
+    <meta name="theme-color" content="#ffffff">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="V-Lab @ ANDC">
+    <meta property="og:title" content="Enzymatic activity of trypsin | V-Lab @ ANDC">
+    <meta property="og:description" content="Incubate strips of exposed photographic film with increasing amounts of trypsin and watch the gelatin layer digest and the strips clear.">
+    <meta property="og:url" content="https://vai938.github.io/Virtual_Labs_ANDC/bioSc/zoology/tripsin/tripsin.html">
+    <meta property="og:image" content="https://vai938.github.io/Virtual_Labs_ANDC/images/logo.png">
+    <link rel="icon" href="../../../images/vlab-logo.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap">
+    <link rel="stylesheet" href="../../../assets/css/portal.css">
+    <link rel="stylesheet" href="../../../assets/css/experiment.css">
+    <script>document.documentElement.classList.add("js");</script>
+    <script src="../../../assets/js/portal.js" defer></script>
+    <script src="../../../assets/js/experiment.js" defer></script>
 </head>
 
 <body>
-    <header>
-        <div>
-            <img class="logo" src="../../../images/logo.png">
-            <h1>V-Lab @ ANDC</h1>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="wrap site-header__inner">
+            <a class="brand" href="../../../index.html" aria-label="V-Lab @ ANDC home">
+                <img src="../../../images/optimized/vlab-logo.webp" width="40" height="38" alt="">
+                <span class="brand__text">
+                    <span class="brand__name">V-Lab @ ANDC</span>
+                    <span class="brand__sub">Acharya Narendra Dev College, University of Delhi</span>
+                </span>
+            </a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+                <span class="nav-toggle__bars" aria-hidden="true"></span>Menu
+            </button>
+            <nav id="site-nav" class="site-nav" aria-label="Main">
+                <ul>
+                    <li><a href="../../../index.html#labs_section" aria-current="true">Experiments</a></li>
+                    <li><a href="../../../index.html#about">About</a></li>
+                    <li><a href="../../../team.html">Team</a></li>
+                    <li><a href="../../../index.html#resources">Resources</a></li>
+                </ul>
+            </nav>
         </div>
-        <ul class="navigation">
-            <li><a href="../../../index.html">Home</a></li>
-            <li><a href="../../../index.html#labs_section">Labs</a></li>
-            <li><a href="../../../index.html#team">Team</a></li>
-            <li><a href="https://www.andcollege.du.ac.in/" target="_blank" rel="noopener noreferrer">College Website</a>
-            </li>
-        </ul>
     </header>
-    <div class="exp-heading">
-        <h1>Enzymatic Activity of Trypsin</h1>
-    </div>
-    <nav>
-        <div class="boxq">
-            <a class="internal_link" href="#aim">
-                <img class="icon"
-                    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBmpbB3jSjMF-FDgIL1E-eRN6eeCDLSsvoAQ&usqp=CAU"><br>
-                Aim</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#theory">
-                <img class="icon" src="https://cdn-icons-png.flaticon.com/512/1648/1648697.png"><br>
-                Theory</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#procedure">
-                <img class="icon"
-                    src="https://cdn4.iconfinder.com/data/icons/project-management-1-11/65/23-512.png"><br>
-                Procedure</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#animation">
-                <img class="icon"
-                    src="https://static.rfstat.com/renderforest/images/v2/landing-pics/logo-animation/editable-minimal.png?v=6"><br>
-                Animation</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#simulator">
-                <img class="icon"
-                    src="https://thumbs.dreamstime.com/b/computer-simulation-icon-flat-style-vr-device-vector-illustration-black-round-background-long-shadow-technology-149360530.jpg"><br>
-                Simulator</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#observation">
-                <img class="icon"
-                    src="https://img.freepik.com/free-vector/business-management-vector_53876-44131.jpg?size=338&ext=jpg"><br>
-                Observations</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#result">
-                <img class="icon"
-                    src="https://cdn4.iconfinder.com/data/icons/collection-of-online-business-icons/64/Board_Chart_Results_Business-512.png"><br>
-                Result</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#references">
-                <img class="icon" src="https://image.pngaaa.com/134/5592134-middle.png"><br>
-                References</a>
-        </div>
-    </nav>
-    <section id="exp">
-        <div class="container">
-            <div class="box" id="aim">
-                <div class="title">
-                    <h2 class="heading">Aim</h2>
-                </div>
-                <div class="desc1">
-                    <p class="desc"> To perform an experiment to demonstrate the enzymatic activity of Trypsin.</p>
-                </div>
-            </div>
-            <div class="box" id="apparatus">
-                <div class="title">
-                    <h2 class="heading">Apparatus</h2>
-                </div>
-                <div class="desc1">
-                   <ol class="desc">
-                    <li>Water bath</li>
-                    <li>Rectangular pieces of photographic film strips</li>
-                    <li>Beakers</li>
-                   </ol>
-                </div>
-                <div class="desc">
-                    <h2 class="desc">Glassware</h2>
-                            <ol class="desc">
-                                <li>Test tube</li>
-                                <li>Test tube stand</li>
-                                <li>Petri-dish</li>
-                                <li>Pipette</li>
-                                <li>Conical flask</li>
-                            </ol>
-                        </b>
-                </div>
-                <div class="desc">
-                    <h2 class="Tdesc">Chemicals</h2>
-                    <p class="Tdesc">
-                        <b>
-                            <ol class="Tdesc">
-                                <li>Trypsin enzymatic solution(0.03%)</li>
-                                <li>Phosphate buffer pH 8.3</li>
-                                <li>Formalin solution</li>
-                            </ol>
-                        </b>
-                    </p>
-                </div>
-            </div>
-            <div class="box" id="theory">
-                <div class="title">
-                    <h1 class="heading">Principle</h1>
-                </div>
-                <div class="desc1">
-                    <p class="desc">
-                        Trypsin is a pancreatic serine protease that is involved
-                        in the breakdown of dietary protein molecules into peptides. Pancreas, a accessory digestive organ is made up of small clusters of glandular epithelial cells. 99% of these clusters are acini that is the exocrine portion of the organ which secrete a mixture of fluid and digestive enzymes pancreatic juice. These pancreatic acinar cells secrete zymogen form of trypsin ie trypsinogen into small intestine. The pancreatic acinar cells also secrete a protein called trypsin inhibitor which combines with any trypsin formed accidentally in the pancreas which blocks its enzymatic activity. As trypsinogen reaches the small intestine it is acted on by enzyme enterokinase secreted by small intestinal mucosa. This enzyme cleaves and activate trypsinogen to trypsin. Trypsin, chymotrypsin and pepsin are the three key digestive proteases involved in the breakdown of proteins into small peptides.
-                        Once trypsinogen is activated into trypsin, it causes its own lysis and produces more trypsin from inactive trypsinogen. Activated trypsin works efficiently at alkaline pH ( around pH 8). It is also involved in the activation of other digestive enzymes as well such as chymotrypsinogen to chymotrypsin, pro-elastase to elastase, procarbboxypeptidases A&B to carboxypeptidases A&B and pancreatic pro-lipase to pancreatic lipase. Trypsin cleaves the peptide bond at carboxyl side of amino acids arginine and lysine. Presence of proline residue on the carboxyl side of cleavage site will prevent the trypsin action. Also at cleavage site with acidic residue on the either side, rate of catalysis by enzyme will slow down.
-                          </b>
-                          </p>
-                        </p>
-                        <img src="img.png" alt="" height="300px" width="400px">
-                        <img src="img2.png" alt="" height="400px" width="400px">
-                        <br>
-                        <img src="img3.png" alt="" height="300px" width="500px">
-                </div>
-            </div>
-            <div class="box" id="procedure">
-                <div class="title">
-                    <h2 class="heading">Procedure</h2>
-                </div>
-                <div class="desc1">
-                    <ol class="desc">
-                        <li> PHOSPHATE BUFFER: Prepare 0.2M Phosphate buffer, pH 8.3. </li>
-                        <li> 0.03% TRYPSIN SOLUTION: Mix 0.03g of commercial trypsin powder in 50 ml of
-                        phosphate buffer pH 8.3; make up the volume to 100 ml. </li>    
-                        ENZYME ASSAY:
-                        <li> Label 1-5 test tubes with increasing concentration of trypsin to be investigated.</li>
-                        <li> Add the volumes of trypsin and buffer solution as shown in the observation table.</li>
-                       <li>  Place all the test tubes in the water bath at 370C and wait for 2-3 minutes.</li>
-                       <li>  Add single rectangular pieces of exposed photographic film strips to each test tube.</li>
-                       <li>  Keep on stirring the test tubes at every minute and look at the colour change on the
-                             film strip.</li>
-                       <li>  As the film clears in the highest trypsin concentration stop the reaction by adding
-                             formalin solution to each test tube.</li>
-                        <li> Take out the film strips of the photographic film in the petri-dish and arrange
-                             according to their increasing concentration of trypsin.</li>
-                        
+
+    <main id="main">
+        <header class="xp-head graph-paper">
+            <div class="wrap xp-head__inner">
+                <nav class="breadcrumb" aria-label="Breadcrumb">
+                    <ol>
+                        <li><a href="../../../index.html">Home</a></li>
+                        <li><a href="../../zoo.html">Zoology</a></li>
+                        <li><span aria-current="page">Enzymatic activity of trypsin</span></li>
                     </ol>
+                </nav>
+                <h1>Enzymatic activity of trypsin</h1>
+                <p class="xp-head__lede">Incubate strips of exposed photographic film with increasing amounts of trypsin and see how much faster the enzyme digests the gelatin layer and clears the film.</p>
+                <div class="xp-head__actions">
+                    <a class="button" href="tripsin-sim.html">Open the simulation</a>
+                    <a class="button button--quiet" href="#theory">Read the principle</a>
                 </div>
+                <dl class="xp-meta">
+                    <div><dt>Department</dt><dd>Zoology</dd></div>
+                    <div><dt>Technique</dt><dd>Gelatin film digestion assay</dd></div>
+                    <div><dt>Simulation</dt><dd>Water-bath bench with five tubes and clearing film strips</dd></div>
+                </dl>
             </div>
-            <div class="box" id="animation">
-                <div class="title">
-                    <h2 class="heading">Animation</h2>
-                </div>
-                <div class="desc1">
-                    <p class="desc">Animation of the experiment:--</p>
-                </div>
-                <video id="my-video" class="video-js" controls width="600"
-                    data-setup="{}">
-                    <source src="anime/anim.mp4" type="video/mp4" />
-                </video>
-            </div>
-            <div class="box" id="simulator">
-                <div class="title">
-                    <h2 class="heading">Simulator</h2>
-                </div>
-                <a href="#">
-                    <div class="desc1">
-                        <p class="desc">Click here to perform the simulation</p>
+        </header>
+
+        <div class="wrap xp-layout">
+            <nav class="xp-toc" aria-label="On this page">
+                <p class="xp-toc__title">On this page</p>
+                <ol>
+                    <li><a href="#aim">Aim</a></li>
+                    <li><a href="#requirements">Requirements</a></li>
+                    <li><a href="#theory">Principle</a></li>
+                    <li><a href="#procedure">Procedure</a></li>
+                    <li><a href="#simulation">Simulation</a></li>
+                    <li><a href="#observations">Observations</a></li>
+                    <li><a href="#result">Result and discussion</a></li>
+                    <li><a href="#precautions">Precautions</a></li>
+                    <li><a href="#self-check">Self-check</a></li>
+                </ol>
+                <p class="xp-toc__sim"><a class="button button--small" href="tripsin-sim.html">Open the simulation</a></p>
+            </nav>
+
+            <article class="xp-body">
+                <section class="xp-section" id="aim" aria-labelledby="aim-title">
+                    <h2 id="aim-title">Aim</h2>
+                    <div class="xp-prose">
+                        <p class="xp-lead">To demonstrate the enzymatic activity of trypsin.</p>
                     </div>
-                </a>
-            </div>
-            <div class="box" id="observation">
-                <div class="head">
-                    <h2 class="Head">Observations and Calculations</h2> <br>
-                </div>
-                    <img src="obstbl.png" alt="" height="300px" width="500px"> <br>
-                    <img src="trypsin.png" alt="" height="350px" width="300px">
-                </div>
-            <div class="box" id="result">
-                <div class="title">
-                    <h2 class="heading">Result & Discussion</h2>
-                </div>
-                <div class="desc1">
-                    <p class="desc">Photographic film is a strip or sheet of transparent film base coated on one side with a gelatin emulsion containing microscopically small light-sensitive silver halide crystals. The sizes and other characteristics of the crystals determine the sensitivity, contrast, and resolution of the film.
+                </section>
 
-                        When these filmstrips are dipped in trypsin solution, it acts on 
-                        the gelatin present in the film. The more is the concentration of trypsin, more will be the 
-                        digestion of gelatine and therefore the strip will take less time to become transparent. 
-                        
-                        Trypsin is the one of the many proteases in the body involved in protein digestion of 
-                        utmost importance. To date, trypsin has been widely used in leather bating, detergents, and the food and pharmaceutical industries. In particular, trypsin was also used in insulin manufacture to convert the insulin precursor into insulin ester by digesting the mini-C-peptide. A genetic defect which prevents its autolysis causes hereditary 
-                        pancreatitis (inflammation of pancreas). Trypsin's role is also associated with chronic
-                        pancreatitis and cystic fibrosis. One consequence of the autosomal recessive disease cystic fibrosis is a deficiency in transport of trypsin and other digestive enzymes from the pancreas. This leads to the disorder termed meconium ileus, which involves intestinal obstruction (ileus) due to overly thick meconium, which is normally broken down by trypsin and other proteases, then passed in feces.  A combination product that contains trypsin, bromelain, and rutin (Phlogenzym) seems to work about as well as a medication called diclofenac in relieving pain and improving knee function. </p>
-                </div>
+                <section class="xp-section" id="requirements" aria-labelledby="requirements-title">
+                    <h2 id="requirements-title">Requirements</h2>
+                    <div class="xp-prose">
+                        <h3>Apparatus</h3>
+                    </div>
+                    <ul class="xp-list xp-list--cols">
+                        <li>Water bath set to 37&nbsp;°C</li>
+                        <li>Rectangular strips of exposed photographic film, all the same size</li>
+                        <li>Beakers</li>
+                    </ul>
+                    <div class="xp-prose">
+                        <h3>Glassware</h3>
+                    </div>
+                    <ul class="xp-list xp-list--cols">
+                        <li>Test tubes</li>
+                        <li>Test-tube stand</li>
+                        <li>Petri dish</li>
+                        <li>Pipettes</li>
+                        <li>Conical flask</li>
+                    </ul>
+                    <div class="xp-prose">
+                        <h3>Chemicals</h3>
+                    </div>
+                    <ul class="xp-list">
+                        <li>Trypsin solution, 0.03%</li>
+                        <li>Phosphate buffer, pH 8.3</li>
+                        <li>Formalin solution</li>
+                    </ul>
+                </section>
 
-            </div>
-            <div class="box">
-                <div class="title" id="references">
-                    <h2 class="heading">Precaution</h2>
-                </div>
-                    <ol class="desc">
-                        <li>Use caution when operating the centrifuge.</li>
-                        <li>The laboratory surfaces should be very clean during all procedures used in this activity.
-                        </li>
-                        <li>Use thoroughly clean instruments and glassware. Rinse all equipment with isopropyl alcohol
-                            or acetone.</li>
-                        <li>Ethanol is highly flammable; use caution.</li>
+                <section class="xp-section" id="theory" aria-labelledby="theory-title">
+                    <h2 id="theory-title">Principle</h2>
+                    <div class="xp-prose">
+                        <p>Trypsin is a pancreatic serine protease that breaks dietary proteins down into peptides.</p>
+                        <p>The pancreas, an accessory digestive organ, is made up of small clusters of glandular epithelial cells. About 99% of these clusters are acini, the exocrine portion of the organ, which secrete pancreatic juice: a mixture of fluid and digestive enzymes. The acinar cells secrete trypsin as its inactive precursor (zymogen), trypsinogen. They also secrete a trypsin inhibitor, which binds any trypsin formed by accident inside the pancreas and blocks its activity.</p>
+                        <p>When trypsinogen reaches the small intestine it is cleaved and activated to trypsin by enterokinase (enteropeptidase), an enzyme of the intestinal mucosa. Trypsin then activates more trypsinogen, so activation is autocatalytic. Trypsin also activates the other pancreatic zymogens: chymotrypsinogen to chymotrypsin, proelastase to elastase, procarboxypeptidases A and B to carboxypeptidases A and B, and pancreatic prolipase to pancreatic lipase (Figure 1). Trypsin, chymotrypsin and pepsin are the three key digestive proteases that break proteins down into small peptides.</p>
+                    </div>
+                    <figure class="xp-figure">
+                        <img src="img.png" width="1400" height="734" loading="lazy" decoding="async" alt="Flow diagram. Proenteropeptidase gives enteropeptidase, which converts trypsinogen to trypsin. Trypsin activates more trypsinogen and converts chymotrypsinogen, proelastase, procarboxypeptidases A and B and pancreatic prolipase into their active enzymes. Pepsin, then the pancreatic proteases, then aminopeptidases, dipeptidases and tripeptidases break proteins down to large peptides, small peptides and free amino acids; lipase acts on triglycerides.">
+                        <figcaption>Figure 1. Activation of the pancreatic zymogens. Enteropeptidase activates trypsinogen; trypsin activates more trypsinogen (dashed arrow) and the other zymogens.</figcaption>
+                    </figure>
+                    <div class="xp-prose">
+                        <p>Activated trypsin works best at alkaline pH, around pH&nbsp;8. It hydrolyses the peptide bond on the carboxyl side of the basic amino acids arginine and lysine (Figures 2 and 3). A proline residue on the carboxyl side of the cleavage site prevents cleavage, and acidic residues on either side of the site slow it down.</p>
+                    </div>
+                    <figure class="xp-figure xp-figure--narrow">
+                        <img src="img2.png" width="800" height="1102" loading="lazy" decoding="async" alt="A polypeptide chain with residues R1 and R2. Water is added across the peptide bond between them, giving two fragments: one ending in a carboxyl group after R1, the other starting with an amino group before R2.">
+                        <figcaption>Figure 2. Proteolysis by trypsin: hydrolysis of a peptide bond splits a polypeptide into two fragments.</figcaption>
+                    </figure>
+                    <figure class="xp-figure">
+                        <img src="img3.png" width="1400" height="463" loading="lazy" decoding="async" alt="Structural formulas of arginine, with its guanidino side chain, and lysine, with its side chain ending in an amino group.">
+                        <figcaption>Figure 3. Arginine and lysine, the basic amino acids after which trypsin cuts.</figcaption>
+                    </figure>
+                    <div class="xp-prose">
+                        <h3>Why photographic film?</h3>
+                        <p>Photographic film is a strip of transparent film base coated on one side with a gelatin emulsion containing microscopic light-sensitive silver halide crystals. In exposed, developed film the dark silver grains are held in the gelatin, a protein. Trypsin digests the gelatin, the silver is released and the strip becomes transparent. The more trypsin in the tube, the faster the gelatin is digested and the sooner the strip clears.</p>
+                    </div>
+                </section>
+
+                <section class="xp-section" id="procedure" aria-labelledby="procedure-title">
+                    <h2 id="procedure-title">Procedure</h2>
+                    <div class="xp-prose">
+                        <h3>Solutions</h3>
+                    </div>
+                    <ol class="xp-steps">
+                        <li><p><strong>Phosphate buffer.</strong> Prepare 0.2&nbsp;M phosphate buffer, pH&nbsp;8.3.</p></li>
+                        <li><p><strong>0.03% trypsin solution.</strong> Dissolve 0.03&nbsp;g of commercial trypsin powder in 50&nbsp;ml of phosphate buffer, pH&nbsp;8.3, and make the volume up to 100&nbsp;ml.</p></li>
                     </ol>
+                    <div class="xp-prose">
+                        <h3>Enzyme assay</h3>
+                    </div>
+                    <ol class="xp-steps">
+                        <li><p><strong>Label.</strong> Label five test tubes 1 to 5, in order of increasing trypsin concentration.</p></li>
+                        <li><p><strong>Pipette.</strong> Add the volumes of buffer and trypsin solution shown in Table 1, so that every tube holds 5&nbsp;ml.</p></li>
+                        <li><p><strong>Equilibrate.</strong> Place all the tubes in the water bath at 37&nbsp;°C and wait for 2 to 3 minutes.</p></li>
+                        <li><p><strong>Add film.</strong> Put one rectangular strip of exposed photographic film into each tube.</p></li>
+                        <li><p><strong>Incubate.</strong> Stir every tube once a minute and watch the strips clear.</p></li>
+                        <li><p><strong>Stop.</strong> When the strip in the tube with the most trypsin has cleared, stop the reaction by adding formalin solution to every tube.</p></li>
+                        <li><p><strong>Compare.</strong> Take the strips out into a Petri dish and arrange them in order of increasing trypsin concentration.</p></li>
+                    </ol>
+                </section>
+
+                <section class="xp-section" id="simulation" aria-labelledby="simulation-title">
+                    <h2 id="simulation-title">Simulation</h2>
+                    <div class="xp-launch">
+                        <div class="xp-launch__art graph-paper" aria-hidden="true">
+                            <svg viewBox="0 0 96 72" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 30h80v34H8z"/><path d="M20 10v44a5 5 0 0 0 10 0V10"/><path d="M43 10v44a5 5 0 0 0 10 0V10"/><path d="M66 10v44a5 5 0 0 0 10 0V10"/><rect x="23" y="26" width="4" height="22" fill="currentColor"/><rect x="46" y="26" width="4" height="22" fill="currentColor" fill-opacity=".45"/><rect x="69" y="26" width="4" height="22"/></svg>
+                        </div>
+                        <div class="xp-launch__body">
+                            <h3>Film-clearing bench</h3>
+                            <p>Pipette the five tubes, warm them in the water bath, drop in the film strips and stop the reaction with formalin at the right moment.</p>
+                            <ul>
+                                <li>Change the volumes, the bath temperature and the buffer pH, or use boiled trypsin as a control</li>
+                                <li>Watch each strip clear against a running clock</li>
+                                <li>Get a table of digestion and clearing times, two graphs and a CSV file</li>
+                            </ul>
+                            <a class="button" href="tripsin-sim.html">Open the simulation</a>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="xp-section" id="observations" aria-labelledby="observations-title">
+                    <h2 id="observations-title">Observations</h2>
+                    <div class="xp-table-wrap">
+                        <table class="xp-table">
+                            <caption>Table 1. Contents of the tubes</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Tube</th>
+                                    <th scope="col">Phosphate buffer<span class="t-unit">ml</span></th>
+                                    <th scope="col">0.03% trypsin<span class="t-unit">ml</span></th>
+                                    <th scope="col">Trypsin in the tube<span class="t-unit">% w/v</span></th>
+                                    <th scope="col">Time for the film to clear<span class="t-unit">min</span></th>
+                                    <th scope="col" class="t-left">Appearance when stopped</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>1</td><td>5</td><td>0</td><td>0</td><td></td><td></td></tr>
+                                <tr><td>2</td><td>4</td><td>1</td><td>0.006</td><td></td><td></td></tr>
+                                <tr><td>3</td><td>3</td><td>2</td><td>0.012</td><td></td><td></td></tr>
+                                <tr><td>4</td><td>2</td><td>3</td><td>0.018</td><td></td><td></td></tr>
+                                <tr><td>5</td><td>1</td><td>4</td><td>0.024</td><td></td><td></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="xp-prose">
+                        <p>The trypsin concentration in each tube is 0.03% × (volume of trypsin solution ÷ 5&nbsp;ml). Tube 1 has no enzyme and is the control.</p>
+                    </div>
+                    <figure class="xp-figure xp-figure--narrow">
+                        <img src="trypsin.png" width="720" height="381" loading="lazy" decoding="async" alt="Five film strips laid side by side and numbered 1 to 5. Strips 1 and 2 are still black, strip 3 is starting to clear, strip 4 is mostly cleared and strip 5 is transparent.">
+                        <figcaption>Figure 4. Film strips from tubes 1 to 5 after the reaction was stopped with formalin.</figcaption>
+                    </figure>
+                </section>
+
+                <section class="xp-section" id="result" aria-labelledby="result-title">
+                    <h2 id="result-title">Result and discussion</h2>
+                    <div class="xp-prose">
+                        <p>The strip in tube 1, which has no trypsin, stays dark. The strips clear progressively faster as the trypsin concentration rises: the more trypsin, the faster the gelatin is digested and the sooner the strip becomes transparent (Figure 4). This shows the proteolytic activity of trypsin and that the rate of digestion increases with the amount of enzyme.</p>
+                        <p>Trypsin is one of the many proteases involved in protein digestion, and one of the most important. It is widely used in leather bating, detergents, and the food and pharmaceutical industries; in insulin manufacture it has been used to convert the insulin precursor into an insulin ester by digesting the mini C-peptide.</p>
+                        <p>A genetic defect that prevents the autolysis (self-digestion) of trypsin causes hereditary pancreatitis, inflammation of the pancreas. Trypsin is also associated with chronic pancreatitis and cystic fibrosis. In cystic fibrosis, an autosomal recessive disease, trypsin and the other digestive enzymes are not transported properly from the pancreas. This can lead to meconium ileus, an intestinal obstruction caused by overly thick meconium, which is normally broken down by trypsin and other proteases and passed in the faeces. A combination product containing trypsin, bromelain and rutin has been reported to work about as well as the drug diclofenac in relieving pain and improving knee function.</p>
+                    </div>
+                </section>
+
+                <section class="xp-section" id="precautions" aria-labelledby="precautions-title">
+                    <h2 id="precautions-title">Precautions</h2>
+                    <p class="xp-note xp-note--warn"><strong>Formalin is toxic.</strong> Formalin is a solution of formaldehyde, which is toxic, irritates the eyes, skin and airways, and is a known carcinogen. Dispense it in a fume cupboard and wear gloves, a lab coat and eye protection. Trypsin powder can cause allergic reactions if inhaled; weigh it carefully without raising dust.</p>
+                    <div class="xp-prose">
+                        <ol>
+                            <li>Keep the water bath at 37&nbsp;°C throughout the incubation.</li>
+                            <li>Cut all the strips to the same size, from the same piece of exposed film.</li>
+                            <li>Label the tubes clearly and pipette the volumes accurately.</li>
+                            <li>Stir all the tubes equally and at the same intervals.</li>
+                            <li>Add formalin to every tube at the same time to stop the reaction.</li>
+                        </ol>
+                    </div>
+                </section>
+
+                <section class="xp-section" id="self-check" aria-labelledby="self-check-title">
+                    <h2 id="self-check-title">Self-check</h2>
+                    <form class="xp-quiz" novalidate>
+                        <fieldset class="xp-quiz__q" data-answer="b">
+                            <legend>1. What does trypsin digest in the film strip?</legend>
+                            <label class="xp-quiz__opt"><input type="radio" name="q1" value="a"> The silver halide crystals</label>
+                            <label class="xp-quiz__opt"><input type="radio" name="q1" value="b"> The gelatin of the emulsion</label>
+                            <label class="xp-quiz__opt"><input type="radio" name="q1" value="c"> The transparent film base</label>
+                            <p class="xp-quiz__why" hidden>Gelatin is a protein. When trypsin digests it, the silver grains it holds are released and the strip clears.</p>
+                        </fieldset>
+                        <fieldset class="xp-quiz__q" data-answer="c">
+                            <legend>2. Which tube is the control?</legend>
+                            <label class="xp-quiz__opt"><input type="radio" name="q2" value="a"> Tube 5, with 4 ml of trypsin</label>
+                            <label class="xp-quiz__opt"><input type="radio" name="q2" value="b"> Tube 3, with 2 ml of trypsin</label>
+                            <label class="xp-quiz__opt"><input type="radio" name="q2" value="c"> Tube 1, with buffer only</label>
+                            <p class="xp-quiz__why" hidden>Tube 1 has no enzyme, so any change in it is not due to trypsin.</p>
+                        </fieldset>
+                        <fieldset class="xp-quiz__q" data-answer="a">
+                            <legend>3. Why is formalin added at the end?</legend>
+                            <label class="xp-quiz__opt"><input type="radio" name="q3" value="a"> To stop the enzyme reaction in every tube at the same time</label>
+                            <label class="xp-quiz__opt"><input type="radio" name="q3" value="b"> To speed up the digestion of gelatin</label>
+                            <label class="xp-quiz__opt"><input type="radio" name="q3" value="c"> To adjust the pH to 8.3</label>
+                            <p class="xp-quiz__why" hidden>Formaldehyde inactivates the enzyme and hardens the remaining gelatin, freezing the strips at the moment of stopping.</p>
+                        </fieldset>
+                        <fieldset class="xp-quiz__q" data-answer="b">
+                            <legend>4. After which amino acids does trypsin cleave a peptide bond?</legend>
+                            <label class="xp-quiz__opt"><input type="radio" name="q4" value="a"> Aspartate and glutamate</label>
+                            <label class="xp-quiz__opt"><input type="radio" name="q4" value="b"> Arginine and lysine</label>
+                            <label class="xp-quiz__opt"><input type="radio" name="q4" value="c"> Phenylalanine and tryptophan</label>
+                            <p class="xp-quiz__why" hidden>Trypsin cuts on the carboxyl side of the basic residues arginine and lysine, unless the next residue is proline.</p>
+                        </fieldset>
+                        <div class="xp-quiz__actions">
+                            <button class="button" type="submit">Check answers</button>
+                            <button class="button button--quiet" type="reset">Clear</button>
+                            <p class="xp-quiz__score" aria-live="polite"></p>
+                        </div>
+                    </form>
+                </section>
+
+                <nav class="xp-end" aria-label="Experiment navigation">
+                    <a href="../../zoo.html">All zoology experiments</a>
+                    <a href="tripsin-sim.html">Open the simulation</a>
+                </nav>
+            </article>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="site-footer__grid">
+                <div class="college">
+                    <img src="../../../images/optimized/andc-seal.webp" width="64" height="64" loading="lazy" alt="Acharya Narendra Dev College seal">
+                    <div>
+                        <h2>Acharya Narendra Dev College</h2>
+                        <address>University of Delhi<br>Govindpuri, Kalkaji, New Delhi 110019</address>
+                        <p>Accredited ‘A’ grade by NAAC with a score of 3.31. DBT Star College.</p>
+                    </div>
+                </div>
+                <div>
+                    <h2 class="footer-title">V-Lab @ ANDC</h2>
+                    <ul>
+                        <li><a href="../../../index.html#labs_section">All experiments</a></li>
+                        <li><a href="../../../index.html#about">About the virtual lab</a></li>
+                        <li><a href="../../../team.html">Team</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2 class="footer-title">College</h2>
+                    <ul>
+                        <li><a href="https://www.andcollege.du.ac.in/" target="_blank" rel="noopener noreferrer">College website<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://www.andcollege.du.ac.in/contact" target="_blank" rel="noopener noreferrer">Contact<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="site-footer__base">
+                <p>&copy; 2026 V-Lab @ ANDC. All rights reserved.</p>
+                <p>Created and maintained by Vaibhav Thapliyal</p>
             </div>
         </div>
-    </section>
-    <!-- VideoJS to beautify video player -->
-    <script src="https://vjs.zencdn.net/7.17.0/video.min.js"></script>
+    </footer>
 </body>
 
 </html>
