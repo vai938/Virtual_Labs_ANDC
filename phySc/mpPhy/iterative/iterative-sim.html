@@ -3,96 +3,257 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Iteration-Method</title>
-    <link rel="shortcut icon" href="../../../images/vlab-logo.png" type="image/x-icon">
-    <link rel="stylesheet" href="css/secant-sim.css">
-    <script src='https://cdn.plot.ly/plotly-2.4.2.min.js'></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Iterative method simulation | V-Lab @ ANDC</title>
+    <meta name="description" content="Interactive fixed-point iteration: rearrange a polynomial or enter any g(x), then step through the cobweb diagram, check |g′(x)| < 1 and download the iteration table.">
+    <link rel="canonical" href="https://vai938.github.io/Virtual_Labs_ANDC/phySc/mpPhy/iterative/iterative-sim.html">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="icon" href="../../../images/vlab-logo.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap">
+    <link rel="stylesheet" href="../../../assets/css/portal.css">
+    <link rel="stylesheet" href="../../../assets/css/experiment.css">
+    <script>document.documentElement.classList.add("js");</script>
+    <script src="../../../assets/js/portal.js" defer></script>
+    <script src="../../../assets/js/experiment.js" defer></script>
+    <script src="js/iterative-sim.js" defer></script>
 </head>
 
 <body>
-    <header>
-        <div>
-            <img class="logo" src="../../../images/logo.png">
-            <h1>V-Lab @ ANDC</h1>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="wrap site-header__inner">
+            <a class="brand" href="../../../index.html" aria-label="V-Lab @ ANDC home">
+                <img src="../../../images/optimized/vlab-logo.webp" width="40" height="38" alt="">
+                <span class="brand__text">
+                    <span class="brand__name">V-Lab @ ANDC</span>
+                    <span class="brand__sub">Acharya Narendra Dev College, University of Delhi</span>
+                </span>
+            </a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+                <span class="nav-toggle__bars" aria-hidden="true"></span>Menu
+            </button>
+            <nav id="site-nav" class="site-nav" aria-label="Main">
+                <ul>
+                    <li><a href="../../../index.html#labs_section" aria-current="true">Experiments</a></li>
+                    <li><a href="../../../index.html#about">About</a></li>
+                    <li><a href="../../../team.html">Team</a></li>
+                    <li><a href="../../../index.html#resources">Resources</a></li>
+                </ul>
+            </nav>
         </div>
-        <ul class="navigation">
-            <li><a href="../../../index.html">Home</a></li>
-            <li><a href="../../../index.html#labs_section">Labs</a></li>
-            <li><a href="../../../index.html#team">Team</a></li>
-            <li><a href="https://www.andcollege.du.ac.in/" target="_blank" rel="noopener noreferrer">College Website</a>
-            </li>
-        </ul>
     </header>
-    <div class="heading">
-        <div class="heading--1">
-            <h1>Iterative Method</h1>
-        </div>
-        <select name="eqation-type" id="select-eqn">
-            <option value="select">Select</option>
-            <option value="Algebraic-equation" class="alg-eqn">Algebraic equation</option>
-            <option value="Transcendental-equation" class="trsn-eqn">Transcendental equation</option>
-        </select>
-        <div class="heading--2 algebra1">
-            <h1> For finding the roots of linear, quadratic and third degree polynomial.
-        </div>
-        </h1>
-        <div class="heading--2 transe1">
-            <h1> For finding the roots of transcendental equation.
-            </h1>
-        </div>
-    </div>
-    
-    <div class="algebra">
-        <div class="explanation">
-            <p>Suppose we have an equation f(x) = 0, for which we have to find the solution. The equation can be expressed as x = g(x). Choose g(x) such that |g'(x)| < 1 at x = xo where xo,is some initial guess called fixed point iterative scheme. Then the iterative method is applied by successive approximations given by xn = g(xn - 1), that is, x1 = g(xo), x2 = g(x1) and so on.</p>
-        </div>
-        <form class="bisection-method">
-            <p class="equation-detail">f(x)= a x<sup>3</sup> +b x<sup>2</sup>+c x<sup>1</sup> + d :</p>
-            <p class="equation-detail">Enter the coefficients of the equation:</p>
-            <input type="text" placeholder="a" class="cube--equation cube-coefficient">x<sup>3</sup>+
-            <input type="text" placeholder="b" class="cube--equation square-coefficient">x<sup>2</sup>+
-            <input type="text" placeholder="c" class="cube--equation linear-coefficient">x+
-            <input type="text" placeholder="d" class="cube--equation coefficient"><br>
-            <label for="intervals">Enter the guess root: </label>x =
-            <input type="text" placeholder="x" class="cube--equation guess"> <br>
-            <label for="rootGenerate">For generating root: </label>
-            <button class="btn--cls root--finder">Click here</button>
-    
-            <div class="result">
-                <span class="validRange">Result: </span><span class="eqnResult"></span>
-            </div>
-            <button id="file--download" class="btn--cls">File Download</button><br>
-            <label for="gtext">Graph:</label>
-        </form>
-    </div>
-    <div class="transe">
-        <div class="explanation">
-            <p>Suppose we have an equation f(x) = 0, for which we have to find the solution. The equation can be expressed as x = g(x). Choose g(x) such that |g'(x)| < 1 at x = xo where xo,is some initial guess called fixed point iterative scheme. Then the iterative method is applied by successive approximations given by xn = g(xn - 1), that is, x1 = g(xo), x2 = g(x1) and so on.</p>
-        </div>
-        <div class="bisection-method">
-            <p>Make sure to add space after typing every variable in the function. <br> example.  x<sup>2</sup> + x - cos(x). </p>
-            <label for="">Enter the function</label>
-        <input type="text" class="check"> <br>
-        <label for="lower limit">Enter the guess</label>
-        <input type="text" class="tGuess lowerLim"><br>
-        <label for="rootGenerate">For generating root: </label>
-            <button type="submit" class="btn--cls sub">Click here</button>
 
-            <div class="result">
-                <span class="validRange1">Result: </span><span class="eqnResult1"></span>
+    <main id="main">
+        <header class="sim-head">
+            <div class="wrap sim-head__inner">
+                <nav class="breadcrumb" aria-label="Breadcrumb">
+                    <ol>
+                        <li><a href="../../../index.html">Home</a></li>
+                        <li><a href="../../physics.html">Physics</a></li>
+                        <li><a href="iterative-main.html">Iterative method</a></li>
+                        <li><span aria-current="page">Simulation</span></li>
+                    </ol>
+                </nav>
+                <div class="sim-head__row">
+                    <div>
+                        <h1>Fixed-point iteration explorer</h1>
+                        <p class="sim-head__sub">Write the equation as x = g(x), choose a starting value and watch the cobweb close in on the fixed point.</p>
+                    </div>
+                    <div class="sim-head__links">
+                        <a class="button button--quiet button--small" href="iterative-main.html#theory">Theory</a>
+                        <a class="button button--quiet button--small" href="iterative-main.html#procedure">Procedure</a>
+                    </div>
+                </div>
             </div>
-            <button id="file--download1" class="btn--cls">File Download</button><br>
-            <label for="gtext">Graph:</label>
-        </div>
-    </div>
-    <div class="aadha">
-        <div id="graph">
-        </div>
-    </div>
+        </header>
 
-    <script src="js/iterative-sim.js"></script>
+        <div class="wrap sim">
+            <section class="sim__stage" aria-labelledby="stage-title">
+                <div class="sim__stage-bar">
+                    <h2 class="sim__stage-title" id="stage-title">Cobweb for <span id="stage-fn">x = g(x)</span></h2>
+                    <fieldset class="segmented segmented--inline">
+                        <legend class="visually-hidden">Graph view</legend>
+                        <label><input type="radio" name="view" value="all" checked><span>All iterates</span></label>
+                        <label><input type="radio" name="view" value="zoom"><span>Near the root</span></label>
+                    </fieldset>
+                </div>
+                <div class="sim__canvas graph-paper">
+                    <div id="stage-plot"></div>
+                </div>
+                <div class="stepper">
+                    <button class="icon-button" type="button" id="step-prev" aria-label="Previous iteration">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+                    </button>
+                    <label class="visually-hidden" for="step-range">Iteration shown on the graph</label>
+                    <input class="range" type="range" id="step-range" min="0" max="0" value="0" step="1">
+                    <button class="icon-button" type="button" id="step-next" aria-label="Next iteration">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+                    </button>
+                    <output class="stepper__label" id="step-label" for="step-range">Start</output>
+                </div>
+                <dl class="readouts" aria-live="polite">
+                    <div class="readout"><dt><var>x</var><sub><var>n</var>−1</sub></dt><dd id="ro-x">–</dd></div>
+                    <div class="readout readout--key"><dt><var>x</var><sub><var>n</var></sub> = <var>g</var>(<var>x</var><sub><var>n</var>−1</sub>)</dt><dd id="ro-next">–</dd></div>
+                    <div class="readout"><dt>|<var>x</var><sub><var>n</var></sub> − <var>x</var><sub><var>n</var>−1</sub>|</dt><dd id="ro-step">–</dd></div>
+                    <div class="readout"><dt><var>g</var>′(<var>x</var><sub><var>n</var>−1</sub>)</dt><dd id="ro-slope">–</dd></div>
+                </dl>
+            </section>
+
+            <aside class="sim__panel" aria-labelledby="panel-title">
+                <div class="sim__panel-head">
+                    <h2 id="panel-title">Set up the iteration</h2>
+                    <p>The iteration converges when |<var>g</var>′(<var>x</var>)| &lt; 1 near the root.</p>
+                </div>
+                <form class="sim__panel-body" id="setup" novalidate>
+                    <div class="field">
+                        <label class="field__label" for="example">Example</label>
+                        <select class="select" id="example">
+                            <option value="">Choose an example</option>
+                            <option value="poly|2|0|-2|-5|1">2x³ − 2x − 5 = 0 from 1 (the program)</option>
+                            <option value="poly|1|4|0|8|-4">x³ + 4x² + 8 = 0 from −4</option>
+                            <option value="fn|x^3 - 2.5|2x^3 - 2x - 5|1.6">g = x³ − 2.5, the same equation (diverges)</option>
+                            <option value="fn|cos(x)|x - cos(x)|1">g = cos x from 1</option>
+                            <option value="fn|exp(-x)|x - exp(-x)|0.5">g = e^(−x) from 0.5</option>
+                            <option value="fn|1 + 1/x|x^2 - x - 1|1">g = 1 + 1/x, the golden ratio</option>
+                            <option value="fn|2/x|x^2 - 2|1">g = 2/x from 1 (a cycle)</option>
+                            <option value="fn|sqrt(x - 5)||1">g = √(x − 5) from 1 (undefined)</option>
+                        </select>
+                    </div>
+
+                    <fieldset class="segmented">
+                        <legend class="visually-hidden">How g(x) is given</legend>
+                        <label><input type="radio" name="mode" value="poly" checked><span>Polynomial</span></label>
+                        <label><input type="radio" name="mode" value="fn"><span>Your own g(x)</span></label>
+                    </fieldset>
+
+                    <fieldset class="fieldset" id="poly-fields">
+                        <legend><var>p</var><var>x</var><sup>3</sup> + <var>q</var><var>x</var><sup>2</sup> + <var>r</var><var>x</var> + <var>s</var> = 0</legend>
+                        <div class="field-row field-row--4">
+                            <div class="field">
+                                <label class="field__label" for="cp"><span><var>p</var> <span class="field__hint">(x³)</span></span></label>
+                                <input class="input" id="cp" type="number" step="any" inputmode="decimal" value="2">
+                            </div>
+                            <div class="field">
+                                <label class="field__label" for="cq"><span><var>q</var> <span class="field__hint">(x²)</span></span></label>
+                                <input class="input" id="cq" type="number" step="any" inputmode="decimal" value="0">
+                            </div>
+                            <div class="field">
+                                <label class="field__label" for="cr"><span><var>r</var> <span class="field__hint">(x)</span></span></label>
+                                <input class="input" id="cr" type="number" step="any" inputmode="decimal" value="-2">
+                            </div>
+                            <div class="field">
+                                <label class="field__label" for="cs"><span><var>s</var> <span class="field__hint">(1)</span></span></label>
+                                <input class="input" id="cs" type="number" step="any" inputmode="decimal" value="-5">
+                            </div>
+                        </div>
+                        <p class="field__hint" id="poly-g">Rearranged as <var>x</var> = ∛(−(<var>q</var><var>x</var><sup>2</sup> + <var>r</var><var>x</var> + <var>s</var>)/<var>p</var>).</p>
+                    </fieldset>
+
+                    <div id="fn-fields" hidden>
+                        <div class="field">
+                            <label class="field__label" for="gfn"><span><var>g</var>(<var>x</var>) =</span></label>
+                            <input class="input input--mono" id="gfn" type="text" value="cos(x)" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="gfn-hint">
+                            <p class="field__hint" id="gfn-hint">Use x, + − * / ^, brackets, sin, cos, exp, ln, sqrt, cbrt, abs, pi and e.</p>
+                        </div>
+                        <div class="field">
+                            <label class="field__label" for="ffn"><span><var>f</var>(<var>x</var>) = <span class="field__hint">(optional)</span></span></label>
+                            <input class="input input--mono" id="ffn" type="text" value="x - cos(x)" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="ffn-hint">
+                            <p class="field__hint" id="ffn-hint">The original equation <var>f</var>(<var>x</var>) = 0, used only to show the residual. Leave empty to use <var>x</var> − <var>g</var>(<var>x</var>).</p>
+                        </div>
+                    </div>
+
+                    <hr class="divider">
+
+                    <div class="field-row">
+                        <div class="field">
+                            <label class="field__label" for="x0"><span>Initial guess <var>x</var><sub>0</sub></span></label>
+                            <input class="input" id="x0" type="number" step="any" inputmode="decimal" value="1">
+                        </div>
+                        <div class="field">
+                            <label class="field__label" for="iters">Iterations <span class="field__hint">1 to 200</span></label>
+                            <input class="input" id="iters" type="number" min="1" max="200" step="1" inputmode="numeric" value="100">
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label class="field__label" for="tol">Stop when |<var>x</var><sub><var>n</var></sub> − <var>x</var><sub><var>n</var>−1</sub>| &lt;</label>
+                        <select class="select" id="tol">
+                            <option value="1e-4">10⁻⁴</option>
+                            <option value="1e-6">10⁻⁶</option>
+                            <option value="1e-8" selected>10⁻⁸</option>
+                            <option value="1e-10">10⁻¹⁰</option>
+                            <option value="1e-12">10⁻¹²</option>
+                        </select>
+                    </div>
+
+                    <p class="sim-status" id="status" role="status"></p>
+
+                    <div class="sim__actions">
+                        <button class="button" type="submit">Iterate</button>
+                        <button class="button button--quiet" type="reset">Reset</button>
+                    </div>
+                </form>
+            </aside>
+
+            <div class="sim__results">
+                <section class="sim-block" aria-labelledby="result-title">
+                    <div class="sim-block__head">
+                        <h2 id="result-title">Result</h2>
+                    </div>
+                    <dl class="readouts readouts--boxed">
+                        <div class="readout readout--key"><dt>Fixed point (root)</dt><dd id="sum-root">–</dd></div>
+                        <div class="readout"><dt><var>f</var>(root)</dt><dd id="sum-froot">–</dd></div>
+                        <div class="readout"><dt>|<var>g</var>′(root)|</dt><dd id="sum-slope">–</dd></div>
+                        <div class="readout"><dt>Iterations used</dt><dd id="sum-n">–</dd></div>
+                        <div class="readout readout--text"><dt>Stopped because</dt><dd id="sum-why">–</dd></div>
+                    </dl>
+                </section>
+
+                <section class="sim-block" aria-labelledby="obs-title">
+                    <div class="sim-block__head">
+                        <h2 id="obs-title">Observation table</h2>
+                        <button class="button button--quiet button--small" type="button" id="download" disabled>Download CSV</button>
+                    </div>
+                    <div class="xp-table-wrap">
+                        <table class="xp-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col"><var>n</var></th>
+                                    <th scope="col"><var>x</var><sub><var>n</var>−1</sub></th>
+                                    <th scope="col"><var>x</var><sub><var>n</var></sub> = <var>g</var>(<var>x</var><sub><var>n</var>−1</sub>)</th>
+                                    <th scope="col">|<var>x</var><sub><var>n</var></sub> − <var>x</var><sub><var>n</var>−1</sub>|</th>
+                                    <th scope="col"><var>f</var>(<var>x</var><sub><var>n</var></sub>)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-body">
+                                <tr><td colspan="5" class="t-left"><span class="field__hint">Run the iteration to fill the table.</span></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="sim-block" aria-labelledby="conv-title">
+                    <div class="sim-block__head">
+                        <h2 id="conv-title">Convergence</h2>
+                        <p>A straight falling line means each step shrinks by the same factor, |<var>g</var>′| at the root</p>
+                    </div>
+                    <div id="conv-plot"><p class="sim-empty">The convergence plot appears after the first run.</p></div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer site-footer--slim">
+        <div class="wrap">
+            <div class="site-footer__base">
+                <p>&copy; 2026 V-Lab @ ANDC, Acharya Narendra Dev College, University of Delhi.</p>
+                <p><a href="iterative-main.html">Back to the experiment</a></p>
+            </div>
+        </div>
+    </footer>
 </body>
 
 </html>
