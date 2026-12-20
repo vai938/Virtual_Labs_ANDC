@@ -131,6 +131,18 @@
   color: var(--muted);
 }
 
+/* On phones the circuit shrinks to about half size: enlarge its text. */
+@media (max-width: 40rem) {
+  .meter-value {
+    font-size: 24px;
+  }
+
+  .sym-label,
+  .meter-letter {
+    font-size: 22px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .is-live .flow {
     animation: none;

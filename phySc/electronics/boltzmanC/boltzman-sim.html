@@ -120,7 +120,7 @@
                             <!-- live values -->
                             <text class="meter-value" id="svg-i" x="330" y="104" text-anchor="middle">0.00 mA</text>
                             <text class="meter-value" id="svg-v" x="470" y="194" text-anchor="middle">0.000 V</text>
-                            <text class="meter-value" id="svg-e" x="22" y="196" text-anchor="middle">0.00 V</text>
+                            <text class="meter-value" id="svg-e" x="16" y="236" text-anchor="start">0.00 V</text>
                         </svg>
                     </div>
                 </div>
@@ -138,26 +138,24 @@
                     <p>Raise the supply slowly. Record a reading at each step until the current is about 20 mA.</p>
                 </div>
                 <div class="sim__panel-body">
-                    <div class="field-row">
-                        <div class="field">
-                            <label class="field__label" for="diode">Diode</label>
-                            <select class="select" id="diode" aria-describedby="diode-hint">
-                                <option value="si" selected>Silicon, n = 2</option>
-                                <option value="ge">Germanium, n = 1</option>
-                            </select>
-                        </div>
-                        <div class="field">
-                            <label class="field__label" for="temp">Temperature <output class="field__value" id="temp-out" for="temp">300 K</output></label>
-                            <input class="range" type="range" id="temp" min="280" max="360" step="1" value="300">
-                            <div class="range-scale" aria-hidden="true"><span>280</span><span>360 K</span></div>
-                        </div>
+                    <div class="field">
+                        <label class="field__label" for="diode">Diode</label>
+                        <select class="select" id="diode" aria-describedby="diode-hint">
+                            <option value="si" selected>Silicon, n = 2</option>
+                            <option value="ge">Germanium, n = 1</option>
+                        </select>
                     </div>
-                    <p class="field__hint" id="diode-hint">Changing the diode or the temperature clears the readings: the analysis needs one diode at one temperature.</p>
+                    <div class="field">
+                        <label class="field__label" for="temp"><span>Temperature <var>T</var></span> <output class="field__value" id="temp-out" for="temp">300 K</output></label>
+                        <input class="range" type="range" id="temp" min="280" max="360" step="1" value="300" aria-describedby="diode-hint">
+                        <div class="range-scale" aria-hidden="true"><span>280 K</span><span>320 K</span><span>360 K</span></div>
+                        <p class="field__hint" id="diode-hint">Changing the diode or the temperature clears the readings: the analysis needs one diode at one temperature.</p>
+                    </div>
 
                     <hr class="divider">
 
                     <div class="field">
-                        <label class="field__label" for="supply">Supply voltage <var>E</var> <output class="field__value" id="supply-out" for="supply">0.00 V</output></label>
+                        <label class="field__label" for="supply"><span>Supply voltage <var>E</var></span> <output class="field__value" id="supply-out" for="supply">0.00 V</output></label>
                         <input class="range" type="range" id="supply" min="0" max="5" step="0.01" value="0">
                         <div class="range-scale" aria-hidden="true"><span>0 V</span><span>2.5 V</span><span>5 V</span></div>
                         <div class="sim__actions">
@@ -169,7 +167,7 @@
                     </div>
 
                     <div class="field">
-                        <label class="field__label" for="rheo">Rheostat <var>R</var> <output class="field__value" id="rheo-out" for="rheo">470 Ω</output></label>
+                        <label class="field__label" for="rheo"><span>Rheostat <var>R</var></span> <output class="field__value" id="rheo-out" for="rheo">470 Ω</output></label>
                         <input class="range" type="range" id="rheo" min="100" max="1000" step="10" value="470" aria-describedby="rheo-hint">
                         <div class="range-scale" aria-hidden="true"><span>100 Ω</span><span>1000 Ω</span></div>
                         <p class="field__hint" id="rheo-hint">The series resistance limits the current through the diode.</p>
