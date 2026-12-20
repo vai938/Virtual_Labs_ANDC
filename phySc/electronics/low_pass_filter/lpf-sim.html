@@ -75,7 +75,7 @@
             <section class="sim__stage" aria-labelledby="stage-title">
                 <div class="sim__stage-bar">
                     <h2 class="sim__stage-title" id="stage-title">Cathode ray oscilloscope</h2>
-                    <span id="stage-state">f_c = 1 kHz</span>
+                    <span id="stage-state"><var>f</var><sub>c</sub> = 1 kHz</span>
                 </div>
                 <div class="sim__canvas graph-paper">
                     <figure class="scope">
@@ -114,12 +114,12 @@
                         <legend>RC network</legend>
                         <div class="field-row">
                             <div class="field">
-                                <label class="field__label" for="r">Resistor <var>R</var></label>
+                                <label class="field__label" for="r"><span>Resistor <var>R</var></span></label>
                                 <div class="input-unit"><input class="input" id="r" type="number" min="1" max="100" step="0.1" inputmode="decimal" value="15.9" aria-describedby="r-hint"><span>kΩ</span></div>
                                 <p class="field__hint" id="r-hint">1 to 100 kΩ</p>
                             </div>
                             <div class="field">
-                                <label class="field__label" for="c">Capacitor <var>C</var></label>
+                                <label class="field__label" for="c"><span>Capacitor <var>C</var></span></label>
                                 <select class="select" id="c">
                                     <option value="1e-9">1 nF</option>
                                     <option value="2.2e-9">2.2 nF</option>
@@ -140,12 +140,12 @@
                         <legend>Pass-band gain <var>A</var><sub>F</sub> = 1 + <var>R</var><sub>F</sub>/<var>R</var><sub>1</sub></legend>
                         <div class="field-row">
                             <div class="field">
-                                <label class="field__label" for="r1"><var>R</var><sub>1</sub></label>
+                                <label class="field__label" for="r1"><span><var>R</var><sub>1</sub></span></label>
                                 <div class="input-unit"><input class="input" id="r1" type="number" min="1" max="100" step="0.1" inputmode="decimal" value="10" aria-describedby="r1-hint"><span>kΩ</span></div>
                                 <p class="field__hint" id="r1-hint">1 to 100 kΩ</p>
                             </div>
                             <div class="field">
-                                <label class="field__label" for="rf"><var>R</var><sub>F</sub></label>
+                                <label class="field__label" for="rf"><span><var>R</var><sub>F</sub></span></label>
                                 <div class="input-unit"><input class="input" id="rf" type="number" min="0" max="100" step="0.1" inputmode="decimal" value="10" aria-describedby="rf-hint"><span>kΩ</span></div>
                                 <p class="field__hint" id="rf-hint">0 to 100 kΩ; 0 makes a voltage follower</p>
                             </div>
@@ -159,14 +159,14 @@
                     <hr class="divider">
 
                     <div class="field">
-                        <label class="field__label" for="vi">Input amplitude <var>V</var><sub>in</sub> <output class="field__value" id="vi-out" for="vi">1 V</output></label>
+                        <label class="field__label" for="vi"><span>Input amplitude <var>V</var><sub>in</sub></span> <output class="field__value" id="vi-out" for="vi">1 V</output></label>
                         <input class="range" type="range" id="vi" min="0.1" max="5" step="0.1" value="1" aria-describedby="vi-hint">
                         <div class="range-scale" aria-hidden="true"><span>0.1 V</span><span>2.5 V</span><span>5 V</span></div>
                         <p class="field__hint" id="vi-hint">Peak to peak, from the function generator.</p>
                     </div>
 
                     <div class="field">
-                        <label class="field__label" for="logf">Frequency <var>f</var> <output class="field__value" id="f-out" for="logf">1 kHz</output></label>
+                        <label class="field__label" for="logf"><span>Frequency <var>f</var></span> <output class="field__value" id="f-out" for="logf">1 kHz</output></label>
                         <input class="range" type="range" id="logf" min="1" max="5" step="0.01" value="3" aria-describedby="logf-hint" aria-valuetext="1 kHz">
                         <div class="range-scale" aria-hidden="true"><span>10 Hz</span><span>1 kHz</span><span>100 kHz</span></div>
                         <p class="field__hint" id="logf-hint">Logarithmic scale, 10 Hz to 100 kHz.</p>

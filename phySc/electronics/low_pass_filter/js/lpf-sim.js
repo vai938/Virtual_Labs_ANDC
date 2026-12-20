@@ -247,7 +247,7 @@
     $("ro-gain").textContent = sig(m.gain, 3);
     setUnit($("ro-db"), fixed(m.db, 2), "dB");
     setUnit($("ro-phase"), fixed(m.phase, 1), "°");
-    $("stage-state").textContent = "f_c = " + fmtFreq(h.fc) + ", A_F = " + V.fmt(h.af, 3);
+    $("stage-state").innerHTML = "<var>f</var><sub>c</sub> = " + fmtFreq(h.fc) + ", <var>A</var><sub>F</sub> = " + V.fmt(h.af, 3);   // numbers only, no user text
 
     $("f-out").textContent = fmtFreq(state.f);
     $("vi-out").textContent = V.fmt(state.vi, 1) + " V";
@@ -359,7 +359,7 @@
       x: { min: 1, max: 5 },
       aspect: 0.7,
       series: seriesG,
-      marks: fcm ? [{ x: Math.log10(fcm), y: 20 * Math.log10(af / Math.SQRT2), label: "f_c " + fmtFreq(fcm), color: 2 }] : []
+      marks: fcm ? [{ x: Math.log10(fcm), y: 20 * Math.log10(af / Math.SQRT2), label: "fc " + fmtFreq(fcm), color: 2 }] : []
     };
     var optsP = {
       label: "Recorded phase in degrees against log of frequency, with the theoretical curve",
@@ -401,14 +401,14 @@
   function onComponent() {
     var r = readNumber("r", 1, 100, "R", "kΩ");
     var r1 = readNumber("r1", 1, 100, "R₁", "kΩ");
-    var rf = readNumber("rf", 0, 100, "R_F", "kΩ");
+    var rf = readNumber("rf", 0, 100, "RF", "kΩ");
     if (r === null || r1 === null || rf === null) return;
     state.r = r;
     state.r1 = r1;
     state.rf = rf;
     state.c = Number($("c").value);
     var h = response(state.f, params());
-    setStatus("f_c = 1/(2πRC) = " + fmtFreq(h.fc) + " with R = " + V.fmt(r, 2) + " kΩ and C = " + capacitorLabel(state.c) + "; A_F = 1 + R_F/R₁ = " + V.fmt(h.af, 3) + ".");
+    setStatus("fc = 1/(2πRC) = " + fmtFreq(h.fc) + " with R = " + V.fmt(r, 2) + " kΩ and C = " + capacitorLabel(state.c) + "; AF = 1 + RF/R1 = " + V.fmt(h.af, 3) + ".");
     render();
   }
 
@@ -419,7 +419,7 @@
     if (m.clipped) {
       setStatus("Reading recorded at " + fmtFreq(m.f) + ", but the output is clipped at ±13.5 V, so the gain is wrong. Reduce the input amplitude and record it again.", "warn");
     } else {
-      setStatus("Reading recorded at " + fmtFreq(m.f) + ": V_o = " + sig(m.vo, 3) + " V p-p, gain " + sig(m.gain, 3) + " (" + fixed(m.db, 2) + " dB).", "ok");
+      setStatus("Reading recorded at " + fmtFreq(m.f) + ": Vo = " + sig(m.vo, 3) + " V p-p, gain " + sig(m.gain, 3) + " (" + fixed(m.db, 2) + " dB).", "ok");
     }
     render();
     renderResults();
@@ -435,7 +435,7 @@
       state.readings.push(m);
     });
     if (anyClip) setStatus("Sweep recorded from 10 Hz to 100 kHz. Some outputs are clipped at ±13.5 V; reduce the input amplitude and sweep again for correct gains.", "warn");
-    else setStatus("Sweep recorded: 13 readings from 10 Hz to 100 kHz in 1-2-5 steps. Add readings close to f_c for a better estimate of the cut-off.", "ok");
+    else setStatus("Sweep recorded: 13 readings from 10 Hz to 100 kHz in 1-2-5 steps. Add readings close to fc for a better estimate of the cut-off.", "ok");
     render();
     renderResults();
   }
@@ -469,7 +469,7 @@
   $("gbw").addEventListener("change", function (e) {
     state.gbw = e.target.checked;
     setStatus(state.gbw
-      ? "Gain–bandwidth limit on: a second pole at 1 MHz/A_F = " + fmtFreq(GBW / passGain(state.r1, state.rf)) + " steepens the response at high frequencies."
+      ? "Gain–bandwidth limit on: a second pole at 1 MHz/AF = " + fmtFreq(GBW / passGain(state.r1, state.rf)) + " steepens the response at high frequencies."
       : "Ideal op-amp: only the RC network shapes the response.");
     render();
   });
