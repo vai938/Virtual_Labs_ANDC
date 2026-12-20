@@ -2,202 +2,299 @@
 <html lang="en">
 
 <head>
-    <link href="https://vjs.zencdn.net/7.17.0/video-js.css" rel="stylesheet" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="shortcut icon" href="../../../images/vlab-logo.png" type="image/x-icon">
-    <title>
-        PAS Reaction 
-    </title>
-    <link rel="stylesheet" href="../pas/style_dna-extract.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PAS reaction for mucopolysaccharides | Zoology | V-Lab @ ANDC</title>
+    <meta name="description" content="Demonstrate mucopolysaccharides in ciliates with the periodic acid–Schiff reaction: principle, requirements, step-by-step procedure, expected result and an interactive staining simulation with a live microscope field.">
+    <link rel="canonical" href="https://vai938.github.io/Virtual_Labs_ANDC/bioSc/zoology/pas/pas.html">
+    <meta name="theme-color" content="#ffffff">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="V-Lab @ ANDC">
+    <meta property="og:title" content="PAS reaction for mucopolysaccharides | V-Lab @ ANDC">
+    <meta property="og:description" content="Oxidise fixed ciliates with periodic acid, stain them with Schiff’s reagent and see polysaccharides as a magenta colour in the cytoplasm.">
+    <meta property="og:url" content="https://vai938.github.io/Virtual_Labs_ANDC/bioSc/zoology/pas/pas.html">
+    <meta property="og:image" content="https://vai938.github.io/Virtual_Labs_ANDC/images/logo.png">
+    <link rel="icon" href="../../../images/vlab-logo.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap">
+    <link rel="stylesheet" href="../../../assets/css/portal.css">
+    <link rel="stylesheet" href="../../../assets/css/experiment.css">
+    <script>document.documentElement.classList.add("js");</script>
+    <script src="../../../assets/js/portal.js" defer></script>
+    <script src="../../../assets/js/experiment.js" defer></script>
 </head>
 
 <body>
-    <header>
-        <div>
-            <img class="logo" src="../../../images/logo.png">
-            <h1>V-Lab @ ANDC</h1>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="wrap site-header__inner">
+            <a class="brand" href="../../../index.html" aria-label="V-Lab @ ANDC home">
+                <img src="../../../images/optimized/vlab-logo.webp" width="40" height="38" alt="">
+                <span class="brand__text">
+                    <span class="brand__name">V-Lab @ ANDC</span>
+                    <span class="brand__sub">Acharya Narendra Dev College, University of Delhi</span>
+                </span>
+            </a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+                <span class="nav-toggle__bars" aria-hidden="true"></span>Menu
+            </button>
+            <nav id="site-nav" class="site-nav" aria-label="Main">
+                <ul>
+                    <li><a href="../../../index.html#labs_section" aria-current="true">Experiments</a></li>
+                    <li><a href="../../../index.html#about">About</a></li>
+                    <li><a href="../../../team.html">Team</a></li>
+                    <li><a href="../../../index.html#resources">Resources</a></li>
+                </ul>
+            </nav>
         </div>
-        <ul class="navigation">
-            <li><a href="../../../index.html">Home</a></li>
-            <li><a href="../../../index.html#labs_section">Labs</a></li>
-            <li><a href="../../../index.html#team">Team</a></li>
-            <li><a href="https://www.andcollege.du.ac.in/" target="_blank" rel="noopener noreferrer">College Website</a>
-            </li>
-        </ul>
     </header>
-    <div class="exp-heading">
-        <h1>PAS Reaction Mucopolysaccharide</em></h1>
-    </div>
-    <nav>
-        <div class="boxq">
-            <a class="internal_link" href="#aim">
-                <img class="icon"
-                    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBmpbB3jSjMF-FDgIL1E-eRN6eeCDLSsvoAQ&usqp=CAU"><br>
-                Aim</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#theory">
-                <img class="icon" src="https://cdn-icons-png.flaticon.com/512/1648/1648697.png"><br>
-                Theory</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#procedure">
-                <img class="icon"
-                    src="https://cdn4.iconfinder.com/data/icons/project-management-1-11/65/23-512.png"><br>
-                Procedure</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#animation">
-                <img class="icon"
-                    src="https://static.rfstat.com/renderforest/images/v2/landing-pics/logo-animation/editable-minimal.png?v=6"><br>
-                Animation</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#simulator">
-                <img class="icon"
-                    src="https://thumbs.dreamstime.com/b/computer-simulation-icon-flat-style-vr-device-vector-illustration-black-round-background-long-shadow-technology-149360530.jpg"><br>
-                Simulator</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#observation">
-                <img class="icon"
-                    src="https://img.freepik.com/free-vector/business-management-vector_53876-44131.jpg?size=338&ext=jpg"><br>
-                Observations</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#result">
-                <img class="icon"
-                    src="https://cdn4.iconfinder.com/data/icons/collection-of-online-business-icons/64/Board_Chart_Results_Business-512.png"><br>
-                Result</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#references">
-                <img class="icon" src="https://image.pngaaa.com/134/5592134-middle.png"><br>
-                References</a>
-        </div>
-    </nav>
-    <section id="exp">
-        <div class="container">
-            <div class="box" id="aim">
-                <div class="title">
-                    <h2 class="heading">Aim</h2>
-                </div>
-                <div class="desc1">
-                    <p class="desc">To cytochemically demonstrate the presence of mucopolysaccharides in the ciliates using Periodic Acid Schiff’s reaction (PAS reaction).
-                    </p>
-                </div>
-            </div>
-            <div class="box" id="apparatus">
-                <div class="title">
-                    <h2 class="heading">Apparatus</h2>
-                </div>
-                <div class="desc1">
-                    <h2 class="desc">Biological</h2>
-                    <p class="desc">Carnoy's fixed ciliates on slides</p>
-                </div>
-                <div class="desc1">
-                    <h2 class="desc">Chemicals</h2>
-                    <p class="desc">
-                        <ol class="desc">
-                            <li>Distilled water(DW)</li>
-                            <li>1% Periodic Acid</li>
-                            <li>Schiff’s reagent</li> 
-                            <li>Grades of alcohol</li>
-                            <li>Acetone</li>
-                            <li>Xylene</li>
-                            <li>DPX</li>
-                            
-                        </ol>
-                    </p>
-                    
-                </div>
-                <div class="desc1">
-                    <h2 class="desc">Glassware/Plastic ware</h2>
-                    <p class="desc">All glassware and plastic ware used should be sterilized:</p>
-                    <ol class="desc">
-                        <li>Coverslips</li>
-                        <li>Forceps</li>
-                        
-                    </ol>
-                </div>
-                <div class="desc1">
-                    <h2 class="desc">Instruments/ equipment</h2>
-                    <ol class="desc">
-                        <li>Microscope</li>
-                        
-                    </ol>
-                </div>
-            </div>
-            <div class="box" id="theory">
-                <div class="title">
-                    <h1 class="heading">Principle</h1>
-                </div>
-                <div class="desc1">
-                    <p class="desc">
-                    <p class="desc"> The Periodic Acid Schiff, or PAS reaction is a technique for the demonstration of presence of carbohydrates. McManus devised the technique based on selective oxidation of “1,2 glycol” group on monomer unit of all insoluble polysaccharides by Periodic Acid (HIO4) with liberation of aldehyde group which on reaction with Schiff’s reagent form a magenta coloured complex. Tissue polysaccharides do not contain free aldehyde groups, since the sugars in the polysaccharides are not in their aldose configuration. Periodic Acid is an oxidant, which breaks the C-C bond in various structures where they are present as 1, 2- glycol groups (CHOH-CHOH) converting them into dialdehyde. 
-                    </p>
 
-                    <p class="desc">
-                        Schiff’s reagent was introduced by Schiff for purely chemical purposes. Stain is prepared by taking basic fuchsin powder, which consists of a mixture of pararosanilin and rosanilin. Sulphurous acid formed from SO2 at low pH (acidic medium) reacts with pararosanilin and rosanilin to form a (nearly colourless) pale yellow reaction product called Schiff’s reagent, Fuchsin-sulphurous acid, Leucobasic fuchsin or Feulgen stain. It reacts with aldehyde groups in two steps forming the aldehyde-stain product. The binding of the stain is very strong and cannot be extracted either by alcohol or by prolonged washing under running tap water.
-                    </p>
-                </div>
-            </div>
-            <div class="box" id="procedure">
-                <div class="title">
-                    <h2 class="heading">Procedure</h2>
-                </div>
-                <div class="desc1">
-                    <ol class="desc">
-                        <li>Downgrade Carnoy’s fixed material to water.</li>
-                        <li>Oxidize hydrated material using 1% periodic acid for 5 minutes at room temperature.</li>
-                        <li>Wash the slides in distilled water to remove traces of acid.</li>                              <li>Differentiate the slides in running tap water.</li>
-                         <li>Rinse the slides in distilled water and upgrade from 30% alcohol to absolute alcohol and then acetone.</li>
-                        <li>Clear in xylene and mount in DPX.</li>
-
+        <main id="main">
+        <header class="xp-head graph-paper">
+            <div class="wrap xp-head__inner">
+                <nav class="breadcrumb" aria-label="Breadcrumb">
+                    <ol>
+                        <li><a href="../../../index.html">Home</a></li>
+                        <li><a href="../../zoo.html">Zoology</a></li>
+                        <li><span aria-current="page">PAS reaction for mucopolysaccharides</span></li>
                     </ol>
+                </nav>
+                <h1>PAS reaction for mucopolysaccharides</h1>
+                <p class="xp-head__lede">Oxidise fixed ciliates with periodic acid, stain them with Schiff’s reagent and see polysaccharides as a magenta colour in the cytoplasm.</p>
+                <div class="xp-head__actions">
+                    <a class="button" href="pas-sim.html">Open the simulation</a>
+                    <a class="button button--quiet" href="#theory">Read the principle</a>
                 </div>
+                <dl class="xp-meta">
+                    <div><dt>Department</dt><dd>Zoology</dd></div>
+                    <div><dt>Technique</dt><dd>Cytochemistry, periodic acid–Schiff reaction</dd></div>
+                    <div><dt>Simulation</dt><dd>Staining bench with live microscope field</dd></div>
+                </dl>
             </div>
-            <div class="box" id="animation">
-                <div class="title">
-                    <h2 class="heading">Animation</h2>
-                </div>
-                <div class="desc1">
-                    <p class="desc">Animation of the experiment:--</p>
-                </div>
-                <video id="my-video" class="video-js" controls width="600" poster=""
-                    data-setup="{}">
-                    <source src="PAS.mp4" type="video/mp4" />
-                </video>
-            </div>
-            <div class="box" id="simulator">
-                <div class="title">
-                    <h2 class="heading">Simulator</h2>
-                </div>
-                <a href="#">
-                    <div class="desc1">
-                        <p class="desc">Click here to perform the simulation</p>
+        </header>
+
+        <div class="wrap xp-layout">
+            <nav class="xp-toc" aria-label="On this page">
+                <p class="xp-toc__title">On this page</p>
+                <ol>
+                    <li><a href="#aim">Aim</a></li>
+                    <li><a href="#requirements">Requirements</a></li>
+                    <li><a href="#theory">Principle</a></li>
+                    <li><a href="#procedure">Procedure</a></li>
+                    <li><a href="#simulation">Simulation</a></li>
+                    <li><a href="#result">Observations and result</a></li>
+                    <li><a href="#precautions">Precautions</a></li>
+                    <li><a href="#self-check">Self-check</a></li>
+                </ol>
+                <p class="xp-toc__sim"><a class="button button--small" href="pas-sim.html">Open the simulation</a></p>
+            </nav>
+
+            <article class="xp-body">
+                <section class="xp-section" id="aim" aria-labelledby="aim-title">
+                    <h2 id="aim-title">Aim</h2>
+                    <div class="xp-prose">
+                        <p class="xp-lead">To demonstrate the presence of mucopolysaccharides in ciliates cytochemically, using the periodic acid–Schiff (PAS) reaction.</p>
                     </div>
-                </a>
-            </div>
-            <div class="box" id="result">
-                <div class="title">
-                    <h2 class="heading">Result & Discussion</h2>
+                </section>
+
+                <section class="xp-section" id="requirements" aria-labelledby="requirements-title">
+                    <h2 id="requirements-title">Requirements</h2>
+                    <div class="xp-prose">
+                        <h3>Biological material</h3>
+                    </div>
+                    <ul class="xp-list">
+                        <li>Ciliates fixed in Carnoy’s fluid, on slides</li>
+                    </ul>
+                    <div class="xp-prose">
+                        <h3>Reagents</h3>
+                    </div>
+                    <ul class="xp-list xp-list--cols">
+                        <li>Distilled water</li>
+                        <li>1% periodic acid</li>
+                        <li>Schiff’s reagent</li>
+                        <li>Graded alcohols (30% to absolute)</li>
+                        <li>Acetone</li>
+                        <li>Xylene</li>
+                        <li>DPX mountant</li>
+                    </ul>
+                    <div class="xp-prose">
+                        <h3>Equipment</h3>
+                    </div>
+                    <ul class="xp-list xp-list--cols">
+                        <li>Coplin jars or staining jars</li>
+                        <li>Clean coverslips</li>
+                        <li>Forceps</li>
+                        <li>Compound microscope</li>
+                    </ul>
+                </section>
+
+                <section class="xp-section" id="theory" aria-labelledby="theory-title">
+                    <h2 id="theory-title">Principle</h2>
+                    <div class="xp-prose">
+                        <p>The periodic acid–Schiff (PAS) reaction is a technique for demonstrating carbohydrates. McManus devised it on the basis of the selective oxidation, by periodic acid (HIO<sub>4</sub>), of the 1,2-glycol groups of the sugar units of insoluble polysaccharides. The oxidation frees aldehyde groups, which react with Schiff’s reagent to form a magenta compound.</p>
+                        <p>Tissue polysaccharides have no free aldehyde groups of their own, because the aldehyde carbon of each sugar is tied up in a glycosidic bond. Periodic acid is an oxidising agent that breaks the C–C bond of 1,2-glycol groups (–CHOH–CHOH–) wherever they occur and converts them into two aldehyde groups, which Schiff’s reagent can then detect.</p>
+                    </div>
+                    <div class="xp-eq" role="math" aria-label="minus CHOH minus CHOH minus, with periodic acid, gives minus CHO plus OHC minus">
+                        <span class="xp-eq__body">–CHOH–CHOH– <span class="m">+ HIO<sub>4</sub></span> → –CHO + OHC–</span>
+                        <span class="xp-eq__tag">(1)</span>
+                    </div>
+                    <div class="xp-prose">
+                        <h3>Schiff’s reagent</h3>
+                        <p>Schiff introduced his reagent for purely chemical purposes. It is made from basic fuchsin, a mixture of pararosaniline and rosaniline. Sulphurous acid, formed from sulphur dioxide in acid solution, reacts with these dyes to give a nearly colourless, pale yellow product called Schiff’s reagent (also fuchsin-sulphurous acid, leucobasic fuchsin or Feulgen stain). It reacts with aldehyde groups in two steps to form a magenta aldehyde–stain product. The stain is bound very strongly and cannot be extracted by alcohol or by prolonged washing in running tap water.</p>
+                    </div>
+                    <p class="xp-note"><strong>Control.</strong> A slide that skips the periodic acid step gives no magenta colour, which shows that the colour comes from aldehydes made by oxidation and not from aldehydes already in the cell.</p>
+                </section>
+
+                <section class="xp-section" id="procedure" aria-labelledby="procedure-title">
+                    <h2 id="procedure-title">Procedure</h2>
+                    <ol class="xp-steps">
+                        <li><p><strong>Bring to water.</strong> Take the Carnoy-fixed material down through the graded alcohols to distilled water.</p></li>
+                        <li><p><strong>Oxidise.</strong> Treat the hydrated material with 1% periodic acid for 5 minutes at room temperature.</p></li>
+                        <li><p><strong>Rinse.</strong> Wash the slides in distilled water to remove all traces of acid.</p></li>
+                        <li><p><strong>Stain.</strong> Keep the slides in Schiff’s reagent for about 15 minutes, in a closed jar in the dark.</p></li>
+                        <li><p><strong>Wash.</strong> Wash the slides in running tap water for 5 to 10 minutes, until the full magenta colour develops.</p></li>
+                        <li><p><strong>Dehydrate.</strong> Rinse in distilled water, then take the slides up through the graded alcohols from 30% to absolute alcohol, and then into acetone.</p></li>
+                        <li><p><strong>Clear and mount.</strong> Clear in xylene and mount in DPX under a coverslip.</p></li>
+                        <li><p><strong>Observe.</strong> Examine the slides under the microscope and note which parts of the cell are stained.</p></li>
+                    </ol>
+                </section>
+
+                <section class="xp-section" id="simulation" aria-labelledby="simulation-title">
+                    <h2 id="simulation-title">Simulation</h2>
+                    <div class="xp-launch">
+                        <div class="xp-launch__art graph-paper" aria-hidden="true">
+                            <svg viewBox="0 0 96 72" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="48" cy="36" r="28"/><path d="M30 34c0-8 10-11 20-10s16 4 16 10-8 9-16 9-20 0-20-9z"/><ellipse cx="49" cy="33" rx="7" ry="4"/><circle cx="36" cy="33" r="1.6" fill="currentColor"/><circle cx="40" cy="38" r="1.6" fill="currentColor"/><circle cx="58" cy="38" r="1.6" fill="currentColor"/><circle cx="61" cy="31" r="1.6" fill="currentColor"/><circle cx="46" cy="40" r="1.6" fill="currentColor"/></svg>
+                        </div>
+                        <div class="xp-launch__body">
+                            <h3>PAS reaction bench</h3>
+                            <p>Take a slide of fixed ciliates through each step of the reaction and watch the cytoplasm change colour in the microscope field.</p>
+                            <ul>
+                                <li>Choose the specimen, <i>Paramecium</i> or <i>Euplotes</i>, and set the oxidation and staining times</li>
+                                <li>Skip the periodic acid step to make the negative control, or skip the wash and see what goes wrong</li>
+                                <li>Get a record of every step and a table of the colours you observed</li>
+                            </ul>
+                            <a class="button" href="pas-sim.html">Open the simulation</a>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="xp-section" id="result" aria-labelledby="result-title">
+                    <h2 id="result-title">Observations and result</h2>
+                    <figure class="xp-figure xp-figure--narrow">
+                        <img src="Pas.png" width="494" height="280" loading="lazy" decoding="async" alt="Two micrographs of PAS-stained ciliates. Left, about fifteen slipper-shaped cells, all magenta. Right, one cell at higher magnification with magenta colour spread unevenly through the cytoplasm.">
+                        <figcaption>Figure 1. Ciliates after the PAS reaction. A: several cells at low magnification. B: one cell at higher magnification, with magenta, unevenly distributed staining in the cytoplasm.</figcaption>
+                    </figure>
+                    <div class="xp-table-wrap">
+                        <table class="xp-table">
+                            <caption>Expected observations after the PAS reaction</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col" class="t-left">Structure</th>
+                                    <th scope="col" class="t-left">Colour</th>
+                                    <th scope="col" class="t-left">Inference</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td class="t-left">Cytoplasm</td><td class="t-left">Magenta, uneven</td><td class="t-left">Polysaccharides present throughout the cytoplasm</td></tr>
+                                <tr><td class="t-left">Nucleus</td><td class="t-left">Unstained</td><td class="t-left">No PAS-positive material</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="xp-prose">
+                        <h3>Result</h3>
+                        <p>The cytoplasm of the whole cell takes up the magenta colour unevenly, because polysaccharides are distributed throughout the cell, while the nucleus remains unstained (Figure 1).</p>
+                    </div>
+                </section>
+
+                <section class="xp-section" id="precautions" aria-labelledby="precautions-title">
+                    <h2 id="precautions-title">Precautions</h2>
+                    <div class="xp-prose">
+                        <ol>
+                            <li>Time the oxidation carefully and rinse away all the periodic acid before staining.</li>
+                            <li>Keep Schiff’s reagent in a closed, dark container and use it only while it is colourless; a pink reagent has lost its activity.</li>
+                            <li>Wash well in running tap water after Schiff’s reagent, or leftover reagent tints the whole slide pink.</li>
+                            <li>Dehydrate completely before clearing, or the xylene turns milky.</li>
+                            <li>Wear gloves, a lab coat and eye protection. Periodic acid is a strong oxidiser and irritant, and Schiff’s reagent stains skin and releases sulphur dioxide.</li>
+                            <li>Use xylene and acetone in a fume hood, away from flames: both are flammable and xylene vapour is harmful. Collect used solvents for proper disposal.</li>
+                        </ol>
+                    </div>
+                </section>
+
+                <section class="xp-section" id="self-check" aria-labelledby="self-check-title">
+                    <h2 id="self-check-title">Self-check</h2>
+                    <form class="xp-quiz" novalidate>
+                        <fieldset class="xp-quiz__q" data-answer="a">
+                            <legend>1. What does periodic acid do in the PAS reaction?</legend>
+                            <label class="xp-quiz__opt"><input type="radio" name="q1" value="a"> It oxidises 1,2-glycol groups to aldehyde groups</label>
+                            <label class="xp-quiz__opt"><input type="radio" name="q1" value="b"> It stains polysaccharides magenta</label>
+                            <label class="xp-quiz__opt"><input type="radio" name="q1" value="c"> It removes purine bases from DNA</label>
+                            <p class="xp-quiz__why" hidden>Periodic acid breaks the C–C bond of 1,2-glycol groups and makes the aldehydes that Schiff’s reagent detects.</p>
+                        </fieldset>
+                        <fieldset class="xp-quiz__q" data-answer="c">
+                            <legend>2. A slide was stained with Schiff’s reagent without periodic acid. What do you expect?</legend>
+                            <label class="xp-quiz__opt"><input type="radio" name="q2" value="a"> Magenta cytoplasm, as usual</label>
+                            <label class="xp-quiz__opt"><input type="radio" name="q2" value="b"> A magenta nucleus</label>
+                            <label class="xp-quiz__opt"><input type="radio" name="q2" value="c"> No magenta colour</label>
+                            <p class="xp-quiz__why" hidden>Tissue polysaccharides have no free aldehyde groups until periodic acid makes them, so nothing is stained.</p>
+                        </fieldset>
+                        <fieldset class="xp-quiz__q" data-answer="b">
+                            <legend>3. Why does the nucleus stay unstained?</legend>
+                            <label class="xp-quiz__opt"><input type="radio" name="q3" value="a"> Schiff’s reagent cannot reach the nucleus</label>
+                            <label class="xp-quiz__opt"><input type="radio" name="q3" value="b"> The polysaccharides lie in the cytoplasm</label>
+                            <label class="xp-quiz__opt"><input type="radio" name="q3" value="c"> The nucleus was not oxidised</label>
+                            <p class="xp-quiz__why" hidden>The PAS-positive polysaccharides are spread through the cytoplasm, not the nucleus.</p>
+                        </fieldset>
+                        <div class="xp-quiz__actions">
+                            <button class="button" type="submit">Check answers</button>
+                            <button class="button button--quiet" type="reset">Clear</button>
+                            <p class="xp-quiz__score" aria-live="polite"></p>
+                        </div>
+                    </form>
+                </section>
+
+                <nav class="xp-end" aria-label="Experiment navigation">
+                    <a href="../../zoo.html">All zoology experiments</a>
+                    <a href="pas-sim.html">Open the simulation</a>
+                </nav>
+            </article>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="site-footer__grid">
+                <div class="college">
+                    <img src="../../../images/optimized/andc-seal.webp" width="64" height="64" loading="lazy" alt="Acharya Narendra Dev College seal">
+                    <div>
+                        <h2>Acharya Narendra Dev College</h2>
+                        <address>University of Delhi<br>Govindpuri, Kalkaji, New Delhi 110019</address>
+                        <p>Accredited ‘A’ grade by NAAC with a score of 3.31. DBT Star College.</p>
+                    </div>
                 </div>
-                <br>
-                <div class="desc1"><img src="Pas.png" alt="Stained Cytoplasm" id="photo" height="200px" width="300px">
-                </div>
-                <div class="desc1">
-                    <ul class="desc">
-                        <li>The entire cell cytoplasm picks up magenta colour unevenly (Polysaccharides are distributed throughout the cell).</li>
-                        <li>Nucleus remains unstained.</li>
+                <div>
+                    <h2 class="footer-title">V-Lab @ ANDC</h2>
+                    <ul>
+                        <li><a href="../../../index.html#labs_section">All experiments</a></li>
+                        <li><a href="../../../index.html#about">About the virtual lab</a></li>
+                        <li><a href="../../../team.html">Team</a></li>
                     </ul>
                 </div>
-
+                <div>
+                    <h2 class="footer-title">College</h2>
+                    <ul>
+                        <li><a href="https://www.andcollege.du.ac.in/" target="_blank" rel="noopener noreferrer">College website<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://www.andcollege.du.ac.in/contact" target="_blank" rel="noopener noreferrer">Contact<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="site-footer__base">
+                <p>&copy; 2026 V-Lab @ ANDC. All rights reserved.</p>
+                <p>Created and maintained by Vaibhav Thapliyal</p>
             </div>
         </div>
-    </section>
-    <!-- VideoJS to beautify video player -->
-    <script src="https://vjs.zencdn.net/7.17.0/video.min.js"></script>
+    </footer>
 </body>
 
 </html>

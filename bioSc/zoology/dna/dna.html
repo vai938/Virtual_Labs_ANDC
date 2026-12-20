@@ -2,228 +2,302 @@
 <html lang="en">
 
 <head>
-    <link href="https://vjs.zencdn.net/7.17.0/video-js.css" rel="stylesheet" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="shortcut icon" href="../../../images/vlab-logo.png" type="image/x-icon">
-    <title>
-        Presence of DNA in Ciliates
-    </title>
-    <link rel="stylesheet" href="../dna/style_dna-extract.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Presence of DNA in ciliates | Zoology | V-Lab @ ANDC</title>
+    <meta name="description" content="Demonstrate DNA in ciliates with the Feulgen reaction: principle, requirements, step-by-step procedure, expected result and an interactive staining simulation with a live microscope field.">
+    <link rel="canonical" href="https://vai938.github.io/Virtual_Labs_ANDC/bioSc/zoology/dna/dna.html">
+    <meta name="theme-color" content="#ffffff">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="V-Lab @ ANDC">
+    <meta property="og:title" content="Presence of DNA in ciliates | V-Lab @ ANDC">
+    <meta property="og:description" content="Hydrolyse fixed ciliates in acid, stain them with Schiff’s reagent and see DNA as a magenta colour confined to the nucleus.">
+    <meta property="og:url" content="https://vai938.github.io/Virtual_Labs_ANDC/bioSc/zoology/dna/dna.html">
+    <meta property="og:image" content="https://vai938.github.io/Virtual_Labs_ANDC/images/logo.png">
+    <link rel="icon" href="../../../images/vlab-logo.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap">
+    <link rel="stylesheet" href="../../../assets/css/portal.css">
+    <link rel="stylesheet" href="../../../assets/css/experiment.css">
+    <script>document.documentElement.classList.add("js");</script>
+    <script src="../../../assets/js/portal.js" defer></script>
+    <script src="../../../assets/js/experiment.js" defer></script>
 </head>
 
 <body>
-    <header>
-        <div>
-            <img class="logo" src="../../../images/logo.png">
-            <h1>V-Lab @ ANDC</h1>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="wrap site-header__inner">
+            <a class="brand" href="../../../index.html" aria-label="V-Lab @ ANDC home">
+                <img src="../../../images/optimized/vlab-logo.webp" width="40" height="38" alt="">
+                <span class="brand__text">
+                    <span class="brand__name">V-Lab @ ANDC</span>
+                    <span class="brand__sub">Acharya Narendra Dev College, University of Delhi</span>
+                </span>
+            </a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+                <span class="nav-toggle__bars" aria-hidden="true"></span>Menu
+            </button>
+            <nav id="site-nav" class="site-nav" aria-label="Main">
+                <ul>
+                    <li><a href="../../../index.html#labs_section" aria-current="true">Experiments</a></li>
+                    <li><a href="../../../index.html#about">About</a></li>
+                    <li><a href="../../../team.html">Team</a></li>
+                    <li><a href="../../../index.html#resources">Resources</a></li>
+                </ul>
+            </nav>
         </div>
-        <ul class="navigation">
-            <li><a href="../../../index.html">Home</a></li>
-            <li><a href="../../../index.html#labs_section">Labs</a></li>
-            <li><a href="../../../index.html#team">Team</a></li>
-            <li><a href="https://www.andcollege.du.ac.in/" target="_blank" rel="noopener noreferrer">College Website</a>
-            </li>
-        </ul>
     </header>
-    <div class="exp-heading">
-        <h1>Presence of DNA in Ciliates</em></h1>
-    </div>
-    <nav>
-        <div class="boxq">
-            <a class="internal_link" href="#aim">
-                <img class="icon"
-                    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBmpbB3jSjMF-FDgIL1E-eRN6eeCDLSsvoAQ&usqp=CAU"><br>
-                Aim</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#theory">
-                <img class="icon" src="https://cdn-icons-png.flaticon.com/512/1648/1648697.png"><br>
-                Theory</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#procedure">
-                <img class="icon"
-                    src="https://cdn4.iconfinder.com/data/icons/project-management-1-11/65/23-512.png"><br>
-                Procedure</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#animation">
-                <img class="icon"
-                    src="https://static.rfstat.com/renderforest/images/v2/landing-pics/logo-animation/editable-minimal.png?v=6"><br>
-                Animation</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#simulator">
-                <img class="icon"
-                    src="https://thumbs.dreamstime.com/b/computer-simulation-icon-flat-style-vr-device-vector-illustration-black-round-background-long-shadow-technology-149360530.jpg"><br>
-                Simulator</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#observation">
-                <img class="icon"
-                    src="https://img.freepik.com/free-vector/business-management-vector_53876-44131.jpg?size=338&ext=jpg"><br>
-                Observations</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#result">
-                <img class="icon"
-                    src="https://cdn4.iconfinder.com/data/icons/collection-of-online-business-icons/64/Board_Chart_Results_Business-512.png"><br>
-                Result</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#references">
-                <img class="icon" src="https://image.pngaaa.com/134/5592134-middle.png"><br>
-                References</a>
-        </div>
-    </nav>
-    <section id="exp">
-        <div class="container">
-            <div class="box" id="aim">
-                <div class="title">
-                    <h2 class="heading">Aim</h2>
-                </div>
-                <div class="desc1">
-                    <p class="desc">To cytochemically demonstrate the presence of DNA in the ciliates using Feulgen reaction</p>
-                </div>
-            </div>
-            <div class="box" id="apparatus">
-                <div class="title">
-                    <h2 class="heading">Apparatus</h2>
-                </div>
-                <div class="desc1">
-                    <h2 class="desc">Biological</h2>
-                    <p class="desc">Carnoy's fixed ciliates on slides</p>
-                </div>
-                <div class="desc1">
-                    <h2 class="desc">Chemicals</h2>
-                    <p class="desc">
-                        <ol class="desc">
-                            <li>Distilled water(DW)</li>
-                            <li>1N HCl</li>
-                            <li>Schiff’s reagent</li>
-                            <li>Grades of alcohol</li>
-                            <li>Acetone</li>
-                            <li>Xylene</li>
-                            <li>DPX</li>
-                        </ol>
-                    </p>
-                    
-                </div>
-                <div class="desc1">
-                    <h2 class="desc">Glassware/Plastic ware</h2>
-                    <p class="desc">All glassware and plastic ware used should be sterilized:</p>
-                    <ol class="desc">
-                        <li>Coverslips</li>
-                        <li>Forceps</li>
-                        
+
+    <main id="main">
+        <header class="xp-head graph-paper">
+            <div class="wrap xp-head__inner">
+                <nav class="breadcrumb" aria-label="Breadcrumb">
+                    <ol>
+                        <li><a href="../../../index.html">Home</a></li>
+                        <li><a href="../../zoo.html">Zoology</a></li>
+                        <li><span aria-current="page">Presence of DNA in ciliates</span></li>
                     </ol>
+                </nav>
+                <h1>Presence of DNA in ciliates</h1>
+                <p class="xp-head__lede">Hydrolyse fixed ciliates in acid, stain them with Schiff’s reagent and see DNA as a magenta colour confined to the nucleus.</p>
+                <div class="xp-head__actions">
+                    <a class="button" href="dna-sim.html">Open the simulation</a>
+                    <a class="button button--quiet" href="#theory">Read the principle</a>
                 </div>
-                <div class="desc1">
-                    <h2 class="desc">Instruments/ equipment</h2>
-                    <ol class="desc">
-                        <li>Microscope</li>
-                        
-                    </ol>
-                </div>
+                <dl class="xp-meta">
+                    <div><dt>Department</dt><dd>Zoology</dd></div>
+                    <div><dt>Technique</dt><dd>Cytochemistry, Feulgen reaction</dd></div>
+                    <div><dt>Simulation</dt><dd>Staining bench with live microscope field</dd></div>
+                </dl>
             </div>
-            <div class="box" id="theory">
-                <div class="title">
-                    <h1 class="heading">Principle</h1>
-                </div>
-                <div class="desc1">
-                    <p class="desc">
-                    <p class="desc">Cytochemical staining method for nucleic acid depends on the properties of nucleic acid components or nucleotides.
-                        DNA can be studied by means of the nuclear reaction,a technique developed by Feulgen and Rossenbeck.<br>
+        </header>
 
-                        The deoxyribose sugar present in DNA is responsible for Feulgen reaction.The fixed cells are first subjected 
-                        to selective mild hydrolysis and then treated with Schiff’s reagent.The property of this reagent to form a magenta
-                        complex with aldehyde group is the basis of Feulgen reaction.Acid hydrolysis either removes RNA or it doesn`t get
-                        hydrolyzed due to the presence of the hydroxyl group of ribose sugar.
-                    </p>
-                    <p class="desc">The reaction takes place in two steps:<br>
+        <div class="wrap xp-layout">
+            <nav class="xp-toc" aria-label="On this page">
+                <p class="xp-toc__title">On this page</p>
+                <ol>
+                    <li><a href="#aim">Aim</a></li>
+                    <li><a href="#requirements">Requirements</a></li>
+                    <li><a href="#theory">Principle</a></li>
+                    <li><a href="#procedure">Procedure</a></li>
+                    <li><a href="#simulation">Simulation</a></li>
+                    <li><a href="#result">Observations and result</a></li>
+                    <li><a href="#precautions">Precautions</a></li>
+                    <li><a href="#self-check">Self-check</a></li>
+                </ol>
+                <p class="xp-toc__sim"><a class="button button--small" href="dna-sim.html">Open the simulation</a></p>
+            </nav>
 
-                        •	 The acid hydrolysis removes the purine bases at the level of purine deoxyribose glycosidic bond of DNA
-                              thus unmasking the aldehyde groups of deoxyribose.<br>
-
-                        •	 The free aldehyde group reacts with Schiff’s reagent, a watery colourless stain that turns magenta and gives colour to DNA.<br>
-                             Feulgen reaction specifically stains only DNA under controlled conditions. If acid hydrolysis is applied for too long, especially 
-                             at elevated temperature,then DNA also can be completely removed, and this will result in the failure of the technique.<br>
-
-                             <h2 class="heading">Role Of hydrolysis</h2>
-
-                        <p class="desc">
-                            •	 The purine bases are removed and after that, the deoxyribose radicals are bound to phosphoric acid of apurinic acid macromolecule
-                              and aldehyde groups are formed on deoxyribose.<br>
-
-                        •	 Histones (protein associated with DNA) are progressively removed.<br>
-
-                             The binding of the Schiff's reagent (Fuchsin-sulphurous acid, Leucobasic fuchsin) with aldehyde groups forming the aldehyde-stain
-                             product, is very strong and cannot be extracted either by alcohol or by prolonged washing under running tap water. The feulgen
-                             reaction can be a semi--quantitative technique if the aldehydes in the cell are only those produced from the hydrolysis of DNA.
-                             Microdensitometer or microscpectrophotometer can be used to measure the pink feulgen reaction to quantify DNA.
-                        </p>
-                    
-                    </p>
-                </div>
-            </div>
-            <div class="box" id="procedure">
-                <div class="title">
-                    <h2 class="heading">Procedure</h2>
-                </div>
-                <div class="desc1">
-                    <ol class="desc">
-                        <li>Downgrade the Carnoy’s fixed material to water.</li> 
-                             <li>Hydrolyze the hydrated material using 1N HCl at 60 C for 7-9 minutes.</li>  
-                             <li>Wash the slides with distilled water to remove traces of acid.</li>
-                             <li>Stain the slides in schiff’s reagent for 25-30 minutes.</li>
-                             <li>Wash the stained slides in running tap water.</li>
-                             <li>Rinse in distilled water and upgrade from 30% alcohol to absolute alcohol and then in acetone.</li>
-                             <li>Clear in xylene and mount in DPX.</li>
-                    </ol>
-                </div>
-            </div>
-            <div class="box" id="animation">
-                <div class="title">
-                    <h2 class="heading">Animation</h2>
-                </div>
-                <div class="desc1">
-                    <p class="desc">Animation of the experiment:--</p>
-                </div>
-                <video id="my-video" class="video-js" controls width="600" poster=""
-                    data-setup="{}">
-                    <source src="f_reaction.mp4" type="video/mp4" />
-                </video>
-            </div>
-            <div class="box" id="simulator">
-                <div class="title">
-                    <h2 class="heading">Simulator</h2>
-                </div>
-                <a href="#">
-                    <div class="desc1">
-                        <p class="desc">Click here to perform the simulation</p>
+            <article class="xp-body">
+                <section class="xp-section" id="aim" aria-labelledby="aim-title">
+                    <h2 id="aim-title">Aim</h2>
+                    <div class="xp-prose">
+                        <p class="xp-lead">To demonstrate the presence of DNA in ciliates cytochemically, using the Feulgen reaction.</p>
                     </div>
-                </a>
-            </div>
-            <div class="box" id="result">
-                <div class="title">
-                    <h2 class="heading">Result & Discussion</h2>
-                </div>
-                <br>
-                <div class="desc1">
-                    <img src="euplotes.jpg" alt="DNA at 40X" class="dna" height="200px" width="300px">
-                </div>
-                <div class="desc1">
-                    <p class="desc">
-                        Nucleus of the ciliated protozoan stains magenta.<br>
-                        The cytoplasm remains unstained.
-                    </p>
-                </div>
+                </section>
 
+                <section class="xp-section" id="requirements" aria-labelledby="requirements-title">
+                    <h2 id="requirements-title">Requirements</h2>
+                    <div class="xp-prose">
+                        <h3>Biological material</h3>
+                    </div>
+                    <ul class="xp-list">
+                        <li>Ciliates fixed in Carnoy’s fluid, on slides</li>
+                    </ul>
+                    <div class="xp-prose">
+                        <h3>Reagents</h3>
+                    </div>
+                    <ul class="xp-list xp-list--cols">
+                        <li>Distilled water</li>
+                        <li>1 N hydrochloric acid (HCl)</li>
+                        <li>Schiff’s reagent</li>
+                        <li>Graded alcohols (30% to absolute)</li>
+                        <li>Acetone</li>
+                        <li>Xylene</li>
+                        <li>DPX mountant</li>
+                    </ul>
+                    <div class="xp-prose">
+                        <h3>Equipment</h3>
+                    </div>
+                    <ul class="xp-list xp-list--cols">
+                        <li>Coplin jars or staining jars</li>
+                        <li>Water bath or oven at 60 °C</li>
+                        <li>Clean coverslips</li>
+                        <li>Forceps</li>
+                        <li>Compound microscope</li>
+                    </ul>
+                </section>
+
+                <section class="xp-section" id="theory" aria-labelledby="theory-title">
+                    <h2 id="theory-title">Principle</h2>
+                    <div class="xp-prose">
+                        <p>Cytochemical stains for nucleic acids depend on the properties of their components, the nucleotides. DNA can be studied by the nuclear reaction developed by Feulgen and Rossenbeck, now called the <strong>Feulgen reaction</strong>.</p>
+                        <p>The reaction depends on the deoxyribose sugar of DNA. The fixed cells are first given a selective, mild acid hydrolysis and then treated with Schiff’s reagent, which forms a magenta compound with aldehyde groups. RNA does not react: under these mild conditions its ribose does not give reactive aldehyde groups, and much of the RNA is removed by the acid.</p>
+
+                        <h3>The two steps of the reaction</h3>
+                    </div>
+                    <ol class="xp-steps">
+                        <li><p><strong>Acid hydrolysis.</strong> Mild hydrolysis in 1 N HCl at 60 °C breaks the glycosidic bonds between the purine bases and deoxyribose. Removing the purines leaves apurinic acid, in which the deoxyribose residues, still bound to the phosphate backbone, open to expose free aldehyde groups. Histones, the proteins bound to DNA, are also progressively removed.</p></li>
+                        <li><p><strong>Schiff’s reagent.</strong> The free aldehyde groups react with Schiff’s reagent (fuchsin-sulphurous acid, or leucobasic fuchsin), a colourless solution that turns magenta where it binds, so the DNA is coloured.</p></li>
+                    </ol>
+                    <div class="xp-prose">
+                        <p>Under controlled conditions the Feulgen reaction stains only DNA. The bond between the stain and the aldehyde groups is very strong and is not extracted by alcohol or by prolonged washing in running tap water.</p>
+                        <p>Because the colour comes only from aldehydes produced by hydrolysing DNA, the reaction can be used semi-quantitatively: the intensity of the magenta colour in a nucleus can be measured with a microdensitometer or a microspectrophotometer to estimate its DNA content.</p>
+                    </div>
+                    <p class="xp-note"><strong>Hydrolysis time is critical.</strong> Too short a hydrolysis frees few aldehyde groups and the stain is weak. Too long, especially at a raised temperature, breaks the DNA down and removes it from the nucleus, and the reaction fails.</p>
+                </section>
+
+                <section class="xp-section" id="procedure" aria-labelledby="procedure-title">
+                    <h2 id="procedure-title">Procedure</h2>
+                    <ol class="xp-steps">
+                        <li><p><strong>Bring to water.</strong> Take the Carnoy-fixed material down through the graded alcohols to distilled water.</p></li>
+                        <li><p><strong>Hydrolyse.</strong> Place the hydrated slides in 1 N HCl at 60 °C for 7 to 9 minutes.</p></li>
+                        <li><p><strong>Rinse.</strong> Wash the slides in distilled water to remove all traces of acid.</p></li>
+                        <li><p><strong>Stain.</strong> Keep the slides in Schiff’s reagent for 25 to 30 minutes, in a closed jar in the dark.</p></li>
+                        <li><p><strong>Wash.</strong> Wash the stained slides in running tap water.</p></li>
+                        <li><p><strong>Dehydrate.</strong> Rinse in distilled water, then take the slides up through the graded alcohols from 30% to absolute alcohol, and then into acetone.</p></li>
+                        <li><p><strong>Clear and mount.</strong> Clear in xylene and mount in DPX under a coverslip.</p></li>
+                        <li><p><strong>Observe.</strong> Examine the slides under the microscope and note which structures are stained.</p></li>
+                    </ol>
+                </section>
+
+                <section class="xp-section" id="simulation" aria-labelledby="simulation-title">
+                    <h2 id="simulation-title">Simulation</h2>
+                    <div class="xp-launch">
+                        <div class="xp-launch__art graph-paper" aria-hidden="true">
+                            <svg viewBox="0 0 96 72" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="48" cy="36" r="28"/><path d="M30 34c0-8 10-11 20-10s16 4 16 10-8 9-16 9-20 0-20-9z"/><ellipse cx="49" cy="33" rx="7" ry="4" fill="currentColor" fill-opacity=".85"/><circle cx="58" cy="31" r="1.8" fill="currentColor"/></svg>
+                        </div>
+                        <div class="xp-launch__body">
+                            <h3>Feulgen reaction bench</h3>
+                            <p>Take a slide of fixed ciliates through each step of the reaction and watch the nuclei change colour in the microscope field.</p>
+                            <ul>
+                                <li>Choose the specimen, <i>Paramecium</i> or <i>Euplotes</i>, and set the hydrolysis and staining times</li>
+                                <li>Skip a step, or over- or under-hydrolyse, and see what goes wrong</li>
+                                <li>Get a record of every step and a table of the colours you observed</li>
+                            </ul>
+                            <a class="button" href="dna-sim.html">Open the simulation</a>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="xp-section" id="result" aria-labelledby="result-title">
+                    <h2 id="result-title">Observations and result</h2>
+                    <figure class="xp-figure">
+                        <img src="euplotes.jpg" width="1400" height="973" loading="lazy" decoding="async" alt="Microscope field of a Feulgen-stained Euplotes. The long, C-shaped macronucleus is deep magenta; the rest of the cell is almost colourless. A scale bar marks 30 micrometres.">
+                        <figcaption>Figure 1. <i>Euplotes</i> after the Feulgen reaction. The C-shaped macronucleus is magenta and the cytoplasm is unstained. Scale bar 30 µm.</figcaption>
+                    </figure>
+                    <div class="xp-table-wrap">
+                        <table class="xp-table">
+                            <caption>Expected observations after the Feulgen reaction</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col" class="t-left">Structure</th>
+                                    <th scope="col" class="t-left">Colour</th>
+                                    <th scope="col" class="t-left">Inference</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td class="t-left">Nucleus</td><td class="t-left">Magenta</td><td class="t-left">DNA present</td></tr>
+                                <tr><td class="t-left">Cytoplasm</td><td class="t-left">Unstained</td><td class="t-left">No DNA detected</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="xp-prose">
+                        <h3>Result</h3>
+                        <p>The nucleus of the ciliated protozoan stains magenta while the cytoplasm remains unstained (Figure 1), showing that DNA is present in the nucleus.</p>
+                    </div>
+                </section>
+
+                <section class="xp-section" id="precautions" aria-labelledby="precautions-title">
+                    <h2 id="precautions-title">Precautions</h2>
+                    <div class="xp-prose">
+                        <ol>
+                            <li>Time the hydrolysis carefully and keep the acid at 60 °C; over-hydrolysis removes the DNA.</li>
+                            <li>Rinse away all the acid before staining.</li>
+                            <li>Keep Schiff’s reagent in a closed, dark container and use it only while it is colourless; a pink reagent has lost its activity.</li>
+                            <li>Dehydrate completely before clearing, or the xylene turns milky.</li>
+                            <li>Wear gloves, a lab coat and eye protection. Hydrochloric acid is corrosive and Schiff’s reagent stains skin and releases sulphur dioxide.</li>
+                            <li>Use xylene and acetone in a fume hood, away from flames: both are flammable and xylene vapour is harmful. Collect used solvents for proper disposal.</li>
+                        </ol>
+                    </div>
+                </section>
+
+                <section class="xp-section" id="self-check" aria-labelledby="self-check-title">
+                    <h2 id="self-check-title">Self-check</h2>
+                    <form class="xp-quiz" novalidate>
+                        <fieldset class="xp-quiz__q" data-answer="b">
+                            <legend>1. What does acid hydrolysis do in the Feulgen reaction?</legend>
+                            <label class="xp-quiz__opt"><input type="radio" name="q1" value="a"> It stains the DNA magenta</label>
+                            <label class="xp-quiz__opt"><input type="radio" name="q1" value="b"> It removes purine bases and frees the aldehyde groups of deoxyribose</label>
+                            <label class="xp-quiz__opt"><input type="radio" name="q1" value="c"> It fixes the cells to the slide</label>
+                            <p class="xp-quiz__why" hidden>Hydrolysis breaks the purine–deoxyribose bonds, unmasking the aldehyde groups that Schiff’s reagent then binds.</p>
+                        </fieldset>
+                        <fieldset class="xp-quiz__q" data-answer="c">
+                            <legend>2. Why does the cytoplasm stay unstained?</legend>
+                            <label class="xp-quiz__opt"><input type="radio" name="q2" value="a"> The cytoplasm contains no nucleic acid</label>
+                            <label class="xp-quiz__opt"><input type="radio" name="q2" value="b"> Schiff’s reagent cannot enter the cytoplasm</label>
+                            <label class="xp-quiz__opt"><input type="radio" name="q2" value="c"> RNA gives no reactive aldehydes under mild hydrolysis</label>
+                            <p class="xp-quiz__why" hidden>The cytoplasm is rich in RNA, but its ribose does not yield reactive aldehydes under these conditions, so only DNA is coloured.</p>
+                        </fieldset>
+                        <fieldset class="xp-quiz__q" data-answer="a">
+                            <legend>3. A slide was hydrolysed for 25 minutes and the nuclei are almost colourless. Why?</legend>
+                            <label class="xp-quiz__opt"><input type="radio" name="q3" value="a"> Over-hydrolysis broke the DNA down and removed it</label>
+                            <label class="xp-quiz__opt"><input type="radio" name="q3" value="b"> Too few aldehyde groups were freed</label>
+                            <label class="xp-quiz__opt"><input type="radio" name="q3" value="c"> The slide was not washed in tap water</label>
+                            <p class="xp-quiz__why" hidden>Prolonged hydrolysis extracts the DNA from the nucleus, so there is nothing left to stain. Keep to 7 to 9 minutes.</p>
+                        </fieldset>
+                        <div class="xp-quiz__actions">
+                            <button class="button" type="submit">Check answers</button>
+                            <button class="button button--quiet" type="reset">Clear</button>
+                            <p class="xp-quiz__score" aria-live="polite"></p>
+                        </div>
+                    </form>
+                </section>
+
+                <nav class="xp-end" aria-label="Experiment navigation">
+                    <a href="../../zoo.html">All zoology experiments</a>
+                    <a href="dna-sim.html">Open the simulation</a>
+                </nav>
+            </article>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="site-footer__grid">
+                <div class="college">
+                    <img src="../../../images/optimized/andc-seal.webp" width="64" height="64" loading="lazy" alt="Acharya Narendra Dev College seal">
+                    <div>
+                        <h2>Acharya Narendra Dev College</h2>
+                        <address>University of Delhi<br>Govindpuri, Kalkaji, New Delhi 110019</address>
+                        <p>Accredited ‘A’ grade by NAAC with a score of 3.31. DBT Star College.</p>
+                    </div>
+                </div>
+                <div>
+                    <h2 class="footer-title">V-Lab @ ANDC</h2>
+                    <ul>
+                        <li><a href="../../../index.html#labs_section">All experiments</a></li>
+                        <li><a href="../../../index.html#about">About the virtual lab</a></li>
+                        <li><a href="../../../team.html">Team</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2 class="footer-title">College</h2>
+                    <ul>
+                        <li><a href="https://www.andcollege.du.ac.in/" target="_blank" rel="noopener noreferrer">College website<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://www.andcollege.du.ac.in/contact" target="_blank" rel="noopener noreferrer">Contact<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="site-footer__base">
+                <p>&copy; 2026 V-Lab @ ANDC. All rights reserved.</p>
+                <p>Created and maintained by Vaibhav Thapliyal</p>
             </div>
         </div>
-    </section>
-    <!-- VideoJS to beautify video player -->
-    <script src="https://vjs.zencdn.net/7.17.0/video.min.js"></script>
+    </footer>
 </body>
 
 </html>

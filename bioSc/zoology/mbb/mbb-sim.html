@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mercuric bromophenol blue simulation | V-Lab @ ANDC</title>
+    <meta name="description" content="Stain a virtual slide of Carnoy-fixed ciliates step by step with mercuric bromophenol blue and watch total protein colour the cells blue under the microscope.">
+    <link rel="canonical" href="https://vai938.github.io/Virtual_Labs_ANDC/bioSc/zoology/mbb/mbb-sim.html">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="icon" href="../../../images/vlab-logo.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap">
+    <link rel="stylesheet" href="../../../assets/css/portal.css">
+    <link rel="stylesheet" href="../../../assets/css/experiment.css">
+    <link rel="stylesheet" href="../css/cytochem-bench.css">
+    <script>document.documentElement.classList.add("js");</script>
+    <script src="../../../assets/js/portal.js" defer></script>
+    <script src="../../../assets/js/experiment.js" defer></script>
+    <script src="../js/cytochem-bench.js" defer></script>
+    <script src="js/mbb-sim.js" defer></script>
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="wrap site-header__inner">
+            <a class="brand" href="../../../index.html" aria-label="V-Lab @ ANDC home">
+                <img src="../../../images/optimized/vlab-logo.webp" width="40" height="38" alt="">
+                <span class="brand__text">
+                    <span class="brand__name">V-Lab @ ANDC</span>
+                    <span class="brand__sub">Acharya Narendra Dev College, University of Delhi</span>
+                </span>
+            </a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+                <span class="nav-toggle__bars" aria-hidden="true"></span>Menu
+            </button>
+            <nav id="site-nav" class="site-nav" aria-label="Main">
+                <ul>
+                    <li><a href="../../../index.html#labs_section" aria-current="true">Experiments</a></li>
+                    <li><a href="../../../index.html#about">About</a></li>
+                    <li><a href="../../../team.html">Team</a></li>
+                    <li><a href="../../../index.html#resources">Resources</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        <header class="sim-head">
+            <div class="wrap sim-head__inner">
+                <nav class="breadcrumb" aria-label="Breadcrumb">
+                    <ol>
+                        <li><a href="../../../index.html">Home</a></li>
+                        <li><a href="../../zoo.html">Zoology</a></li>
+                        <li><a href="mbb.html">Proteins by mercuric bromophenol blue</a></li>
+                        <li><span aria-current="page">Simulation</span></li>
+                    </ol>
+                </nav>
+                <div class="sim-head__row">
+                    <div>
+                        <h1>Mercuric bromophenol blue bench</h1>
+                        <p class="sim-head__sub">Take a slide of fixed ciliates through the mercuric bromophenol blue stain and see what each step does to the colour of the cells.</p>
+                    </div>
+                    <div class="sim-head__links">
+                        <a class="button button--quiet button--small" href="mbb.html#theory">Principle</a>
+                        <a class="button button--quiet button--small" href="mbb.html#procedure">Procedure</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="wrap sim">
+            <section class="sim__stage" aria-labelledby="stage-title">
+                <div class="sim__stage-bar">
+                    <h2 class="sim__stage-title" id="stage-title">Slide and microscope field</h2>
+                    <span id="stage-note">Carnoy-fixed slide, unstained</span>
+                </div>
+                <div class="sim__canvas graph-paper">
+                    <div class="bench-grid">
+                        <figure class="panel">
+                            <span class="panel__tag" id="slide-tag" hidden></span>
+                            <svg class="slide" viewBox="0 0 300 150" role="img" aria-labelledby="slide-desc">
+                                <desc id="slide-desc">A glass slide carrying fixed ciliates, seen from above. Reagents cover the slide during each step.</desc>
+                                <rect class="slide__glass" x="20" y="62" width="260" height="76" rx="4"/>
+                                <rect class="slide__frost" x="20" y="62" width="58" height="76" rx="4"/>
+                                <text class="slide__label" x="49" y="104" text-anchor="middle">Carnoy</text>
+                                <ellipse class="slide__spot" id="spot" cx="180" cy="100" rx="50" ry="22"/>
+                                <rect class="slide__pool" id="pool" x="86" y="68" width="188" height="64" rx="10"/>
+                                <rect class="slide__shade" id="shade" x="20" y="62" width="260" height="76" rx="4"/>
+                                <g class="dropper" id="dropper">
+                                    <path class="dropper__bulb" d="M172 6h16v14a8 8 0 0 1-16 0z"/>
+                                    <path class="dropper__glass" d="M176 26h8v18l-4 8-4-8z"/>
+                                    <circle class="dropper__drop" cx="180" cy="58" r="3.5"/>
+                                </g>
+                            </svg>
+                            <figcaption id="slide-cap">Carnoy-fixed slide</figcaption>
+                        </figure>
+                        <figure class="panel">
+                            <svg class="scope" id="field" viewBox="-150 -150 300 300" role="img" aria-labelledby="field-desc">
+                                <desc id="field-desc">Microscope field showing fixed ciliates. Their cytoplasm, macronucleus and micronucleus take the colour the stain gives them.</desc>
+                                <defs>
+                                    <clipPath id="field-clip"><circle r="138"/></clipPath>
+                                </defs>
+                                <circle class="field__bg" id="field-bg" r="138"/>
+                                <g id="cells" clip-path="url(#field-clip)"></g>
+                                <circle class="field__haze" id="haze" r="138"/>
+                                <circle class="field__ring" r="138"/>
+                            </svg>
+                            <figcaption>Microscope field, high power (40×)</figcaption>
+                        </figure>
+                    </div>
+                    <div class="timer" id="timer" hidden>
+                        <div class="timer__row">
+                            <span class="timer__label" id="timer-label">Reagent</span>
+                            <span class="timer__time" id="timer-time">0 min</span>
+                        </div>
+                        <div class="timer__track"><div class="timer__fill" id="timer-fill"></div></div>
+                    </div>
+                </div>
+                <dl class="readouts" aria-live="polite">
+                    <div class="readout"><dt>Specimen</dt><dd id="ro-sample">Paramecium</dd></div>
+                    <div class="readout"><dt>Step</dt><dd id="ro-step">1 of 8</dd></div>
+                    <div class="readout readout--key"><dt>Last reagent</dt><dd id="ro-last">None</dd></div>
+                </dl>
+            </section>
+
+            <aside class="sim__panel" aria-labelledby="panel-title">
+                <div class="sim__panel-head">
+                    <h2 id="panel-title">Procedure</h2>
+                    <p>Do the steps in order. Set the time where the step has one, or skip a step to see what goes wrong.</p>
+                </div>
+                <div class="sim__panel-body">
+                    <div class="field">
+                        <label class="field__label" for="specimen">Specimen</label>
+                        <select class="select" id="specimen">
+                            <option value="paramecium">Paramecium caudatum</option>
+                            <option value="euplotes">Euplotes sp.</option>
+                        </select>
+                        <p class="field__hint">Changing the specimen starts a new slide.</p>
+                    </div>
+
+                    <ol class="steps" id="steps"></ol>
+
+                    <div class="step-card" id="step-card">
+                        <h3 id="card-title">Bring the slide down to water</h3>
+                        <p id="card-text"></p>
+                        <dl class="step-card__qty" id="card-qty">
+                            <dt>Reagent</dt><dd id="qty-reagent"></dd>
+                            <dt>Amount</dt><dd id="qty-amount"></dd>
+                        </dl>
+                        <div class="field" id="time-field" hidden>
+                            <label class="field__label" for="time"><span id="time-label">Time</span> <output class="field__value" id="time-out" for="time">0 min</output></label>
+                            <input class="range" type="range" id="time" min="0" max="30" step="1" value="8" aria-describedby="time-hint">
+                            <div class="range-scale" aria-hidden="true"><span id="time-scale-min">0 min</span><span id="time-scale-max">30 min</span></div>
+                            <p class="field__hint" id="time-hint"></p>
+                        </div>
+                        <div class="sim__actions">
+                            <button class="button" type="button" id="apply">Start</button>
+                            <button class="button button--quiet" type="button" id="skip">Skip this step</button>
+                        </div>
+                    </div>
+
+                    <p class="sim-status" id="status" role="status"></p>
+
+                    <div class="sim__actions">
+                        <button class="button button--quiet" type="button" id="reset">Start a new slide</button>
+                    </div>
+                </div>
+            </aside>
+
+            <div class="sim__results">
+                <section class="sim-block" aria-labelledby="result-title">
+                    <div class="sim-block__head">
+                        <h2 id="result-title">Result</h2>
+                    </div>
+                    <div id="verdict" class="sim-empty">Finish the procedure and observe the slide to see the result.</div>
+                    <div class="xp-table-wrap" id="result-wrap" hidden>
+                        <table class="xp-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col" class="t-left">Structure</th>
+                                    <th scope="col" class="t-left">Colour seen</th>
+                                    <th scope="col" class="t-left">Expected</th>
+                                    <th scope="col" class="t-left">As expected</th>
+                                </tr>
+                            </thead>
+                            <tbody id="result-body"></tbody>
+                        </table>
+                    </div>
+                    <p class="model-note">The colours come from a qualitative model of how the stain behaves, not from measurements. Reagent times run much faster than real time.</p>
+                </section>
+
+                <section class="sim-block" aria-labelledby="log-title">
+                    <div class="sim-block__head">
+                        <h2 id="log-title">Procedure record</h2>
+                        <p>Every step you performed, in order</p>
+                    </div>
+                    <div class="xp-table-wrap">
+                        <table class="xp-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Step</th>
+                                    <th scope="col" class="t-left">Action</th>
+                                    <th scope="col" class="t-left">Reagent and amount</th>
+                                    <th scope="col">Time</th>
+                                    <th scope="col" class="t-left">Effect on the cells</th>
+                                </tr>
+                            </thead>
+                            <tbody id="log-body">
+                                <tr><td colspan="5" class="t-left"><span class="field__hint">No steps performed yet.</span></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer site-footer--slim">
+        <div class="wrap">
+            <div class="site-footer__base">
+                <p>&copy; 2026 V-Lab @ ANDC, Acharya Narendra Dev College, University of Delhi.</p>
+                <p><a href="mbb.html">Back to the experiment</a></p>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>

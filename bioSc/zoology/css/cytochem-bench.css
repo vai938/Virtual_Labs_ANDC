@@ -1,0 +1,381 @@
+/*
+ * Cytochemistry staining bench, shared by the zoology stain simulators
+ * (Feulgen reaction, mercuric bromophenol blue, PAS reaction).
+ *
+ * Draws the slide, the microscope field, the reagent timer and the step
+ * list. Layout, controls and tables come from assets/css/experiment.css;
+ * this file only styles the drawings and the procedure list.
+ */
+
+.bench-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: stretch;
+}
+
+.panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin: 0;
+  padding: 0.75rem;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-m);
+}
+
+.panel svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-inline: auto;
+}
+
+.panel .scope {
+  max-width: 20rem;
+}
+
+.panel figcaption {
+  margin-top: 0.5rem;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+@media (max-width: 40rem) {
+  .bench-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .panel .scope {
+    max-width: 17rem;
+  }
+}
+
+/* Condition tag on the slide panel: temperature, darkness */
+.panel__tag {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink-soft);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Slide */
+.slide__glass {
+  fill: #eef4f4;
+  stroke: #b9c8c4;
+  stroke-width: 1.5;
+}
+
+.slide__frost {
+  fill: #dfe6e5;
+}
+
+.slide__label {
+  fill: var(--muted);
+  font-size: 10px;
+  font-family: var(--font);
+}
+
+.slide__spot {
+  fill: #e4ddd2;
+  stroke: #cfc6b8;
+  stroke-width: 1;
+  transition: fill 0.6s var(--ease);
+}
+
+.slide__pool {
+  fill: transparent;
+  fill-opacity: 0;
+  transition: fill-opacity 0.45s var(--ease);
+}
+
+.slide__pool.is-on {
+  fill-opacity: 0.55;
+}
+
+.slide__shade {
+  fill: var(--ink);
+  fill-opacity: 0;
+  transition: fill-opacity 0.45s var(--ease);
+}
+
+.slide__shade.is-on {
+  fill-opacity: 0.45;
+}
+
+.dropper {
+  opacity: 0;
+  transition: opacity 0.3s var(--ease);
+}
+
+.dropper.is-on {
+  opacity: 1;
+}
+
+.dropper__bulb {
+  fill: var(--ink-soft);
+}
+
+.dropper__glass {
+  fill: rgba(255, 255, 255, 0.85);
+  stroke: var(--ink-soft);
+  stroke-width: 1.5;
+}
+
+.dropper.is-on .dropper__drop {
+  animation: drip 0.7s var(--ease) infinite;
+}
+
+@keyframes drip {
+  from { transform: translateY(-6px); opacity: 1; }
+  to { transform: translateY(26px); opacity: 0; }
+}
+
+/* Microscope field */
+.field__bg {
+  fill: #fbfaf6;
+  transition: fill 0.6s var(--ease);
+}
+
+.field__ring {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 10;
+}
+
+.field__haze {
+  fill: #ffffff;
+  fill-opacity: 0;
+  pointer-events: none;
+  transition: fill-opacity 0.6s var(--ease);
+}
+
+.cell__body {
+  stroke-width: 1;
+  transition: fill 0.6s var(--ease), stroke 0.6s var(--ease);
+}
+
+.cell__granule,
+.cell__nuc,
+.cell__mic {
+  transition: fill 0.6s var(--ease), stroke 0.6s var(--ease);
+}
+
+.cell__nuc--ring {
+  fill: none;
+  stroke-width: 5.5;
+  stroke-linecap: round;
+}
+
+/* Reagent timer */
+.timer {
+  margin-top: 1rem;
+  padding: 0.75rem 0.9rem;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-m);
+}
+
+.timer__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
+
+.timer__label {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.timer__time {
+  font-variant-numeric: tabular-nums;
+}
+
+.timer__track {
+  height: 6px;
+  margin-top: 0.5rem;
+  border-radius: 3px;
+  background: var(--grid-major);
+  overflow: hidden;
+}
+
+.timer__fill {
+  width: 0;
+  height: 100%;
+  background: var(--petrol);
+}
+
+/* Step list in the panel */
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: cb;
+  border-top: 1px solid var(--rule);
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 0.9375rem;
+  counter-increment: cb;
+}
+
+.steps li::before {
+  content: counter(cb);
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 50%;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.steps li::after {
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.steps li[data-state="current"] {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.steps li[data-state="current"]::before {
+  border-color: var(--petrol);
+  background: var(--petrol);
+  color: #fff;
+}
+
+.steps li[data-state="done"] {
+  color: var(--ink-soft);
+}
+
+.steps li[data-state="done"]::before {
+  content: "✓";
+  border-color: var(--petrol);
+  color: var(--petrol);
+}
+
+.steps li[data-state="skipped"] {
+  color: var(--muted);
+  text-decoration: line-through;
+  text-decoration-color: var(--rule-strong);
+}
+
+.steps li[data-state="skipped"]::after {
+  content: "skipped";
+  color: var(--warn);
+  text-decoration: none;
+}
+
+.step-card {
+  display: grid;
+  gap: 0.85rem;
+  padding: 1rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-m);
+  background: var(--wash);
+}
+
+.step-card h3 {
+  font-size: 1.0625rem;
+}
+
+.step-card p {
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.step-card__qty {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.2rem 0.75rem;
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.step-card__qty dt {
+  color: var(--muted);
+}
+
+.step-card__qty dd {
+  margin: 0;
+  color: var(--ink);
+}
+
+.step-card .field__hint {
+  font-size: var(--step--1);
+}
+
+.verdict {
+  padding: 1rem 1.15rem;
+  border-left: 3px solid var(--ok);
+  background: var(--ok-tint);
+  color: var(--ink);
+  margin-bottom: 1rem;
+}
+
+.verdict[data-tone="warn"] {
+  border-left-color: var(--warn);
+  background: var(--warn-tint);
+}
+
+.verdict strong {
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.swatch {
+  display: inline-block;
+  width: 0.8rem;
+  height: 0.8rem;
+  margin-right: 0.45rem;
+  border-radius: 50%;
+  vertical-align: -0.05rem;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+.model-note {
+  margin-top: 0.75rem;
+  color: var(--muted);
+  font-size: var(--step--1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dropper.is-on .dropper__drop {
+    animation: none;
+  }
+
+  .cell__body,
+  .cell__granule,
+  .cell__nuc,
+  .cell__mic,
+  .field__bg,
+  .field__haze,
+  .slide__spot,
+  .slide__pool,
+  .slide__shade {
+    transition: none;
+  }
+}
