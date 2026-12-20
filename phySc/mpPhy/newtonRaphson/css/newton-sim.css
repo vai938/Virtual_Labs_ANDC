@@ -1,0 +1,34 @@
+/* Newton-Raphson simulator: page-specific layout only. Shared styles live in assets/css/experiment.css. */
+
+.plot-figure {
+  margin: 0;
+  min-width: 0;
+}
+
+.sim-grid-2 {
+  align-items: start;
+}
+
+.app-intro {
+  max-width: 68ch;
+  margin-bottom: 1rem;
+  color: var(--muted);
+}
+
+.app-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.app-form .field {
+  margin: 0;
+  min-width: 14rem;
+}
+
+.app-results {
+  display: grid;
+  gap: 1.5rem;
+}
