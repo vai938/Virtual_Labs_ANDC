@@ -3,262 +3,116 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Secant method simulation | V-Lab @ ANDC</title>
-    <meta name="description" content="Interactive secant root finder: enter a polynomial or any function and two starting values, then step through the secant lines with a full iteration table and convergence plot.">
-    <link rel="canonical" href="https://vai938.github.io/Virtual_Labs_ANDC/phySc/mpPhy/secant/secant-sim.html">
-    <meta name="theme-color" content="#ffffff">
-    <link rel="icon" href="../../../images/vlab-logo.png" type="image/png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap">
-    <link rel="stylesheet" href="../../../assets/css/portal.css">
-    <link rel="stylesheet" href="../../../assets/css/experiment.css">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secant Method</title>
+    <link rel="shortcut icon" href="../../../images/vlab-logo.png" type="image/x-icon">
     <link rel="stylesheet" href="css/secant-sim.css">
-    <script>document.documentElement.classList.add("js");</script>
-    <script src="../../../assets/js/portal.js" defer></script>
-    <script src="../../../assets/js/experiment.js" defer></script>
-    <script src="js/sim-player.js" defer></script>
-    <script src="js/secant-sim.js" defer></script>
+    <script src='https://cdn.plot.ly/plotly-2.4.2.min.js'></script>
 </head>
 
 <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-
-    <header class="site-header">
-        <div class="wrap site-header__inner">
-            <a class="brand" href="../../../index.html" aria-label="V-Lab @ ANDC home">
-                <img src="../../../images/optimized/vlab-logo.webp" width="40" height="38" alt="">
-                <span class="brand__text">
-                    <span class="brand__name">V-Lab @ ANDC</span>
-                    <span class="brand__sub">Acharya Narendra Dev College, University of Delhi</span>
-                </span>
-            </a>
-            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
-                <span class="nav-toggle__bars" aria-hidden="true"></span>Menu
-            </button>
-            <nav id="site-nav" class="site-nav" aria-label="Main">
-                <ul>
-                    <li><a href="../../../index.html#labs_section" aria-current="true">Experiments</a></li>
-                    <li><a href="../../../index.html#about">About</a></li>
-                    <li><a href="../../../team.html">Team</a></li>
-                    <li><a href="../../../index.html#resources">Resources</a></li>
-                </ul>
-            </nav>
+    <header>
+        <div>
+            <img class="logo" src="../../../images/logo.png">
+            <h1>V-Lab @ ANDC</h1>
         </div>
+        <ul class="navigation">
+            <li><a href="../../../index.html">Home</a></li>
+            <li><a href="../../../index.html#labs_section">Labs</a></li>
+            <li><a href="../../../index.html#team">Team</a></li>
+            <li><a href="https://www.andcollege.du.ac.in/" target="_blank" rel="noopener noreferrer">College Website</a>
+            </li>
+        </ul>
     </header>
-
-    <main id="main">
-        <header class="sim-head">
-            <div class="wrap sim-head__inner">
-                <nav class="breadcrumb" aria-label="Breadcrumb">
-                    <ol>
-                        <li><a href="../../../index.html">Home</a></li>
-                        <li><a href="../../physics.html">Physics</a></li>
-                        <li><a href="secant-main.html">Secant method</a></li>
-                        <li><span aria-current="page">Simulation</span></li>
-                    </ol>
-                </nav>
-                <div class="sim-head__row">
-                    <div>
-                        <h1>Secant root finder</h1>
-                        <p class="sim-head__sub">Choose a function and two starting values, then follow each secant line to the x-axis.</p>
-                    </div>
-                    <div class="sim-head__links">
-                        <a class="button button--quiet button--small" href="secant-main.html#theory">Theory</a>
-                        <a class="button button--quiet button--small" href="secant-main.html#procedure">Procedure</a>
-                    </div>
-                </div>
-            </div>
-        </header>
-
-        <div class="wrap sim">
-            <section class="sim__stage" aria-labelledby="stage-title">
-                <div class="sim__stage-bar">
-                    <h2 class="sim__stage-title" id="stage-title">Graph of <span id="stage-fn">f(x)</span></h2>
-                    <fieldset class="segmented segmented--inline">
-                        <legend class="visually-hidden">Graph view</legend>
-                        <label><input type="radio" name="view" value="all" checked><span>All iterates</span></label>
-                        <label><input type="radio" name="view" value="step"><span>Current step</span></label>
-                    </fieldset>
-                </div>
-                <div class="sim__canvas graph-paper">
-                    <div id="stage-plot"></div>
-                </div>
-                <div class="stepper">
-                    <button class="icon-button icon-button--play" type="button" id="step-play" aria-label="Play every iteration" aria-pressed="false">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a.6.6 0 0 0 .9.5l10.2-6.5a.6.6 0 0 0 0-1L8.9 5a.6.6 0 0 0-.9.5z"/></svg>
-                    </button>
-                    <button class="icon-button" type="button" id="step-prev" aria-label="Previous iteration">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
-                    </button>
-                    <label class="visually-hidden" for="step-range">Iteration shown on the graph</label>
-                    <input class="range" type="range" id="step-range" min="0" max="0" value="0" step="1">
-                    <button class="icon-button" type="button" id="step-next" aria-label="Next iteration">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
-                    </button>
-                    <output class="stepper__label" id="step-label" for="step-range">Start</output>
-                </div>
-                <dl class="readouts" aria-live="polite">
-                    <div class="readout readout--small"><dt>Points <var>x</var><sub><var>n</var>−1</sub>, <var>x</var><sub><var>n</var></sub></dt><dd id="ro-x">–</dd></div>
-                    <div class="readout"><dt><var>f</var>(<var>x</var><sub><var>n</var></sub>)</dt><dd id="ro-f">–</dd></div>
-                    <div class="readout"><dt>Chord slope</dt><dd id="ro-d">–</dd></div>
-                    <div class="readout readout--key"><dt><var>x</var><sub><var>n</var>+1</sub></dt><dd id="ro-next">–</dd></div>
-                </dl>
-            </section>
-
-            <aside class="sim__panel" aria-labelledby="panel-title">
-                <div class="sim__panel-head">
-                    <h2 id="panel-title">Set up the equation</h2>
-                    <p>The two starting values need not bracket the root, but they must give different values of <var>f</var>.</p>
-                </div>
-                <form class="sim__panel-body" id="setup" novalidate>
-                    <div class="field">
-                        <label class="field__label" for="example">Example</label>
-                        <select class="select" id="example">
-                            <option value="">Choose an example</option>
-                            <option value="poly|1|0|-2|-5|2|3">x³ − 2x − 5 from 2 and 3 (the program)</option>
-                            <option value="poly|1|0|-2|-5|-5|8">x³ − 2x − 5 from −5 and 8</option>
-                            <option value="poly|1|4|0|8|-5|1">x³ + 4x² + 8 from −5 and 1</option>
-                            <option value="fn|x^2 + x - cos(x)|0|1">x² + x − cos x from 0 and 1</option>
-                            <option value="fn|exp(-x) - x|0|1">e^(−x) − x from 0 and 1</option>
-                            <option value="poly|0|1|0|1|0.5|1">x² + 1, no real root</option>
-                            <option value="poly|0|1|0|-4|-1|1">x² − 4 from −1 and 1 (horizontal chord)</option>
-                        </select>
-                    </div>
-
-                    <fieldset class="segmented">
-                        <legend class="visually-hidden">Type of equation</legend>
-                        <label><input type="radio" name="mode" value="poly" checked><span>Polynomial</span></label>
-                        <label><input type="radio" name="mode" value="fn"><span>Any function</span></label>
-                    </fieldset>
-
-                    <fieldset class="fieldset" id="poly-fields">
-                        <legend><var>f</var>(<var>x</var>) = <var>p</var><var>x</var><sup>3</sup> + <var>q</var><var>x</var><sup>2</sup> + <var>r</var><var>x</var> + <var>s</var></legend>
-                        <div class="field-row field-row--4">
-                            <div class="field">
-                                <label class="field__label" for="cp"><span><var>p</var> <span class="field__hint">(x³)</span></span></label>
-                                <input class="input" id="cp" type="number" step="any" inputmode="decimal" value="1">
-                            </div>
-                            <div class="field">
-                                <label class="field__label" for="cq"><span><var>q</var> <span class="field__hint">(x²)</span></span></label>
-                                <input class="input" id="cq" type="number" step="any" inputmode="decimal" value="0">
-                            </div>
-                            <div class="field">
-                                <label class="field__label" for="cr"><span><var>r</var> <span class="field__hint">(x)</span></span></label>
-                                <input class="input" id="cr" type="number" step="any" inputmode="decimal" value="-2">
-                            </div>
-                            <div class="field">
-                                <label class="field__label" for="cs"><span><var>s</var> <span class="field__hint">(1)</span></span></label>
-                                <input class="input" id="cs" type="number" step="any" inputmode="decimal" value="-5">
-                            </div>
-                        </div>
-                    </fieldset>
-
-                    <div id="fn-fields" hidden>
-                        <div class="field">
-                            <label class="field__label" for="fn"><span><var>f</var>(<var>x</var>) =</span></label>
-                            <input class="input input--mono" id="fn" type="text" value="x^2 + x - cos(x)" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="fn-hint">
-                            <p class="field__hint" id="fn-hint">Use x, + − * / ^, brackets, sin, cos, tan, exp, ln, sqrt, cbrt, abs, pi and e. Angles are in radians.</p>
-                        </div>
-                    </div>
-
-                    <hr class="divider">
-
-                    <div class="field-row">
-                        <div class="field">
-                            <label class="field__label" for="x0"><span>First value <var>x</var><sub>0</sub></span></label>
-                            <input class="input" id="x0" type="number" step="any" inputmode="decimal" value="2">
-                        </div>
-                        <div class="field">
-                            <label class="field__label" for="x1"><span>Second value <var>x</var><sub>1</sub></span></label>
-                            <input class="input" id="x1" type="number" step="any" inputmode="decimal" value="3">
-                        </div>
-                    </div>
-
-                    <div class="field">
-                        <label class="field__label" for="iters">Iterations <span class="field__hint">1 to 100</span></label>
-                        <input class="input" id="iters" type="number" min="1" max="100" step="1" inputmode="numeric" value="50">
-                    </div>
-
-                    <div class="field">
-                        <label class="field__label" for="tol">Stop when |<var>x</var><sub><var>n</var>+1</sub> − <var>x</var><sub><var>n</var></sub>| &lt;</label>
-                        <select class="select" id="tol">
-                            <option value="1e-4">10⁻⁴</option>
-                            <option value="1e-6">10⁻⁶</option>
-                            <option value="1e-8">10⁻⁸</option>
-                            <option value="1e-10" selected>10⁻¹⁰</option>
-                            <option value="1e-12">10⁻¹²</option>
-                        </select>
-                    </div>
-
-                    <p class="sim-status" id="status" role="status"></p>
-
-                    <div class="sim__actions">
-                        <button class="button" type="submit">Find the root</button>
-                        <button class="button button--quiet" type="reset">Reset</button>
-                    </div>
-                </form>
-            </aside>
-
-            <div class="sim__results">
-                <section class="sim-block" aria-labelledby="result-title">
-                    <div class="sim-block__head">
-                        <h2 id="result-title">Result</h2>
-                    </div>
-                    <dl class="readouts readouts--boxed">
-                        <div class="readout readout--key"><dt>Root</dt><dd id="sum-root">–</dd></div>
-                        <div class="readout"><dt><var>f</var>(root)</dt><dd id="sum-froot">–</dd></div>
-                        <div class="readout"><dt>Iterations used</dt><dd id="sum-n">–</dd></div>
-                        <div class="readout readout--text"><dt>Stopped because</dt><dd id="sum-why">–</dd></div>
-                    </dl>
-                </section>
-
-                <section class="sim-block" aria-labelledby="obs-title">
-                    <div class="sim-block__head">
-                        <h2 id="obs-title">Observation table</h2>
-                        <button class="button button--quiet button--small" type="button" id="download" disabled>Download CSV</button>
-                    </div>
-                    <div class="xp-table-wrap">
-                        <table class="xp-table">
-                            <thead>
-                                <tr>
-                                    <th scope="col">Iteration</th>
-                                    <th scope="col"><var>x</var><sub><var>n</var>−1</sub></th>
-                                    <th scope="col"><var>x</var><sub><var>n</var></sub></th>
-                                    <th scope="col"><var>f</var>(<var>x</var><sub><var>n</var>−1</sub>)</th>
-                                    <th scope="col"><var>f</var>(<var>x</var><sub><var>n</var></sub>)</th>
-                                    <th scope="col"><var>x</var><sub><var>n</var>+1</sub></th>
-                                    <th scope="col">|<var>x</var><sub><var>n</var>+1</sub> − <var>x</var><sub><var>n</var></sub>|</th>
-                                </tr>
-                            </thead>
-                            <tbody id="table-body">
-                                <tr><td colspan="7" class="t-left"><span class="field__hint">Find a root to fill the table.</span></td></tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </section>
-
-                <section class="sim-block" aria-labelledby="conv-title">
-                    <div class="sim-block__head">
-                        <h2 id="conv-title">Convergence</h2>
-                        <p>Near a simple root the number of correct digits grows by a factor of about 1.6 per step</p>
-                    </div>
-                    <div id="conv-plot"><p class="sim-empty">The convergence plot appears after the first run.</p></div>
-                </section>
-
-            </div>
+    <div class="heading">
+        <div class="heading--1">
+            <h1>Secant Method</h1>
         </div>
-    </main>
-
-    <footer class="site-footer site-footer--slim">
-        <div class="wrap">
-            <div class="site-footer__base">
-                <p>&copy; 2026 V-Lab @ ANDC, Acharya Narendra Dev College, University of Delhi.</p>
-                <p><a href="secant-main.html">Back to the experiment</a></p>
-            </div>
+        <select name="eqation-type" id="select-eqn">
+            <option value="select">Select</option>
+            <option value="Algebraic-equation" class="alg-eqn">Algebraic equation</option>
+            <option value="Transcendental-equation" class="trsn-eqn">Transcendental equation</option>
+        </select>
+        <div class="heading--2 algebra1">
+            <h1> For finding the roots of linear, quadratic and third degree polynomial.
         </div>
-    </footer>
+        </h1>
+        <div class="heading--2 transe1">
+            <h1> For finding the roots of transcendental equation.
+            </h1>
+        </div>
+    </div>
+    <div class="algebra">
+
+        <div class="explanation">
+            <p>To start the solution of the function f(x) two initial guesses are required such that f(x0)< 0 and
+                    f(x1)>0. Usually it hasn't been asked to find, that root of the polynomial f(x) at which f(x)
+                    =0. Mostly You would only be asked by the problem to find the root of the f(x) till two decimal
+                    places or three decimal places or four etc.
+                    <u><b>for example</b></u> x<sup>3</sup> -2x - 5. And two values: a=(-5) and b= (8) such that
+                    f(a)*f(b) < 0, i.e., f(a) and f(b) have opposite signs.<br><b>Output:</b><br> The value of root
+                        is :
+                        2.11 or any other value with allowed deviation from root.</p>
+        </div>
+        <form class="bisection-method">
+            <p class="equation-detail">f(x)= a x<sup>3</sup> +b x<sup>2</sup>+c x<sup>1</sup> + d :</p>
+            <p class="equation-detail">Enter the coefficients of the equation:</p>
+            <input type="text" placeholder="a" class="cube--equation cube-coefficient">x<sup>3</sup>+
+            <input type="text" placeholder="b" class="cube--equation square-coefficient">x<sup>2</sup>+
+            <input type="text" placeholder="c" class="cube--equation linear-coefficient">x<sup>1</sup>+
+            <input type="text" placeholder="d" class="cube--equation coefficient"><br>
+            <label for="intervals">Enter the intervals [g,h]: </label>g =
+            <input type="text" placeholder="g" class="cube--equation interval--A">, h =
+            <input type="text" placeholder="h" class="cube--equation interval--B"> <br>
+            <label for="rootGenerate">For generating root: </label>
+            <button class="btn--cls root--finder">Click here</button>
+
+            <div class="result">
+                <span class="validRange">Result: </span><span class="eqnResult"></span>
+            </div>
+            <button id="file--download" class="btn--cls">File Download</button><br>
+            <label for="gtext">Graph:</label>
+        </form>
+    </div>
+
+    <div class="transe">
+        <div class="explanation">
+            <p>To start the solution of the function f(x) two initial guesses are required such that f(x0)< 0 and
+                f(x1)>0. Usually it hasn't been asked to find, that root of the polynomial f(x) at which f(x)
+                =0. Mostly You would only be asked by the problem to find the root of the f(x) till two decimal
+                places or three decimal places or four etc.<br> <b>Input:</b> <br> A
+                    function of x,
+                    <u><b>for example</b></u> x<sup>3</sup> -2x - 5. And two values: a=(-5) and b= (8) such that
+                    f(a)*f(b) < 0, i.e., f(a) and f(b) have opposite signs.<br><b>Output:</b><br> The value of root
+                        is :
+                        2.11 or any other value with allowed deviation from root.</p>
+        </div>
+        <div class="bisection-method">
+            <p>Make sure to add space after typing every variable in the function. <br> example. x<sup>2</sup> + x -
+                cos(x). </p>
+            <label for="">Enter the function</label>
+            <input type="text" class="check"> <br>
+            <label for="lower limit">Lower Limit</label>
+            <input type="text" class="lowerLim"><br>
+            <label for="upper limit">Upper Limit</label>
+            <input type="text" class="upperLim"> <br>
+            <label for="rootGenerate">For generating root: </label>
+            <button type="submit" class="btn--cls sub">Click here</button>
+
+            <div class="result">
+                <span class="validRange1">Result: </span><span class="eqnResult1"></span>
+            </div>
+            <button id="file--download1" class="btn--cls">File Download</button><br>
+            <label for="gtext">Graph:</label>
+        </div>
+    </div>
+    <div class="aadha">
+        <div id="graph">
+        </div>
+    </div>
+
+    <script src="js/secant-sim.js"></script>
 </body>
 
 </html>
