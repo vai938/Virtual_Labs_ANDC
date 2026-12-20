@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Adding columns to an empty DataFrame simulation | V-Lab @ ANDC</title>
+    <meta name="description" content="Run a pandas program line by line in the browser: create an empty DataFrame, add a column of prime numbers and a column of their squares, and see the output after every line.">
+    <link rel="canonical" href="https://vai938.github.io/Virtual_Labs_ANDC/csSc/harsh_df/dataframe-sim.html">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="icon" href="../../images/vlab-logo.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap">
+    <link rel="stylesheet" href="../../assets/css/portal.css">
+    <link rel="stylesheet" href="../../assets/css/experiment.css">
+    <link rel="stylesheet" href="../dataframe/css/dataframe-sim.css">
+    <script>document.documentElement.classList.add("js");</script>
+    <script src="../../assets/js/portal.js" defer></script>
+    <script src="../../assets/js/experiment.js" defer></script>
+    <script src="../dataframe/js/minidf.js" defer></script>
+    <script src="js/columns-sim.js" defer></script>
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="wrap site-header__inner">
+            <a class="brand" href="../../index.html" aria-label="V-Lab @ ANDC home">
+                <img src="../../images/optimized/vlab-logo.webp" width="40" height="38" alt="">
+                <span class="brand__text">
+                    <span class="brand__name">V-Lab @ ANDC</span>
+                    <span class="brand__sub">Acharya Narendra Dev College, University of Delhi</span>
+                </span>
+            </a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+                <span class="nav-toggle__bars" aria-hidden="true"></span>Menu
+            </button>
+            <nav id="site-nav" class="site-nav" aria-label="Main">
+                <ul>
+                    <li><a href="../../index.html#labs_section" aria-current="true">Experiments</a></li>
+                    <li><a href="../../index.html#about">About</a></li>
+                    <li><a href="../../team.html">Team</a></li>
+                    <li><a href="../../index.html#resources">Resources</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        <header class="sim-head">
+            <div class="wrap sim-head__inner">
+                <nav class="breadcrumb" aria-label="Breadcrumb">
+                    <ol>
+                        <li><a href="../../index.html">Home</a></li>
+                        <li><a href="../comp.html">Computer science</a></li>
+                        <li><a href="dataFrame.html">DataFrame, set II</a></li>
+                        <li><span aria-current="page">Simulation</span></li>
+                    </ol>
+                </nav>
+                <div class="sim-head__row">
+                    <div>
+                        <h1>Adding columns, line by line</h1>
+                        <p class="sim-head__sub">Set up the program, then run it one line at a time and watch the empty DataFrame gain its columns.</p>
+                    </div>
+                    <div class="sim-head__links">
+                        <a class="button button--quiet button--small" href="dataFrame.html#theory">Theory</a>
+                        <a class="button button--quiet button--small" href="dataFrame.html#procedure">Procedure</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="wrap sim">
+            <section class="sim__stage" aria-labelledby="stage-title">
+                <div class="sim__stage-bar">
+                    <h2 class="sim__stage-title" id="stage-title">Program and DataFrame</h2>
+                    <span id="stage-state">Ready to run</span>
+                </div>
+                <div class="sim__canvas graph-paper">
+                    <div class="build-grid">
+                        <figure class="build-panel">
+                            <figcaption class="build-panel__title" id="listing-title">program.py</figcaption>
+                            <div class="listing-wrap" tabindex="0" aria-labelledby="listing-title">
+                                <ol class="listing" id="listing"></ol>
+                            </div>
+                        </figure>
+                        <figure class="build-panel">
+                            <figcaption class="build-panel__title" id="table-title">df after the line just run</figcaption>
+                            <div class="xp-table-wrap frame-wrap" id="frame-wrap" tabindex="0" aria-labelledby="table-title">
+                                <p class="sim-empty">No DataFrame yet. Run the program.</p>
+                            </div>
+                        </figure>
+                    </div>
+                </div>
+                <div class="stepper">
+                    <button class="icon-button" type="button" id="step-prev" aria-label="Previous line">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+                    </button>
+                    <label class="visually-hidden" for="step-range">Lines executed</label>
+                    <input class="range" type="range" id="step-range" min="0" max="0" value="0" step="1">
+                    <button class="icon-button" type="button" id="step-next" aria-label="Next line">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+                    </button>
+                    <output class="stepper__label" id="step-label" for="step-range">Not started</output>
+                </div>
+                <dl class="readouts" aria-live="polite">
+                    <div class="readout"><dt>Line run</dt><dd id="ro-line">–</dd></div>
+                    <div class="readout readout--key"><dt>Shape of df</dt><dd id="ro-shape">–</dd></div>
+                    <div class="readout readout--text"><dt>What the line did</dt><dd id="ro-what">–</dd></div>
+                </dl>
+            </section>
+
+            <aside class="sim__panel" aria-labelledby="panel-title">
+                <div class="sim__panel-head">
+                    <h2 id="panel-title">Set up the program</h2>
+                    <p>Choose the columns, load the program, then use <em>Next line</em> or the stepper.</p>
+                </div>
+                <form class="sim__panel-body" id="setup" novalidate>
+                    <div class="field">
+                        <label class="field__label" for="nprimes">Number of primes <var>n</var></label>
+                        <input class="input" id="nprimes" type="number" min="1" max="25" step="1" inputmode="numeric" value="10" aria-describedby="nprimes-hint">
+                        <p class="field__hint" id="nprimes-hint">1 to 25. The column Prime holds the first <var>n</var> primes.</p>
+                    </div>
+
+                    <hr class="divider">
+
+                    <label class="check"><input type="checkbox" id="use-expr"> Add a column computed from Prime</label>
+                    <div class="field-row" id="expr-fields" hidden>
+                        <div class="field">
+                            <label class="field__label" for="expr-name">Column name</label>
+                            <input class="input input--mono" id="expr-name" type="text" value="Cube" maxlength="20" autocomplete="off" spellcheck="false">
+                        </div>
+                        <div class="field">
+                            <label class="field__label" for="expr">Expression in <var>x</var></label>
+                            <input class="input input--mono" id="expr" type="text" value="x^3" maxlength="40" autocomplete="off" spellcheck="false" aria-describedby="expr-hint">
+                        </div>
+                    </div>
+                    <p class="field__hint" id="expr-hint" hidden><var>x</var> stands for each prime. Use numbers, <var>x</var>, + − * / ^ and brackets, for example 2x + 1 or (x − 1)/2.</p>
+
+                    <label class="check"><input type="checkbox" id="use-list"> Add a column from a list</label>
+                    <div class="field-row" id="list-fields" hidden>
+                        <div class="field">
+                            <label class="field__label" for="list-name">Column name</label>
+                            <input class="input input--mono" id="list-name" type="text" value="Rollno" maxlength="20" autocomplete="off" spellcheck="false">
+                        </div>
+                        <div class="field">
+                            <label class="field__label" for="list-values">Values</label>
+                            <input class="input input--mono" id="list-values" type="text" value="[1, 2, 3]" maxlength="400" autocomplete="off" spellcheck="false" aria-describedby="list-hint">
+                        </div>
+                    </div>
+                    <p class="field__hint" id="list-hint" hidden>A Python list. It needs one value per row; try a shorter list to see the error.</p>
+
+                    <p class="sim-status" id="status" role="status"></p>
+
+                    <div class="sim__actions">
+                        <button class="button" type="submit">Load the program</button>
+                        <button class="button" type="button" id="next-line">Next line</button>
+                        <button class="button button--quiet" type="button" id="run-all">Run to the end</button>
+                        <button class="button button--quiet" type="button" id="reset">Reset</button>
+                    </div>
+                </form>
+            </aside>
+
+            <div class="sim__results">
+                <section class="sim-block" aria-labelledby="output-title">
+                    <div class="sim-block__head">
+                        <h2 id="output-title">Output</h2>
+                        <div class="sim__actions">
+                            <button class="button button--quiet button--small" type="button" id="download" disabled>Download CSV</button>
+                        </div>
+                    </div>
+                    <p class="field__hint output-label">Everything printed so far</p>
+<pre class="xp-output console" id="console" aria-live="polite">Nothing printed yet.</pre>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer site-footer--slim">
+        <div class="wrap">
+            <div class="site-footer__base">
+                <p>&copy; 2026 V-Lab @ ANDC, Acharya Narendra Dev College, University of Delhi.</p>
+                <p><a href="dataFrame.html">Back to the experiment</a></p>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
