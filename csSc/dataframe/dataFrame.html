@@ -2,446 +2,362 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Creating a DataFrame | Computer science | V-Lab @ ANDC</title>
-    <meta name="description" content="Create a pandas DataFrame in Python from a list, a dictionary, a NumPy array, a list of dictionaries, zip() and a dictionary of Series: theory, programs with their output and an in-browser DataFrame builder.">
-    <link rel="canonical" href="https://vai938.github.io/Virtual_Labs_ANDC/csSc/dataframe/dataFrame.html">
-    <meta name="theme-color" content="#ffffff">
-    <meta property="og:type" content="article">
-    <meta property="og:site_name" content="V-Lab @ ANDC">
-    <meta property="og:title" content="Creating a DataFrame | V-Lab @ ANDC">
-    <meta property="og:description" content="Build a pandas DataFrame from Python lists, dictionaries and arrays and see how each element lands in the table.">
-    <meta property="og:url" content="https://vai938.github.io/Virtual_Labs_ANDC/csSc/dataframe/dataFrame.html">
-    <meta property="og:image" content="https://vai938.github.io/Virtual_Labs_ANDC/images/logo.png">
-    <link rel="icon" href="../../images/vlab-logo.png" type="image/png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap">
-    <link rel="stylesheet" href="../../assets/css/portal.css">
-    <link rel="stylesheet" href="../../assets/css/experiment.css">
-    <script>document.documentElement.classList.add("js");</script>
-    <script src="../../assets/js/portal.js" defer></script>
-    <script src="../../assets/js/experiment.js" defer></script>
-    <script src="../../assets/vendor/prism/prism.js" defer></script>
+    <script src="../../assets/vendor/prism/prism.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creation of a DataFrame | V-Lab @ ANDC</title>
+    <link rel="stylesheet" href="css/dataFrame.css?v=1" />
+    <link rel="stylesheet" href="../../assets/css/legacy-page.css">
+    <link rel="shortcut icon" href="../../images/vlab-logo.png" type="image/x-icon">
 </head>
 
 <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-
-    <header class="site-header">
-        <div class="wrap site-header__inner">
-            <a class="brand" href="../../index.html" aria-label="V-Lab @ ANDC home">
-                <img src="../../images/optimized/vlab-logo.webp" width="40" height="38" alt="">
-                <span class="brand__text">
-                    <span class="brand__name">V-Lab @ ANDC</span>
-                    <span class="brand__sub">Acharya Narendra Dev College, University of Delhi</span>
-                </span>
-            </a>
-            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
-                <span class="nav-toggle__bars" aria-hidden="true"></span>Menu
-            </button>
-            <nav id="site-nav" class="site-nav" aria-label="Main">
-                <ul>
-                    <li><a href="../../index.html#labs_section" aria-current="true">Experiments</a></li>
-                    <li><a href="../../index.html#about">About</a></li>
-                    <li><a href="../../team.html">Team</a></li>
-                    <li><a href="../../index.html#resources">Resources</a></li>
-                </ul>
-            </nav>
+    <header>
+        <div>
+            <img class="logo" src="../../images/logo.png">
+            <h1>V-Lab @ ANDC</h1>
         </div>
+        <ul class="navigation">
+            <li><a href="../../index.html">Home</a></li>
+            <li><a href="../../index.html#labs_section">Labs</a></li>
+            <li><a href="../../index.html#team">Team</a></li>
+            <li><a href="https://www.andcollege.du.ac.in/" target="_blank" rel="noopener noreferrer">College Website</a>
+            </li>
+        </ul>
     </header>
-
-    <main id="main">
-        <header class="xp-head graph-paper">
-            <div class="wrap xp-head__inner">
-                <nav class="breadcrumb" aria-label="Breadcrumb">
-                    <ol>
-                        <li><a href="../../index.html">Home</a></li>
-                        <li><a href="../comp.html">Computer science</a></li>
-                        <li><span aria-current="page">DataFrame, set I</span></li>
-                    </ol>
-                </nav>
-                <h1>Creating a DataFrame</h1>
-                <p class="xp-head__lede">Build a pandas DataFrame from Python lists, dictionaries and arrays, and see how each element of the input lands in a row and column of the table.</p>
-                <div class="xp-head__actions">
-                    <a class="button" href="dataframe-sim.html">Open the simulation</a>
-                    <a class="button button--quiet" href="#program">Read the programs</a>
-                </div>
-                <dl class="xp-meta">
-                    <div><dt>Paper</dt><dd>Data handling with pandas</dd></div>
-                    <div><dt>Language</dt><dd>Python 3 with pandas and NumPy</dd></div>
-                    <div><dt>Simulation</dt><dd>DataFrame builder that runs in the browser</dd></div>
-                </dl>
-            </div>
-        </header>
-
-        <div class="wrap xp-layout">
-            <nav class="xp-toc" aria-label="On this page">
-                <p class="xp-toc__title">On this page</p>
-                <ol>
-                    <li><a href="#aim">Aim</a></li>
-                    <li><a href="#theory">Theory</a></li>
-                    <li><a href="#procedure">Procedure</a></li>
-                    <li><a href="#program">Program</a></li>
-                    <li><a href="#simulation">Simulation</a></li>
-                    <li><a href="#result">Result</a></li>
-                    <li><a href="#self-check">Self-check</a></li>
-                    <li><a href="#references">References</a></li>
-                </ol>
-                <p class="xp-toc__sim"><a class="button button--small" href="dataframe-sim.html">Open the simulation</a></p>
-            </nav>
-
-            <article class="xp-body">
-                <section class="xp-section" id="aim" aria-labelledby="aim-title">
-                    <h2 id="aim-title">Aim</h2>
-                    <div class="xp-prose">
-                        <p class="xp-lead">To create a DataFrame in Python using the pandas library.</p>
-                    </div>
-                </section>
-
-                <section class="xp-section" id="theory" aria-labelledby="theory-title">
-                    <h2 id="theory-title">Theory</h2>
-                    <div class="xp-prose">
-                        <p class="xp-lead">A DataFrame is a two-dimensional structure that looks like a spreadsheet.</p>
-                        <p>It holds an ordered collection of columns. Each column has a label and may hold a different type of value: numbers, strings, Booleans and so on. Each row has an index label. Figure 1 names the parts.</p>
-                    </div>
-                    <figure class="xp-figure">
-                        <img src="images/df1.png" width="616" height="324" loading="lazy" decoding="async" alt="A DataFrame of five students with columns Name, Age, Marks, Grade and Hobby and row labels S1 to S5. The column labels form the header, the row labels form the row index, one horizontal band is a row, one vertical band is a column and a single cell is an element.">
-                        <figcaption>Figure 1. Parts of a DataFrame: column labels (the header), the row index, a row, a column and a single element.</figcaption>
-                    </figure>
-                    <div class="xp-prose">
-                        <p>A DataFrame can be built from the data structures a program already has: lists, dictionaries, a list of dictionaries, NumPy arrays or pandas Series. In practice it is often loaded from existing storage instead, such as an SQL table, a CSV file or an Excel file holding time series, stock exchange data or employee records. Table 1 is a small DataFrame of that kind.</p>
-                    </div>
-                    <div class="xp-table-wrap">
-                        <table class="xp-table">
-                            <caption>Table 1. A DataFrame of employee records</caption>
-                            <thead>
-                                <tr><th scope="col">Index</th><th scope="col" class="t-left">Name</th><th scope="col">Age</th><th scope="col" class="t-left">Homecity</th><th scope="col">Salary</th></tr>
-                            </thead>
-                            <tbody>
-                                <tr><td>0</td><td class="t-left">Nikhil</td><td>31</td><td class="t-left">up</td><td>230</td></tr>
-                                <tr><td>1</td><td class="t-left">Sanchit</td><td>41</td><td class="t-left">delhi</td><td>420</td></tr>
-                                <tr><td>2</td><td class="t-left">Aditya</td><td>32</td><td class="t-left">hp</td><td>220</td></tr>
-                                <tr><td>3</td><td class="t-left">Sagar</td><td>21</td><td class="t-left">mp</td><td>100</td></tr>
-                            </tbody>
-                        </table>
-                    </div>
-                    <div class="xp-prose">
-                        <p>Although a DataFrame is physically two-dimensional, hierarchical indexing (a <code>MultiIndex</code>) lets it show higher-dimensional data in a table. In the program below both the rows and the columns have two levels, and the levels are given names.</p>
-                    </div>
-                    <figure class="xp-code">
-                        <figcaption class="xp-code__bar">
-                            <span class="xp-code__name">multiindex.py</span>
-                            <button class="xp-code__copy" type="button">Copy</button>
-                        </figcaption>
-<pre><code class="language-python">import pandas as pd
-import numpy as np
-
-index = pd.MultiIndex.from_tuples([('a', 1), ('a', 2), ('b', 1), ('b', 2)])
-columns = pd.MultiIndex.from_tuples([('num', 'math'), ('num', 'stat'), ('ver', 'geo')])
-df = pd.DataFrame(np.arange(12).reshape(4, 3), index=index, columns=columns)
-
-df.index.names = ["class", "exam"]
-df.columns.names = ["field", "lesson"]
-print(df)</code></pre>
-                    </figure>
-<pre class="xp-output">field       num      ver
-lesson     math stat geo
-class exam
-a     1       0    1   2
-      2       3    4   5
-b     1       6    7   8
-      2       9   10  11</pre>
-                    <div class="xp-prose">
-                        <h3>The constructor</h3>
-                        <p>Every method below calls the same constructor, <code>pandas.DataFrame(data, index, columns)</code>. <code>data</code> supplies the values; <code>index</code> and <code>columns</code> are optional lists of row and column labels. When they are left out, pandas numbers the rows and, if the data carries no names, the columns from 0.</p>
-                        <h3>Ways to construct a DataFrame</h3>
-                        <ol>
-                            <li><strong>From a list.</strong> A single list gives one column; a list of lists gives one row per inner list.</li>
-                            <li><strong>From a dictionary of lists.</strong> Each key becomes a column label and its list the column. All the lists must have the same length.</li>
-                            <li><strong>From a NumPy array.</strong> Each inner array is a row. If an index is passed, its length must equal the number of rows. A NumPy array holds one type only, so an array that mixes names and numbers stores every element as a string.</li>
-                            <li><strong>From a list of dictionaries.</strong> Each dictionary is a row and its keys are the column labels. A key missing from a row gives <code>NaN</code> (not a number) in that cell.</li>
-                            <li><strong>From a dictionary of Series.</strong> Each Series becomes a column, matched on its index, so Series of different lengths leave <code>NaN</code> in the missing cells.</li>
-                            <li><strong>With <code>zip()</code>.</strong> <code>zip()</code> pairs several lists element by element into rows. It stops at the shortest list.</li>
-                        </ol>
-                    </div>
-                </section>
-
-                <section class="xp-section" id="procedure" aria-labelledby="procedure-title">
-                    <h2 id="procedure-title">Procedure</h2>
-                    <ol class="xp-steps">
-                        <li><p><strong>Open the simulation.</strong> It runs entirely in the browser; nothing is sent to a server.</p></li>
-                        <li><p><strong>Choose a method.</strong> Pick one of the six ways to construct a DataFrame from the list.</p></li>
-                        <li><p><strong>Edit the input.</strong> Change the data, and the optional index and column labels, in Python syntax.</p></li>
-                        <li><p><strong>Create the DataFrame.</strong> The simulation shows the Python program, what <code>print(df)</code> prints and the table, or the error pandas would raise.</p></li>
-                        <li><p><strong>Step through it.</strong> Use the stepper to see which element of the input goes to which cell, and compare the column types reported by <code>df.dtypes</code>.</p></li>
-                    </ol>
-                </section>
-
-                <section class="xp-section" id="program" aria-labelledby="program-title">
-                    <h2 id="program-title">Program</h2>
-                    <div class="xp-prose">
-                        <p>Each program prints the DataFrame it creates. The output under each program is what it prints.</p>
-                        <h3>Method 1: from a list</h3>
-                    </div>
-                    <figure class="xp-code">
-                        <figcaption class="xp-code__bar">
-                            <span class="xp-code__name">method1_list.py</span>
-                            <button class="xp-code__copy" type="button">Copy</button>
-                        </figcaption>
-<pre><code class="language-python">import pandas as pd
-
-# A list of numbers
-list1 = [10, 20, 30, 40]
-df = pd.DataFrame(list1)
-print(df)</code></pre>
-                    </figure>
-<pre class="xp-output">    0
-0  10
-1  20
-2  30
-3  40</pre>
-                    <div class="xp-prose">
-                        <p>No column name is given, so the single column is labelled <code>0</code>, and the rows are labelled with the default index starting from 0.</p>
-                        <h3>Method 2: from a dictionary of lists</h3>
-                    </div>
-                    <figure class="xp-code">
-                        <figcaption class="xp-code__bar">
-                            <span class="xp-code__name">method2_dict.py</span>
-                            <button class="xp-code__copy" type="button">Copy</button>
-                        </figcaption>
-<pre><code class="language-python">import pandas as pd
-
-data = {'Name': ['Sakshi', 'Palak', 'Vivek', 'Pankaj'],
-        'Marks': [20, 21, 19, 18]}
-df = pd.DataFrame(data)
-print(df)</code></pre>
-                    </figure>
-<pre class="xp-output">     Name  Marks
-0  Sakshi     20
-1   Palak     21
-2   Vivek     19
-3  Pankaj     18</pre>
-                    <div class="xp-prose">
-                        <p>The DataFrame has two columns, <code>Name</code> and <code>Marks</code>, and the rows have the default index.</p>
-                        <h3>Method 3: from a NumPy array</h3>
-                    </div>
-                    <figure class="xp-code">
-                        <figcaption class="xp-code__bar">
-                            <span class="xp-code__name">method3_ndarray.py</span>
-                            <button class="xp-code__copy" type="button">Copy</button>
-                        </figcaption>
-<pre><code class="language-python">import pandas as pd
-import numpy as np
-
-# Create a NumPy array: row 0 holds names, row 1 marks, row 2 the year
-narray = np.array([['Sakshi', 'Palak', 'Vivek', 'Pankaj'],
-                   [29, 25, 33, 24],
-                   ['2nd', '2nd', '2nd', '1st']])
-
-# Create the DataFrame
-df = pd.DataFrame(narray, columns=['Student1', 'Student2', 'Student3', 'Student4'])
-print(df)</code></pre>
-                    </figure>
-<pre class="xp-output">  Student1 Student2 Student3 Student4
-0   Sakshi    Palak    Vivek   Pankaj
-1       29       25       33       24
-2      2nd      2nd      2nd      1st</pre>
-                    <div class="xp-prose">
-                        <p><code>narray</code> is a two-dimensional array in which row 0 holds the names, row 1 the marks and row 2 the year. The arrays carry no names, so the columns are named explicitly, one per student. Because the array mixes text and numbers, NumPy stores every element, including the marks, as a string.</p>
-                        <h3>Method 4: from a list of dictionaries</h3>
-                    </div>
-                    <figure class="xp-code">
-                        <figcaption class="xp-code__bar">
-                            <span class="xp-code__name">method4_list_of_dicts.py</span>
-                            <button class="xp-code__copy" type="button">Copy</button>
-                        </figcaption>
-<pre><code class="language-python">import pandas as pd
-
-# Create a list of dictionaries
-list_of_dictionaries = [
-    {'Name': 'Sakshi', 'Marks': 29, 'Rank': '2nd'},
-    {'Name': 'Palak', 'Marks': 27, 'Rank': '3rd'},
-    {'Name': 'Vivek', 'Marks': 26, 'Rank': '2nd'},
-    {'Name': 'Pankaj', 'Marks': 29, 'Rank': '2nd'}]
-
-# Create the DataFrame
-df4 = pd.DataFrame(list_of_dictionaries)
-print(df4)</code></pre>
-                    </figure>
-<pre class="xp-output">     Name  Marks Rank
-0  Sakshi     29  2nd
-1   Palak     27  3rd
-2   Vivek     26  2nd
-3  Pankaj     29  2nd</pre>
-                    <div class="xp-prose">
-                        <h3>Method 5: from a dictionary of Series</h3>
-                        <p>Method 2 used a dictionary of lists. Here each value is first made into a pandas Series. The DataFrame has one column per key, and as many rows as each Series has values.</p>
-                    </div>
-                    <figure class="xp-code">
-                        <figcaption class="xp-code__bar">
-                            <span class="xp-code__name">method5_dict_of_series.py</span>
-                            <button class="xp-code__copy" type="button">Copy</button>
-                        </figcaption>
-<pre><code class="language-python">import pandas as pd
-
-# Create three Series
-s1 = pd.Series(['Sakshi', 'Palak', 'Vivek', 'Pankaj'])
-s2 = pd.Series([29, 25, 33, 24])
-s3 = pd.Series(['2nd', '3rd', '2nd', '2nd'])
-
-# Create a dictionary of Series
-dict_of_series = {'Name': s1, 'Marks': s2, 'Year': s3}
-
-# Create the DataFrame
-df = pd.DataFrame(dict_of_series)
-print(df)</code></pre>
-                    </figure>
-<pre class="xp-output">     Name  Marks Year
-0  Sakshi     29  2nd
-1   Palak     25  3rd
-2   Vivek     33  2nd
-3  Pankaj     24  2nd</pre>
-                    <div class="xp-prose">
-                        <h3>Method 6: with zip()</h3>
-                    </div>
-                    <figure class="xp-code">
-                        <figcaption class="xp-code__bar">
-                            <span class="xp-code__name">method6_zip.py</span>
-                            <button class="xp-code__copy" type="button">Copy</button>
-                        </figcaption>
-<pre><code class="language-python">import pandas as pd
-
-names = ['Sakshi', 'Palak', 'Vivek', 'Pankaj']
-marks = [29, 25, 33, 24]
-
-# zip() pairs the lists element by element: ('Sakshi', 29), ('Palak', 25), ...
-df = pd.DataFrame(list(zip(names, marks)), columns=['Name', 'Marks'])
-print(df)</code></pre>
-                    </figure>
-<pre class="xp-output">     Name  Marks
-0  Sakshi     29
-1   Palak     25
-2   Vivek     33
-3  Pankaj     24</pre>
-                    <p class="xp-note"><strong>Versions.</strong> The outputs were produced with pandas 3.1. Older versions print the same tables.</p>
-                </section>
-
-                <section class="xp-section" id="simulation" aria-labelledby="simulation-title">
-                    <h2 id="simulation-title">Simulation</h2>
-                    <div class="xp-launch">
-                        <div class="xp-launch__art graph-paper" aria-hidden="true">
-                            <svg viewBox="0 0 96 72" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="14" width="68" height="44" rx="3"/><path d="M14 26h68M36 14v44M59 14v44M14 38h68M14 48h68"/></svg>
-                        </div>
-                        <div class="xp-launch__body">
-                            <h3>DataFrame builder</h3>
-                            <p>Construct a DataFrame six ways and watch every element of the input land in its cell.</p>
-                            <ul>
-                                <li>Edit the data, the index and the column labels in Python syntax</li>
-                                <li>Step through the input element by element, with the target row and column</li>
-                                <li>The Python program, the printed output, <code>df.dtypes</code> and a CSV download</li>
-                            </ul>
-                            <a class="button" href="dataframe-sim.html">Open the simulation</a>
-                        </div>
-                    </div>
-                </section>
-
-                <section class="xp-section" id="result" aria-labelledby="result-title">
-                    <h2 id="result-title">Result</h2>
-                    <div class="xp-prose">
-                        <p>A DataFrame can be created by any of these methods. Data arranged in a labelled table is easier to read, select and process than the same data held in separate one-dimensional lists.</p>
-                    </div>
-                </section>
-
-                <section class="xp-section" id="self-check" aria-labelledby="self-check-title">
-                    <h2 id="self-check-title">Self-check</h2>
-                    <form class="xp-quiz" novalidate>
-                        <fieldset class="xp-quiz__q" data-answer="b">
-                            <legend>1. What labels does <code>pd.DataFrame([10, 20, 30, 40])</code> give its single column?</legend>
-                            <label class="xp-quiz__opt"><input type="radio" name="q1" value="a"> <code>'list1'</code></label>
-                            <label class="xp-quiz__opt"><input type="radio" name="q1" value="b"> <code>0</code></label>
-                            <label class="xp-quiz__opt"><input type="radio" name="q1" value="c"> <code>1</code></label>
-                            <p class="xp-quiz__why" hidden>With no column names given, pandas numbers the columns from 0.</p>
-                        </fieldset>
-                        <fieldset class="xp-quiz__q" data-answer="c">
-                            <legend>2. A dictionary of lists has the lists <code>[1, 2]</code> and <code>[1]</code>. What does <code>pd.DataFrame</code> do?</legend>
-                            <label class="xp-quiz__opt"><input type="radio" name="q2" value="a"> Pads the short list with <code>NaN</code></label>
-                            <label class="xp-quiz__opt"><input type="radio" name="q2" value="b"> Drops the second row</label>
-                            <label class="xp-quiz__opt"><input type="radio" name="q2" value="c"> Raises <code>ValueError: All arrays must be of the same length</code></label>
-                            <p class="xp-quiz__why" hidden>Every list in a dictionary of lists must have the same length. Series, by contrast, are aligned on their index.</p>
-                        </fieldset>
-                        <fieldset class="xp-quiz__q" data-answer="a">
-                            <legend>3. In Method 3 the marks 29, 25, 33 and 24 are stored as</legend>
-                            <label class="xp-quiz__opt"><input type="radio" name="q3" value="a"> strings, because the NumPy array also holds names</label>
-                            <label class="xp-quiz__opt"><input type="radio" name="q3" value="b"> integers</label>
-                            <label class="xp-quiz__opt"><input type="radio" name="q3" value="c"> floating-point numbers</label>
-                            <p class="xp-quiz__why" hidden>A NumPy array has a single type. Mixing text and numbers makes every element a string.</p>
-                        </fieldset>
-                        <fieldset class="xp-quiz__q" data-answer="b">
-                            <legend>4. <code>pd.DataFrame(list(zip(['A', 'B', 'C'], [1, 2])))</code> has how many rows?</legend>
-                            <label class="xp-quiz__opt"><input type="radio" name="q4" value="a"> 3, with <code>NaN</code> in the last row</label>
-                            <label class="xp-quiz__opt"><input type="radio" name="q4" value="b"> 2</label>
-                            <label class="xp-quiz__opt"><input type="radio" name="q4" value="c"> 5</label>
-                            <p class="xp-quiz__why" hidden><code>zip()</code> stops at the shortest list, so only two pairs are made.</p>
-                        </fieldset>
-                        <div class="xp-quiz__actions">
-                            <button class="button" type="submit">Check answers</button>
-                            <button class="button button--quiet" type="reset">Clear</button>
-                            <p class="xp-quiz__score" aria-live="polite"></p>
-                        </div>
-                    </form>
-                </section>
-
-                <section class="xp-section" id="references" aria-labelledby="references-title">
-                    <h2 id="references-title">References</h2>
-                    <ol class="xp-refs">
-                        <li><span><a href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html" target="_blank" rel="noopener noreferrer">pandas.DataFrame<span class="visually-hidden"> (opens in a new tab)</span></a>, pandas API reference.</span></li>
-                        <li><span><a href="https://www.w3schools.com/python/pandas/pandas_dataframes.asp" target="_blank" rel="noopener noreferrer">Pandas DataFrames<span class="visually-hidden"> (opens in a new tab)</span></a>, W3Schools.</span></li>
-                    </ol>
-                </section>
-
-                <nav class="xp-end" aria-label="Experiment navigation">
-                    <a href="../comp.html">All computer science experiments</a>
-                    <a href="dataframe-sim.html">Open the simulation</a>
-                </nav>
-            </article>
+    <div class="exp-heading">
+        <h1>Creation of DataFrame</h1>
+    </div>
+    <nav>
+        <div class="boxq">
+            <a class="internal_link" href="#aim">
+                <img class="icon"
+                    src="../../assets/icons/sim/aim.svg" alt=""><br>
+                Aim</a>
         </div>
-    </main>
-
-    <footer class="site-footer">
-        <div class="wrap">
-            <div class="site-footer__grid">
-                <div class="college">
-                    <img src="../../images/optimized/andc-seal.webp" width="64" height="64" loading="lazy" alt="Acharya Narendra Dev College seal">
-                    <div>
-                        <h2>Acharya Narendra Dev College</h2>
-                        <address>University of Delhi<br>Govindpuri, Kalkaji, New Delhi 110019</address>
-                        <p>Accredited ‘A’ grade by NAAC with a score of 3.31. DBT Star College.</p>
-                    </div>
+        <div class="boxq">
+            <a class="internal_link" href="#theory">
+                <img class="icon" src="../../assets/icons/sim/theory.svg" alt=""><br>
+                Theory</a>
+        </div>
+        <div class="boxq">
+            <a class="internal_link" href="#procedure">
+                <img class="icon"
+                    src="../../assets/icons/sim/procedure.svg" alt=""><br>
+                Procedure</a>
+        </div>
+        <div class="boxq">
+            <a class="internal_link" href="#practice">
+                <img class="icon"
+                    src="../../assets/icons/sim/practice.svg" alt=""><br>
+                Practice</a>
+        </div>
+        <div class="boxq">
+            <a class="internal_link" href="#code">
+                <img class="icon"
+                    src="../../assets/icons/sim/code.svg" alt=""><br>
+                Python Code</a>
+        </div>
+        <div class="boxq">
+            <a class="internal_link" href="#quiz">
+                <img class="icon"
+                    src="../../assets/icons/sim/quiz.svg" alt=""><br>
+                Quiz</a>
+        </div>
+        <!-- <div class="boxq">
+            <a class="internal_link" href="#observation">
+                <img class="icon"
+                    src="https://img.freepik.com/free-vector/business-management-vector_53876-44131.jpg?size=338&ext=jpg"><br>
+                Observations</a>
+        </div> -->
+        <div class="boxq">
+            <a class="internal_link" href="#result">
+                <img class="icon"
+                    src="../../assets/icons/sim/result.svg" alt=""><br>
+                Result</a>
+        </div>
+        <div class="boxq">
+            <a class="internal_link" href="#references">
+                <img class="icon" src="../../assets/icons/sim/references.svg" alt=""><br>
+                References</a>
+        </div>
+    </nav>
+    <section id="exp">
+        <div class="container">
+            <div class="box" id="aim">
+                <div class="title">
+                    <h2 class="heading">Aim</h2>
                 </div>
-                <div>
-                    <h2 class="footer-title">V-Lab @ ANDC</h2>
-                    <ul>
-                        <li><a href="../../index.html#labs_section">All experiments</a></li>
-                        <li><a href="../../index.html#about">About the virtual lab</a></li>
-                        <li><a href="../../team.html">Team</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h2 class="footer-title">College</h2>
-                    <ul>
-                        <li><a href="https://www.andcollege.du.ac.in/" target="_blank" rel="noopener noreferrer">College website<span class="visually-hidden"> (opens in a new tab)</span></a></li>
-                        <li><a href="https://www.andcollege.du.ac.in/contact" target="_blank" rel="noopener noreferrer">Contact<span class="visually-hidden"> (opens in a new tab)</span></a></li>
-                    </ul>
+                <div class="desc1">
+                    <p class="desc">To create a DataFrame</p>
                 </div>
             </div>
-            <div class="site-footer__base">
-                <p>&copy; 2026 V-Lab @ ANDC. All rights reserved.</p>
-                <p>Created and maintained by Vaibhav Thapliyal</p>
+            <div class="box" id="theory">
+                <div class="title">
+                    <h1 class="heading">Theory</h1>
+                </div>
+                <div class="desc1">
+                    <p class="desc">
+                    <h2 class="desc-heading">A Data frame represents a two-dimensional structure that looks like a
+                        spreadsheet.</h2>
+                    <br>
+                    <img src="images/df1.png" width="100%" height="100%" class="dataImg">
+                    <p class="desc">It contains an ordered collection of columns and rows that can be of different value
+                        types
+                        ( numeric, string, Boolean, etc.) and can be created from the lists, dictionary, and a list of a
+                        dictionary, etc.</p>
+                    <img src="images/df2.png" width="100%" height="100%" class="dataImg">
+
+                    <p class="desc">A Pandas DataFrame can be created in the real world by loading the datasets from
+                        existing
+                        storage. It can be SQL table, CSV file or an Excel file, which may contain time series data,
+                        stock
+                        exchange data, employees personnel details etc.. Although a DataFrame is physically two-
+                        dimensional, hierarchical indexing allows higher-dimensional data to be represented in a tabular
+                        style.</p>
+                    <img src="images/df3.png" width="100%" height="100%" class="dataImg">
+                    <p class="desc">Data frame in Python may be created from the existing data structures used in a
+                        program and
+                        may contain values of different data types like numeric, float, character, string and many more.
+                        We detail below four different methods that are commonly used for constructing a data frame.</p>
+
+                    <h2 class="desc-heading mth">Method #1:</h2>
+                    <p class="desc">Creating a data frame using List data structure
+                        DataFrame may be created using a single list or a list of lists, where a column is created for
+                        each list.</p>
+                    </p>
+                    <h2 class="desc-heading">Example:</h2>
+                    <p class="desc">import pandas as pd</p>
+                    <p class="desc"># list of numerics</p>
+                    <p class="desc">df = pd.DataFrame(list1)</p>
+                    <p class="desc">print(df)</p>
+                    <p class="desc">In above code, a data frame is created with default column name '0' as no column
+                        name is explicitly provided while constructing the data frame df. Also, rows are labelled with
+                        default index value starting from 0.</p>
+
+                    <h2 class="desc-heading mth">Method #2:</h2>
+                    <p class="desc">Creating DataFrame from a dictionary where each value component must be of the same
+                        length in the dictionary. In the following example each value component of dictionary is a list
+                        type.</p>
+
+                    <h2 class="desc-heading">Example:</h2>
+                    <p class="desc">import pandas as pd</p>
+                    <p class="desc">data = {'Name':['Sakshi','Palak','Vivek','Pankaj']</p>
+                    <p class="desc">'Marks':[20,21,19,18]}</p>
+                    <p class="desc">df = pd.DataFrame(data)</p>
+                    <p class="desc">print(df)</p>
+                    <p class="desc">In above code, a data frame is created with two columns 'Name' and 'Marks' and rows
+                        are labelled with default index value starting from 0.</p>
+
+                    <h2 class="desc-heading mth">Method #3:</h2>
+                    <p class="desc">Creating a DataFrame using N-dimensional array such that each nested arrays are of
+                        same length. If the index is passed, then the length index should be equal to the length of
+                        arrays. If no index is passed, then by default, the index will be range(n), where n is the array
+                        length.</p>
+
+                    <h2 class="desc-heading">Example:</h2>
+                    <p class="desc">import pandas as pd</p>
+                    <p class="desc">import numpy as np</p>
+                    <p class="desc">#Create a numpy array</p>
+                    <p class="desc">narray = np.array(</p>
+                    <p class="desc">[['Sakshi','Palak','Vivek','Pankaj'],</p>
+                    <p class="desc">[29,25,33,24],</p>
+                    <p class="desc">['2nd','2nd','2nd','1st']])</p>
+                    <p class="desc">#Create the DataFrame</p>
+                    <p class="desc">df = pd.DataFrame(narray,columns= ['Student1','Student2','Student3','Student4'])</p>
+                    <p class="desc">print(df)</p>
+                    <p class="desc">In above example, narray is a 2D array where row 0 corresponds to name of student,
+                        row 1 corresponds to marks obtained and row 3 corresponds to rank obtained by the student. Note
+                        that we have given names to columns in the data frame explicitly as there is no name associated
+                        with each array in narry. Hence, data frame will have four columns corresponding to each student
+                        as shown below.</p>
+                    <img src="images/df4.png" width="100%" height="100%" class="dataImg">
+
+                    <h2 class="desc-heading mth">Method #4:</h2>
+                    <p class="desc">Creating a Dataframe from a list of dictionaries
+                        Passing lists of dictionaries can create pandas DataFrame as input data. By default, dictionary
+                        keys are taken as columns.</p>
+                    <h2 class="desc-heading">Example:</h2>
+                    <p class="desc">import pandas as pd</p>
+                    <p class="desc">#Create a list of dictionaries</p>
+                    <p class="desc">list_of_dictionaries = [</p>
+                    <p class="desc">{'Name':'Sakshi', 'Marks':29,'Rank':'2nd'},</p>
+                    <p class="desc">{'Name':'Palak', 'Marks':27,'Rank':'3rd'},</p>
+                    <p class="desc">{'Name':'Vivek', 'Marks':26,'Rank':'2nd'},</p>
+                    <p class="desc">{'Name':'Pankaj', 'Marks':29,'Rank':'2nd'}]</p>
+                    <p class="desc">#Creating the DataFrame</p>
+                    <p class="desc">df4= pd.DataFrame(list_of_dictionaries))</p>
+                    <p class="desc">print(df4)</p>
+
+                    <h2 class="desc-heading mth">Method #5:</h2>
+                    <p class="desc">Creating DataFrame from a dictionary of pandas series.</p>
+                    <p class="desc">In method#2, a DataFrame was created using a dictionary. Now we will first create a
+                        dictionary
+                        using data series, followed by its usage for creating a data frame. The resultant data frame will have three columns corresponding to each key and number of rows will be same as the size of
+                        each list in value part.</p>
+                    <h2 class="desc-heading">Example:</h2>
+                    <p class="desc">import pandas as pd</p>
+                    <p class="desc">#Create series</p>
+                    <p class="desc">s1 = pd.Series([&#39;Sakshi&#39;, &#39;Palak&#39;, &#39;Vivek&#39;, &#39;Pankaj&#39;)</p>
+                    <p class="desc">s2 = pd.Series([29, 25, 33, 24])</p>
+                    <p class="desc">s3 = pd.Series([&#39;2nd&#39;, &#39;3rd&#39;,&#39;2nd&#39;,&#39;2nd&#39;])</p>
+                    <p class="desc"># Create a dictionary of Series</p>
+                    <p class="desc">dict_of_nparray = {&#39;Name&#39;: s1, &#39;Marks&#39;: series2, &#39;Year&#39;:series3}</p>
+                    <p class="desc"># Create the DataFrame</p>
+                    <p class="desc">df = pd.DataFrame(dictionary_of_nparray)</p>
+                    <p class="desc">print(df)</p>
+                </div>
+            </div>
+            <div class="box" id="procedure">
+                <div class="title">
+                    <h2 class="heading">Procedure</h2>
+                </div>
+                <div class="desc1">
+                    <ol class="desc">
+                        <p class="desc">Steps to follow are as follows:</p>
+                        <li>Open the website by clicking Simulation.</li>
+                        <li>From the drop-down options, choose a method for creating a DataFrame.</li>
+                        <li>Note that you may also make changes in the code to try your own code.</li>
+                        <li>DO NOT TYPE ANYTHING IN THE INSTRUCTIONS BOX BELOW (not required for this lab experiment).</li>
+                        <li>To see the output in the output window, press the run button.</li>
+                    </ol>
+                </div>
+            </div>
+            <div class="box" id="practice">
+                <div class="title">
+                    <h2 class="heading">Practice</h2>
+                </div>
+                <div class="desc1">
+                    <h1 class="instruc">Instructions:</h1>
+                    <p class="detl">Just click the next button to see which element goes to which position.</p>
+                    <h2 class="detl-1">On runing: pandas.DataFrame([[1,2,3],[4,5,6],[7,8,9]], [0,1,2],['One','Two','Three'] )</h2>
+                   <div class="cont">
+                    <h1 class="anim an--1">[</h1>
+                    <h1 class="anim an--2">[</h1>
+                    <h1 class="anim an--3">1</h1>
+                    <h1>,</h1>
+                    <h1 class="anim an--4">2</h1>
+                    <h1>,</h1>
+                    <h1 class="anim an--5">3</h1>
+                    <h1 class="anim an--6">]</h1>
+                    <h1>,</h1>
+                    <h1 class="anim an--7">[</h1>
+                    <h1 class="anim an--8">4</h1>
+                    <h1>,</h1>
+                    <h1 class="anim an--9">5</h1>
+                    <h1>,</h1>
+                    <h1 class="anim an--10">6</h1>
+                    <h1 class="anim an--11">]</h1>
+                    <h1>,</h1>
+                    <h1 class="anim an--12">[</h1>
+                    <h1 class="anim an--13">7</h1>
+                    <h1>,</h1>
+                    <h1 class="anim an--14">8</h1>
+                    <h1>,</h1>
+                    <h1 class="anim an--15">9</h1>
+                    <h1 class="anim an--16">]</h1>
+                    <h1 class="anim an--17">]</h1>
+                   </div>
+                   <div class="tbl">
+                       <table class="table-anim">
+                           <tr>
+                               <td colspan="4">Name of Columns</td>
+                           </tr>
+                           <tr>
+                               <td>Row Index</td>
+                               <td>'One'</td>
+                               <td>'Two'</td>
+                               <td>'Three'</td>
+                           </tr>
+                           <tr class="rw--1">
+                               <td>0</td>
+                               <td class="tblDt dt--3">1</td>
+                               <td class="tblDt dt--4">2</td>
+                               <td class="tblDt dt--5">3</td>
+                           </tr>
+                           <tr class="rw--7">
+                               <td>1</td>
+                               <td class="tblDt dt--8">4</td>
+                               <td class="tblDt dt--9">5</td>
+                               <td class="tblDt dt--10">6</td>
+                           </tr>
+                           <tr class="rw--12">
+                               <td>2</td>
+                               <td class="tblDt dt--13">7</td>
+                               <td class="tblDt dt--14">8</td>
+                               <td class="tblDt dt--15">9</td>
+                           </tr>
+                       </table>
+                   </div>
+                   <h1 class="obs">Observation</h1>
+                   <span class="observ">
+                       <p class="det det--1"></p>
+                       <p class="det det--2">The start of row 0</p>
+                       <p class="det det--3">The element 1 of sub-list 1 is assigned to [ 0 , 0 ] in the DataFrame</p>
+                       <p class="det det--4">The element 2 of sub-list 1 is assigned to [ 0 , 1 ] in the DataFrame</p>
+                       <p class="det det--5">The element 3 of sub-list 2 is assigned to [ 0 , 2 ] in the DataFrame</p>
+                       <p class="det det--6">The end of row 0</p>
+                       <p class="det det--7">The start of row 1</p>
+                       <p class="det det--8">The element 4 of sub-list 2 is assigned to [ 1 , 0 ] in the DataFrame</p>
+                       <p class="det det--9">The element 5 of sub-list 2 is assigned to [ 1 , 1 ] in the DataFrame</p>
+                       <p class="det det--10">The element 6 of sub-list 3 is assigned to [ 1 , 2 ] in the DataFrame</p>
+                       <p class="det det--11">The end of row 1</p>
+                       <p class="det det--12">The start of row 2</p>
+                       <p class="det det--13">The element 7 of sub-list 3 is assigned to [ 2 , 0 ] in the DataFrame</p>
+                       <p class="det det--14">The element 8 of sub-list 3 is assigned to [ 2 , 1 ] in the DataFrame</p>
+                       <p class="det det--15">The element 9 of sub-list 4 is assigned to [ 2 , 2 ] in the DataFrame</p>
+                       <p class="det det--16">The end of row 2</p>
+                       <p class="det det--17">The end of row 3</p>
+                   </span>
+                   <button class="nxt">Next</button>
+                </div>
+            </div>
+            <div class="box" id="code">
+                <div class="title">
+                    <h2 class="heading">Python Code</h2>
+                    <select name="select methods" id="method">
+                        <option value="m1" class="methods">Method 1</option>
+                        <option value="m2" class="methods">Method 2</option>
+                        <option value="m3" class="methods">Method 3</option>
+                        <option value="m4" class="methods">Method 4</option>
+                        <option value="m5" class="methods">Method 5</option>
+                        <option value="m6" class="methods">Method 6</option>
+                    </select>
+                </div>   
+                    <span class="desc-p2"></span>
+                    <iframe src="https://www.online-python.com/rIVlbs6AC7" width="20%" height="700" frameborder="2" marginwidth="0" marginheight="0" allowfullscreen class="code-1 codes"></iframe>
+                    <iframe src="https://www.online-python.com/vIzhYrkgNJ" width="20%" height="700" frameborder="2" marginwidth="0" marginheight="0" allowfullscreen class="code-2 codes"></iframe>
+                    <iframe src="https://www.online-python.com/96PIXZ7SxC" width="20%" height="700" frameborder="2" marginwidth="0" marginheight="0" allowfullscreen class="code-3 codes"></iframe>
+                    <iframe src="https://www.online-python.com/rB2YdXTGgW" width="20%" height="700" frameborder="2" marginwidth="0" marginheight="0" allowfullscreen class="code-4 codes"></iframe>
+                    <iframe src="https://www.online-python.com/9Ed4ieI5w0" width="20%" height="700" frameborder="2" marginwidth="0" marginheight="0" allowfullscreen class="code-5 codes"></iframe>
+                    <iframe src="https://www.online-python.com/GYnCs8OJVW" width="20%" height="700" frameborder="2" marginwidth="0" marginheight="0" allowfullscreen class="code-6 codes"></iframe>
+                    <div style="height: 100px; width: 100px;"></div>
+            </div>
+            
+            <div class="box" id="quiz">
+                <div class="title">
+                    <h2 class="heading">Quiz</h2>
+                </div>
+            </div>
+            <div class="box" id="result">
+                <div class="title">
+                    <h2 class="heading">Result</h2>
+                </div>
+                <div class="desc1">
+                    <p class="desc">Hence we can create a DataFrame by any of these methods. Data represented in table is more preferred over linear arrays.</p>
+                </div>
+            </div>
+            <div class="box">
+                <div class="title" id="references">
+                    <h2 class="heading">References</h2>
+                </div>
+                <div class="desc1">
+                    <p class="desc"><a href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html">Python docs - DataFrame</a></p>
+                    <p class="desc"><a href="https://www.w3schools.com/python/pandas/pandas_dataframes.asp">DataFrame on w3schools</a></p>
+                </div>
             </div>
         </div>
-    </footer>
+    </section>
+    <script src="js/dataFrame.js?v=1"></script>
 </body>
 
 </html>

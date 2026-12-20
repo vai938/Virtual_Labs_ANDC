@@ -1,0 +1,1392 @@
+/*
+ * Shared finish for the original single-page experiments (bubble sort,
+ * the DataFrame sets, prime numbers, Fibonacci, LCM, palindrome, factorial).
+ *
+ * Each page keeps its own markup, stylesheet and scripts. This file is loaded
+ * after the page's stylesheet and changes type, colour, spacing, borders and
+ * widths only. It never hides or reorders anything, and it leaves alone the
+ * inline styles the practice widgets set from their scripts (the highlighted
+ * list item, the table row and cell colours, the prime-number circles).
+ *
+ * It is the companion of sim-bench.css and uses the same --sb-* tokens.
+ */
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap");
+
+:root {
+  --sb-font: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --sb-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --sb-ink: #15232b;
+  --sb-ink-soft: #33434c;
+  --sb-muted: #51616a;
+  --sb-petrol: #0f4c54;
+  --sb-petrol-deep: #0a363c;
+  --sb-tint: #e4eeee;
+  --sb-wash: #f3f6f5;
+  --sb-paper: #ffffff;
+  --sb-rule: rgba(21, 35, 43, 0.1);
+  --sb-rule-strong: rgba(21, 35, 43, 0.22);
+  --sb-shadow: 0 1px 2px rgba(21, 35, 43, 0.06), 0 14px 32px -18px rgba(21, 35, 43, 0.3);
+  --sb-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --sb-ok: #1d6b3a;
+  --sb-ok-tint: #e6f2ea;
+  --sb-error: #a3262f;
+  --sb-error-tint: #fbeced;
+  --sb-measure: 44rem;
+  --sb-page: 62rem;
+}
+
+/* ---------- Base ---------- */
+
+/* The quiz stylesheet on the prime-number page sets a font on every element;
+   hand the choice back to the body so one family runs through the page. */
+* {
+  font-family: inherit;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  background: var(--sb-wash);
+  color: var(--sb-ink);
+  font-family: var(--sb-font);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: #cfe3e1;
+  color: var(--sb-ink);
+}
+
+pre,
+code,
+kbd,
+samp {
+  font-family: var(--sb-mono);
+}
+
+#exp a {
+  color: var(--sb-petrol);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  transition: color 0.2s var(--sb-ease);
+}
+
+#exp a:hover {
+  color: var(--sb-petrol-deep);
+  text-decoration-thickness: 2px;
+}
+
+#exp a:focus-visible {
+  outline: 2px solid var(--sb-petrol);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+/* ---------- Site bar ---------- */
+body > header {
+  height: auto;
+  min-height: 4.5rem;
+  padding: 0.5rem 1rem;
+  background: var(--sb-petrol-deep);
+}
+
+body > header > div {
+  width: auto;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+body > header .logo {
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  flex: none;
+}
+
+body > header h1 {
+  width: auto;
+  margin-top: 0;
+  color: #fff;
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+body > header .navigation {
+  gap: 0.5rem;
+}
+
+body > header .navigation li {
+  margin-left: 0;
+  padding: 0;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: background-color 0.2s var(--sb-ease);
+}
+
+body > header .navigation li:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+}
+
+body > header .navigation li a {
+  display: block;
+  padding: 0.55rem 1rem;
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+body > header .navigation li a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+/* ---------- Page title ---------- */
+.exp-heading {
+  margin: 3rem auto 0;
+  padding: 0 1.25rem;
+  max-width: var(--sb-page);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.exp-heading h1 {
+  font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.25rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  color: var(--sb-ink);
+}
+
+/* ---------- Section tiles ---------- */
+body > nav {
+  width: calc(100% - 2.5rem);
+  max-width: var(--sb-page);
+  margin: 2rem auto 2.5rem;
+  padding: 0.5rem;
+  background: var(--sb-petrol-deep);
+  border-radius: 14px;
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 500;
+  box-shadow: var(--sb-shadow);
+}
+
+body > nav .boxq {
+  width: 104px;
+  height: 92px;
+  margin: 0.4rem;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  transition: background-color 0.2s var(--sb-ease), border-color 0.2s var(--sb-ease), transform 0.2s var(--sb-ease);
+}
+
+body > nav .boxq:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.55);
+  transform: translateY(-2px);
+}
+
+body > nav .boxq a {
+  width: 100%;
+  padding: 0.25rem;
+  font-weight: 500;
+  letter-spacing: 0.005em;
+  line-height: 1.25;
+}
+
+body > nav .boxq a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 14px;
+  border-radius: 4px;
+}
+
+body > nav .icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 0;
+}
+
+body > nav .boxq a img {
+  margin-bottom: 4px;
+}
+
+/* ---------- Section cards ---------- */
+section#exp {
+  padding: 0 1.25rem 4rem;
+  background: none;
+}
+
+#exp > .container {
+  max-width: var(--sb-page);
+  margin: 0 auto;
+  overflow: visible;
+}
+
+#exp .container > .box {
+  flex-wrap: nowrap;
+  margin: 0 0 1.5rem;
+  padding: clamp(1.25rem, 3.2vw, 2rem) clamp(1.15rem, 3.6vw, 2.25rem);
+  border: 1px solid var(--sb-rule);
+  border-radius: 14px;
+  background: var(--sb-paper);
+  box-shadow: var(--sb-shadow);
+  font-size: 1.0625rem;
+  font-weight: 400;
+  line-height: 1.6;
+  scroll-margin-top: 1rem;
+}
+
+#exp .box > .title {
+  margin: 0 0 0.75rem;
+  line-height: 1.6;
+  font-weight: 400;
+  scroll-margin-top: 1.5rem;
+}
+
+/* Headings: one scale for every page. Some pages style every h2 and h3 as a
+   dark pill; here they are plain ink on the card. */
+#exp h1,
+#exp h2,
+#exp h3,
+#exp h4 {
+  width: auto;
+  margin-top: 0;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--sb-ink);
+  text-shadow: none;
+  line-height: 1.3;
+}
+
+#exp .box > .title > h1,
+#exp .box > .title > h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-align: left;
+}
+
+#exp .desc1 h1,
+#exp .desc2 h1 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+#exp .desc1 h2,
+#exp .desc2 h2,
+#exp .practice h3,
+#exp .desc-heading {
+  margin-top: 1.5rem;
+  font-size: 1.1875rem;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+}
+
+#exp .desc1 h3,
+#exp .desc2 h3 {
+  margin-top: 1.25rem;
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+#exp .desc1 h4,
+#exp .desc2 h4,
+#exp .practice h4 {
+  margin-top: 0.6rem;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  color: var(--sb-ink-soft);
+}
+
+/* "Method #1:" labels in the theory */
+#exp .mth {
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 2rem;
+  padding: 0.2rem 0.8rem;
+  border-radius: 999px;
+  background: var(--sb-tint);
+  color: var(--sb-petrol-deep);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+/* Running text */
+#exp .box .desc {
+  max-width: var(--sb-measure);
+  margin: 0 0 0.85rem;
+  color: var(--sb-ink-soft);
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+#exp .box .desc .desc {
+  margin-bottom: 0.5rem;
+}
+
+#exp .desc1 > p,
+#exp .desc2 > span,
+#exp .add_theory > p,
+#exp .del_thoery > p,
+#exp .updt_theory > p {
+  max-width: var(--sb-measure);
+  color: var(--sb-ink-soft);
+  line-height: 1.65;
+}
+
+#exp .box ol,
+#exp .box ul {
+  padding-left: 1.4em;
+}
+
+#exp .box li {
+  padding-top: 0.15rem;
+  padding-bottom: 0.15rem;
+  line-height: 1.6;
+}
+
+#exp .box li::marker {
+  color: var(--sb-muted);
+}
+
+#exp img.obsv-image,
+#exp img.dataImg {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  margin: 1rem 0 1.25rem;
+  border: 1px solid var(--sb-rule);
+  border-radius: 10px;
+  background: #fff;
+}
+
+#exp img.obsv-image {
+  max-width: min(100%, 22rem);
+}
+
+/* ---------- Code ---------- */
+#exp pre {
+  max-width: 100%;
+  margin: 0.75rem 0 0.5rem;
+  padding: 1rem 1.15rem 1.1rem;
+  overflow-x: auto;
+  border: 1px solid var(--sb-rule);
+  border-radius: 10px;
+  background: #f7f9f8;
+  color: var(--sb-ink);
+  font-family: var(--sb-mono);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.65;
+  letter-spacing: 0;
+  tab-size: 4;
+  white-space: pre;
+}
+
+#exp pre code {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+#exp pre:focus-visible {
+  outline: 2px solid var(--sb-petrol);
+  outline-offset: 2px;
+}
+
+/* Prism line numbers (the plugin adds the rows, these rules place them) */
+#exp pre[class*="language-"].line-numbers {
+  position: relative;
+  padding-left: 3.6em;
+  counter-reset: linenumber;
+}
+
+#exp pre[class*="language-"].line-numbers > code {
+  position: relative;
+  white-space: inherit;
+}
+
+.line-numbers .line-numbers-rows {
+  position: absolute;
+  top: 0;
+  left: -3.6em;
+  width: 2.8em;
+  border-right: 1px solid var(--sb-rule);
+  font-size: 100%;
+  letter-spacing: -0.5px;
+  pointer-events: none;
+  user-select: none;
+}
+
+.line-numbers-rows > span {
+  display: block;
+  counter-increment: linenumber;
+}
+
+.line-numbers-rows > span::before {
+  content: counter(linenumber);
+  display: block;
+  padding-right: 0.8em;
+  color: #8a979e;
+  text-align: right;
+}
+
+/* Prism token colours, the same set as the redesigned experiment pages. */
+.token.comment,
+.token.prolog,
+.token.doctype { color: #66757d; font-style: italic; }
+.token.punctuation { color: #51616a; }
+.token.keyword,
+.token.boolean,
+.token.important { color: #0f4c54; font-weight: 500; }
+.token.function,
+.token.class-name { color: #4a5fa8; }
+.token.string,
+.token.char,
+.token.attr-value { color: #8a4b12; }
+.token.number,
+.token.constant { color: #9b3d64; }
+.token.operator { color: #33434c; }
+.token.macro,
+.token.directive,
+.token.property,
+.token.decorator { color: #6a4c93; }
+.token.builtin { color: #0a363c; }
+
+/* Sample code written as paragraphs in the DataFrame theory */
+#exp .code_view {
+  max-width: 100%;
+  margin: 0.75rem 0 1.25rem;
+  padding: 0.9rem 1.15rem;
+  overflow-x: auto;
+  border: 1px solid var(--sb-rule);
+  border-radius: 10px;
+  background: #f7f9f8;
+  color: var(--sb-ink);
+  font-family: var(--sb-mono);
+  font-size: 0.875rem;
+  line-height: 1.7;
+}
+
+/* ---------- Fields and buttons ---------- */
+#exp input[type="text"],
+#exp .inp,
+#exp .inpt {
+  max-width: 100%;
+  height: auto;
+  min-height: 2.75rem;
+  margin-top: 0.35rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--sb-rule-strong);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--sb-ink);
+  font-size: 1rem;
+  font-weight: 400;
+  transition: border-color 0.18s var(--sb-ease), box-shadow 0.18s var(--sb-ease);
+}
+
+#exp input[type="text"]:hover {
+  border-color: rgba(21, 35, 43, 0.4);
+}
+
+#exp input[type="text"]:focus-visible {
+  outline: 2px solid var(--sb-petrol);
+  outline-offset: 2px;
+  border-color: var(--sb-petrol);
+}
+
+#exp .submit,
+#exp .submt,
+#exp #submit,
+#exp #simul,
+#exp .nxt,
+#exp .updt,
+#exp .dlt,
+#exp .btn,
+#exp #practice .button,
+.start_btn button,
+.info_box .buttons button,
+.result_box .buttons button,
+.quiz_box footer button {
+  min-height: 2.75rem;
+  padding: 0.55rem 1.25rem;
+  border: 1px solid var(--sb-petrol);
+  border-radius: 8px;
+  background: var(--sb-petrol);
+  color: #fff;
+  font-size: 0.975rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0;
+  box-shadow: none;
+  cursor: pointer;
+  opacity: 1;
+  transition: background-color 0.18s var(--sb-ease), color 0.18s var(--sb-ease), border-color 0.18s var(--sb-ease), transform 0.18s var(--sb-ease);
+}
+
+#exp .submit:hover,
+#exp .submt:hover,
+#exp #submit:hover,
+#exp #simul:hover:not(:disabled),
+#exp .nxt:hover,
+#exp .updt:hover,
+#exp .dlt:hover,
+#exp .btn:hover,
+#exp #practice .button:hover,
+.start_btn button:hover,
+.result_box .buttons button.restart:hover,
+.info_box .buttons button.restart:hover,
+.quiz_box footer button:hover {
+  background: var(--sb-petrol-deep);
+  border-color: var(--sb-petrol-deep);
+  color: #fff;
+  opacity: 1;
+}
+
+#exp button:active:not(:disabled),
+#exp #submit:active,
+.start_btn button:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+#exp button:focus-visible,
+#exp #submit:focus-visible,
+#exp select:focus-visible,
+.start_btn button:focus-visible,
+.info_box button:focus-visible,
+.result_box button:focus-visible,
+.quiz_box button:focus-visible {
+  outline: 2px solid var(--sb-petrol);
+  outline-offset: 3px;
+}
+
+#exp button:disabled {
+  border-color: var(--sb-rule);
+  background: #e9eeed;
+  color: var(--sb-muted);
+  cursor: not-allowed;
+}
+
+/* Quieter buttons: reset, and "exit" in the quiz */
+#exp #btn2,
+.info_box .buttons button.quit,
+.result_box .buttons button.quit {
+  background: #fff;
+  color: var(--sb-petrol);
+}
+
+#exp #btn2:hover,
+.info_box .buttons button.quit:hover,
+.result_box .buttons button.quit:hover {
+  background: var(--sb-petrol);
+  border-color: var(--sb-petrol);
+  color: #fff;
+}
+
+/* The single-input practice forms */
+#exp .submit,
+#exp .submt {
+  width: fit-content;
+  margin: 0.25rem 0 1.5rem;
+}
+
+#exp .answer {
+  min-height: 1.65em;
+  color: var(--sb-ink);
+  font-size: 1.125rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+/* Bubble sort writes each pass as its own paragraph above the answer line */
+#exp #practice .desc1 > p[style] {
+  margin-left: 0 !important;
+  font-family: var(--sb-mono);
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--sb-ink);
+  overflow-wrap: anywhere;
+}
+
+/* Method chooser above the code */
+#exp #method {
+  min-height: 2.5rem;
+  margin: 0.75rem auto 0.75rem;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--sb-petrol);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--sb-ink);
+  font-size: 0.975rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+#exp #method option {
+  font-size: 0.975rem;
+}
+
+#exp .desc-p2 {
+  display: block;
+  padding: 0;
+  margin: 0 0 1rem;
+  color: var(--sb-muted);
+  font-size: 0.975rem;
+  font-weight: 500;
+  text-align: center;
+}
+
+#exp iframe {
+  display: block;
+  max-width: 100%;
+  border: 1px solid var(--sb-rule);
+  border-radius: 10px;
+  background: #fff;
+}
+
+/* ---------- Code area and output (DataFrame sets, prime numbers) ---------- */
+#exp .main {
+  gap: 1.25rem;
+  align-items: stretch;
+}
+
+#exp .main > .form-group {
+  flex: 2 1 0;
+  min-width: 0;
+}
+
+#exp .main > .form-group:first-child {
+  flex-grow: 3;
+}
+
+#exp .label {
+  text-align: left;
+}
+
+#exp #lb,
+#exp #out {
+  display: block;
+  margin: 0 0 0.4rem;
+  color: var(--sb-muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+#exp .main .input,
+#exp .main .output {
+  position: relative;
+  width: 100%;
+  height: 400px;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--sb-rule-strong);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--sb-ink);
+  box-shadow: none;
+}
+
+#exp .main .output {
+  background: #f7f9f8;
+}
+
+#exp .main textarea {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0.9rem 1rem;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: var(--sb-ink);
+  font-family: var(--sb-mono);
+  font-size: 0.875rem;
+  line-height: 1.65;
+  tab-size: 4;
+  resize: none;
+}
+
+#exp .main textarea:focus-visible {
+  outline: 2px solid var(--sb-petrol);
+  outline-offset: -2px;
+}
+
+#exp .main textarea:disabled {
+  color: var(--sb-ink-soft);
+  opacity: 1;
+}
+
+/* CodeMirror keeps the theme chosen for it and fills the code panel */
+#exp .main .input .CodeMirror {
+  height: 100%;
+  font-family: var(--sb-mono);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+#exp #btn1,
+#exp #btn2,
+#exp #btn3 {
+  width: auto;
+  min-width: 6rem;
+  margin: 1rem 0.6rem 0 0;
+}
+
+/* ---------- Step-through DataFrame practice ---------- */
+#exp .instruc,
+#exp .obs {
+  margin: 1.25rem 0 0.35rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+#exp .detl,
+#exp .detl-1 {
+  margin: 0.35rem auto;
+  max-width: var(--sb-measure);
+  color: var(--sb-ink-soft);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+#exp .detl-1 {
+  font-family: var(--sb-mono);
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+#exp .cont {
+  flex-wrap: wrap;
+  gap: 2px;
+  margin: 1rem 0 1.25rem;
+}
+
+#exp .cont h1 {
+  padding: 0.1rem 0.3rem;
+  border-radius: 5px;
+  font-family: var(--sb-mono);
+  font-size: clamp(1.05rem, 0.7rem + 1.6vw, 1.6rem);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+#exp .table-anim {
+  width: min(100%, 30rem);
+  margin: 1rem auto 1.5rem;
+  border: 1px solid var(--sb-rule-strong);
+  border-collapse: collapse;
+  background: #fff;
+  box-shadow: none;
+  font-size: 1.0625rem;
+  font-variant-numeric: tabular-nums;
+}
+
+#exp .table-anim td {
+  padding: 0.6rem 0.5rem;
+  border: 1px solid var(--sb-rule-strong);
+  background: transparent;
+  color: var(--sb-ink);
+  transition: background-color 0.25s var(--sb-ease), opacity 0.25s var(--sb-ease);
+}
+
+#exp .table-anim tr:nth-child(-n + 2) td,
+#exp .table-anim td:first-child {
+  background: var(--sb-wash);
+  color: var(--sb-ink-soft);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+#exp .observ,
+#exp .observ-uptd {
+  display: block;
+  min-height: 3.4rem;
+  padding: 0;
+}
+
+#exp .observ-uptd {
+  font-family: var(--sb-font);
+  font-size: 1rem;
+}
+
+#exp .det {
+  margin: 0;
+  color: var(--sb-petrol-deep);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+#exp .nxt,
+#exp .updt,
+#exp .dlt {
+  min-width: 7.5rem;
+  margin: 1rem auto 0.5rem;
+}
+
+/* Add / delete / update panels in set III */
+#exp .practice > div {
+  padding: 1.5rem 0 1.75rem;
+  border-top: 1px solid var(--sb-rule);
+}
+
+#exp .practice > div > h3,
+#exp .practice > div > b {
+  display: block;
+  padding: 0 !important;
+  margin: 0 0 0.6rem;
+  color: var(--sb-ink);
+  font-size: 1.1875rem;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+}
+
+#exp .practice h4 {
+  padding: 0.2rem 0 0;
+}
+
+/* ---------- Tables in the text ---------- */
+#exp .desc1 > table,
+#exp .opts table {
+  margin: 0.75rem 0 1rem;
+  border: 1px solid var(--sb-rule-strong);
+  border-collapse: collapse;
+  background: #fff;
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+}
+
+#exp .desc1 > table th,
+#exp .desc1 > table td,
+#exp .opts table th,
+#exp .opts table td {
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--sb-rule-strong);
+  background: transparent;
+  color: var(--sb-ink);
+  font-weight: 400;
+  text-align: left;
+}
+
+#exp .desc1 > table th,
+#exp .opts table th {
+  background: var(--sb-wash);
+  color: var(--sb-ink-soft);
+  font-weight: 600;
+}
+
+/* ---------- Click-to-check quiz (DataFrame sets II and III) ---------- */
+#exp .box#quiz {
+  position: relative;
+}
+
+#exp .quiz_head {
+  padding: 0;
+}
+
+#exp .quiz_head > h2 {
+  margin: 0 0 1rem;
+  padding: 1.1rem 1.25rem 1rem;
+  border: 1px solid var(--sb-rule);
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: none;
+  color: var(--sb-ink);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+#exp .box .opts {
+  max-width: 100%;
+  padding-left: 0.25rem;
+  gap: 0.4rem;
+}
+
+#exp .opts > li {
+  width: auto;
+  min-width: min(100%, 16rem);
+  max-width: 100%;
+  margin: 0;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--sb-rule-strong);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--sb-ink);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.18s var(--sb-ease), border-color 0.18s var(--sb-ease);
+}
+
+#exp .opts > li:hover {
+  border-color: var(--sb-petrol);
+  background: var(--sb-wash);
+}
+
+#exp .opts > li.wrng-ans:active {
+  border-color: var(--sb-error);
+  background: var(--sb-error-tint);
+  padding: 0.5rem 0.9rem;
+  border-radius: 8px;
+}
+
+/* ---------- Prime numbers: the ten circles ---------- */
+#exp #practice > div[style] {
+  margin-left: 0 !important;
+  text-align: center;
+}
+
+#exp [class^="circle"] {
+  width: 4rem;
+  height: 4rem;
+  margin: 0.2rem 0.1rem;
+  border: 2px solid var(--sb-rule-strong);
+  font-family: var(--sb-font);
+  font-size: 1.25rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: calc(4rem - 4px);
+  color: var(--sb-ink);
+  transition: background-color 0.25s var(--sb-ease);
+}
+
+#exp #practice #number,
+#exp #practice #result {
+  max-width: 100%;
+  margin: 1.5rem auto;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--sb-rule-strong);
+  border-radius: 8px;
+  background: var(--sb-wash);
+  color: var(--sb-ink);
+  font-family: var(--sb-font);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+#exp #practice #number {
+  width: 6rem;
+}
+
+#exp #practice .button {
+  margin: 0 auto;
+}
+
+/* ---------- Prime numbers: the timed quiz ---------- */
+.start_btn,
+.info_box,
+.quiz_box,
+.result_box {
+  max-width: calc(100% - 1rem);
+}
+
+.start_btn button {
+  background: var(--sb-petrol) !important;
+  color: #fff !important;
+  font-size: 1.0625rem;
+  padding: 0.75rem 1.6rem;
+}
+
+.info_box,
+.quiz_box,
+.result_box {
+  border: 1px solid var(--sb-rule);
+  border-radius: 14px;
+  background: #fff;
+  color: var(--sb-ink);
+  box-shadow: 0 24px 60px -24px rgba(21, 35, 43, 0.45);
+}
+
+.info_box .info-title {
+  height: auto;
+  min-height: 3.75rem;
+  padding: 0.75rem 1.5rem;
+  border-bottom-color: var(--sb-rule);
+  border-radius: 14px 14px 0 0;
+  font-size: 1.125rem;
+  letter-spacing: -0.01em;
+}
+
+.info_box .info-list {
+  padding: 1rem 1.5rem;
+}
+
+.info_box .info-list .info {
+  margin: 0.4rem 0;
+  color: var(--sb-ink-soft);
+  font-size: 1rem;
+}
+
+.info_box .info-list .info span {
+  color: var(--sb-petrol);
+}
+
+.info_box .buttons {
+  height: auto;
+  padding: 0.9rem 1.5rem;
+  gap: 0.5rem;
+  border-top-color: var(--sb-rule);
+}
+
+.info_box .buttons button,
+.result_box .buttons button {
+  width: auto;
+  height: auto;
+  margin: 0;
+}
+
+.quiz_box header {
+  height: auto;
+  min-height: 4.25rem;
+  padding: 0.6rem 1.5rem;
+  overflow: hidden;
+  border-bottom: 1px solid var(--sb-rule);
+  border-radius: 14px 14px 0 0;
+  background: #fff;
+  box-shadow: none;
+}
+
+.quiz_box header div {
+  width: auto;
+}
+
+.quiz_box header .title {
+  margin: 0;
+  color: var(--sb-ink);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.quiz_box header .timer {
+  flex: none;
+  width: 145px;
+  border-color: var(--sb-rule);
+  border-radius: 8px;
+  background: var(--sb-tint);
+  color: var(--sb-petrol-deep);
+}
+
+.quiz_box header .timer .time_left_txt {
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.quiz_box header .timer .timer_sec {
+  border-color: var(--sb-petrol-deep);
+  border-radius: 6px;
+  background: var(--sb-petrol-deep);
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.quiz_box header .time_line {
+  max-width: 100%;
+  background: var(--sb-petrol);
+}
+
+.quiz_box section {
+  padding: 1.5rem;
+  background: #fff;
+}
+
+.quiz_box section .que_text {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.35;
+}
+
+.quiz_box section .option_list .option {
+  margin-bottom: 0.6rem;
+  padding: 0.6rem 0.9rem;
+  border-color: var(--sb-rule-strong);
+  border-radius: 8px;
+  background: #fff;
+  font-size: 1rem;
+}
+
+.quiz_box section .option_list .option:hover {
+  border-color: var(--sb-petrol);
+  background: var(--sb-wash);
+  color: var(--sb-ink);
+}
+
+.quiz_box section .option_list .option.correct {
+  border-color: #b5d6c1;
+  background: var(--sb-ok-tint);
+  color: var(--sb-ok);
+}
+
+.quiz_box section .option_list .option.incorrect {
+  border-color: #ecc5c8;
+  background: var(--sb-error-tint);
+  color: var(--sb-error);
+}
+
+.quiz_box .option_list .option .icon.tick {
+  border-color: var(--sb-ok);
+  background: var(--sb-ok-tint);
+  color: var(--sb-ok);
+}
+
+.quiz_box .option_list .option .icon.cross {
+  border-color: var(--sb-error);
+  background: var(--sb-error-tint);
+  color: var(--sb-error);
+}
+
+.quiz_box footer {
+  height: auto;
+  min-height: 3.75rem;
+  padding: 0.6rem 1.5rem;
+  border-top-color: var(--sb-rule);
+  color: var(--sb-ink-soft);
+  font-size: 0.95rem;
+}
+
+.quiz_box footer button {
+  height: auto;
+  line-height: 1.2;
+}
+
+/* The quiz shows "Next Que" only after an answer; keep it hidden until then. */
+.quiz_box footer button:not(.show) {
+  opacity: 0;
+}
+
+.result_box {
+  padding: 1.75rem 1.5rem;
+}
+
+.result_box .icon {
+  color: var(--sb-petrol);
+  font-size: 4rem;
+}
+
+.result_box .complete_text {
+  font-size: 1.1875rem;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+}
+
+.result_box .score_text span {
+  color: var(--sb-ink-soft);
+  font-size: 1.0625rem;
+}
+
+.result_box .buttons {
+  gap: 0.6rem;
+  margin: 1.25rem 0 0;
+}
+
+/* ---------- Factorial simulator ---------- */
+#exp #sim-holder {
+  color: var(--sb-ink-soft);
+  line-height: 1.7;
+}
+
+#exp #sim-holder .input {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+#exp #sim-holder label {
+  color: var(--sb-ink);
+  font-weight: 500;
+}
+
+#exp #sim-holder #input {
+  width: 9rem;
+  margin-top: 0;
+}
+
+#exp #sim-holder #answer {
+  color: var(--sb-petrol-deep);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+#exp #sim-holder #simul {
+  min-height: 2.25rem;
+  margin: 0 0.35rem;
+  padding: 0.3rem 0.9rem;
+}
+
+#exp #sim-holder table {
+  margin: 1.5rem auto 0.5rem;
+  border-spacing: 10px;
+}
+
+#exp #sim-holder td {
+  width: 4.25rem;
+  height: 4.25rem;
+  padding: 0;
+  border-radius: 10px;
+  font-size: 1.5rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 1000px) {
+  body > header {
+    row-gap: 0.25rem;
+    padding: 0.6rem 0.75rem;
+  }
+
+  body > header .logo {
+    width: 36px;
+    height: 36px;
+  }
+
+  body > header h1 {
+    font-size: 1.1rem;
+  }
+
+  body > header .navigation {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem;
+  }
+
+  body > header .navigation li {
+    margin-left: 0;
+    padding: 0;
+    font-size: 0.9rem;
+  }
+
+  body > header .navigation li a {
+    padding: 0.4rem 0.7rem;
+  }
+}
+
+@media (max-width: 768px) {
+  body > header {
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: 0.6rem;
+  }
+
+  body > header > div {
+    width: auto;
+  }
+
+  .exp-heading {
+    margin-top: 2rem;
+  }
+
+  body > nav {
+    width: calc(100% - 1.5rem);
+    margin: 1.5rem auto 1.75rem;
+    padding: 0.35rem;
+    font-size: 0.72rem;
+  }
+
+  body > nav .boxq {
+    width: 72px;
+    height: auto;
+    min-height: 62px;
+    margin: 0.3rem;
+  }
+
+  body > nav .icon {
+    width: 22px;
+    height: 22px;
+  }
+
+  section#exp {
+    padding: 0 0.75rem 3rem;
+  }
+
+  #exp .container > .box {
+    font-size: 1rem;
+  }
+
+  #exp .box > .title > h1,
+  #exp .box > .title > h2 {
+    font-size: 1.3125rem;
+  }
+
+  #exp .main {
+    flex-direction: column;
+  }
+
+  #exp .main .input,
+  #exp .main .output {
+    height: 300px;
+  }
+
+  #exp .main .output {
+    height: 180px;
+  }
+
+  #exp .table-anim {
+    font-size: 0.95rem;
+  }
+
+  #exp [class^="circle"] {
+    width: 3.25rem;
+    height: 3.25rem;
+    line-height: calc(3.25rem - 4px);
+    font-size: 1.1rem;
+  }
+
+  #exp #sim-holder td {
+    width: 3.5rem;
+    height: 3.5rem;
+    font-size: 1.25rem;
+  }
+
+  .quiz_box header .timer {
+    width: auto;
+    gap: 0.5rem;
+  }
+}
+
+/* ---------- Motion preferences ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  body > nav .boxq:hover,
+  #exp button:active:not(:disabled) {
+    transform: none;
+  }
+}
