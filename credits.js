@@ -36,35 +36,36 @@ const jsonData = [
     Simulator: "p1",
   },
 ];
-// Get the keys (column names) of the first object in the JSON data
+// Build an accessible table from the rows above.
 let cols = Object.keys(jsonData[0]);
 
-// Create the header element
-let thead = document.createElement("thead");
-let tr = document.createElement("tr");
+table.className = "data-table";
 
-// Loop through the column names and create header cells
+let caption = document.createElement("caption");
+caption.textContent = "Students' contribution to virtual lab development";
+table.appendChild(caption);
+
+let thead = document.createElement("thead");
+let headRow = document.createElement("tr");
 cols.forEach((item) => {
   let th = document.createElement("th");
-  th.innerText = item; // Set the column name as the text of the header cell
-  tr.appendChild(th); // Append the header cell to the header row
+  th.scope = "col";
+  th.textContent = item;
+  headRow.appendChild(th);
 });
-thead.appendChild(tr); // Append the header row to the header
-table.append(tr); // Append the header to the table
+thead.appendChild(headRow);
+table.appendChild(thead);
 
-// Loop through the JSON data and create table rows
+let tbody = document.createElement("tbody");
 jsonData.forEach((item) => {
   let tr = document.createElement("tr");
-
-  // Get the values of the current object in the JSON data
-  let vals = Object.values(item);
-
-  // Loop through the values and create table cells
-  vals.forEach((elem) => {
+  Object.values(item).forEach((elem) => {
     let td = document.createElement("td");
-    td.innerText = elem; // Set the value as the text of the table cell
-    tr.appendChild(td); // Append the table cell to the table row
+    td.textContent = elem;
+    tr.appendChild(td);
   });
-  table.appendChild(tr); // Append the table row to the table
+  tbody.appendChild(tr);
 });
-container.appendChild(table); // Append the table to the container element
+table.appendChild(tbody);
+
+container.appendChild(table);

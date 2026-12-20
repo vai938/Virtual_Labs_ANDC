@@ -2,89 +2,177 @@
 <html lang="en">
 
 <head>
-    <link rel="stylesheet" href="css/style_eltn.css">
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="shortcut icon" href="../images/vlab-logo.png" type="image/x-icon">
-    <title>Electronics</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Electronics experiments | V-Lab @ ANDC</title>
+    <meta name="description" content="Electronics experiments from V-Lab @ ANDC: the law of Malus, Boltzmann’s constant from a p-n junction, an op-amp low-pass filter and Zener diode characteristics.">
+    <link rel="canonical" href="https://vai938.github.io/Virtual_Labs_ANDC/phySc/electronics.html">
+    <meta name="theme-color" content="#ffffff">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="V-Lab @ ANDC">
+    <meta property="og:title" content="Electronics experiments | V-Lab @ ANDC">
+    <meta property="og:description" content="Electronics experiments from V-Lab @ ANDC: the law of Malus, Boltzmann’s constant from a p-n junction, an op-amp low-pass filter and Zener diode characteristics.">
+    <meta property="og:url" content="https://vai938.github.io/Virtual_Labs_ANDC/phySc/electronics.html">
+    <meta property="og:image" content="https://vai938.github.io/Virtual_Labs_ANDC/images/logo.png">
+    <link rel="icon" href="../images/vlab-logo.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap">
+    <link rel="stylesheet" href="../assets/css/portal.css">
+    <script>document.documentElement.classList.add("js");</script>
+    <script src="../assets/js/portal.js" defer></script>
 </head>
 
 <body>
-    <header>
-        <div class="logo-container">
-            <img src="../images/logo.png" alt="logo" />
-            <h2 class="logo">V-Lab @ ANDC</h2>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="wrap site-header__inner">
+            <a class="brand" href="../index.html" aria-label="V-Lab @ ANDC home">
+                <img src="../images/optimized/vlab-logo.webp" width="40" height="38" alt="">
+                <span class="brand__text">
+                    <span class="brand__name">V-Lab @ ANDC</span>
+                    <span class="brand__sub">Acharya Narendra Dev College, University of Delhi</span>
+                </span>
+            </a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+                <span class="nav-toggle__bars" aria-hidden="true"></span>Menu
+            </button>
+            <nav id="site-nav" class="site-nav" aria-label="Main">
+                <ul>
+                    <li><a href="../index.html#labs_section" aria-current="true">Experiments</a></li>
+                    <li><a href="../index.html#about">About</a></li>
+                    <li><a href="../team.html">Team</a></li>
+                    <li><a href="../index.html#resources">Resources</a></li>
+                </ul>
+            </nav>
         </div>
-        <nav>
-            <ul class="nav-links">
-                <li><a href="../index.html">Home</a></li>
-                <li><a href="../index.html">Labs</a></li>
-                <li><a href="../index.html">About</a></li>
-                <li><a href="../index.html">Quick Links</a></li>
-            </ul>
-        </nav>
     </header>
-    <br>
-    <div class="heading-exp">
-        <h1 class="logo">Electronics</h1>
-    </div>
-    <div class="exps">
-        <h1 class="heading-exp">List of experiments:-</h1>
-        <div class="container">
-            <div class="box">
-                <a href="electronics/malus/malusLaw.html">
-                    <div class="title">
-                        <h2>To verify the law of Malus for plane polarized light-</h2>
-                    </div>
-                    <div class="desc">
-                        <p class="desc">Malus' law states that the intensity of plane-polarized light that passes
-                            through an analyzer varies as the square of the cosine of the angle between the plane of the
-                            polarizer and the transmission axes of the analyzer.</p>
-                    </div>
-                </a>
-            </div>
-            <div class="box">
-                <a href="electronics/boltzmanC/boltzmanF.html">
-                    <div class="title">
-                        <h2 class="heading">To determine value of Boltzmann's constant by studying forward
-                            characteristic.</h2>
-                    </div>
-                    <div class="desc">
-                        <p class="desc">Forward Biasing is done by providing positive potential to p side of P-N
-                            Junction diode. This reduces the existing depletion layer and electron can easily travel
-                            through the depletion layer.
-                        </p>
-                    </div>
-                </a>
-            </div>
-            <div class="box">
-                <a href="electronics/low_pass_filter/low_pass_filter.html">
-                    <div class="title">
-                        <h2 class="heading">First order low pass filter using Operation-Amplifier</h2>
-                    </div>
-                    <div class="desc">
-                        <p class="desc">Desiging of a first order low-pass filter using op-amp (IC 741).
-                        </p>
-                    </div>
-                </a>
-            </div>
 
-            <div class="box">
-                <a href="electronics/zener_diode/zener.html">
-                    <div class="title">
-                        <h2 class="heading">To study the V-I characteristics of Zener diode</h2>
-                    </div>
-                    <div class="desc">
-                        <p class="desc">Zener diode is a heavily doped PN junction diode. Due to heavily doped, its
-                            depletion layer is very thin and is order of micrometer. 
-                        </p>
-                    </div>
-                </a>
+    <main id="main">
+        <div class="page-head graph-paper">
+            <div class="wrap page-head__inner">
+                <nav class="breadcrumb" aria-label="Breadcrumb">
+                    <ol>
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="../index.html#physical-sciences">Physical sciences</a></li>
+                        <li><span aria-current="page">Electronics</span></li>
+                    </ol>
+                </nav>
+                <h1>Electronics</h1>
+                <p class="page-head__lede">Optics and circuit experiments, from polarised light to diode characteristics.</p>
+                <nav class="subnav" aria-label="Physical sciences">
+                    <ul>
+                        <li><a href="../phySc/physics.html">Physics</a></li>
+                        <li><a href="../phySc/electronics.html" aria-current="page">Electronics</a></li>
+                    </ul>
+                </nav>
             </div>
         </div>
-    </div>
 
+        <div class="directory" data-filter-scope data-filter-noun="experiments">
+            <div class="wrap">
+                <div class="toolbar">
+                    <div class="filter">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                        <label class="visually-hidden" for="directory-search">Filter electronics experiments</label>
+                        <input id="directory-search" type="search" placeholder="Filter electronics experiments" autocomplete="off" data-filter-input>
+                    </div>
+                    <p class="result-count" aria-live="polite" data-filter-count>All 4 experiments</p>
+                </div>
+                <section class="paper" data-filter-container aria-labelledby="paper-1">
+                    <div class="paper__aside">
+                        <h2 id="paper-1">Experiments</h2>
+                        <p>Optics, semiconductor devices and op-amp circuits.</p>
+                        <p class="paper__count">4 experiments</p>
+                    </div>
+                    <ul class="exp-list">
+                        <li class="exp" data-filter-item data-keywords="malus polarizer polariser analyser optics light">
+                            <a href="electronics/malus/malusLaw.html">
+                                <h3 class="exp__title">Law of Malus</h3>
+                                <p class="exp__desc">To verify the law of Malus for plane-polarised light. The law states that the intensity of plane-polarised light passing through an analyser varies as the square of the cosine of the angle between the plane of the polariser and the transmission axis of the analyser.</p>
+                                <svg class="exp__go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+                            </a>
+                        </li>
+                        <li class="exp" data-filter-item data-keywords="boltzmann diode pn junction forward bias">
+                            <a href="electronics/boltzmanC/boltzmanF.html">
+                                <h3 class="exp__title">Boltzmann’s constant</h3>
+                                <p class="exp__desc">To determine the value of Boltzmann’s constant by studying the forward characteristic of a p-n junction diode. Forward biasing applies a positive potential to the p side, which narrows the depletion layer so that electrons can travel through it easily.</p>
+                                <svg class="exp__go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+                            </a>
+                        </li>
+                        <li class="exp" data-filter-item data-keywords="op amp opamp operational amplifier ic 741 circuit">
+                            <a href="electronics/low_pass_filter/low_pass_filter.html">
+                                <h3 class="exp__title">First-order low-pass filter</h3>
+                                <p class="exp__desc">Designing a first-order low-pass filter using an operational amplifier (IC 741).</p>
+                                <svg class="exp__go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+                            </a>
+                        </li>
+                        <li class="exp" data-filter-item data-keywords="zener diode vi characteristics pn junction reverse bias">
+                            <a href="electronics/zener_diode/zener.html">
+                                <h3 class="exp__title">V-I characteristics of a Zener diode</h3>
+                                <p class="exp__desc">A Zener diode is a heavily doped p-n junction diode. Because of the heavy doping its depletion layer is very thin, of the order of a micrometre.</p>
+                                <svg class="exp__go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+                            </a>
+                        </li>
+                    </ul>
+                </section>
+
+                <div class="empty" data-filter-empty hidden>
+                    <h3>No experiments match <span data-filter-empty-query>this filter</span></h3>
+                    <p>Check the spelling or try a broader term, or <button class="link-button" type="button" data-filter-reset>show all experiments</button>.</p>
+                </div>
+            </div>
+        </div>
+
+        <nav class="related" aria-labelledby="related-title">
+            <div class="wrap">
+                <h2 id="related-title">Other laboratories</h2>
+                <ul>
+                    <li><a href="../phySc/physics.html">Physics<span>Physical sciences, 14 experiments</span></a></li>
+                    <li><a href="../chSc/chemistry.html">Chemistry<span>Chemical sciences, 1 experiment</span></a></li>
+                    <li><a href="../bioSc/bms.html">Biomedical science<span>Biological sciences, 1 experiment</span></a></li>
+                    <li><a href="../bioSc/bot.html">Botany<span>Biological sciences, 2 experiments</span></a></li>
+                    <li><a href="../bioSc/zoo.html">Zoology<span>Biological sciences, 7 experiments</span></a></li>
+                    <li><a href="../csSc/comp.html">Computer science<span>Computer science, 5 experiments</span></a></li>
+                </ul>
+            </div>
+        </nav>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="site-footer__grid">
+                <div class="college">
+                    <img src="../images/optimized/andc-seal.webp" width="64" height="64" loading="lazy" alt="Acharya Narendra Dev College seal">
+                    <div>
+                        <h2>Acharya Narendra Dev College</h2>
+                        <address>University of Delhi<br>Govindpuri, Kalkaji, New Delhi 110019</address>
+                        <p>Accredited ‘A’ grade by NAAC with a score of 3.31. DBT Star College.</p>
+                    </div>
+                </div>
+                <div>
+                    <h2 class="footer-title">V-Lab @ ANDC</h2>
+                    <ul>
+                        <li><a href="../index.html#labs_section">All experiments</a></li>
+                        <li><a href="../index.html#about">About the virtual lab</a></li>
+                        <li><a href="../team.html">Team</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2 class="footer-title">College</h2>
+                    <ul>
+                        <li><a href="https://www.andcollege.du.ac.in/" target="_blank" rel="noopener noreferrer">College website<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://www.andcollege.du.ac.in/contact" target="_blank" rel="noopener noreferrer">Contact<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="site-footer__base">
+                <p>&copy; 2026 V-Lab @ ANDC. All rights reserved.</p>
+                <p>Created and maintained by Vaibhav Thapliyal</p>
+            </div>
+        </div>
+    </footer>
 </body>
 
 </html>

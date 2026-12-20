@@ -2,192 +2,256 @@
 <html lang="en">
 
 <head>
-    <link rel="stylesheet" href="css/style_mp.css">
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="shortcut icon" href="../images/vlab-logo.png" type="image/x-icon">
-    <title>Physics</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Physics experiments | V-Lab @ ANDC</title>
+    <meta name="description" content="Mathematical and computational physics experiments from V-Lab @ ANDC: Monte Carlo methods, root finding, numerical integration, differential equations and basic algorithms.">
+    <link rel="canonical" href="https://vai938.github.io/Virtual_Labs_ANDC/phySc/physics.html">
+    <meta name="theme-color" content="#ffffff">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="V-Lab @ ANDC">
+    <meta property="og:title" content="Physics experiments | V-Lab @ ANDC">
+    <meta property="og:description" content="Mathematical and computational physics experiments from V-Lab @ ANDC: Monte Carlo methods, root finding, numerical integration, differential equations and basic algorithms.">
+    <meta property="og:url" content="https://vai938.github.io/Virtual_Labs_ANDC/phySc/physics.html">
+    <meta property="og:image" content="https://vai938.github.io/Virtual_Labs_ANDC/images/logo.png">
+    <link rel="icon" href="../images/vlab-logo.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap">
+    <link rel="stylesheet" href="../assets/css/portal.css">
+    <script>document.documentElement.classList.add("js");</script>
+    <script src="../assets/js/portal.js" defer></script>
 </head>
 
 <body>
-    <header>
-        <div class="logo-container">
-            <img src="../images/logo.png" alt="logo" />
-            <h2 class="logo">V-Lab @ ANDC</h2>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="wrap site-header__inner">
+            <a class="brand" href="../index.html" aria-label="V-Lab @ ANDC home">
+                <img src="../images/optimized/vlab-logo.webp" width="40" height="38" alt="">
+                <span class="brand__text">
+                    <span class="brand__name">V-Lab @ ANDC</span>
+                    <span class="brand__sub">Acharya Narendra Dev College, University of Delhi</span>
+                </span>
+            </a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+                <span class="nav-toggle__bars" aria-hidden="true"></span>Menu
+            </button>
+            <nav id="site-nav" class="site-nav" aria-label="Main">
+                <ul>
+                    <li><a href="../index.html#labs_section" aria-current="true">Experiments</a></li>
+                    <li><a href="../index.html#about">About</a></li>
+                    <li><a href="../team.html">Team</a></li>
+                    <li><a href="../index.html#resources">Resources</a></li>
+                </ul>
+            </nav>
         </div>
-        <nav>
-            <ul class="nav-links">
-                <li><a href="../index.html">Home</a></li>
-                <li><a href="../index.html">Labs</a></li>
-                <li><a href="../index.html">About</a></li>
-                <li><a href="../index.html">Quick Links</a></li>
-            </ul>
-        </nav>
     </header>
-    <br>
-    <div class="heading-exp">
-        <h1 class="logo">Physics</h1>
-    </div>
-    <div class="exps">
-        <h1><u>Mathematical Physics</u>-</h1>
-        <h1 class="heading-exp">List of experiments:-</h1>
-        <div class="container">
-            <div class="box">
-                <a href="mpPhy/monteCarlo/monte-main.html">
-                    <div class="title">
-                        <h2>Random Number Operations:-</h2>
-                    </div>
-                    <div class="desc">
-                        <p class="desc">Generating pseudo random numbers To find value of pi using Monte Carlo
-                            simulations.</p>
-                    </div>
-                </a>
-            </div>
-            <div class="box">
-                <a href="mpPhy/bisection/bisection-main.html">
-                    <div class="title">
-                        <h2 class="heading">Bisection Methods:-</h2>
-                    </div>
-                    <div class="desc">
-                        <p class="desc">To determine the root of polynomial of third degree or quadratic.
-                        </p>
-                    </div>
-                </a>
-            </div>
-            <div class="box">
-                <a href="mpPhy/newtonRaphson/newton-main.html">
-                    <div class="title">
-                        <h2 class="heading">
-                            Newton-Raphson Method:-</h2>
-                    </div>
-                    <div class="desc">
-                        <p class="desc">To determine roots of f(x)=x-tan(x), then using the root calculate
-                            normalized Intensity in single slit Fraunhofer diffraction using formula –</p>
-                        <img class="image-problem" src="images/intensity equation.jpeg">
-                    </div>
-                </a>
-            </div>
-            <div class="box">
-                <a href="mpPhy/secant/secant-main.html">
-                    <div class="title">
-                        <h2 class="heading">
-                            Secant Method:-</h2>
-                    </div>
-                    <div class="desc">
-                        <p class="desc">Recursive method for finding the root for the polynomials by successive approximation. Similar to Regular-Falsi. </p>
-                    </div>
-                </a>
-            </div>
-            <div class="box">
-                <a href="mpPhy/iterative/iterative-main.html">
-                    <div class="title">
-                        <h2 class="heading">
-                            Iterative Method:-</h2>
-                    </div>
-                    <div class="desc">
-                        <p class="desc">The fixed point iteration method uses the concept of a fixed point in a repeated manner to compute the solution of the given equation.</p>
-                    </div>
-                </a>
-            </div>
-             <div class="box">
-                <a href="mpPhy/trapezoidal/trapezoidal-main.html">
-                    <div class="title">
-                        <h2 class="heading">
-                            Trapezoidal Rule:-</h2>
-                    </div>
-                    <div class="desc">
-                        <p class="desc">The trapezoidal rule is applied to solve the definite integral of the form b∫a f(x) dx, by approximating the region under the graph of the function f(x) as a trapezoid and calculating its area.</p>
-                    </div>
-                </a>
-            </div>
-             <div class="box">
-                <a href="mpPhy/simpson1by3/simpson13-main.html">
-                    <div class="title">
-                        <h2 class="heading">
-                            Simpson 1/3 Rule:-</h2>
-                    </div>
-                    <div class="desc">
-                        <p class="desc">Simpson's rule is one of the numerical methods which is used to evaluate the definite integral. Usually, to find the definite integral, we use the fundamental theorem of calculus, where we have to apply the antiderivative techniques of integration.</p>
-                    </div>
-                </a>
-            </div>
-            <div class="box">
-                <a href="mpPhy/simpson3by8/simpson38-main.html">
-                    <div class="title">
-                        <h2 class="heading">
-                            Simpson 3/8 Rule:-</h2>
-                    </div>
-                    <div class="desc">
-                        <p class="desc">This rule is also known as Newton's 3/8 rule. The first two arguments (function expression and range) can be replaced by a definite integral. If the independent variable can be uniquely determined from the expression, the parameter x need not be included in the calling sequence.</p>
-                    </div>
-                </a>
-            </div> 
-            <div class="box">
-                <a href="mpPhy/euler method/euler-main.html">
-                    <div class="title">
-                        <h2 class="heading">
-                            Euler's method:-</h2>
-                    </div>
-                    <div class="desc">
-                        <p class="desc">In mathematics and computational science, the Euler method (also called forward Euler method) is a first-order numerical procedure for solving ordinary differential equations (ODEs) with a given initial value.</p>
-                    </div>
-                </a>
-            </div>
-            <div class="box">
-                <a href="mpPhy/modified euler method/eulerM-main.html">
-                    <div class="title">
-                        <h2 class="heading">
-                            Modified Euler's method:-</h2>
-                    </div>
-                    <div class="desc">
-                        <p class="desc">In mathematics and computational science, It works first by approximating a value to yi+1 and then improving it by making use of average slope.</p>
-                    </div>
-                </a>
+
+    <main id="main">
+        <div class="page-head graph-paper">
+            <div class="wrap page-head__inner">
+                <nav class="breadcrumb" aria-label="Breadcrumb">
+                    <ol>
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="../index.html#physical-sciences">Physical sciences</a></li>
+                        <li><span aria-current="page">Physics</span></li>
+                    </ol>
+                </nav>
+                <h1>Physics</h1>
+                <p class="page-head__lede">Numerical methods and programming exercises from the mathematical and computational physics practicals.</p>
+                <nav class="subnav" aria-label="Physical sciences">
+                    <ul>
+                        <li><a href="../phySc/physics.html" aria-current="page">Physics</a></li>
+                        <li><a href="../phySc/electronics.html">Electronics</a></li>
+                    </ul>
+                </nav>
             </div>
         </div>
-        <h1><u>Computational Physics</u>-</h1>
-        <h1 class="heading-exp">List of experiments:-</h1>
-        <div class="container">
 
-            <div class="box">
-                <a href="compPhysics/palindrome/palindome.html">
-                    <div class="title">
-                        <h2 class="heading">
-                            Verification of Palindrome:-</h2>
+        <div class="directory" data-filter-scope data-filter-noun="experiments">
+            <div class="wrap">
+                <div class="toolbar">
+                    <div class="filter">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                        <label class="visually-hidden" for="directory-search">Filter physics experiments</label>
+                        <input id="directory-search" type="search" placeholder="Filter physics experiments" autocomplete="off" data-filter-input>
                     </div>
-                    <div class="desc">
-                        <p class="desc">A palindrome is a word, number, phrase, or other sequence of characters which reads the same backward as forward, such as madam or racecar.</p>
+                    <p class="result-count" aria-live="polite" data-filter-count>All 14 experiments</p>
+                </div>
+                <section class="paper" data-filter-container aria-labelledby="paper-1">
+                    <div class="paper__aside">
+                        <h2 id="paper-1">Mathematical physics</h2>
+                        <p>Random numbers, root finding, numerical integration and differential equations.</p>
+                        <p class="paper__count">11 experiments</p>
                     </div>
-                </a>
-            </div>
+                    <ul class="exp-list">
+                        <li class="exp" data-filter-item data-keywords="monte carlo pi random">
+                            <a href="mpPhy/monteCarlo/monte-main.html">
+                                <h3 class="exp__title">Random number operations</h3>
+                                <p class="exp__desc">Generating pseudo-random numbers to find the value of π using Monte Carlo simulations.</p>
+                                <svg class="exp__go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+                            </a>
+                        </li>
+                        <li class="exp" data-filter-item data-keywords="root finding numerical">
+                            <a href="mpPhy/bisection/bisection-main.html">
+                                <h3 class="exp__title">Bisection method</h3>
+                                <p class="exp__desc">To determine the root of a polynomial of third degree or a quadratic.</p>
+                                <svg class="exp__go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+                            </a>
+                        </li>
+                        <li class="exp" data-filter-item data-keywords="root finding diffraction single slit numerical">
+                            <a href="mpPhy/newtonRaphson/newton-main.html">
+                                <h3 class="exp__title">Newton-Raphson method</h3>
+                                <p class="exp__desc">To determine the roots of f(x) = x − tan(x), then use the root to calculate the normalised intensity in single-slit Fraunhofer diffraction using the formula:</p><img class="exp__figure" src="images/intensity%20equation.jpeg" alt="I over I-zero equals the square of sine x over x" loading="lazy" decoding="async">
+                                <svg class="exp__go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+                            </a>
+                        </li>
+                        <li class="exp" data-filter-item data-keywords="root finding regula falsi numerical">
+                            <a href="mpPhy/secant/secant-main.html">
+                                <h3 class="exp__title">Secant method</h3>
+                                <p class="exp__desc">A recursive method for finding the root of a polynomial by successive approximation, similar to regula falsi.</p>
+                                <svg class="exp__go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+                            </a>
+                        </li>
+                        <li class="exp" data-filter-item data-keywords="fixed point iteration root numerical">
+                            <a href="mpPhy/iterative/iterative-main.html">
+                                <h3 class="exp__title">Iterative method</h3>
+                                <p class="exp__desc">The fixed-point iteration method applies the concept of a fixed point repeatedly to compute the solution of a given equation.</p>
+                                <svg class="exp__go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+                            </a>
+                        </li>
+                        <li class="exp" data-filter-item data-keywords="integration definite integral numerical">
+                            <a href="mpPhy/trapezoidal/trapezoidal-main.html">
+                                <h3 class="exp__title">Trapezoidal rule</h3>
+                                <p class="exp__desc">Solves a definite integral of the form ∫<sub>a</sub><sup>b</sup> f(x) dx by approximating the region under the graph of f(x) as a trapezoid and calculating its area.</p>
+                                <svg class="exp__go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+                            </a>
+                        </li>
+                        <li class="exp" data-filter-item data-keywords="simpson integration definite integral numerical">
+                            <a href="mpPhy/simpson1by3/simpson13-main.html">
+                                <h3 class="exp__title">Simpson’s 1/3 rule</h3>
+                                <p class="exp__desc">A numerical method for evaluating a definite integral, used where finding an antiderivative through the fundamental theorem of calculus is impractical.</p>
+                                <svg class="exp__go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+                            </a>
+                        </li>
+                        <li class="exp" data-filter-item data-keywords="simpson newton integration definite integral numerical">
+                            <a href="mpPhy/simpson3by8/simpson38-main.html">
+                                <h3 class="exp__title">Simpson’s 3/8 rule</h3>
+                                <p class="exp__desc">Also known as Newton’s 3/8 rule, a numerical method for evaluating a definite integral over a given range.</p>
+                                <svg class="exp__go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+                            </a>
+                        </li>
+                        <li class="exp" data-filter-item data-keywords="ode differential equation initial value numerical">
+                            <a href="mpPhy/euler%20method/euler-main.html">
+                                <h3 class="exp__title">Euler’s method</h3>
+                                <p class="exp__desc">The Euler method, also called the forward Euler method, is a first-order numerical procedure for solving ordinary differential equations (ODEs) with a given initial value.</p>
+                                <svg class="exp__go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+                            </a>
+                        </li>
+                        <li class="exp" data-filter-item data-keywords="ode differential equation heun numerical">
+                            <a href="mpPhy/modified%20euler%20method/eulerM-main.html">
+                                <h3 class="exp__title">Modified Euler’s method</h3>
+                                <p class="exp__desc">Works by first approximating a value for y<sub>i+1</sub> and then improving it using the average slope.</p>
+                                <svg class="exp__go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+                            </a>
+                        </li>
+                        <li class="exp" data-filter-item data-keywords="algorithm loop">
+                            <a href="mpPhy/factorial/fact-main.html">
+                                <h3 class="exp__title">Factorial of a number</h3>
+                                <p class="exp__desc">Design an effective algorithm to find the factorial of a positive integer.</p>
+                                <svg class="exp__go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+                            </a>
+                        </li>
+                    </ul>
+                </section>
+                <section class="paper" data-filter-container aria-labelledby="paper-2">
+                    <div class="paper__aside">
+                        <h2 id="paper-2">Computational physics</h2>
+                        <p>Programming exercises on numbers and strings.</p>
+                        <p class="paper__count">3 experiments</p>
+                    </div>
+                    <ul class="exp-list">
+                        <li class="exp" data-filter-item data-keywords="string algorithm">
+                            <a href="compPhysics/palindrome/palindome.html">
+                                <h3 class="exp__title">Verification of a palindrome</h3>
+                                <p class="exp__desc">A palindrome is a word, number, phrase or other sequence of characters that reads the same backward as forward, such as madam or racecar.</p>
+                                <svg class="exp__go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+                            </a>
+                        </li>
+                        <li class="exp" data-filter-item data-keywords="lcm least common multiple algorithm">
+                            <a href="compPhysics/lcm/lcm.html">
+                                <h3 class="exp__title">LCM of two numbers</h3>
+                                <p class="exp__desc">LCM stands for least common multiple: the smallest number that is a multiple of both given numbers.</p>
+                                <svg class="exp__go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+                            </a>
+                        </li>
+                        <li class="exp" data-filter-item data-keywords="sequence algorithm">
+                            <a href="compPhysics/fibonacci/fibonacci.html">
+                                <h3 class="exp__title">Fibonacci series</h3>
+                                <p class="exp__desc">Each number in the sequence is the sum of the two before it: 0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233 and so on.</p>
+                                <svg class="exp__go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+                            </a>
+                        </li>
+                    </ul>
+                </section>
 
-            <div class="box">
-                <a href="compPhysics/lcm/lcm.html">
-                    <div class="title">
-                        <h2 class="heading">
-                            Find the LCM of two given numbers:-</h2>
-                    </div>
-                    <div class="desc">
-                        <p class="desc">LCM stands for least common multiple. The least common multiple of two numbers is the smallest number that is a multiple of both of them.</p>
-                    </div>
-                </a>
-            </div>
-            <div class="box">
-                <a href="compPhysics/fibonacci/fibonacci.html">
-                    <div class="title">
-                        <h2 class="heading">
-                            Generate fibonacci series:-</h2>
-                    </div>
-                    <div class="desc">
-                        <p class="desc">
-                            The sequence follows the rule that each number is equal to the sum of the preceding two numbers. The Fibonacci sequence begins with the following 14 integers: 0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233 ... Each number, starting with the third, adheres to the prescribed formula.</p>
-                    </div>
-                </a>
+                <div class="empty" data-filter-empty hidden>
+                    <h3>No experiments match <span data-filter-empty-query>this filter</span></h3>
+                    <p>Check the spelling or try a broader term, or <button class="link-button" type="button" data-filter-reset>show all experiments</button>.</p>
+                </div>
             </div>
         </div>
-    </div>
 
+        <nav class="related" aria-labelledby="related-title">
+            <div class="wrap">
+                <h2 id="related-title">Other laboratories</h2>
+                <ul>
+                    <li><a href="../phySc/electronics.html">Electronics<span>Physical sciences, 4 experiments</span></a></li>
+                    <li><a href="../chSc/chemistry.html">Chemistry<span>Chemical sciences, 1 experiment</span></a></li>
+                    <li><a href="../bioSc/bms.html">Biomedical science<span>Biological sciences, 1 experiment</span></a></li>
+                    <li><a href="../bioSc/bot.html">Botany<span>Biological sciences, 2 experiments</span></a></li>
+                    <li><a href="../bioSc/zoo.html">Zoology<span>Biological sciences, 7 experiments</span></a></li>
+                    <li><a href="../csSc/comp.html">Computer science<span>Computer science, 5 experiments</span></a></li>
+                </ul>
+            </div>
+        </nav>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="site-footer__grid">
+                <div class="college">
+                    <img src="../images/optimized/andc-seal.webp" width="64" height="64" loading="lazy" alt="Acharya Narendra Dev College seal">
+                    <div>
+                        <h2>Acharya Narendra Dev College</h2>
+                        <address>University of Delhi<br>Govindpuri, Kalkaji, New Delhi 110019</address>
+                        <p>Accredited ‘A’ grade by NAAC with a score of 3.31. DBT Star College.</p>
+                    </div>
+                </div>
+                <div>
+                    <h2 class="footer-title">V-Lab @ ANDC</h2>
+                    <ul>
+                        <li><a href="../index.html#labs_section">All experiments</a></li>
+                        <li><a href="../index.html#about">About the virtual lab</a></li>
+                        <li><a href="../team.html">Team</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2 class="footer-title">College</h2>
+                    <ul>
+                        <li><a href="https://www.andcollege.du.ac.in/" target="_blank" rel="noopener noreferrer">College website<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://www.andcollege.du.ac.in/contact" target="_blank" rel="noopener noreferrer">Contact<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="site-footer__base">
+                <p>&copy; 2026 V-Lab @ ANDC. All rights reserved.</p>
+                <p>Created and maintained by Vaibhav Thapliyal</p>
+            </div>
+        </div>
+    </footer>
 </body>
 
 </html>
