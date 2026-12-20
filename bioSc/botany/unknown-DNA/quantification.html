@@ -2,281 +2,355 @@
 <html lang="en">
 
 <head>
-    <link href="https://vjs.zencdn.net/7.17.0/video-js.css" rel="stylesheet" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="shortcut icon" href="../../../images/vlab-logo.png" type="image/x-icon">
-    <title>
-        Quantification of unknown DNA by diphenylamine reagent.
-    </title>
-    <link rel="stylesheet" href="css/quan.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Quantification of unknown DNA | Botany | V-Lab @ ANDC</title>
+    <meta name="description" content="Estimate the amount of DNA in an unknown sample with the diphenylamine (DPA) reaction: principle, reagents, procedure, observation table, standard-curve calculation and an interactive colorimetry simulation.">
+    <link rel="canonical" href="https://vai938.github.io/Virtual_Labs_ANDC/bioSc/botany/unknown-DNA/quantification.html">
+    <meta name="theme-color" content="#ffffff">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="V-Lab @ ANDC">
+    <meta property="og:title" content="Quantification of unknown DNA | V-Lab @ ANDC">
+    <meta property="og:description" content="Heat DNA standards and an unknown with diphenylamine reagent, read the blue colour at 595 nm and find the DNA content from a standard curve.">
+    <meta property="og:url" content="https://vai938.github.io/Virtual_Labs_ANDC/bioSc/botany/unknown-DNA/quantification.html">
+    <meta property="og:image" content="https://vai938.github.io/Virtual_Labs_ANDC/images/logo.png">
+    <link rel="icon" href="../../../images/vlab-logo.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap">
+    <link rel="stylesheet" href="../../../assets/css/portal.css">
+    <link rel="stylesheet" href="../../../assets/css/experiment.css">
+    <script>document.documentElement.classList.add("js");</script>
+    <script src="../../../assets/js/portal.js" defer></script>
+    <script src="../../../assets/js/experiment.js" defer></script>
 </head>
 
 <body>
-    <header>
-        <div>
-            <img class="logo" src="../../../images/logo.png">
-            <h1>V-Lab @ ANDC</h1>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="wrap site-header__inner">
+            <a class="brand" href="../../../index.html" aria-label="V-Lab @ ANDC home">
+                <img src="../../../images/optimized/vlab-logo.webp" width="40" height="38" alt="">
+                <span class="brand__text">
+                    <span class="brand__name">V-Lab @ ANDC</span>
+                    <span class="brand__sub">Acharya Narendra Dev College, University of Delhi</span>
+                </span>
+            </a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+                <span class="nav-toggle__bars" aria-hidden="true"></span>Menu
+            </button>
+            <nav id="site-nav" class="site-nav" aria-label="Main">
+                <ul>
+                    <li><a href="../../../index.html#labs_section" aria-current="true">Experiments</a></li>
+                    <li><a href="../../../index.html#about">About</a></li>
+                    <li><a href="../../../team.html">Team</a></li>
+                    <li><a href="../../../index.html#resources">Resources</a></li>
+                </ul>
+            </nav>
         </div>
-        <ul class="navigation">
-            <li><a href="../../../index.html">Home</a></li>
-            <li><a href="../../../index.html#labs_section">Labs</a></li>
-            <li><a href="../../../index.html#team">Team</a></li>
-            <li><a href="https://www.andcollege.du.ac.in/" target="_blank" rel="noopener noreferrer">College Website</a>
-            </li>
-        </ul>
     </header>
-    <div class="exp-heading">
-        <h1> Quantification of DNA in unknown sample by diphenylamine (DPA) reagent.</h1>
-    </div>
-    <nav>
-        <div class="boxq">
-            <a class="internal_link" href="#aim">
-                <img class="icon"
-                    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBmpbB3jSjMF-FDgIL1E-eRN6eeCDLSsvoAQ&usqp=CAU"><br>
-                Aim</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#theory">
-                <img class="icon" src="https://cdn-icons-png.flaticon.com/512/1648/1648697.png"><br>
-                Theory</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#procedure">
-                <img class="icon"
-                    src="https://cdn4.iconfinder.com/data/icons/project-management-1-11/65/23-512.png"><br>
-                Procedure</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#animation">
-                <img class="icon"
-                    src="https://static.rfstat.com/renderforest/images/v2/landing-pics/logo-animation/editable-minimal.png?v=6"><br>
-                Animation</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#simulator">
-                <img class="icon"
-                    src="https://thumbs.dreamstime.com/b/computer-simulation-icon-flat-style-vr-device-vector-illustration-black-round-background-long-shadow-technology-149360530.jpg"><br>
-                Simulator</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#observation">
-                <img class="icon"
-                    src="https://img.freepik.com/free-vector/business-management-vector_53876-44131.jpg?size=338&ext=jpg"><br>
-                Observations</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#result">
-                <img class="icon"
-                    src="https://cdn4.iconfinder.com/data/icons/collection-of-online-business-icons/64/Board_Chart_Results_Business-512.png"><br>
-                Result</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#precaution">
-                <img class="icon" src="https://cdn-icons-png.flaticon.com/512/2698/2698937.png"><br>
-                Precaution</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#references">
-                <img class="icon" src="https://image.pngaaa.com/134/5592134-middle.png"><br>
-                References</a>
-        </div>
-    </nav>
-    <section id="exp">
-        <div class="container">
-            <div class="box" id="aim">
-                <div class="title">
-                    <h2 class="heading">Aim</h2>
+
+    <main id="main">
+        <header class="xp-head graph-paper">
+            <div class="wrap xp-head__inner">
+                <nav class="breadcrumb" aria-label="Breadcrumb">
+                    <ol>
+                        <li><a href="../../../index.html">Home</a></li>
+                        <li><a href="../../bot.html">Botany</a></li>
+                        <li><span aria-current="page">Quantification of unknown DNA</span></li>
+                    </ol>
+                </nav>
+                <h1>Quantification of unknown DNA</h1>
+                <p class="xp-head__lede">Heat DNA standards and an unknown sample with diphenylamine reagent, read the blue colour at 595&nbsp;nm, and find the amount of DNA in the unknown from a standard curve.</p>
+                <div class="xp-head__actions">
+                    <a class="button" href="quantification-sim.html">Open the simulation</a>
+                    <a class="button button--quiet" href="#procedure">Read the procedure</a>
                 </div>
-                <div class="desc1">
-                    <p class="desc"> Quantification of DNA in unknown sample by diphenylamine (DPA) reagent.</p>
-                </div>
+                <dl class="xp-meta">
+                    <div><dt>Department</dt><dd>Botany</dd></div>
+                    <div><dt>Technique</dt><dd>Colorimetry, diphenylamine reaction</dd></div>
+                    <div><dt>Simulation</dt><dd>DPA assay bench with spectrophotometer and standard curve</dd></div>
+                </dl>
             </div>
-            <div class="box" id="apparatus">
-                <div class="title">
-                    <h2 class="heading">Apparatus</h2>
-                </div>
-                <div class="desc1">
-                    <h2 class="desc">Chemicals</h2>
-                    <ol class="desc">
-                        <li>Standard DNA solution (0.25mg/ml),</li>
-                        <li> Diphenylamine reagent</li>
-                        <li>DNA
-                            sample in saline citrate buffer</li>
-                        <li>Saline citrate buffer (0.15M NaCl, 0.015M sodium citrate, pH
-                            7.0)</li>
-                        <li>Glacial acetic Acid</li>
+        </header>
+
+        <div class="wrap xp-layout">
+            <nav class="xp-toc" aria-label="On this page">
+                <p class="xp-toc__title">On this page</p>
+                <ol>
+                    <li><a href="#aim">Aim</a></li>
+                    <li><a href="#requirements">Requirements</a></li>
+                    <li><a href="#theory">Principle</a></li>
+                    <li><a href="#procedure">Procedure</a></li>
+                    <li><a href="#simulation">Simulation</a></li>
+                    <li><a href="#observations">Observations</a></li>
+                    <li><a href="#result">Result</a></li>
+                    <li><a href="#precautions">Precautions</a></li>
+                    <li><a href="#self-check">Self-check</a></li>
+                    <li><a href="#references">References</a></li>
+                </ol>
+                <p class="xp-toc__sim"><a class="button button--small" href="quantification-sim.html">Open the simulation</a></p>
+            </nav>
+
+            <article class="xp-body">
+                <section class="xp-section" id="aim" aria-labelledby="aim-title">
+                    <h2 id="aim-title">Aim</h2>
+                    <div class="xp-prose">
+                        <p class="xp-lead">To quantify the DNA in an unknown sample with diphenylamine (DPA) reagent.</p>
+                    </div>
+                </section>
+
+                <section class="xp-section" id="requirements" aria-labelledby="requirements-title">
+                    <h2 id="requirements-title">Requirements</h2>
+                    <div class="xp-prose">
+                        <h3>Chemicals</h3>
+                    </div>
+                    <ul class="xp-list">
+                        <li>Standard DNA solution, 0.5&nbsp;mg/ml (500&nbsp;µg/ml) in saline citrate buffer</li>
+                        <li>Diphenylamine reagent</li>
+                        <li>DNA sample of unknown concentration in saline citrate buffer</li>
+                        <li>Saline citrate buffer: 0.15&nbsp;M NaCl, 0.015&nbsp;M sodium citrate, pH&nbsp;7.0</li>
+                        <li>Glacial acetic acid</li>
                         <li>Concentrated H<sub>2</sub>SO<sub>4</sub></li>
-                    </ol>
-                </div>
-                <div class="desc1">
-                    <h2 class="desc">Glassware/Plastic ware</h2>
-                    <p class="desc">All glassware and plastic ware used should be sterilized:</p>
-                    <ol class="desc">
-                        <li>Test tubes</li>
-                        <li>Micro pipettes</li>
-                        <li>Graduated Cylinder</li>
-                    </ol>
-                </div>
-                <div class="desc1">
-                    <h2 class="desc">Instruments/ equipment</h2>
-                    <ol class="desc">
-                        <li>Spectrophotometer</li>
-                        <li>Water bath</li>
-                    </ol>
-                </div>
-                <div class="desc1">
-                    <h2 class="desc">Preparation of diphenylamine reagent</h2>
-                    <ol class="desc">
-                        <li>Dissolve 1 g of diphenylamine in 100ml of glacial acetic acid.</li>
-                        <li>In this, now add 2.5 ml sulphuric acid.
-                        </li>
-                    </ol>
-                </div>
-            </div>
-            <div class="box" id="theory">
-                <div class="title">
-                    <h1 class="heading">Principle</h1>
-                </div>
-                <div class="desc1">
-                    <p class="desc">
-                    <p class="desc">When DNA is treated with diphenylamine under the acidic condition a blue colored
-                        complex is formed which has an absorption peak at 595nm.This reaction is given by 2-
-                        deoxypentose in general. In acidic solution deoxypentose are converted into a highly
-                        reactive &#946; hydroxyl leavulinic aldehyde which reacts with diphenylamine gives blue
-                        complex. In DNA, only the deoxyribose of purine nucleotide reacts so that the value
-                        obtained represents one half of the total deoxyribose produced.
-                    </p>
-                    <h3 class="desc-heading">Reactions-</h3>
-                    <img src="images/q1.png" width="60%" height="70%" alt="">
-                </div>
-            </div>
-            <div class="box" id="procedure">
-                <div class="title">
-                    <h2 class="heading">Procedure</h2>
-                </div>
-                <div class="desc1">
-                    <ol class="desc">
-                        <li>Pipette out 0.2, 0.4, 0.6, 0.8 and 1 ml of working standard in to the series of labelled
-                            test tubes.</li>
-                        <li>The final volume in all the test tubes was made to 1 ml with distilled water.</li>
-                        <li>Pipette out 1 ml of the given sample in another test tube which serves as a blank.</li>
-                        <li>Pipette out 0.5ml of unknown DNA sample in another test tube labelled as 'unknown' and
-                            volume
-                            was made upto 1ml with distilled water.</li>
-                        <li>Now add 5 ml of DPA reagent to all the test tubes including the test tubes labelled 'blank'
-                            and
-                            'unknown'.
-                        </li>
-                        <li>Place all the test tubes in a boiling water bath for 15 minutes.
-                        </li>
-                        <li>Now, cool the test tubes and note down the absorbance of the blue colored solution at 595 nm
-                            against blank.</li>
-                        <li>Plot the standard curve by taking concentration of DNA in &#946;g /ml along X-axis and absorbance
-                            at
-                            595 nm along Y-axis.</li>
-                        <li>From this standard curve calculate the concentration of DNA in the unknown sample.</li>
-                    </ol>
-                </div>
-            </div>
-            <div class="box" id="animation">
-                <div class="title">
-                    <h2 class="heading">Animation</h2>
-                </div>
-                <!-- <div class="desc1">
-                    <p class="desc">Animation of the experiment:--</p>
-                </div>
-                <video id="my-video" class="video-js" controls width="600" poster="images/poster-dna.jpg"
-                    data-setup="{}">
-                    <source src="anime/dna-extract.mp4" type="video/mp4" />
-                </video> -->
-            </div>
-            <div class="box" id="simulator">
-                <div class="title">
-                    <h2 class="heading">Simulator</h2>
-                </div>
-                <a href="quantification-sim.html">
-                    <div class="desc1">
-                        <p class="desc">Click here to perform the simulation</p>
+                        <li>Distilled water</li>
+                    </ul>
+                    <div class="xp-prose">
+                        <h3>Glassware and plasticware</h3>
+                        <p>All glassware and plasticware should be clean and dry.</p>
                     </div>
-                </a>
-            </div>
-            <div class="box" id="observation">
-                <div class="title">
-                    <h2 class="heading">Observation and calculation</h2>
-                </div> <br>
-                <img src="images/q3.png" width="60%" height="50%">
-                <div class="desc1">
-                    <p class="desc"> straight line graph is formed by taking concentration of standard DNA in ug/ml
-                        along Xaxis and absorbance at 595nm along the Y-axis.
-                        <br>
-                        <img src="images/q2.png" width="40%" height="40%" alt="">
-                    </p>
-                    <h2 class="heading">Calculation</h2>
-                    <div class="desc">
-                        Determine the amount of DNA in the unknown sample by plotting a standard curve of
-                        A595 on Y-axis and µg of DNA on X-axis. <br>
-                        By using the formula <br>
-                        <pre>Slope = y<sub>2</sub>-y<sub>1</sub>/x<sub>2</sub>-x<sub>1</sub></pre>
+                    <ul class="xp-list xp-list--cols">
+                        <li>Test tubes and a rack</li>
+                        <li>Micropipettes and tips</li>
+                        <li>Graduated cylinder</li>
+                        <li>Cuvettes</li>
+                    </ul>
+                    <div class="xp-prose">
+                        <h3>Instruments</h3>
+                    </div>
+                    <ul class="xp-list xp-list--cols">
+                        <li>Spectrophotometer or colorimeter</li>
+                        <li>Boiling water bath</li>
+                    </ul>
+                    <div class="xp-prose">
+                        <h3>Preparation of diphenylamine reagent</h3>
+                        <ol>
+                            <li>Dissolve 1&nbsp;g of diphenylamine in 100&nbsp;ml of glacial acetic acid.</li>
+                            <li>Add 2.5&nbsp;ml of concentrated sulphuric acid to it, slowly and with mixing, in a fume cupboard.</li>
+                        </ol>
+                    </div>
+                </section>
+
+                <section class="xp-section" id="theory" aria-labelledby="theory-title">
+                    <h2 id="theory-title">Principle</h2>
+                    <div class="xp-prose">
+                        <p>When DNA is heated with diphenylamine under acidic conditions, a blue complex forms that has an absorption peak at 595&nbsp;nm. The reaction is given by 2-deoxypentoses in general.</p>
+                        <p>In hot acid, the 2-deoxyribose of DNA is converted into the highly reactive ω-hydroxylevulinyl aldehyde (5-hydroxy-4-oxopentanal; some manuals call it β-hydroxylevulinaldehyde). This aldehyde condenses with diphenylamine to give the blue complex. In DNA only the deoxyribose of the purine nucleotides reacts, so the value obtained represents one half of the total deoxyribose present.</p>
+                        <p>Within the working range the absorbance of the blue colour is proportional to the amount of DNA in the tube (Beer–Lambert law), so a straight-line standard curve made with known amounts of DNA can be used to read the amount in an unknown sample.</p>
+                    </div>
+                    <figure class="xp-figure xp-figure--narrow">
+                        <img src="images/q1.png" width="354" height="463" loading="lazy" decoding="async" alt="Reaction scheme. 2-Deoxyribose (A) is converted by sulphuric and acetic acid into omega-hydroxylevulinyl aldehyde (B). Two molecules of B condense with loss of water, and the product reacts with six molecules of diphenylamine (C), losing four water molecules, to give the blue complex (D).">
+                        <figcaption>Figure 1. The diphenylamine reaction. (A) 2-deoxyribose; (B) ω-hydroxylevulinyl aldehyde; (C) diphenylamine; (D) the blue complex.</figcaption>
+                    </figure>
+                </section>
+
+                <section class="xp-section" id="procedure" aria-labelledby="procedure-title">
+                    <h2 id="procedure-title">Procedure</h2>
+                    <ol class="xp-steps">
+                        <li><p><strong>Standards.</strong> Pipette 0.2, 0.4, 0.6, 0.8 and 1.0&nbsp;ml of the working standard (500&nbsp;µg/ml) into a series of labelled test tubes. These contain 100, 200, 300, 400 and 500&nbsp;µg of DNA.</p></li>
+                        <li><p><strong>Make up to 1&nbsp;ml.</strong> Make the volume in every tube up to 1&nbsp;ml with distilled water.</p></li>
+                        <li><p><strong>Blank.</strong> Pipette 1&nbsp;ml of distilled water into another tube labelled ‘blank’. It contains everything except DNA.</p></li>
+                        <li><p><strong>Unknown.</strong> Pipette 0.5&nbsp;ml of the unknown DNA sample into a tube labelled ‘unknown’ and make the volume up to 1&nbsp;ml with distilled water.</p></li>
+                        <li><p><strong>Reagent.</strong> Add 5&nbsp;ml of DPA reagent to every tube, including the blank and the unknown, and mix.</p></li>
+                        <li><p><strong>Heat.</strong> Place all the tubes in a boiling water bath for 15 minutes.</p></li>
+                        <li><p><strong>Read.</strong> Cool the tubes to room temperature and measure the absorbance of the blue solution at 595&nbsp;nm against the blank.</p></li>
+                        <li><p><strong>Standard curve.</strong> Plot the amount of DNA (µg) along the <var>x</var>-axis and the absorbance at 595&nbsp;nm along the <var>y</var>-axis.</p></li>
+                        <li><p><strong>Calculate.</strong> Read the amount of DNA in the unknown tube from the standard curve and work out the concentration in the original sample.</p></li>
+                    </ol>
+                </section>
+
+                <section class="xp-section" id="simulation" aria-labelledby="simulation-title">
+                    <h2 id="simulation-title">Simulation</h2>
+                    <div class="xp-launch">
+                        <div class="xp-launch__art graph-paper" aria-hidden="true">
+                            <svg viewBox="0 0 96 72" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 12v40a6 6 0 0 0 12 0V12"/><path d="M34 12v40a6 6 0 0 0 12 0V12"/><path d="M14 36h12M34 30h12" /><path d="M58 60V14M58 60h30"/><path d="M60 54l24-32"/><circle cx="66" cy="46" r="2" fill="currentColor"/><circle cx="72" cy="38" r="2" fill="currentColor"/><circle cx="78" cy="30" r="2" fill="currentColor"/></svg>
+                        </div>
+                        <div class="xp-launch__body">
+                            <h3>DPA assay bench</h3>
+                            <p>Prepare the tubes, heat them with the reagent, read them in a virtual spectrophotometer and plot the standard curve.</p>
+                            <ul>
+                                <li>Choose the volume of unknown, the heating time and the wavelength, and whether to zero against the blank</li>
+                                <li>Watch the tubes turn blue and see what a skipped or wrong step does to the readings</li>
+                                <li>Get the readings table, a least-squares standard curve, the unknown’s concentration and a CSV file</li>
+                            </ul>
+                            <a class="button" href="quantification-sim.html">Open the simulation</a>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="xp-section" id="observations" aria-labelledby="observations-title">
+                    <h2 id="observations-title">Observations</h2>
+                    <div class="xp-prose">
+                        <p>Record the absorbance of each tube in a table like Table 1.</p>
+                    </div>
+                    <div class="xp-table-wrap">
+                        <table class="xp-table">
+                            <caption>Table 1. Tubes for the DNA standard curve and the unknown</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">S. no.</th>
+                                    <th scope="col">Standard DNA<span class="t-unit">ml</span></th>
+                                    <th scope="col">DNA<span class="t-unit">µg</span></th>
+                                    <th scope="col">Distilled water<span class="t-unit">ml</span></th>
+                                    <th scope="col">DPA reagent<span class="t-unit">ml</span></th>
+                                    <th scope="col" class="t-left">Incubation</th>
+                                    <th scope="col"><var>A</var><sub>595</sub></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>1 (blank)</td><td>0</td><td>0</td><td>1.0</td><td>5</td><td class="t-left" rowspan="7">Boiling water bath, 15 min</td><td></td></tr>
+                                <tr><td>2</td><td>0.2</td><td>100</td><td>0.8</td><td>5</td><td></td></tr>
+                                <tr><td>3</td><td>0.4</td><td>200</td><td>0.6</td><td>5</td><td></td></tr>
+                                <tr><td>4</td><td>0.6</td><td>300</td><td>0.4</td><td>5</td><td></td></tr>
+                                <tr><td>5</td><td>0.8</td><td>400</td><td>0.2</td><td>5</td><td></td></tr>
+                                <tr><td>6</td><td>1.0</td><td>500</td><td>0</td><td>5</td><td></td></tr>
+                                <tr><td>7 (unknown)</td><td>0.5 of unknown</td><td>?</td><td>0.5</td><td>5</td><td></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="xp-prose">
+                        <h3>Calculation</h3>
+                        <p>Plot <var>A</var><sub>595</sub> against µg of DNA for tubes 2 to 6. The points lie on a straight line. Its slope is</p>
+                    </div>
+                    <div class="xp-eq" role="math" aria-label="m equals A 2 minus A 1, over x 2 minus x 1">
+                        <span class="xp-eq__body"><var>m</var> = <span class="frac"><span><var>A</var><sub>2</sub> − <var>A</var><sub>1</sub></span><span><var>x</var><sub>2</sub> − <var>x</var><sub>1</sub></span></span></span>
+                        <span class="xp-eq__tag">(1)</span>
+                    </div>
+                    <div class="xp-prose">
+                        <p>where (<var>x</var><sub>1</sub>, <var>A</var><sub>1</sub>) and (<var>x</var><sub>2</sub>, <var>A</var><sub>2</sub>) are two points on the line. With <var>c</var> the intercept of the line on the absorbance axis (close to zero when the readings are made against the blank), the amount of DNA in the unknown tube and the concentration of the original sample are</p>
+                    </div>
+                    <div class="xp-eq" role="math" aria-label="x u equals A u minus c, over m">
+                        <span class="xp-eq__body"><var>x</var><sub>u</sub> = <span class="frac"><span><var>A</var><sub>u</sub> − <var>c</var></span><span><var>m</var></span></span></span>
+                        <span class="xp-eq__tag">(2)</span>
+                    </div>
+                    <div class="xp-eq" role="math" aria-label="concentration equals x u over V u">
+                        <span class="xp-eq__body">concentration (µg/ml) = <span class="frac"><span><var>x</var><sub>u</sub></span><span><var>V</var><sub>u</sub></span></span></span>
+                        <span class="xp-eq__tag">(3)</span>
+                    </div>
+                    <dl class="xp-symbols">
+                        <dt><var>A</var><sub>u</sub></dt><dd>absorbance of the unknown tube at 595 nm</dd>
+                        <dt><var>x</var><sub>u</sub></dt><dd>µg of DNA in the unknown tube</dd>
+                        <dt><var>V</var><sub>u</sub></dt><dd>volume of unknown sample taken, 0.5 ml</dd>
+                    </dl>
+                    <p class="xp-note"><strong>Stay inside the standards.</strong> Use the curve only between 100 and 500&nbsp;µg. If the unknown reads above the highest standard, repeat it with a smaller volume rather than extending the line.</p>
+                </section>
+
+                <section class="xp-section" id="result" aria-labelledby="result-title">
+                    <h2 id="result-title">Result</h2>
+                    <div class="xp-prose">
+                        <p>The amount of DNA present in the given unknown solution = ________&nbsp;µg/ml.</p>
+                        <h3>Discussion</h3>
+                        <p>In the presence of hot acid, deoxyribose is converted into a compound that combines with diphenylamine to form a blue complex. In the standard DNA tubes, the depth of the blue colour increases with the amount of DNA.</p>
+                        <p>The absorbance of the lowest standard (100&nbsp;µg) is _____ and that of the highest standard (500&nbsp;µg) is _____. The amount of DNA in the unknown tube is _____&nbsp;µg, so the concentration of the unknown sample is _____&nbsp;µg/ml.</p>
+                    </div>
+                </section>
+
+                <section class="xp-section" id="precautions" aria-labelledby="precautions-title">
+                    <h2 id="precautions-title">Precautions</h2>
+                    <p class="xp-note xp-note--warn"><strong>Corrosive and harmful reagents.</strong> Concentrated sulphuric acid and glacial acetic acid cause severe burns, and diphenylamine is harmful if swallowed or inhaled and irritates the skin and eyes. Wear gloves, a lab coat and eye protection, prepare the reagent in a fume cupboard, and never pipette by mouth.</p>
+                    <div class="xp-prose">
+                        <ol>
+                            <li>Use freshly prepared diphenylamine reagent. It can be stored in advance in the dark at 2–8&nbsp;°C.</li>
+                            <li>Clean all test tubes properly before use.</li>
+                            <li>Handle tubes in the boiling water bath with a test-tube holder, and cool them to room temperature before reading.</li>
+                            <li>Switch the spectrophotometer on 15–30 minutes before use to let it warm up, and set it to zero with the blank.</li>
+                            <li>Wipe the outside of the cuvette before each reading and rinse it between samples.</li>
+                        </ol>
+                    </div>
+                </section>
+
+                <section class="xp-section" id="self-check" aria-labelledby="self-check-title">
+                    <h2 id="self-check-title">Self-check</h2>
+                    <form class="xp-quiz" novalidate>
+                        <fieldset class="xp-quiz__q" data-answer="b">
+                            <legend>1. What does the blank tube contain?</legend>
+                            <label class="xp-quiz__opt"><input type="radio" name="q1" value="a"> 1 ml of the unknown sample and DPA reagent</label>
+                            <label class="xp-quiz__opt"><input type="radio" name="q1" value="b"> 1 ml of distilled water and DPA reagent</label>
+                            <label class="xp-quiz__opt"><input type="radio" name="q1" value="c"> DPA reagent only, not heated</label>
+                            <p class="xp-quiz__why" hidden>The blank has everything except DNA, so zeroing the instrument with it removes the colour of the reagent itself.</p>
+                        </fieldset>
+                        <fieldset class="xp-quiz__q" data-answer="c">
+                            <legend>2. Which part of DNA reacts with diphenylamine?</legend>
+                            <label class="xp-quiz__opt"><input type="radio" name="q2" value="a"> The phosphate groups</label>
+                            <label class="xp-quiz__opt"><input type="radio" name="q2" value="b"> The pyrimidine bases</label>
+                            <label class="xp-quiz__opt"><input type="radio" name="q2" value="c"> Deoxyribose, through ω-hydroxylevulinyl aldehyde</label>
+                            <p class="xp-quiz__why" hidden>Hot acid turns deoxyribose (of the purine nucleotides) into ω-hydroxylevulinyl aldehyde, which forms the blue complex.</p>
+                        </fieldset>
+                        <fieldset class="xp-quiz__q" data-answer="a">
+                            <legend>3. The unknown tube, made with 0.5 ml of sample, contains 180 µg of DNA. What is the concentration of the sample?</legend>
+                            <label class="xp-quiz__opt"><input type="radio" name="q3" value="a"> 360 µg/ml</label>
+                            <label class="xp-quiz__opt"><input type="radio" name="q3" value="b"> 180 µg/ml</label>
+                            <label class="xp-quiz__opt"><input type="radio" name="q3" value="c"> 90 µg/ml</label>
+                            <p class="xp-quiz__why" hidden>By equation (3), 180 µg ÷ 0.5 ml = 360 µg/ml.</p>
+                        </fieldset>
+                        <div class="xp-quiz__actions">
+                            <button class="button" type="submit">Check answers</button>
+                            <button class="button button--quiet" type="reset">Clear</button>
+                            <p class="xp-quiz__score" aria-live="polite"></p>
+                        </div>
+                    </form>
+                </section>
+
+                <section class="xp-section" id="references" aria-labelledby="references-title">
+                    <h2 id="references-title">References</h2>
+                    <ol class="xp-refs">
+                        <li><span><a href="https://www.iitg.ac.in/biotech/MTechLabProtocols/Estimation%20of%20DNA%20by%20DPA.pdf" target="_blank" rel="noopener noreferrer">Estimation of DNA by diphenylamine reaction<span class="visually-hidden"> (opens in a new tab)</span></a>. BT 510 Analytical Biotechnology Lab protocol, IIT Guwahati (PDF).</span></li>
+                        <li><span><a href="https://hbmahesh.weebly.com/uploads/3/4/2/2/3422804/dna_estimation_by_dpa_method.pdf" target="_blank" rel="noopener noreferrer">Estimation of DNA by diphenylamine method<span class="visually-hidden"> (opens in a new tab)</span></a>. Mahesha H. B., Yuvaraja’s College, Mysore (PDF).</span></li>
+                        <li><span><a href="https://webstor.srmist.edu.in/web_assets/srm_mainsite/files/files/5%20ESTIMATION_OF_DNA.pdf" target="_blank" rel="noopener noreferrer">Estimation of DNA<span class="visually-hidden"> (opens in a new tab)</span></a>. Experiment 5, laboratory manual, SRM Institute of Science and Technology (PDF).</span></li>
+                    </ol>
+                </section>
+
+                <nav class="xp-end" aria-label="Experiment navigation">
+                    <a href="../../bot.html">All botany experiments</a>
+                    <a href="quantification-sim.html">Open the simulation</a>
+                </nav>
+            </article>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="site-footer__grid">
+                <div class="college">
+                    <img src="../../../images/optimized/andc-seal.webp" width="64" height="64" loading="lazy" alt="Acharya Narendra Dev College seal">
+                    <div>
+                        <h2>Acharya Narendra Dev College</h2>
+                        <address>University of Delhi<br>Govindpuri, Kalkaji, New Delhi 110019</address>
+                        <p>Accredited ‘A’ grade by NAAC with a score of 3.31. DBT Star College.</p>
                     </div>
                 </div>
-
-            </div>
-            <div class="box" id="result">
-                <div class="title">
-                    <h2 class="heading">Result & Discussion</h2>
+                <div>
+                    <h2 class="footer-title">V-Lab @ ANDC</h2>
+                    <ul>
+                        <li><a href="../../../index.html#labs_section">All experiments</a></li>
+                        <li><a href="../../../index.html#about">About the virtual lab</a></li>
+                        <li><a href="../../../team.html">Team</a></li>
+                    </ul>
                 </div>
-                <div class="desc1">
-                    <p class="desc">The amount of the DNA present in the given unknown solution = ________&#956;g/ml.
-                    </p>
-                </div>
-                <div class="desc1">
-                    <p class="desc">Deoxyribose in presence of acid converts to a compound that binds with
-                        diphenylamine to form a blue coloured complex. In standard DNA solution the
-                        gradient of blue colour represents the corresponding DNA concentration. <br>
-                        Optical density of lowest concentrated DNA (100 &#946;g/ml) is _____ and optical
-                        density of highest concentrated DNA (1000 µg/ml) is______. The concentration
-                        of unknown DNA is ___ &#946;g/ml. </p>
-                </div>
-
-            </div>
-            <div class="box">
-                <div class="title" id="precaution">
-                    <h2 class="heading">Precaution</h2>
-                </div>
-                <div class="desc1">
-                    <ol class="desc">
-                        <li>It is recommended to use freshly prepared diphenylamine reagent. The solution
-                            however, can be stored in advance in dark at 2-8 <sup>0</sup>C</li>
-                        <li> Wear eye protection and use a fume cupboard when preparing this reagent.
-                            Diphenylamine is harmful if ingested or inhaled and may irritate skin or eyes if it
-                            comes into contact with them.
-
-                        </li>
-                        <li>Clean all the test tubes properly before use.</li>
-                        <li>Spectrophotometer should be switched on 15-30 minutes before use to allow it to
-                            warm up.</li>
-                    </ol>
+                <div>
+                    <h2 class="footer-title">College</h2>
+                    <ul>
+                        <li><a href="https://www.andcollege.du.ac.in/" target="_blank" rel="noopener noreferrer">College website<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://www.andcollege.du.ac.in/contact" target="_blank" rel="noopener noreferrer">Contact<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                    </ul>
                 </div>
             </div>
-            <div class="box">
-                <div class="title" id="references">
-                    <h2 class="heading">References</h2>
-                </div>
-                <div class="desc1">
-                    <ol class="desc">
-                        <li><a href="https://www.iitg.ac.in/biotech/MTechLabProtocols/Estimation%20of%20DNA
-                            %20by%20DPA.pdf">Estimation of DNA (1)</a></li>
-                        <li><a href="https://hbmahesh.weebly.com/uploads/3/4/2/2/3422804/dna_estimation_by_
-                            dpa_method.pdf">Estimation of DNA (2)</a></li>
-                        <li><a href="https://webstor.srmist.edu.in/web_assets/srm_mainsite/files/files/5%20ESTI
-                            MATION_OF_DNA.pdf">Estimation of DNA (3)</a></li>
-                    </ol>
-                </div>
+            <div class="site-footer__base">
+                <p>&copy; 2026 V-Lab @ ANDC. All rights reserved.</p>
+                <p>Created and maintained by Vaibhav Thapliyal</p>
             </div>
         </div>
-    </section>
-    <!-- VideoJS to beautify video player -->
-    <script src="https://vjs.zencdn.net/7.17.0/video.min.js"></script>
+    </footer>
 </body>
 
 </html>
