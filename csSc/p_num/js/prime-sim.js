@@ -114,7 +114,7 @@
   }
 
   function count(n) {
-    return n.toLocaleString("en-IN");
+    return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "\u202f");   // 3 712 627
   }
 
   function ordinal(n) {
