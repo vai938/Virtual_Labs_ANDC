@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 260" width="560" height="260" role="img" aria-labelledby="t d">
+<title id="t">Zener voltage regulator</title>
+<desc id="d">The input supply Vi feeds the series resistor Rs. The reverse-biased Zener diode and the load resistor RL are connected in parallel across the output, and a voltmeter reads the output voltage Vo. Is is the supply current, IZ the Zener current and IL the load current.</desc>
+<style>
+.w{fill:none;stroke:#15232b;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.p{fill:none;stroke:#15232b;stroke-width:2.5;stroke-linecap:round}
+.m{fill:#fff;stroke:#15232b;stroke-width:2}
+.a{fill:none;stroke:#0f4c54;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.z{fill:#e4eeee;stroke:#0f4c54;stroke-width:2;stroke-linejoin:round}
+.zb{fill:none;stroke:#0f4c54;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.dot{fill:#15232b}
+text{font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:#15232b;font-size:15px}
+.l{font-weight:600;font-size:16px}
+.s{fill:#33434c;font-size:13px}
+.i{font-style:italic}
+</style>
+<rect width="560" height="260" fill="#fff"/>
+<path class="w" d="M60 108v6M60 146v6"/>
+<line class="p" x1="38" y1="114" x2="82" y2="114"/>
+<line class="p" x1="48" y1="124" x2="72" y2="124" stroke-width="4"/>
+<line class="p" x1="38" y1="135" x2="82" y2="135"/>
+<line class="p" x1="48" y1="145" x2="72" y2="145" stroke-width="4"/>
+<path class="a" d="M32 154L88 104M88 104l-11 2M88 104l-2 11"/>
+<text class="l" x="26" y="120">+</text>
+<text class="l" x="26" y="152">−</text><path class="w" d="M60 108V50H110M190 50H480V114M480 158V214H60V152M260 50V100M260 146V214M380 50V86M380 174V214"/><circle class="dot" cx="260" cy="50" r="4"/><circle class="dot" cx="380" cy="50" r="4"/><circle class="dot" cx="260" cy="214" r="4"/><circle class="dot" cx="380" cy="214" r="4"/><path class="w" d="M110 50l8-12 16 24 16-24 16 24 16-24 8 12"/><text class="i" x="146" y="30" text-anchor="middle">R</text><text class="i s" x="152" y="34">s</text><path class="z" d="M240 146h40l-20-40z"/><path class="zb" d="M234 100l6 6h40l6 6"/><text class="i" x="218" y="132" text-anchor="end">I</text><text class="i s" x="220" y="138">Z</text><path class="w" d="M380 86l12 8-24 16 24 16-24 16 24 16-12 6"/><path class="a" d="M352 176L410 92M410 92l-10 4M410 92l-1 11"/><text class="i" x="333" y="150" text-anchor="end">R</text><text class="i s" x="335" y="155">L</text><circle class="m" cx="480" cy="136" r="22"/><text class="l" x="480" y="142" text-anchor="middle">V</text><text class="s" x="502" y="110">+</text><text class="s" x="502" y="172">−</text><path class="a" d="M206 36h30M236 36l-7-4M236 36l-7 4"/><text class="i" x="214" y="28">I</text><text class="i s" x="222" y="32">s</text><path class="a" d="M366 62v16M366 78l-4-7M366 78l4-7"/><text class="i" x="342" y="76">I</text><text class="i s" x="350" y="80">L</text><text class="i" x="104" y="134" text-anchor="middle">V</text><text class="i s" x="112" y="139">i</text><text class="i" x="520" y="140">V</text><text class="i s" x="531" y="145">o</text></svg>
