@@ -1,0 +1,113 @@
+/*
+ * Low-pass filter simulation: drawing styles for the oscilloscope screen.
+ * Layout, controls and tables come from assets/css/experiment.css.
+ */
+
+.scope {
+  margin: 0;
+  padding: 0.75rem;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-m);
+}
+
+.scope__screen {
+  display: block;
+  width: 100%;
+  max-width: 40rem;
+  height: auto;
+  margin-inline: auto;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-s);
+}
+
+.scope__bg {
+  fill: #f8faf9;
+}
+
+.scope__div {
+  stroke: var(--rule);
+  stroke-width: 1;
+}
+
+.scope__axis {
+  stroke: var(--rule-strong);
+  stroke-width: 1;
+}
+
+.scope__tick {
+  stroke: var(--rule-strong);
+  stroke-width: 1;
+}
+
+.scope__trace {
+  fill: none;
+  stroke-width: 2.25;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.scope__trace--in {
+  stroke: var(--series-1);
+}
+
+.scope__trace--out {
+  stroke: var(--series-2);
+}
+
+.scope__legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem 1.25rem;
+  margin-top: 0.6rem;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.scope__legend strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.scope__ch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.scope__ch--in::before,
+.scope__ch--out::before {
+  content: "";
+  width: 1rem;
+  height: 0;
+  border-top: 2.5px solid var(--series-1);
+}
+
+.scope__ch--out::before {
+  border-top-color: var(--series-2);
+}
+
+.scope__clip {
+  margin: 0.75rem 0 0;
+  padding: 0.6rem 0.85rem;
+  border-left: 3px solid var(--warn);
+  background: var(--warn-tint);
+  color: var(--ink);
+  font-size: 0.9375rem;
+}
+
+.obs-note {
+  margin-top: 0.75rem;
+  max-width: 60rem;
+}
+
+.obs-table {
+  margin-top: 1rem;
+}
+
+.plot-figure {
+  margin: 0;
+  min-width: 0;
+}

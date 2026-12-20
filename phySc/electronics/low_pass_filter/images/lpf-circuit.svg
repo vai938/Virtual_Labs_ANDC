@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 75 600 270" width="600" height="270" role="img" aria-labelledby="t d">
+  <title id="t">First-order active low-pass filter</title>
+  <desc id="d">The input V in passes through resistor R to the non-inverting input (pin 3) of an IC 741. Capacitor C connects that input to ground. Resistor R1 connects the inverting input (pin 2) to ground and resistor RF connects the output (pin 6) back to pin 2. Pin 7 goes to +15 V and pin 4 to −15 V. The output V o is taken across the load RL of 10 kilohms.</desc>
+  <style>
+    .w { fill: none; stroke: #1f2a30; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .c { fill: #fff; stroke: #1f2a30; stroke-width: 2; }
+    .n { fill: #1f2a30; }
+    .l { font: 500 15px "IBM Plex Sans", Arial, sans-serif; fill: #1f2a30; }
+    .s { font: 400 12px "IBM Plex Sans", Arial, sans-serif; fill: #55636b; }
+    .i { font: italic 500 15px "IBM Plex Sans", Arial, sans-serif; fill: #1f2a30; }
+  </style>
+
+  <!-- input terminal and series resistor R -->
+  <circle class="c" cx="40" cy="255" r="5"/>
+  <path class="w" d="M45 255H80l5 -8 10 16 10 -16 10 16 10 -16 10 16 5 -8H190"/>
+  <text class="i" x="14" y="240">V<tspan font-size="11" dy="4">in</tspan></text>
+  <text class="i" x="112" y="238">R</text>
+
+  <!-- capacitor C to ground -->
+  <circle class="n" cx="190" cy="255" r="3.5"/>
+  <path class="w" d="M190 255V284M174 284H206M174 294H206M190 294V318"/>
+  <path class="w" d="M176 318H204M181 324H199M186 330H194"/>
+  <text class="i" x="214" y="288">C</text>
+  <text class="s" x="214" y="304">0.01 μF</text>
+
+  <!-- to pin 3 -->
+  <path class="w" d="M190 255H280"/>
+  <text class="s" x="266" y="249">3</text>
+
+  <!-- op-amp -->
+  <path class="w" d="M280 150V290L400 220Z"/>
+  <path class="w" d="M289 185H299"/>
+  <text class="l" x="289" y="262">+</text>
+  <text class="s" x="318" y="225">741</text>
+
+  <!-- inverting input, R1 and RF -->
+  <path class="w" d="M280 185H240V110"/>
+  <text class="s" x="266" y="179">2</text>
+  <circle class="n" cx="240" cy="110" r="3.5"/>
+  <path class="w" d="M240 110H215l-5 -8 -10 16 -10 -16 -10 16 -10 -16 -10 16 -5 -8H110V140"/>
+  <path class="w" d="M96 140H124M101 146H119M106 152H114"/>
+  <text class="i" x="168" y="94">R<tspan font-size="11" dy="4">1</tspan></text>
+  <path class="w" d="M240 110H315l5 -8 10 16 10 -16 10 16 10 -16 10 16 5 -8H470V220"/>
+  <text class="i" x="337" y="94">R<tspan font-size="11" dy="4">F</tspan></text>
+
+  <!-- supplies -->
+  <path class="w" d="M340 185V140M333 150 340 140 347 150"/>
+  <text class="s" x="348" y="172">7</text>
+  <text class="s" x="350" y="146">+15 V</text>
+  <path class="w" d="M340 255V302M333 292 340 302 347 292"/>
+  <text class="s" x="348" y="274">4</text>
+  <text class="s" x="350" y="306">−15 V</text>
+
+  <!-- output -->
+  <path class="w" d="M400 220H555"/>
+  <text class="s" x="408" y="212">6</text>
+  <circle class="n" cx="470" cy="220" r="3.5"/>
+  <circle class="n" cx="510" cy="220" r="3.5"/>
+  <path class="w" d="M510 220V240l-8 5 16 10 -16 10 16 10 -16 10 8 5V318"/>
+  <path class="w" d="M496 318H524M501 324H519M506 330H514"/>
+  <text class="i" x="528" y="270">R<tspan font-size="11" dy="4">L</tspan></text>
+  <text class="s" x="528" y="288">10 kΩ</text>
+  <circle class="c" cx="560" cy="220" r="5"/>
+  <text class="i" x="548" y="204">V<tspan font-size="11" dy="4">o</tspan></text>
+</svg>
