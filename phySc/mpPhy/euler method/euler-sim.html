@@ -3,71 +3,243 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Euler's method</title>
-    <link rel="shortcut icon" href="../../../images/vlab-logo.png" type="image/x-icon">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Euler’s method simulation | V-Lab @ ANDC</title>
+    <meta name="description" content="Interactive Euler ODE solver: enter y′ = f(x, y), an initial value and a step count, then step along the slope field and compare with the exact or reference solution.">
+    <link rel="canonical" href="https://vai938.github.io/Virtual_Labs_ANDC/phySc/mpPhy/euler%20method/euler-sim.html">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="icon" href="../../../images/vlab-logo.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap">
+    <link rel="stylesheet" href="../../../assets/css/portal.css">
+    <link rel="stylesheet" href="../../../assets/css/experiment.css">
     <link rel="stylesheet" href="css/euler-sim.css">
-    <script src='https://cdn.plot.ly/plotly-2.4.2.min.js'></script>
+    <script>document.documentElement.classList.add("js");</script>
+    <script src="../../../assets/js/portal.js" defer></script>
+    <script src="../../../assets/js/experiment.js" defer></script>
+    <script src="js/euler-sim.js" defer></script>
 </head>
 
 <body>
-    <header>
-        <div>
-            <img class="logo" src="../../../images/logo.png">
-            <h1>V-Lab @ ANDC</h1>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="wrap site-header__inner">
+            <a class="brand" href="../../../index.html" aria-label="V-Lab @ ANDC home">
+                <img src="../../../images/optimized/vlab-logo.webp" width="40" height="38" alt="">
+                <span class="brand__text">
+                    <span class="brand__name">V-Lab @ ANDC</span>
+                    <span class="brand__sub">Acharya Narendra Dev College, University of Delhi</span>
+                </span>
+            </a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+                <span class="nav-toggle__bars" aria-hidden="true"></span>Menu
+            </button>
+            <nav id="site-nav" class="site-nav" aria-label="Main">
+                <ul>
+                    <li><a href="../../../index.html#labs_section" aria-current="true">Experiments</a></li>
+                    <li><a href="../../../index.html#about">About</a></li>
+                    <li><a href="../../../team.html">Team</a></li>
+                    <li><a href="../../../index.html#resources">Resources</a></li>
+                </ul>
+            </nav>
         </div>
-        <ul class="navigation">
-            <li><a href="../../../index.html">Home</a></li>
-            <li><a href="../../../index.html#labs_section">Labs</a></li>
-            <li><a href="../../../index.html#team">Team</a></li>
-            <li><a href="https://www.andcollege.du.ac.in/" target="_blank" rel="noopener noreferrer">College Website</a>
-            </li>
-        </ul>
     </header>
-    <div class="heading">
-        <div class="heading--1">
-            <h1>Euler's method</h1>
-        </div>
-        <div class="heading--2">
-            <h1>For solving ODE (Ordinary Differential Equation)</h1>
-        </div>
-    </div>
-    <div class="transe">
-        <div class="explanation">
-            <p class="desc">Let dS(t)dt=F(t,S(t)) be an explicitly defined first order ODE. That is, F is a function that returns the derivative, or change, of a state given a time and state value. Also, let t be a numerical grid of the interval [t0,tf] with spacing h. Without loss of generality, we assume that t0=0, and that tf=N * h for some positive integer, N.
-                The linear approximation of S(t) around tj at t(j+1) is <br> <br>
-            <img src="images/eu-img5.png" alt="">
-        <br> <br>
-        This formula is called the Explicit Euler Formula, and it allows us to compute an approximation for the state at S(tj+1) given the state at S(tj). Starting from a given initial value of S0=S(t0), we can use this formula to integrate the states up to S(tf); these S(t) values are then an approximation for the solution of the differential equation. <br> <br> The Explicit Euler formula is the simplest and most intuitive method for solving initial value problems. At any state (tj,S(tj)) it uses F at that state to “point” toward the next state and then moves in that direction a distance of h. Although there are more sophisticated and accurate methods for solving these problems, they all have the same fundamental structure. As such, we enumerate explicitly the steps for solving an initial value problem using the Explicit Euler formula.</p>
-        </div>
-        <div class="bisection-method">
-            <label for="">Enter the function:</label>
-            <input type="text" class="check"> <br>
-            <label for="lower limit">Initial value of x:</label>
-            <input type="text" class="lowerLim"><br>
-            <label for="upper limit">Initial value of y:</label>
-            <input type="text" class="upperLim"> <br>
-            <label for="interval">Iterations:</label>
-            <input type="text" class="intrvl"> <br>
-            <label for="interval">Final value of x:</label>
-            <input type="text" class="ds"> <br>
-            <label for="rootGenerate">For solving ODE: </label>
-            <button class="btn--cls sub">Click here</button>
 
-            <div class="result">
-                <span class="validRange1">Result: </span><span class="eqnResult1"></span>
+    <main id="main">
+        <header class="sim-head">
+            <div class="wrap sim-head__inner">
+                <nav class="breadcrumb" aria-label="Breadcrumb">
+                    <ol>
+                        <li><a href="../../../index.html">Home</a></li>
+                        <li><a href="../../physics.html">Physics</a></li>
+                        <li><a href="euler-main.html">Euler’s method</a></li>
+                        <li><span aria-current="page">Simulation</span></li>
+                    </ol>
+                </nav>
+                <div class="sim-head__row">
+                    <div>
+                        <h1>Euler ODE solver</h1>
+                        <p class="sim-head__sub">Enter a first-order equation and an initial value, then step along the tangent lines to the end point.</p>
+                    </div>
+                    <div class="sim-head__links">
+                        <a class="button button--quiet button--small" href="euler-main.html#theory">Theory</a>
+                        <a class="button button--quiet button--small" href="euler-main.html#procedure">Procedure</a>
+                    </div>
+                </div>
             </div>
-            <button id="file--download1" class="btn--cls">File Download</button><br>
-            <label for="gtext">Graph:</label>
-        </div>
-    </div>
-    <div class="aadha">
-        <div id="graph">
-        </div>
-    </div>
+        </header>
 
-    <script src="js/euler-sim.js"></script>
+        <div class="wrap sim">
+            <section class="sim__stage" aria-labelledby="stage-title">
+                <div class="sim__stage-bar">
+                    <h2 class="sim__stage-title" id="stage-title">Solution of <span id="stage-fn">y′ = f(x, y)</span></h2>
+                    <fieldset class="segmented segmented--inline">
+                        <legend class="visually-hidden">Graph overlay</legend>
+                        <label><input type="radio" name="field" value="on" checked><span>Slope field</span></label>
+                        <label><input type="radio" name="field" value="off"><span>Curves only</span></label>
+                    </fieldset>
+                </div>
+                <div class="sim__canvas graph-paper">
+                    <div id="stage-plot"></div>
+                </div>
+                <div class="stepper">
+                    <button class="icon-button" type="button" id="step-prev" aria-label="Previous step">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+                    </button>
+                    <label class="visually-hidden" for="step-range">Step shown on the graph</label>
+                    <input class="range" type="range" id="step-range" min="0" max="0" value="0" step="1">
+                    <button class="icon-button" type="button" id="step-next" aria-label="Next step">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+                    </button>
+                    <output class="stepper__label" id="step-label" for="step-range">Start</output>
+                </div>
+                <dl class="readouts" aria-live="polite">
+                    <div class="readout"><dt>Point (<var>x</var><sub><var>i</var></sub>, <var>y</var><sub><var>i</var></sub>)</dt><dd id="ro-point">–</dd></div>
+                    <div class="readout"><dt>Slope <var>f</var>(<var>x</var><sub><var>i</var></sub>, <var>y</var><sub><var>i</var></sub>)</dt><dd id="ro-slope">–</dd></div>
+                    <div class="readout readout--key"><dt><var>y</var><sub><var>i</var>+1</sub> = <var>y</var><sub><var>i</var></sub> + <var>h</var><var>f</var></dt><dd id="ro-next">–</dd></div>
+                    <div class="readout"><dt>Error at <var>x</var><sub><var>i</var>+1</sub></dt><dd id="ro-err">–</dd></div>
+                </dl>
+            </section>
+
+            <aside class="sim__panel" aria-labelledby="panel-title">
+                <div class="sim__panel-head">
+                    <h2 id="panel-title">Set up the problem</h2>
+                    <p>Write the right-hand side of <span class="m"><var>y</var>′ = <var>f</var>(<var>x</var>, <var>y</var>)</span> using <var>x</var> and <var>y</var>.</p>
+                </div>
+                <form class="sim__panel-body" id="setup" novalidate>
+                    <div class="field">
+                        <label class="field__label" for="example">Example</label>
+                        <select class="select" id="example">
+                            <option value="">Choose an example</option>
+                            <option value="exp(-x)|0|-1|1|10|-exp(-x)">y′ = e^(−x), y(0) = −1 (the program)</option>
+                            <option value="x + y|0|1|1|10|2exp(x) - x - 1">y′ = x + y, y(0) = 1</option>
+                            <option value="-2x y|0|1|2|20|exp(-x^2)">y′ = −2xy, y(0) = 1</option>
+                            <option value="y - x^2 + 1|0|0.5|2|10|(x + 1)^2 - 0.5exp(x)">y′ = y − x² + 1, y(0) = 0.5</option>
+                            <option value="-15y|0|1|1|5|exp(-15x)">y′ = −15y with h = 0.2 (unstable)</option>
+                            <option value="y^2|0|1|1.5|15|1/(1 - x)">y′ = y², y(0) = 1 (blows up at x = 1)</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label class="field__label" for="fn"><span><var>y</var>′ = <var>f</var>(<var>x</var>, <var>y</var>) =</span></label>
+                        <input class="input input--mono" id="fn" type="text" value="exp(-x)" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="fn-hint">
+                        <p class="field__hint" id="fn-hint">Use x, y, + − * / ^, brackets, sin, cos, exp, ln, sqrt, abs, pi and e.</p>
+                    </div>
+
+                    <div class="field-row">
+                        <div class="field">
+                            <label class="field__label" for="x0"><span>Initial <var>x</var><sub>0</sub></span></label>
+                            <input class="input" id="x0" type="number" step="any" inputmode="decimal" value="0">
+                        </div>
+                        <div class="field">
+                            <label class="field__label" for="y0"><span>Initial <var>y</var><sub>0</sub></span></label>
+                            <input class="input" id="y0" type="number" step="any" inputmode="decimal" value="-1">
+                        </div>
+                    </div>
+
+                    <div class="field-row">
+                        <div class="field">
+                            <label class="field__label" for="xend"><span>Final <var>x</var></span></label>
+                            <input class="input" id="xend" type="number" step="any" inputmode="decimal" value="1">
+                        </div>
+                        <div class="field">
+                            <label class="field__label" for="steps"><span>Steps <var>n</var></span> <span class="field__hint">1 to 1000</span></label>
+                            <input class="input" id="steps" type="number" min="1" max="1000" step="1" inputmode="numeric" value="10">
+                        </div>
+                    </div>
+                    <p class="field__hint" id="h-hint">Step size <var>h</var> = (final <var>x</var> − <var>x</var><sub>0</sub>) / <var>n</var> = <span id="h-value">0.1</span></p>
+
+                    <hr class="divider">
+
+                    <div class="field">
+                        <label class="field__label" for="exact"><span>Exact solution <var>y</var>(<var>x</var>) <span class="field__hint">(optional)</span></span></label>
+                        <input class="input input--mono" id="exact" type="text" value="-exp(-x)" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="exact-hint">
+                        <p class="field__hint" id="exact-hint">Leave empty to compare with a fourth-order Runge–Kutta reference computed with 2000 steps.</p>
+                    </div>
+
+                    <p class="sim-status" id="status" role="status"></p>
+
+                    <div class="sim__actions">
+                        <button class="button" type="submit">Solve</button>
+                        <button class="button button--quiet" type="reset">Reset</button>
+                    </div>
+                </form>
+            </aside>
+
+            <div class="sim__results">
+                <section class="sim-block" aria-labelledby="result-title">
+                    <div class="sim-block__head">
+                        <h2 id="result-title">Result</h2>
+                    </div>
+                    <dl class="readouts readouts--boxed">
+                        <div class="readout readout--key"><dt><var>y</var>(<span id="sum-x">x</span>) by Euler</dt><dd id="sum-y">–</dd></div>
+                        <div class="readout"><dt id="sum-ref-label">Exact value</dt><dd id="sum-ref">–</dd></div>
+                        <div class="readout"><dt>Absolute error</dt><dd id="sum-err">–</dd></div>
+                        <div class="readout"><dt>Step size <var>h</var></dt><dd id="sum-h">–</dd></div>
+                    </dl>
+                </section>
+
+                <section class="sim-block" aria-labelledby="obs-title">
+                    <div class="sim-block__head">
+                        <h2 id="obs-title">Observation table</h2>
+                        <button class="button button--quiet button--small" type="button" id="download" disabled>Download CSV</button>
+                    </div>
+                    <div class="xp-table-wrap">
+                        <table class="xp-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col"><var>i</var></th>
+                                    <th scope="col"><var>x</var><sub><var>i</var></sub></th>
+                                    <th scope="col"><var>y</var><sub><var>i</var></sub></th>
+                                    <th scope="col"><var>f</var>(<var>x</var><sub><var>i</var></sub>, <var>y</var><sub><var>i</var></sub>)</th>
+                                    <th scope="col"><var>y</var><sub><var>i</var>+1</sub></th>
+                                    <th scope="col" id="th-ref">Exact <var>y</var>(<var>x</var><sub><var>i</var>+1</sub>)</th>
+                                    <th scope="col">Error</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-body">
+                                <tr><td colspan="7" class="t-left"><span class="field__hint">Solve an equation to fill the table.</span></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="sim-block" aria-labelledby="conv-title">
+                    <div class="sim-block__head">
+                        <h2 id="conv-title">Error and step size</h2>
+                        <p>The same problem solved with <var>n</var>, 2<var>n</var>, 4<var>n</var>, 8<var>n</var> and 16<var>n</var> steps</p>
+                    </div>
+                    <div class="sim-grid-2">
+                        <div class="xp-table-wrap">
+                            <table class="xp-table">
+                                <thead>
+                                    <tr><th scope="col">Steps <var>n</var></th><th scope="col"><var>h</var></th><th scope="col">Error at end</th><th scope="col">Error ratio</th></tr>
+                                </thead>
+                                <tbody id="conv-body">
+                                    <tr><td colspan="4" class="t-left"><span class="field__hint">Appears after the first run.</span></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <figure class="plot-figure">
+                            <div id="conv-plot"><p class="sim-empty">The error plot appears after the first run.</p></div>
+                            <figcaption class="plot__caption">Error at the end point against <var>h</var>. A straight line through the origin means first-order accuracy.</figcaption>
+                        </figure>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer site-footer--slim">
+        <div class="wrap">
+            <div class="site-footer__base">
+                <p>&copy; 2026 V-Lab @ ANDC, Acharya Narendra Dev College, University of Delhi.</p>
+                <p><a href="euler-main.html">Back to the experiment</a></p>
+            </div>
+        </div>
+    </footer>
 </body>
 
 </html>
