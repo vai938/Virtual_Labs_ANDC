@@ -2,281 +2,308 @@
 <html lang="en">
 
 <head>
-    <link href="https://vjs.zencdn.net/7.17.0/video-js.css" rel="stylesheet" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="shortcut icon" href="../../../images/vlab-logo.png" type="image/x-icon">
-    <title>
-        Quantification of unknown DNA by diphenylamine reagent.
-    </title>
-    <link rel="stylesheet" href="css/gram.css?v=1" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gram staining | Botany | V-Lab @ ANDC</title>
+    <meta name="description" content="Perform Gram staining of a bacterial sample: principle, requirements, step-by-step procedure, expected results and an interactive staining simulation with a live microscope field.">
+    <link rel="canonical" href="https://vai938.github.io/Virtual_Labs_ANDC/bioSc/botany/gram-staining/gram-staining.html">
+    <meta name="theme-color" content="#ffffff">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="V-Lab @ ANDC">
+    <meta property="og:title" content="Gram staining | V-Lab @ ANDC">
+    <meta property="og:description" content="Stain a bacterial smear with crystal violet, iodine, alcohol and safranin, and tell Gram-positive from Gram-negative cells.">
+    <meta property="og:url" content="https://vai938.github.io/Virtual_Labs_ANDC/bioSc/botany/gram-staining/gram-staining.html">
+    <meta property="og:image" content="https://vai938.github.io/Virtual_Labs_ANDC/images/logo.png">
+    <link rel="icon" href="../../../images/vlab-logo.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap">
+    <link rel="stylesheet" href="../../../assets/css/portal.css">
+    <link rel="stylesheet" href="../../../assets/css/experiment.css">
+    <script>document.documentElement.classList.add("js");</script>
+    <script src="../../../assets/js/portal.js" defer></script>
+    <script src="../../../assets/js/experiment.js" defer></script>
 </head>
 
 <body>
-    <header>
-        <div>
-            <img class="logo" src="../../../images/logo.png">
-            <h1>V-Lab @ ANDC</h1>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="wrap site-header__inner">
+            <a class="brand" href="../../../index.html" aria-label="V-Lab @ ANDC home">
+                <img src="../../../images/optimized/vlab-logo.webp" width="40" height="38" alt="">
+                <span class="brand__text">
+                    <span class="brand__name">V-Lab @ ANDC</span>
+                    <span class="brand__sub">Acharya Narendra Dev College, University of Delhi</span>
+                </span>
+            </a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+                <span class="nav-toggle__bars" aria-hidden="true"></span>Menu
+            </button>
+            <nav id="site-nav" class="site-nav" aria-label="Main">
+                <ul>
+                    <li><a href="../../../index.html#labs_section" aria-current="true">Experiments</a></li>
+                    <li><a href="../../../index.html#about">About</a></li>
+                    <li><a href="../../../team.html">Team</a></li>
+                    <li><a href="../../../index.html#resources">Resources</a></li>
+                </ul>
+            </nav>
         </div>
-        <ul class="navigation">
-            <li><a href="../../../index.html">Home</a></li>
-            <li><a href="../../../index.html#labs_section">Labs</a></li>
-            <li><a href="../../../index.html#team">Team</a></li>
-            <li><a href="https://www.andcollege.du.ac.in/" target="_blank" rel="noopener noreferrer">College Website</a>
-            </li>
-        </ul>
     </header>
-    <div class="exp-heading">
-        <h1> To perform gram staining of given sample.</h1>
-    </div>
-    <nav>
-        <div class="boxq">
-            <a class="internal_link" href="#aim">
-                <img class="icon"
-                    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBmpbB3jSjMF-FDgIL1E-eRN6eeCDLSsvoAQ&usqp=CAU"><br>
-                Aim</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#theory">
-                <img class="icon" src="https://cdn-icons-png.flaticon.com/512/1648/1648697.png"><br>
-                Theory</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#procedure">
-                <img class="icon"
-                    src="https://cdn4.iconfinder.com/data/icons/project-management-1-11/65/23-512.png"><br>
-                Procedure</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#animation">
-                <img class="icon"
-                    src="https://static.rfstat.com/renderforest/images/v2/landing-pics/logo-animation/editable-minimal.png?v=6"><br>
-                Animation</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#simulator">
-                <img class="icon"
-                    src="https://thumbs.dreamstime.com/b/computer-simulation-icon-flat-style-vr-device-vector-illustration-black-round-background-long-shadow-technology-149360530.jpg"><br>
-                Simulator</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#observation">
-                <img class="icon"
-                    src="https://img.freepik.com/free-vector/business-management-vector_53876-44131.jpg?size=338&ext=jpg"><br>
-                Observations</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#result">
-                <img class="icon"
-                    src="https://cdn4.iconfinder.com/data/icons/collection-of-online-business-icons/64/Board_Chart_Results_Business-512.png"><br>
-                Result</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#precaution">
-                <img class="icon" src="https://cdn-icons-png.flaticon.com/512/2698/2698937.png"><br>
-                Precaution</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#references">
-                <img class="icon" src="https://image.pngaaa.com/134/5592134-middle.png"><br>
-                References</a>
-        </div>
-    </nav>
-    <section id="exp">
-        <div class="container">
-            <div class="box" id="aim">
-                <div class="title">
-                    <h2 class="heading">Aim</h2>
-                </div>
-                <div class="desc1">
-                    <p class="desc"> To perform gram staining of given sample.</p>
-                </div>
-            </div>
-            <div class="box" id="apparatus">
-                <div class="title">
-                    <h2 class="heading">Apparatus</h2>
-                </div>
-                <div class="desc1">
-                    <h2 class="desc">Chemicals</h2>
-                    <ol class="desc">
-                        <li>Standard DNA solution (0.25mg/ml),</li>
-                        <li> Diphenylamine reagent</li>
-                        <li>DNA
-                            sample in saline citrate buffer</li>
-                        <li>Saline citrate buffer (0.15M NaCl, 0.015M sodium citrate, pH
-                            7.0)</li>
-                        <li>Glacial acetic Acid</li>
-                        <li>Concentrated H<sub>2</sub>SO<sub>4</sub></li>
+
+    <main id="main">
+        <header class="xp-head graph-paper">
+            <div class="wrap xp-head__inner">
+                <nav class="breadcrumb" aria-label="Breadcrumb">
+                    <ol>
+                        <li><a href="../../../index.html">Home</a></li>
+                        <li><a href="../../bot.html">Botany</a></li>
+                        <li><span aria-current="page">Gram staining</span></li>
                     </ol>
+                </nav>
+                <h1>Gram staining</h1>
+                <p class="xp-head__lede">Stain a bacterial smear with crystal violet, iodine, alcohol and safranin, and tell Gram-positive cells from Gram-negative ones under the microscope.</p>
+                <div class="xp-head__actions">
+                    <a class="button" href="gram-sim.html">Open the simulation</a>
+                    <a class="button button--quiet" href="#procedure">Read the procedure</a>
                 </div>
-                <div class="desc1">
-                    <h2 class="desc">Glassware/Plastic ware</h2>
-                    <p class="desc">All glassware and plastic ware used should be sterilized:</p>
-                    <ol class="desc">
-                        <li>Test tubes</li>
-                        <li>Micro pipettes</li>
-                        <li>Graduated Cylinder</li>
-                    </ol>
-                </div>
-                <div class="desc1">
-                    <h2 class="desc">Instruments/ equipment</h2>
-                    <ol class="desc">
-                        <li>Spectrophotometer</li>
-                        <li>Water bath</li>
-                    </ol>
-                </div>
-                <div class="desc1">
-                    <h2 class="desc">Preparation of diphenylamine reagent</h2>
-                    <ol class="desc">
-                        <li>Dissolve 1 g of diphenylamine in 100ml of glacial acetic acid.</li>
-                        <li>In this, now add 2.5 ml sulphuric acid.
-                        </li>
-                    </ol>
-                </div>
+                <dl class="xp-meta">
+                    <div><dt>Department</dt><dd>Botany</dd></div>
+                    <div><dt>Technique</dt><dd>Differential staining</dd></div>
+                    <div><dt>Simulation</dt><dd>Staining bench with live microscope field</dd></div>
+                </dl>
             </div>
-            <div class="box" id="theory">
-                <div class="title">
-                    <h1 class="heading">Principle</h1>
-                </div>
-                <div class="desc1">
-                    <p class="desc">
-                    <p class="desc">When DNA is treated with diphenylamine under the acidic condition a blue colored
-                        complex is formed which has an absorption peak at 595nm.This reaction is given by 2-
-                        deoxypentose in general. In acidic solution deoxypentose are converted into a highly
-                        reactive &#946; hydroxyl leavulinic aldehyde which reacts with diphenylamine gives blue
-                        complex. In DNA, only the deoxyribose of purine nucleotide reacts so that the value
-                        obtained represents one half of the total deoxyribose produced.
-                    </p>
-                    <h3 class="desc-heading">Reactions-</h3>
-                    <img src="images/q1.png" width="60%" height="70%" alt="">
-                </div>
-            </div>
-            <div class="box" id="procedure">
-                <div class="title">
-                    <h2 class="heading">Procedure</h2>
-                </div>
-                <div class="desc1">
-                    <ol class="desc">
-                        <li>Pipette out 0.2, 0.4, 0.6, 0.8 and 1 ml of working standard in to the series of labelled
-                            test tubes.</li>
-                        <li>The final volume in all the test tubes was made to 1 ml with distilled water.</li>
-                        <li>Pipette out 1 ml of the given sample in another test tube which serves as a blank.</li>
-                        <li>Pipette out o.5ml of unknown DNA sample in another test tube labelled as 'unknown' and
-                            volume
-                            was made upto 1ml with distilled water.</li>
-                        <li>Now add 5 ml of DPA reagent to all the test tubes including the test tubes labelled 'blank'
-                            and
-                            'unknown'.
-                        </li>
-                        <li>Place all the test tubes in a boiling water bath for 15 minutes.
-                        </li>
-                        <li>Now, cool the test tubes and note down the absorbance of the blue colored solution at 595 nm
-                            against blank.</li>
-                        <li>Plot the standard curve by taking concentration of DNA in &#946;g /ml along X-axis and absorbance
-                            at
-                            595 nm along Y-axis.</li>
-                        <li>From this standard curve calculate the concentration of DNA in the unknown sample.</li>
-                    </ol>
-                </div>
-            </div>
-            <div class="box" id="animation">
-                <div class="title">
-                    <h2 class="heading">Animation</h2>
-                </div>
-                <!-- <div class="desc1">
-                    <p class="desc">Animation of the experiment:--</p>
-                </div>
-                <video id="my-video" class="video-js" controls width="600" poster="images/poster-dna.jpg"
-                    data-setup="{}">
-                    <source src="anime/dna-extract.mp4" type="video/mp4" />
-                </video> -->
-            </div>
-            <div class="box" id="simulator">
-                <div class="title">
-                    <h2 class="heading">Simulator</h2>
-                </div>
-                <a href="gram-sim.html">
-                    <div class="desc1">
-                        <p class="desc">Click here to perform the simulation</p>
+        </header>
+
+        <div class="wrap xp-layout">
+            <nav class="xp-toc" aria-label="On this page">
+                <p class="xp-toc__title">On this page</p>
+                <ol>
+                    <li><a href="#aim">Aim</a></li>
+                    <li><a href="#requirements">Requirements</a></li>
+                    <li><a href="#theory">Principle</a></li>
+                    <li><a href="#procedure">Procedure</a></li>
+                    <li><a href="#simulation">Simulation</a></li>
+                    <li><a href="#result">Observations and result</a></li>
+                    <li><a href="#precautions">Precautions</a></li>
+                    <li><a href="#self-check">Self-check</a></li>
+                </ol>
+                <p class="xp-toc__sim"><a class="button button--small" href="gram-sim.html">Open the simulation</a></p>
+            </nav>
+
+            <article class="xp-body">
+                <section class="xp-section" id="aim" aria-labelledby="aim-title">
+                    <h2 id="aim-title">Aim</h2>
+                    <div class="xp-prose">
+                        <p class="xp-lead">To perform Gram staining of the given sample.</p>
                     </div>
-                </a>
-            </div>
-            <div class="box" id="observation">
-                <div class="title">
-                    <h2 class="heading">Observation and calculation</h2>
-                </div> <br>
-                <img src="images/q3.png" width="60%" height="50%">
-                <div class="desc1">
-                    <p class="desc"> straight line graph is formed by taking concentration of standard DNA in ug/ml
-                        along Xaxis and absorbance at 595nm along the Y-axis.
-                        <br>
-                        <img src="images/q2.png" width="40%" height="40%" alt="">
-                    </p>
-                    <h2 class="heading">Calculation</h2>
-                    <div class="desc">
-                        Determine the amount of DNA in the unknown sample by plotting a standard curve of
-                        A595 on Y-axis and µg of DNA on X-axis. <br>
-                        By using the formula <br>
-                        <pre>Slope = y<sub>2</sub>-y<sub>1</sub>/x<sub>2</sub>-x<sub>1</sub></pre>
+                </section>
+
+                <section class="xp-section" id="requirements" aria-labelledby="requirements-title">
+                    <h2 id="requirements-title">Requirements</h2>
+                    <div class="xp-prose">
+                        <h3>Sample</h3>
+                    </div>
+                    <ul class="xp-list">
+                        <li>A young (18 to 24 hour) bacterial culture</li>
+                    </ul>
+                    <div class="xp-prose">
+                        <h3>Reagents</h3>
+                    </div>
+                    <ul class="xp-list xp-list--cols">
+                        <li>Crystal violet (primary stain)</li>
+                        <li>Gram’s iodine (mordant)</li>
+                        <li>95% ethanol (decolouriser)</li>
+                        <li>Safranin (counterstain)</li>
+                        <li>Distilled water in a wash bottle</li>
+                        <li>Immersion oil</li>
+                    </ul>
+                    <div class="xp-prose">
+                        <h3>Equipment</h3>
+                    </div>
+                    <ul class="xp-list xp-list--cols">
+                        <li>Clean, grease-free glass slides</li>
+                        <li>Inoculating loop</li>
+                        <li>Bunsen burner or spirit lamp</li>
+                        <li>Staining rack</li>
+                        <li>Blotting paper</li>
+                        <li>Compound microscope with an oil-immersion objective</li>
+                    </ul>
+                </section>
+
+                <section class="xp-section" id="theory" aria-labelledby="theory-title">
+                    <h2 id="theory-title">Principle</h2>
+                    <div class="xp-prose">
+                        <p>Gram staining is the most widely used staining technique in the examination of microorganisms. It was discovered by the Danish scientist and physician Hans Christian Joachim Gram in 1884.</p>
+                        <p>It is a <strong>differential stain</strong>: it divides bacteria into two groups according to the structure of their cell walls. <strong>Gram-positive</strong> bacteria keep the primary stain and appear purple. <strong>Gram-negative</strong> bacteria lose it and take up the counterstain, appearing pink to red.</p>
+
+                        <h3>What each reagent does</h3>
+                    </div>
+                    <ol class="xp-steps">
+                        <li><p><strong>Crystal violet</strong>, the primary stain, enters every cell and stains all of them purple.</p></li>
+                        <li><p><strong>Gram’s iodine</strong> acts as a mordant. It combines with crystal violet inside the cell to form a large crystal violet–iodine complex that does not dissolve in water.</p></li>
+                        <li><p><strong>Alcohol</strong>, the decolouriser, separates the two groups. In Gram-positive cells it dehydrates the thick, multi-layered peptidoglycan wall, closing its pores and trapping the complex, so the cells stay purple. In Gram-negative cells, which have a thin peptidoglycan layer and an outer membrane rich in lipids, the alcohol dissolves the outer membrane and the complex washes out, leaving the cells colourless.</p></li>
+                        <li><p><strong>Safranin</strong>, the counterstain, colours the decolourised Gram-negative cells pink. It does not change the colour of the purple Gram-positive cells.</p></li>
+                    </ol>
+                    <p class="xp-note"><strong>Decolourisation is the critical step.</strong> Too long in alcohol and Gram-positive cells also lose the stain and look Gram-negative. Too short, and Gram-negative cells keep the crystal violet and look Gram-positive.</p>
+                </section>
+
+                <section class="xp-section" id="procedure" aria-labelledby="procedure-title">
+                    <h2 id="procedure-title">Procedure</h2>
+                    <ol class="xp-steps">
+                        <li><p><strong>Prepare the smear.</strong> Place a small drop of water on a clean, grease-free slide. With a sterile loop, mix a little of the culture into it and spread it into a thin, even film.</p></li>
+                        <li><p><strong>Heat-fix.</strong> Let the smear air-dry, then pass the slide, smear side up, through the flame two or three times. This kills the cells and fixes them to the slide.</p></li>
+                        <li><p><strong>Primary stain.</strong> Flood the smear with crystal violet for 1 minute. Rinse gently with water.</p></li>
+                        <li><p><strong>Mordant.</strong> Flood the smear with Gram’s iodine for 1 minute. Rinse gently with water.</p></li>
+                        <li><p><strong>Decolourise.</strong> Add 95% ethanol drop by drop for about 10 to 20 seconds, until the liquid running off is nearly colourless. Rinse with water immediately.</p></li>
+                        <li><p><strong>Counterstain.</strong> Flood the smear with safranin for 1 minute. Rinse gently with water.</p></li>
+                        <li><p><strong>Dry.</strong> Blot the slide dry with blotting paper. Do not rub the smear.</p></li>
+                        <li><p><strong>Observe.</strong> Place a drop of immersion oil on the smear and examine it under the oil-immersion objective (100×). Note the colour, shape and arrangement of the cells.</p></li>
+                    </ol>
+                </section>
+
+                <section class="xp-section" id="simulation" aria-labelledby="simulation-title">
+                    <h2 id="simulation-title">Simulation</h2>
+                    <div class="xp-launch">
+                        <div class="xp-launch__art graph-paper" aria-hidden="true">
+                            <svg viewBox="0 0 96 72" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="48" cy="36" r="28"/><rect x="30" y="24" width="14" height="6" rx="3" fill="currentColor" fill-opacity=".85" transform="rotate(-20 37 27)"/><rect x="50" y="40" width="14" height="6" rx="3" transform="rotate(25 57 43)"/><circle cx="58" cy="24" r="3" fill="currentColor"/><circle cx="63" cy="27" r="3" fill="currentColor"/><circle cx="59" cy="30" r="3" fill="currentColor"/><rect x="32" y="44" width="14" height="6" rx="3" transform="rotate(10 39 47)"/></svg>
+                        </div>
+                        <div class="xp-launch__body">
+                            <h3>Staining bench with microscope field</h3>
+                            <p>Work through each step of the procedure on a virtual slide and watch how the cells change colour.</p>
+                            <ul>
+                                <li>Choose the organism: <i>Staphylococcus aureus</i>, <i>Bacillus subtilis</i>, <i>Escherichia coli</i> or a mixed smear</li>
+                                <li>Set the time for each reagent, or skip a step, and see what goes wrong</li>
+                                <li>Get a record of every step and the Gram reaction you observed</li>
+                            </ul>
+                            <a class="button" href="gram-sim.html">Open the simulation</a>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="xp-section" id="result" aria-labelledby="result-title">
+                    <h2 id="result-title">Observations and result</h2>
+                    <div class="xp-prose">
+                        <p>Record the colour, shape and arrangement of the cells seen under oil immersion. The table shows the expected observations for three organisms commonly used to demonstrate the stain.</p>
+                    </div>
+                    <div class="xp-table-wrap">
+                        <table class="xp-table">
+                            <caption>Expected observations after Gram staining</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Organism</th>
+                                    <th scope="col" class="t-left">Shape and arrangement</th>
+                                    <th scope="col" class="t-left">Colour</th>
+                                    <th scope="col" class="t-left">Gram reaction</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><i>Staphylococcus aureus</i></td><td class="t-left">Cocci in grape-like clusters</td><td class="t-left">Purple</td><td class="t-left">Gram-positive</td></tr>
+                                <tr><td><i>Bacillus subtilis</i></td><td class="t-left">Rods, single or in short chains</td><td class="t-left">Purple</td><td class="t-left">Gram-positive</td></tr>
+                                <tr><td><i>Escherichia coli</i></td><td class="t-left">Short rods, single</td><td class="t-left">Pink to red</td><td class="t-left">Gram-negative</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="xp-prose">
+                        <h3>Result</h3>
+                        <p>Cells that appear purple are Gram-positive; cells that appear pink are Gram-negative. Report the Gram reaction of the given sample together with the shape and arrangement of its cells.</p>
+                    </div>
+                </section>
+
+                <section class="xp-section" id="precautions" aria-labelledby="precautions-title">
+                    <h2 id="precautions-title">Precautions</h2>
+                    <div class="xp-prose">
+                        <ol>
+                            <li>Use a young culture. Older Gram-positive cells can lose the stain and give a variable result.</li>
+                            <li>Make the smear thin and even. Thick smears do not decolourise evenly.</li>
+                            <li>Do not overheat the slide while heat-fixing, as this distorts the cells.</li>
+                            <li>Time the decolourisation carefully and rinse with water as soon as it is complete.</li>
+                            <li>Rinse gently, so that the smear is not washed off the slide.</li>
+                            <li>Wear gloves and a lab coat: the stains mark skin and clothing. Keep ethanol away from the flame.</li>
+                        </ol>
+                    </div>
+                </section>
+
+                <section class="xp-section" id="self-check" aria-labelledby="self-check-title">
+                    <h2 id="self-check-title">Self-check</h2>
+                    <form class="xp-quiz" novalidate>
+                        <fieldset class="xp-quiz__q" data-answer="b">
+                            <legend>1. What is the role of Gram’s iodine?</legend>
+                            <label class="xp-quiz__opt"><input type="radio" name="q1" value="a"> It is the primary stain</label>
+                            <label class="xp-quiz__opt"><input type="radio" name="q1" value="b"> It is a mordant that forms a complex with crystal violet</label>
+                            <label class="xp-quiz__opt"><input type="radio" name="q1" value="c"> It removes the stain from Gram-negative cells</label>
+                            <p class="xp-quiz__why" hidden>Iodine is the mordant. The crystal violet–iodine complex is what Gram-positive walls trap during decolourisation.</p>
+                        </fieldset>
+                        <fieldset class="xp-quiz__q" data-answer="c">
+                            <legend>2. Which step decides whether a cell is Gram-positive or Gram-negative?</legend>
+                            <label class="xp-quiz__opt"><input type="radio" name="q2" value="a"> Heat fixing</label>
+                            <label class="xp-quiz__opt"><input type="radio" name="q2" value="b"> Counterstaining with safranin</label>
+                            <label class="xp-quiz__opt"><input type="radio" name="q2" value="c"> Decolourising with alcohol</label>
+                            <p class="xp-quiz__why" hidden>Alcohol removes the crystal violet–iodine complex from Gram-negative cells but not from Gram-positive cells.</p>
+                        </fieldset>
+                        <fieldset class="xp-quiz__q" data-answer="a">
+                            <legend>3. A smear of <i>Staphylococcus aureus</i> appears pink. What is the most likely mistake?</legend>
+                            <label class="xp-quiz__opt"><input type="radio" name="q3" value="a"> The smear was decolourised for too long</label>
+                            <label class="xp-quiz__opt"><input type="radio" name="q3" value="b"> The safranin step was skipped</label>
+                            <label class="xp-quiz__opt"><input type="radio" name="q3" value="c"> The smear was decolourised for too short a time</label>
+                            <p class="xp-quiz__why" hidden><i>S. aureus</i> is Gram-positive. Over-decolourising strips the stain from Gram-positive cells, so they take up safranin and look Gram-negative.</p>
+                        </fieldset>
+                        <fieldset class="xp-quiz__q" data-answer="b">
+                            <legend>4. What colour are Gram-negative cells if the safranin step is skipped?</legend>
+                            <label class="xp-quiz__opt"><input type="radio" name="q4" value="a"> Purple</label>
+                            <label class="xp-quiz__opt"><input type="radio" name="q4" value="b"> Almost colourless</label>
+                            <label class="xp-quiz__opt"><input type="radio" name="q4" value="c"> Pink</label>
+                            <p class="xp-quiz__why" hidden>After decolourisation Gram-negative cells hold no stain; only the counterstain makes them visible.</p>
+                        </fieldset>
+                        <div class="xp-quiz__actions">
+                            <button class="button" type="submit">Check answers</button>
+                            <button class="button button--quiet" type="reset">Clear</button>
+                            <p class="xp-quiz__score" aria-live="polite"></p>
+                        </div>
+                    </form>
+                </section>
+
+                <nav class="xp-end" aria-label="Experiment navigation">
+                    <a href="../../bot.html">All botany experiments</a>
+                    <a href="gram-sim.html">Open the simulation</a>
+                </nav>
+            </article>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="site-footer__grid">
+                <div class="college">
+                    <img src="../../../images/optimized/andc-seal.webp" width="64" height="64" loading="lazy" alt="Acharya Narendra Dev College seal">
+                    <div>
+                        <h2>Acharya Narendra Dev College</h2>
+                        <address>University of Delhi<br>Govindpuri, Kalkaji, New Delhi 110019</address>
+                        <p>Accredited ‘A’ grade by NAAC with a score of 3.31. DBT Star College.</p>
                     </div>
                 </div>
-
-            </div>
-            <div class="box" id="result">
-                <div class="title">
-                    <h2 class="heading">Result & Discussion</h2>
+                <div>
+                    <h2 class="footer-title">V-Lab @ ANDC</h2>
+                    <ul>
+                        <li><a href="../../../index.html#labs_section">All experiments</a></li>
+                        <li><a href="../../../index.html#about">About the virtual lab</a></li>
+                        <li><a href="../../../team.html">Team</a></li>
+                    </ul>
                 </div>
-                <div class="desc1">
-                    <p class="desc">The amount of the DNA present in the given unknown solution = ________&#956;g/ml.
-                    </p>
-                </div>
-                <div class="desc1">
-                    <p class="desc">Deoxyribose in presence of acid converts to a compound that binds with
-                        diphenylamine to form a blue coloured complex. In standard DNA solution the
-                        gradient of blue colour represents the corresponding DNA concentration. <br>
-                        Optical density of lowest concentrated DNA (100 &#946;g/ml) is _____ and optical
-                        density of highest concentrated DNA (1000 µg/ml) is______. The concentration
-                        of unknown DNA is ___ &#946;g/ml. </p>
-                </div>
-
-            </div>
-            <div class="box">
-                <div class="title" id="precaution">
-                    <h2 class="heading">Precaution</h2>
-                </div>
-                <div class="desc1">
-                    <ol class="desc">
-                        <li>It is recommended to use freshly prepared diphenylamine reagent. The solution
-                            however, can be stored in advance in dark at 2-8 <sup>0</sup>C</li>
-                        <li> Wear eye protection and use a fume cupboard when preparing this reagent.
-                            Diphenylamine is harmful if ingested or inhaled and may irritate skin or eyes if it
-                            comes into contact with them.
-
-                        </li>
-                        <li>Clean all the test tubes properly before use.</li>
-                        <li>Spectrophotometer should be switched on 15-30 minutes before use to allow it to
-                            warm up.</li>
-                    </ol>
+                <div>
+                    <h2 class="footer-title">College</h2>
+                    <ul>
+                        <li><a href="https://www.andcollege.du.ac.in/" target="_blank" rel="noopener noreferrer">College website<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://www.andcollege.du.ac.in/contact" target="_blank" rel="noopener noreferrer">Contact<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                    </ul>
                 </div>
             </div>
-            <div class="box">
-                <div class="title" id="references">
-                    <h2 class="heading">References</h2>
-                </div>
-                <div class="desc1">
-                    <ol class="desc">
-                        <li><a href="https://www.iitg.ac.in/biotech/MTechLabProtocols/Estimation%20of%20DNA
-                            %20by%20DPA.pdf">Estimation of DNA (1)</a></li>
-                        <li><a href="https://hbmahesh.weebly.com/uploads/3/4/2/2/3422804/dna_estimation_by_
-                            dpa_method.pdf">Estimation of DNA (2)</a></li>
-                        <li><a href="https://webstor.srmist.edu.in/web_assets/srm_mainsite/files/files/5%20ESTI
-                            MATION_OF_DNA.pdf">Estimation of DNA (3)</a></li>
-                    </ol>
-                </div>
+            <div class="site-footer__base">
+                <p>&copy; 2026 V-Lab @ ANDC. All rights reserved.</p>
+                <p>Created and maintained by Vaibhav Thapliyal</p>
             </div>
         </div>
-    </section>
-    <!-- VideoJS to beautify video player -->
-    <script src="https://vjs.zencdn.net/7.17.0/video.min.js"></script>
+    </footer>
 </body>
 
 </html>
