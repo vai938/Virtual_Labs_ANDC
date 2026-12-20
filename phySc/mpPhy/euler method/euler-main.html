@@ -71,7 +71,7 @@
                 <dl class="xp-meta">
                     <div><dt>Paper</dt><dd>Mathematical physics</dd></div>
                     <div><dt>Method</dt><dd>Initial value problems, first order</dd></div>
-                    <div><dt>Simulation</dt><dd>ODE solver with slope field, table and error plot</dd></div>
+                    <div><dt>Simulation</dt><dd>ODE solver with a plot of the solution and a CSV download</dd></div>
                 </dl>
             </div>
         </header>
@@ -227,11 +227,11 @@ plt.show()</code></pre>
                         </div>
                         <div class="xp-launch__body">
                             <h3>Euler ODE solver</h3>
-                            <p>Type any first-order equation <span class="m"><var>y</var>′ = <var>f</var>(<var>x</var>, <var>y</var>)</span>, an initial value and an end point.</p>
+                            <p>Type the right-hand side <var>f</var>(<var>x</var>, <var>y</var>) as an expression such as <code>x+y</code>, then say where to start and where to stop.</p>
                             <ul>
-                                <li>Change the number of steps and watch the tangent-line steps on the slope field</li>
-                                <li>Compare with the exact solution, or with an accurate reference when none is known</li>
-                                <li>See the error fall with the step size, and download the table as a CSV file</li>
+                                <li>Enter the initial values of <var>x</var> and <var>y</var>, the number of iterations and the final value of <var>x</var></li>
+                                <li>Shows the value of <var>y</var> at the end and plots the computed points</li>
+                                <li>File Download saves the <var>x</var> and <var>y</var> values as a CSV file</li>
                             </ul>
                             <a class="button" href="euler-sim.html">Open the simulation</a>
                         </div>

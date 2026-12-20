@@ -1,56 +1,81 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#ffffff">
-    <title>Simpson’s 3/8 rule | V-Lab @ ANDC</title>
-    <link rel="icon" href="../../../images/vlab-logo.png">
-    <link rel="stylesheet" href="../../../assets/css/portal.css">
-    <link rel="stylesheet" href="../../../assets/css/experiment.css">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simpson 3/8 method simulator | V-Lab @ ANDC</title>
+    <link rel="shortcut icon" href="../../../images/vlab-logo.png" type="image/x-icon">
     <link rel="stylesheet" href="css/simpson38-sim.css">
-    <script>document.documentElement.classList.add("js");</script>
-    <script src="../../../assets/js/portal.js" defer></script>
-    <script src="../../../assets/js/experiment.js" defer></script>
-    <script src="js/sim-player.js" defer></script>
-    <script src="js/simpson38-sim.js" defer></script>
+    <link rel="stylesheet" href="../../../assets/css/sim-numeric.css">
+    <script src='https://cdn.plot.ly/plotly-2.4.2.min.js' integrity="sha384-X9COQf511UOEwK4K4fkWIg2ySl5SMo0Rs9PDwMXSwMKKbBgvpMLpmGuD3Z6VM/uR" crossorigin="anonymous"></script>
 </head>
-<body>
-    <a class="skip-link" href="#main">Skip to content</a>
-    <header class="site-header">
-        <div class="wrap site-header__inner">
-            <a class="brand" href="../../../index.html" aria-label="V-Lab @ ANDC home">
-                <img src="../../../images/optimized/vlab-logo.webp" width="40" height="38" alt="">
-                <span class="brand__text">
-                    <span class="brand__name">V-Lab @ ANDC</span>
-                    <span class="brand__sub">Acharya Narendra Dev College, University of Delhi</span>
-                </span>
-            </a>
-            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
-                <span class="nav-toggle__bars" aria-hidden="true"></span>Menu
-            </button>
-            <nav id="site-nav" class="site-nav" aria-label="Main">
-                <ul>
-                    <li><a href="../../../index.html#labs_section" aria-current="true">Experiments</a></li>
-                    <li><a href="../../../index.html#about">About</a></li>
-                    <li><a href="../../../team.html">Team</a></li>
-                    <li><a href="../../../index.html#resources">Resources</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
 
-    <main id="main">
-        <header class="sim-head"><div class="wrap sim-head__inner">
-            <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../../index.html">Home</a></li><li><a href="../../physics.html">Physics</a></li><li><a href="simpson38-main.html">Theory and procedure</a></li><li><span aria-current="page">Simulation</span></li></ol></nav>
-            <div class="sim-head__row"><div><h1>Simpson’s 3/8 rule</h1><p class="sim-head__sub">Set your own parameters, then step or run the experiment and record observations.</p></div><a class="button button--quiet button--small" href="simpson38-main.html">Theory</a></div>
-        </div></header>
-        <div class="wrap sim">
-            <section class="sim__stage" aria-labelledby="stage-title"><div class="sim__stage-bar"><h2 class="sim__stage-title" id="stage-title">Area under <span id="stage-fn">f(x)</span></h2></div><div id="stage-plot"></div><div class="stepper"><button class="icon-button icon-button--play" type="button" id="step-play" aria-label="Run steps" aria-pressed="false">▶</button><button class="icon-button" type="button" id="step-prev" aria-label="Previous step">←</button><label class="visually-hidden" for="step-range">Current step</label><input class="range" id="step-range" type="range" min="0" max="0" value="0" step="1"><button class="icon-button" type="button" id="step-next" aria-label="Next step">→</button><output class="stepper__label" id="step-label" for="step-range">Start</output></div><dl class="readouts"><div class="readout readout--key"><dt>Accumulated signed integral</dt><dd id="ro-total">0</dd></div><div class="readout"><dt>Newest panel contribution</dt><dd id="ro-panel">–</dd></div></dl></section>
-            <aside class="sim__panel" aria-labelledby="panel-title"><div class="sim__panel-head"><h2 id="panel-title">Set up the problem</h2></div><form class="sim__panel-body" id="setup" novalidate><div class="field"><label class="field__label" for="example">Worked example</label><select class="select" id="example"><option value="">Custom problem</option><option value="fn|x^2|0|1|9|1/3">x² on [0, 1]</option><option value="fn|sin(x)|0|3.141592653589793|9|2">sin x on [0, π]</option><option value="fn|exp(x)|0|1|9|e-1">eˣ on [0, 1]</option><option value="data|0,1,4,9,16,25,36|0|1|72">Tabulated x², x = 0…6</option></select></div><fieldset class="segmented"><legend>Input mode</legend><label><input type="radio" name="mode" value="fn" checked><span>Function</span></label><label><input type="radio" name="mode" value="data"><span>Tabulated values</span></label></fieldset><div id="fn-fields"><div class="field"><label class="field__label" for="fn">Integrand f(x)</label><input class="input input--mono" id="fn" value="x^2" type="text" maxlength="500" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="fn-hint"></div><p class="field__hint" id="fn-hint">Use x, + − * / ^, parentheses, sin, cos, exp, ln, sqrt, abs, pi, e. Expressions are parsed, not executed.</p><div class="field"><label class="field__label" for="a">Lower limit a</label><input class="input input--mono" id="a" value="0" type="text" inputmode="decimal"></div><div class="field"><label class="field__label" for="b">Upper limit b</label><input class="input input--mono" id="b" value="1" type="text" inputmode="decimal"></div><div class="field"><label class="field__label" for="n">Number of equal intervals n</label><input class="input input--mono" id="n" value="9" type="number" min="1" max="10000" step="1"></div></div><div id="data-fields" hidden><div class="field"><label class="field__label" for="ys">Equally spaced ordinates, comma or space separated</label><textarea class="input" id="ys" maxlength="200000">0, 1, 4, 9, 16, 25, 36</textarea></div><div class="field"><label class="field__label" for="dx0">First x coordinate</label><input class="input input--mono" id="dx0" value="0" type="text" inputmode="decimal"></div><div class="field"><label class="field__label" for="dh">Signed spacing h</label><input class="input input--mono" id="dh" value="1" type="text" inputmode="decimal"></div></div><div class="field"><label class="field__label" for="exact">Exact integral (optional)</label><input class="input input--mono" id="exact" value="1/3" type="text" maxlength="500"></div><p class="field__hint">Reversed limits and negative values give signed area. Simpson 1/3 needs even n; Simpson 3/8 needs n divisible by 3.</p><div class="sim__actions"><button class="button" type="submit">Set up &amp; run</button><button class="button button--quiet" type="reset">Reset</button></div><p id="status" class="sim-status" role="status" aria-live="polite"></p></form></aside>
-            <div class="sim__results"><section class="sim-block"><div class="sim-block__head"><h2>Reference comparison</h2></div><dl class="readouts readouts--boxed"><div class="readout"><dt id="sum-ref-label">Exact integral</dt><dd id="sum-ref">–</dd></div><div class="readout"><dt>Absolute error</dt><dd id="sum-err">–</dd></div></dl></section><section class="sim-block"><div class="sim-block__head"><h2>Observation table</h2><button class="button button--quiet button--small" id="download" type="button" disabled>Download CSV</button></div><div class="xp-table-wrap"><table class="xp-table"><thead><tr><th scope="col">i</th><th scope="col">xᵢ</th><th scope="col">f(xᵢ)</th><th scope="col">Weight (multiply sum by h)</th><th scope="col">Weighted ordinate</th></tr></thead><tbody id="table-body"></tbody></table></div><p class="field__hint table-note">Rows appear with each completed panel group. For larger runs a step adds a batch of panels. The final row multiplies the weighted sum by h.</p></section><section class="sim-block"><div class="sim-block__head"><h2>Step-size convergence</h2></div><div class="xp-table-wrap"><table class="xp-table"><thead><tr><th scope="col">Intervals n</th><th scope="col">Integral</th><th scope="col">Absolute error</th><th scope="col">Previous error / error</th></tr></thead><tbody id="conv-body"></tbody></table></div><div id="conv-plot"></div></section></div>
+<body>
+    <header>
+        <div>
+            <img class="logo" src="../../../images/logo.png">
+            <h1>V-Lab @ ANDC</h1>
         </div>
-    </main>
-    <footer class="site-footer"><div class="wrap">V-Lab @ ANDC · Acharya Narendra Dev College</div></footer>
+        <ul class="navigation">
+            <li><a href="../../../index.html">Home</a></li>
+            <li><a href="../../../index.html#labs_section">Labs</a></li>
+            <li><a href="../../../index.html#team">Team</a></li>
+            <li><a href="https://www.andcollege.du.ac.in/" target="_blank" rel="noopener noreferrer">College Website</a>
+            </li>
+        </ul>
+    </header>
+    <div class="heading">
+        <div class="heading--1">
+            <h1>Simpson 3/8 method</h1>
+        </div>
+        <div class="heading--2">
+            <h1>For performing numerical integration </h1>
+        </div>
+    </div>
+    <div class="transe">
+        <div class="explanation">
+            <p class="desc"> We can get a quick approximation for definite integrals when we divide a small interval [a, b]
+                into two parts. Therefore, after dividing the interval, we get; <br>
+
+                x0= a, x1= a + b, x2 = b <br><br>
+
+                Hence, we can write the approximation as; <br><br>
+
+                a∫b f(x) dx ≈ S2 = 3h/8[f(x0) + 2f(x1) + 3f(x2)] <br><br>
+
+                S2 = 3h/8 [f(a) + 2f(x1)+3f(x2) + f(b)] <br><br>
+
+                Where h = (b - a)/2 <br><br>
+
+                This is the Simpson's 3/8 rule for integration.</p>
+        </div>
+        <div class="bisection-method">
+            <label for="">Enter the function</label>
+            <input type="text" class="check"> <br>
+            <label for="lower limit">Lower Limit</label>
+            <input type="text" class="lowerLim"><br>
+            <label for="upper limit">Upper Limit</label>
+            <input type="text" class="upperLim"> <br>
+            <label for="interval">Interval</label>
+            <input type="text" class="intrvl"> <br>
+            <label for="rootGenerate">For generating root: </label>
+            <button type="submit" class="btn--cls sub">Click here</button>
+
+            <div class="result">
+                <span class="validRange1">Result: </span><span class="eqnResult1"></span>
+            </div>
+            <button id="file--download1" class="btn--cls">File Download</button><br>
+            <label for="gtext">Graph:</label>
+        </div>
+    </div>
+    <div class="aadha">
+        <div id="graph">
+        </div>
+    </div>
+
+    <script src="js/simpson38-sim.js"></script>
 </body>
+
 </html>

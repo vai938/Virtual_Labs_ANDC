@@ -71,7 +71,7 @@
                 <dl class="xp-meta">
                     <div><dt>Paper</dt><dd>Mathematical physics</dd></div>
                     <div><dt>Method</dt><dd>Root finding, fixed-point iteration</dd></div>
-                    <div><dt>Simulation</dt><dd>Cobweb diagram with iteration table and convergence check</dd></div>
+                    <div><dt>Simulation</dt><dd>Root finder for cubic and transcendental equations, with a plot</dd></div>
                 </dl>
             </div>
         </header>
@@ -189,12 +189,12 @@ Root of the given function is 1.600599</pre>
                             <svg viewBox="0 0 96 72" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 66 88 6" stroke-opacity=".35"/><path d="M8 44C30 38 56 32 88 28"/><path d="M20 66V41H41V36H48V34.5H50" stroke-opacity=".7"/><circle cx="52" cy="33" r="3.5" fill="currentColor"/></svg>
                         </div>
                         <div class="xp-launch__body">
-                            <h3>Fixed-point iteration explorer</h3>
-                            <p>Enter a polynomial, which is rearranged automatically, or any <var>g</var>(<var>x</var>) of your own.</p>
+                            <h3>Iterative root finder</h3>
+                            <p>Choose an algebraic or a transcendental equation and give a starting guess.</p>
                             <ul>
-                                <li>Watch the cobweb diagram step between <span class="m"><var>y</var> = <var>g</var>(<var>x</var>)</span> and <span class="m"><var>y</var> = <var>x</var></span></li>
-                                <li>See |<var>g</var>′| at the root and whether the condition for convergence holds</li>
-                                <li>Every iteration is tabulated and can be downloaded as a CSV file</li>
+                                <li>Algebraic: the four coefficients of a cubic and a guess for the root</li>
+                                <li>Transcendental: type the function with a space between its terms, and a guess</li>
+                                <li>Shows the root with a plot of the value at every iteration; File Download saves the iterations as a CSV file</li>
                             </ul>
                             <a class="button" href="iterative-sim.html">Open the simulation</a>
                         </div>

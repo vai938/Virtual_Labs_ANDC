@@ -71,7 +71,7 @@
                 <dl class="xp-meta">
                     <div><dt>Paper</dt><dd>Mathematical physics</dd></div>
                     <div><dt>Method</dt><dd>Root finding, bracketing</dd></div>
-                    <div><dt>Simulation</dt><dd>Root finder with iteration table and plots</dd></div>
+                    <div><dt>Simulation</dt><dd>Root finder for cubic and transcendental equations, with a plot</dd></div>
                 </dl>
             </div>
         </header>
@@ -232,11 +232,11 @@ int main()
                         </div>
                         <div class="xp-launch__body">
                             <h3>Bisection root finder</h3>
-                            <p>Enter a cubic polynomial or any continuous function and an interval that brackets a root.</p>
+                            <p>Choose an algebraic or a transcendental equation, then give the interval that brackets the root.</p>
                             <ul>
-                                <li>Every iteration is tabulated, with the error bound at each step</li>
-                                <li>Plots of <var>f</var>(<var>x</var>) with the midpoints, and of the convergence of <var>c</var></li>
-                                <li>Download the table as a CSV file for your practical record</li>
+                                <li>Algebraic: the four coefficients of a cubic, the number of iterations and the interval [<var>g</var>, <var>h</var>]</li>
+                                <li>Transcendental: type the function with a space between its terms, with a lower and an upper limit</li>
+                                <li>Shows the root with a plot of <var>f</var>(<var>a</var>), <var>f</var>(<var>b</var>) and the root at every iteration; File Download on the algebraic form saves the iterations as a CSV file</li>
                             </ul>
                             <a class="button" href="bisection-sim.html">Open the simulation</a>
                         </div>

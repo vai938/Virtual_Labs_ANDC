@@ -71,7 +71,7 @@
                 <dl class="xp-meta">
                     <div><dt>Paper</dt><dd>Mathematical physics</dd></div>
                     <div><dt>Method</dt><dd>Initial value problems, predictor–corrector</dd></div>
-                    <div><dt>Simulation</dt><dd>ODE solver with predictor and corrector steps, table and error plot</dd></div>
+                    <div><dt>Simulation</dt><dd>ODE solver with a plot of the solution and a CSV download</dd></div>
                 </dl>
             </div>
         </header>
@@ -222,11 +222,11 @@ plt.show()</code></pre>
                         </div>
                         <div class="xp-launch__body">
                             <h3>Modified Euler ODE solver</h3>
-                            <p>Type any first-order equation <span class="m"><var>y</var>′ = <var>f</var>(<var>x</var>, <var>y</var>)</span>, an initial value and an end point.</p>
+                            <p>Type the right-hand side <var>f</var>(<var>x</var>, <var>y</var>) as an expression such as <code>x+y</code>, then say where to start and where to stop.</p>
                             <ul>
-                                <li>Step through the predictor and the corrected value at every step, with one or more corrector passes</li>
-                                <li>Compare with the exact solution, or with an accurate reference when none is known</li>
-                                <li>See the error fall as <var>h</var><sup>2</sup>, and download the table as a CSV file</li>
+                                <li>Enter the initial values of <var>x</var> and <var>y</var>, the number of iterations and the final value of <var>x</var></li>
+                                <li>Shows the result and plots the corrected values against <var>x</var></li>
+                                <li>File Download saves the computed values as a CSV file</li>
                             </ul>
                             <a class="button" href="eulerM-sim.html">Open the simulation</a>
                         </div>

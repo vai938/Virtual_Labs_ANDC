@@ -1,0 +1,607 @@
+/*
+ * Shared finish for the numerical-method simulators (phySc/mpPhy).
+ *
+ * Each simulator keeps its own stylesheet, markup and script. This file is
+ * loaded after the page's stylesheet and changes only type, colour, spacing,
+ * borders and shadows. It never sets `display` on the panels the scripts show
+ * and hide, and it leaves the site bar's small-screen sizes as they are.
+ * Same tokens as sim-bench.css, so both groups read as one family.
+ */
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap");
+
+:root {
+  --sb-font: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --sb-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --sb-ink: #15232b;
+  --sb-ink-soft: #33434c;
+  --sb-muted: #51616a;
+  --sb-petrol: #0f4c54;
+  --sb-petrol-deep: #0a363c;
+  --sb-tint: #e4eeee;
+  --sb-wash: #f3f6f5;
+  --sb-rule: rgba(21, 35, 43, 0.1);
+  --sb-rule-strong: rgba(21, 35, 43, 0.28);
+  --sb-shadow: 0 1px 2px rgba(21, 35, 43, 0.06), 0 14px 32px -18px rgba(21, 35, 43, 0.3);
+  --sb-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --sn-card: min(90%, 60rem);
+  --sn-pad: clamp(1rem, 2.6vw, 2.25rem);
+}
+
+body {
+  padding-bottom: clamp(2.5rem, 6vw, 5rem);
+  font-family: var(--sb-font);
+  color: var(--sb-ink);
+  background: var(--sb-wash);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: #cfe3e2;
+  color: var(--sb-ink);
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+/* Site bar */
+body > header {
+  background: var(--sb-petrol-deep);
+}
+
+body > header h1 {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+body > header .navigation li {
+  border-radius: 8px;
+  transition: background-color 0.2s var(--sb-ease);
+}
+
+body > header .navigation li:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+body > header .navigation li a {
+  font-weight: 500;
+}
+
+body > header .navigation li a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 6px;
+}
+
+/* Cards: title, explanation, input form and plot */
+.heading,
+.myHead,
+.explanation,
+.bisection-method,
+.newton-method,
+.newton-method-tran,
+.monte-method,
+.aadha {
+  left: auto;
+  width: var(--sn-card);
+  margin-left: auto;
+  margin-right: auto;
+  padding: var(--sn-pad);
+  border: 1px solid var(--sb-rule);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: var(--sb-shadow);
+}
+
+/* Title card */
+.heading--1 h1 {
+  font-size: clamp(1.35rem, 1.05rem + 1.5vw, 2rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: var(--sb-ink);
+}
+
+.heading--2 h1 {
+  font-size: clamp(0.95rem, 0.9rem + 0.3vw, 1.1rem);
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0;
+  color: var(--sb-muted);
+}
+
+.heading .heading--2,
+.myHead .heading--2 {
+  margin-top: 0.5rem;
+}
+
+#select-eqn {
+  margin: 1rem 0 0.25rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--sb-petrol);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--sb-ink);
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* Explanation */
+.explanation {
+  font-size: clamp(0.95rem, 0.9rem + 0.25vw, 1.0625rem);
+  line-height: 1.7;
+  color: var(--sb-ink-soft);
+}
+
+.explanation b,
+.explanation h3 {
+  color: var(--sb-ink);
+  font-weight: 600;
+}
+
+.explanation h3 {
+  font-size: 1.1rem;
+  letter-spacing: -0.01em;
+}
+
+.explanation sup,
+.explanation sub,
+.bisection-method sup,
+.newton-method sup,
+.newton-method sub,
+.newton-method-tran sub {
+  line-height: 0;
+}
+
+.explanation img {
+  max-width: 100%;
+}
+
+.explanation .fraunImg {
+  margin: 0.75rem 0.75rem 0.25rem 0;
+  border: 1px solid var(--sb-rule);
+  border-radius: 8px;
+  background: #fff;
+  vertical-align: top;
+}
+
+.explanation .example {
+  margin-top: 0.75rem;
+  margin-bottom: 0.25rem;
+  padding: 0.75rem 1rem;
+  border-left: 3px solid var(--sb-petrol);
+  border-radius: 0 8px 8px 0;
+  background: var(--sb-wash);
+}
+
+.math1 {
+  width: min(100%, 34rem);
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--sb-rule);
+  border-radius: 10px;
+  background: var(--sb-wash);
+  color: var(--sb-ink);
+  font-family: var(--sb-mono);
+  font-size: clamp(0.85rem, 0.8rem + 0.4vw, 1.05rem);
+  line-height: 1.5;
+}
+
+/*
+ * Input form. The rows are separated by <br>; the fields and buttons carry
+ * the row spacing, so text that wraps keeps a normal line height.
+ */
+.bisection-method,
+.newton-method,
+.newton-method-tran {
+  font-size: clamp(0.95rem, 0.9rem + 0.2vw, 1.0625rem);
+  line-height: 1.6;
+  color: var(--sb-ink);
+}
+
+.bisection-method label,
+.newton-method label,
+.newton-method-tran label {
+  font-weight: 500;
+  color: var(--sb-ink-soft);
+}
+
+.bisection-method p,
+.newton-method p,
+.newton-method-tran p {
+  margin-bottom: 0.4rem;
+}
+
+.bisection-method p:not(.equation-detail) {
+  margin-bottom: 0.75rem;
+  color: var(--sb-muted);
+}
+
+p.equation-detail:first-child {
+  font-family: var(--sb-mono);
+  font-weight: 500;
+}
+
+.bisection-method input,
+.newton-method input,
+.newton-method-tran input,
+#inp1 {
+  max-width: 100%;
+  height: 2.5rem;
+  margin-top: 0.4rem;
+  margin-bottom: 0.4rem;
+  padding: 0 0.7rem;
+  border: 1px solid var(--sb-rule-strong);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--sb-ink);
+  font-family: var(--sb-mono);
+  font-size: 1rem;
+  font-weight: 500;
+  vertical-align: middle;
+  transition: border-color 0.18s var(--sb-ease), box-shadow 0.18s var(--sb-ease);
+}
+
+.bisection-method input::placeholder,
+.newton-method input::placeholder,
+.newton-method-tran input::placeholder,
+#inp1::placeholder {
+  color: #7b8a91;
+  font-weight: 400;
+  opacity: 1;
+}
+
+.bisection-method input:hover,
+.newton-method input:hover,
+.newton-method-tran input:hover,
+#inp1:hover {
+  border-color: var(--sb-muted);
+}
+
+.bisection-method input:focus-visible,
+.newton-method input:focus-visible,
+.newton-method-tran input:focus-visible,
+#inp1:focus-visible {
+  border-color: var(--sb-petrol);
+  outline: 2px solid var(--sb-petrol);
+  outline-offset: 2px;
+}
+
+#select-eqn:focus-visible,
+.btn--cls:focus-visible,
+#start:focus-visible,
+#click_download:focus-visible {
+  outline: 2px solid var(--sb-petrol);
+  outline-offset: 3px;
+}
+
+/* Buttons: the run button is filled, the others are outlined */
+.btn--cls,
+#start,
+#click_download {
+  margin-top: 0.4rem;
+  margin-bottom: 0.4rem;
+  padding: 0.55rem 1.1rem;
+  border: 1px solid var(--sb-petrol);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--sb-petrol);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.3;
+  vertical-align: middle;
+  cursor: pointer;
+  box-shadow: none;
+  transition: background-color 0.18s var(--sb-ease), color 0.18s var(--sb-ease), transform 0.18s var(--sb-ease);
+}
+
+.btn--cls:hover,
+#click_download:hover {
+  background: var(--sb-petrol);
+  color: #fff;
+}
+
+.btn--cls.root--finder,
+.btn--cls.root--finder-tran,
+.btn--cls.sub,
+#start {
+  background: var(--sb-petrol);
+  color: #fff;
+}
+
+.btn--cls.root--finder:hover,
+.btn--cls.root--finder-tran:hover,
+.btn--cls.sub:hover,
+#start:hover {
+  border-color: var(--sb-petrol-deep);
+  background: var(--sb-petrol-deep);
+}
+
+.btn--cls:active,
+#start:active,
+#click_download:active {
+  transform: translateY(1px);
+}
+
+.btn--cls.graph--tran {
+  margin-right: 0.5rem;
+}
+
+/* Result line */
+.result {
+  margin: 0.6rem 0 0.9rem;
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--sb-rule);
+  border-left: 3px solid var(--sb-petrol);
+  border-radius: 0 8px 8px 0;
+  background: var(--sb-wash);
+  font-weight: 500;
+  color: var(--sb-ink-soft);
+}
+
+.eqnResult,
+.eqnResult1,
+.eqnResultTran {
+  font-family: var(--sb-mono);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--sb-petrol);
+  overflow-wrap: anywhere;
+}
+
+/* Plot */
+.aadha {
+  min-height: 7rem;
+  padding: 0;
+  overflow: hidden;
+}
+
+.algebraic--equation2 > #graph {
+  width: var(--sn-card);
+  margin: 1.5rem auto 0;
+}
+
+#graph.js-plotly-plot,
+#graph--1.js-plotly-plot {
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.algebraic--equation2 > #graph.js-plotly-plot,
+#graph--1.js-plotly-plot,
+.monte-method #graph.js-plotly-plot {
+  box-shadow: 0 0 0 1px var(--sb-rule);
+}
+
+/* Before the first run the plot area is an empty outline */
+.aadha:has(> #graph:not(.js-plotly-plot)) {
+  border-style: dashed;
+  border-color: var(--sb-rule-strong);
+  background: transparent;
+  box-shadow: none;
+}
+
+.monte-method #graph:not(.js-plotly-plot) {
+  border: 1px dashed var(--sb-rule-strong);
+  border-radius: 12px;
+}
+
+/* Newton-Raphson: roots and intensities */
+.newton-method-tran table {
+  border: 1px solid var(--sb-rule-strong);
+  margin: 0.75rem 0 0.6rem;
+  background: #fff;
+}
+
+.newton-method-tran .cube--equationTr {
+  min-width: 5.5rem;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.newton-method-tran th,
+.newton-method-tran tr {
+  border: 1px solid var(--sb-rule-strong);
+}
+
+.newton-method-tran th {
+  padding: 0.6rem 0.75rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--sb-ink);
+}
+
+.newton-method-tran tr:first-child th {
+  background: var(--sb-tint);
+  font-weight: 600;
+  color: var(--sb-ink-soft);
+}
+
+.newton-method-tran th[class^="inten"] {
+  font-family: var(--sb-mono);
+  color: var(--sb-petrol);
+}
+
+.newton-method-tran #graph--1 {
+  line-height: normal;
+}
+
+/* Monte Carlo */
+.monte-method {
+  font-size: 1rem;
+  color: var(--sb-ink);
+}
+
+.monte-method #canvas1 {
+  border: 1px solid var(--sb-rule-strong);
+  border-radius: 12px;
+  background: var(--sb-ink);
+}
+
+#inp1 {
+  width: min(300px, 100%);
+  margin: 1rem auto 0.5rem;
+  padding: 0 0.75rem;
+  height: 2.75rem;
+  font-size: 0.95rem;
+}
+
+#inp1::placeholder {
+  font-family: var(--sb-font);
+  font-size: 0.9rem;
+}
+
+#start,
+#click_download {
+  min-width: 9.5rem;
+  margin-top: 0;
+  margin-bottom: 0.75rem;
+}
+
+#start {
+  margin-top: 0.9rem;
+}
+
+.monte-method table,
+.monte-method table * {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--sb-ink);
+}
+
+.monte-method table {
+  margin: 0.9rem auto 0;
+  padding: 0;
+  border: 1px solid var(--sb-rule-strong);
+  border-spacing: 0;
+  border-radius: 10px;
+  background: #fff;
+  line-height: 1.4;
+}
+
+.monte-method th,
+.monte-method td {
+  height: 2.75rem;
+  padding: 0.35rem 0.6rem;
+}
+
+.monte-method th {
+  background: var(--sb-tint);
+  font-weight: 600;
+  color: var(--sb-ink-soft);
+}
+
+.monte-method td {
+  border-top: 1px solid var(--sb-rule-strong);
+  font-family: var(--sb-mono);
+  font-size: 1.05rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--sb-petrol);
+  overflow-wrap: anywhere;
+}
+
+.monte-method th + th,
+.monte-method td + td {
+  border-left: 1px solid var(--sb-rule-strong);
+}
+
+.monte-method #graph {
+  margin-top: 1.25rem;
+  line-height: normal;
+}
+
+/* Small screens: slightly more compact fields */
+@media (max-width: 700px) {
+  .bisection-method input,
+  .newton-method input,
+  .newton-method-tran input {
+    height: 2.25rem;
+    padding: 0 0.5rem;
+  }
+
+  .monte-method th,
+  .monte-method td {
+    font-size: 0.85rem;
+  }
+}
+
+/* From here up the labels share one column, so the fields line up */
+@media (min-width: 701px) {
+  .bisection-method label,
+  .newton-method label,
+  .newton-method-tran label {
+    display: inline-block;
+    min-width: 11.5rem;
+  }
+
+  form.bisection-method label,
+  .newton-method label,
+  .newton-method-tran label {
+    min-width: 16rem;
+  }
+}
+
+/*
+ * Field and site-bar sizes change only above the simulators' own 1000px
+ * breakpoint. Below it each page keeps its own compact sizes.
+ */
+@media (min-width: 1001px) {
+  body > header {
+    min-height: 4.5rem;
+  }
+
+  body > header > div > h1 {
+    font-size: 1.3rem;
+  }
+
+  body > header .navigation li {
+    font-size: 1rem;
+  }
+
+  .cube--equation {
+    width: 4.5rem;
+    text-align: center;
+  }
+
+  .cube--equationTr {
+    width: 9rem;
+    text-align: center;
+  }
+
+  .bisection-method .check {
+    width: 26rem;
+  }
+
+  .bisection-method .lowerLim,
+  .bisection-method .upperLim,
+  .bisection-method .intrvl,
+  .bisection-method .ds {
+    width: 8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body > header .navigation li,
+  .myHead,
+  .bisection-method input,
+  .newton-method input,
+  .newton-method-tran input,
+  #inp1,
+  .btn--cls,
+  #start,
+  #click_download {
+    transition: none;
+  }
+
+  .btn--cls:active,
+  #start:active,
+  #click_download:active {
+    transform: none;
+  }
+}
