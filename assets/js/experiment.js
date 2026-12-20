@@ -214,7 +214,8 @@
         return row
           .map(function (cell) {
             var s = String(cell === null || cell === undefined ? "" : cell);
-            return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+            if (typeof cell === "string" && (/^[\t\r]/.test(s) || (/^\s*[=+\-@]/.test(s) && !/^[+\-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+\-]?\d+)?$/.test(s.trim())))) s = "'" + s;
+            return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
           })
           .join(",");
       })

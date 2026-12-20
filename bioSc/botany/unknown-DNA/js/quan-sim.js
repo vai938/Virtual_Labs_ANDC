@@ -1,1 +1,176 @@
-window.addEventListener("load",function(){var t;let e=document.querySelector(".htt-ja"),n=document.querySelector(".full-sc"),l=document.querySelector(".sim--head"),o=document.querySelector(".e-coli-sim"),a=document.querySelector(".forward"),i=document.querySelector("nav"),s=document.querySelector(".overlay"),r=document.querySelector(".btnOk"),c=document.querySelector(".error"),y=document.querySelector(".haji"),d=document.querySelector(".timer-GTE"),u=document.querySelector(".btnOk1"),p=document.querySelectorAll(".backG"),$=document.querySelector(".fullSet"),h=document.querySelector(".disSol"),k=document.querySelector(".dpaSol"),b=document.querySelector(".dnaSol"),S=document.querySelector(".waterBath"),f=document.querySelector(".MainPpt"),m=document.querySelector(".specPmeter"),q=document.querySelector(".tube_info"),x=document.querySelector(".changeText"),_=document.querySelector(".waterSwitch"),T=document.querySelector("#t_1"),g=document.querySelector("#t_2"),v=document.querySelector("#t_3"),L=document.querySelector("#t_4"),O=document.querySelector("#t_5"),C=document.querySelector("#t_6"),E=document.querySelector("#t_7"),w=document.querySelector("#content_for_tube"),H=document.querySelectorAll(".all_t"),D=document.querySelector(".instruct-info"),M=document.querySelectorAll(".antim"),X=document.querySelectorAll(".ml"),P=document.querySelectorAll(".mlp"),A=document.querySelector("#values-dna"),F=document.querySelector("#dna-input"),N=document.querySelectorAll(".wBath"),Y=document.querySelector(".timerUnit"),B=document.querySelector(".starTimer"),R=document.querySelector(".time-label"),W=window.matchMedia("(max-width:800px)"),j=!1,z=!1,G=!1,I=0,U=[[.2,.4,.6,.8,1],["25%","50%","64%","78%","90%"],[.131,.23,.33,.43,.55],];document.querySelector(".beti").style.display="none",N.forEach(t=>{t.style.display="none"});window.matchMedia("(max-width:480px)").matches?(document.querySelector(".btnOk1").style.display="block",document.querySelector(".btnOk").style.display="none",document.querySelectorAll(".hide").forEach(t=>{y.textContent="To perform the simulation rotate the device",t.style.display="block"}),u.addEventListener("click",function(){document.querySelectorAll(".hide").forEach(t=>{t.style.display="none"}),u.style.display="none",document.querySelector(".btnOk").style.display="block"})):(document.querySelectorAll(".hide").forEach(t=>{t.style.display="none"}),p.forEach(t=>{t.style.display="none"})),_.style.display="none",Y.style.display="none",B.style.display="none",R.style.display="none";let J=function(){document.exitFullscreen(),l.classList.replace("sim--head-full","sim--head"),n.classList.replace("full-sc-click","full-sc"),o.classList.replace("e-coli-sim-full","e-coli-sim"),$.style.display="none",e.style.display="flex",W.matches?i.style.display="none":i.style.display="grid",r.addEventListener("click",function(){c.style.display="none",s.style.display="none"}),p.forEach(t=>{t.style.display="none"})},K=function(){document.documentElement.requestFullscreen(),$.style.display="block",l.classList.replace("sim--head","sim--head-full"),n.classList.replace("full-sc","full-sc-click"),o.classList.replace("e-coli-sim","e-coli-sim-full"),e.style.display="none",i.style.display="none",p.forEach(t=>{t.style.display="block"}),D.textContent="Hover on the test tubes to see their label. Then select the quantity of DNA solution as per the given label accordingly.";let s=10;q.style.display="none",w.style.display="none",M.forEach(t=>{t.style.display="none"}),X.forEach(t=>{t.style.display="none"}),P.forEach(t=>{t.style.display="none"}),F.addEventListener("change",function(){I=A.innerHTML}),T.addEventListener("mouseover",function(){w.innerHTML=T.dataset.id,q.style.display="block",w.style.display="block",gsap.to(".tube_info",{translateX:"0px"}),gsap.to("#content_for_tube",{translateX:"0px"})}),g.addEventListener("mouseover",function(){w.innerHTML=g.dataset.id,w.style.display="block",q.style.display="block",gsap.to(".tube_info",{translateX:"30px"}),gsap.to("#content_for_tube",{translateX:"30px"})}),v.addEventListener("mouseover",function(){w.innerHTML=v.dataset.id,w.style.display="block",q.style.display="block",gsap.to(".tube_info",{translateX:"60px"}),gsap.to("#content_for_tube",{translateX:"60px"})}),L.addEventListener("mouseover",function(){w.style.display="block",w.innerHTML=L.dataset.id,q.style.display="block",gsap.to(".tube_info",{translateX:"100px"}),gsap.to("#content_for_tube",{translateX:"100px"})}),O.addEventListener("mouseover",function(){w.style.display="block",w.innerHTML=O.dataset.id,q.style.display="block",gsap.to(".tube_info",{translateX:"140px"}),gsap.to("#content_for_tube",{translateX:"140px"}),j=!0,D.textContent="Now drag the pippete and dip it into the solution. Fill the solution in the test-tube as labelled."}),C.addEventListener("mouseover",function(){w.style.display="block",w.innerHTML=C.dataset.id,q.style.display="block",gsap.to(".tube_info",{translateX:"170px"}),gsap.to("#content_for_tube",{translateX:"170px"})}),E.addEventListener("mouseover",function(){w.style.display="block",w.innerHTML=E.dataset.id,q.style.display="block",gsap.to(".tube_info",{translateX:"200px"}),gsap.to("#content_for_tube",{translateX:"187px"})}),H.forEach(t=>{t.addEventListener("mouseout",function(){w.style.display="none",q.style.display="none"})}),Draggable.create(".MainPpt",{bounds:"#sim--img",onDrag:function(){gsap.to(".MainPpt",{rotate:0}),this.hitTest(".dnaSol","50%")&&(gsap.to("#kitnaHua2",{display:"block"}),gsap.to("#dnaSolLayer",{display:"none"})),this.hitTest(".dnaSol","50%")&&"none"==document.querySelector("#dnaSolLayer").style.display&&(gsap.to("#dnaSolLayer1",{display:"none"}),setTimeout(()=>{z=!0},3e3)),this.hitTest(".dnaSol","50%")&&"none"==document.querySelector("#dnaSolLayer1").style.display&&!0==z&&(gsap.to("#dnaSolLayer2",{display:"none"}),setTimeout(()=>{z=!1},3e3)),this.hitTest(".dnaSol","50%")&&"none"==document.querySelector("#dnaSolLayer2").style.display&&!1==z&&(gsap.to("#dnaSolLayer3",{display:"none"}),setTimeout(()=>{z=!0},3e3)),this.hitTest(".dnaSol","50%")&&"none"==document.querySelector("#dnaSolLayer3").style.display&&!0==z&&(gsap.to("#dnaSolLayer4",{display:"none"}),setTimeout(()=>{z=!1},3e3)),this.hitTest("#t_2")&&.2==I&&(gsap.to("#ml102p2",{display:"block"}),gsap.to("#kitnaHua2",{display:"none"})),this.hitTest("#t_3")&&.4==I&&(gsap.to("#ml103p3",{display:"block"}),gsap.to("#kitnaHua2",{display:"none"})),this.hitTest("#t_4")&&.6==I&&(gsap.to("#ml104p4",{display:"block"}),gsap.to("#kitnaHua2",{display:"none"})),this.hitTest("#t_5")&&.8==I&&(gsap.to("#ml105p5",{display:"block"}),gsap.to("#kitnaHua2",{display:"none"})),this.hitTest("#t_6")&&1==I&&(gsap.to("#ml106",{display:"block"}),gsap.to("#kitnaHua2",{display:"none"}),setTimeout(()=>{G=!0},3e3)),this.hitTest("#t_7")&&"block"==document.querySelector("#ml106").style.display&&!0==G&&(t=I,gsap.to("#ml107p7",{display:"block"}),gsap.to("#kitnaHua2",{display:"none"}),D.textContent="Click the next button.",s=0,console.log(t))}});let r=function(){D.textContent="Now drag the pippete and dip it into the solution. Make the solution in the test tube to 1ml.",x.textContent="Distilled Water: ",F.value="0",A.textContent="0",Draggable.create(".MainPpt",{bounds:"#sim--img",onDrag:function(){if(gsap.to(".MainPpt",{rotate:0}),this.hitTest(".disSol","50%")&&gsap.to("#kitnaHua2",{display:"block"}),this.hitTest("#t_1")&&1==I&&(gsap.to("#ml101",{display:"block"}),gsap.to("#kitnaHua2",{display:"none"})),this.hitTest("#t_2")&&.8==I&&(gsap.to("#ml102",{display:"block"}),gsap.to("#kitnaHua2",{display:"none"})),this.hitTest("#t_3")&&.6==I&&(gsap.to("#ml103",{display:"block"}),gsap.to("#kitnaHua2",{display:"none"})),this.hitTest("#t_4")&&.4==I&&(gsap.to("#ml104",{display:"block"}),gsap.to("#kitnaHua2",{display:"none"})),this.hitTest("#t_5")&&.2==I&&(gsap.to("#ml105",{display:"block"}),gsap.to("#kitnaHua2",{display:"none"}),setTimeout(()=>{G=!1},2e3)),this.hitTest("#t_7")&&"block"==document.querySelector("#ml105").style.display&&!1==G&&Math.round((1-+t)*10)/10==I){let e=1-I;console.log(typeof t),console.log(I,1-t,1-+t),gsap.to("#ml107",{display:"block"}),gsap.to("#kitnaHua2",{display:"none"}),D.textContent="Click the next button.",console.log(e)}}})},c=function(){D.textContent="Add 5ml of DPA solution to each test tube.";let t=[!1,!1,!1,!1,!1,!1];x.textContent="DPA solution: ",F.max="10",F.step="1",F.value="0",A.textContent="0",Draggable.create(".MainPpt",{bounds:"#sim--img",onDrag:function(){gsap.to(".MainPpt",{rotate:0}),this.hitTest(".dpaSol","50%")&&gsap.to("#kitnaHua2",{display:"block"}),this.hitTest("#t_1")&&5==I&&(gsap.to("#antim1",{display:"block"}),gsap.to("#kitnaHua2",{display:"none"}),setTimeout(()=>{t[0]=!0},2e3)),this.hitTest("#t_2")&&5==I&&!0==t[0]&&(gsap.to("#antim2",{display:"block"}),gsap.to("#kitnaHua2",{display:"none"}),setTimeout(()=>{t[1]=!0},2e3)),this.hitTest("#t_3")&&5==I&&!0==t[1]&&(gsap.to("#antim3",{display:"block"}),gsap.to("#kitnaHua2",{display:"none"}),setTimeout(()=>{t[2]=!0},2e3)),this.hitTest("#t_4")&&5==I&&!0==t[2]&&(gsap.to("#antim4",{display:"block"}),gsap.to("#kitnaHua2",{display:"none"}),setTimeout(()=>{t[3]=!0},2e3)),this.hitTest("#t_5")&&5==I&&!0==t[3]&&(gsap.to("#antim5",{display:"block"}),gsap.to("#kitnaHua2",{display:"none"}),setTimeout(()=>{t[4]=!0},2e3)),this.hitTest("#t_6")&&5==I&&!0==t[4]&&(gsap.to("#antim6",{display:"block"}),gsap.to("#kitnaHua2",{display:"none"}),setTimeout(()=>{t[5]=!0},2e3)),this.hitTest("#t_7")&&!0==t[5]&&!1==G&&(gsap.to("#antim7",{display:"block"}),gsap.to("#kitnaHua2",{display:"none"}),D.textContent="Click the next button.")}})},y=function(){D.textContent="Drag each test tube to waterbath.",_.style.display="block",Y.style.display="block",B.style.display="block",R.style.display="block";let t=10;B.addEventListener("click",function(){let e=setInterval(function(){gsap.to(".time-label",{display:"inline-block"}),d.textContent=t,--t<=0&&(a.disabled=!1,D.textContent="Click on next.",clearInterval(e),gsap.to(".time-label",{display:"none"}))},1e3)}),_.addEventListener("click",function(){"ON"==_.textContent?(document.querySelector("#gerua").style.fill="green",document.querySelector("#switchOff").style.display="none",document.querySelector("#switchOn").style.display="block",_.textContent="OFF"):"OFF"==_.textContent&&(document.querySelector("#switchOff").style.display="block",document.querySelector("#switchOn").style.display="none",document.querySelector("#gerua").style.fill="red",_.textContent="ON")}),Draggable.create("#t11",{bounds:"#sim--img",onDrag:function(){this.hitTest(".waterBath")&&gsap.to("#tdis_1",{display:"block"})}}),Draggable.create("#t22",{bounds:"#sim--img",onDrag:function(){this.hitTest(".waterBath")&&gsap.to("#tdis_2",{display:"block"})}}),Draggable.create("#t33",{bounds:"#sim--img",onDrag:function(){this.hitTest(".waterBath")&&gsap.to("#tdis_3",{display:"block"})}}),Draggable.create("#t44",{bounds:"#sim--img",onDrag:function(){this.hitTest(".waterBath")&&gsap.to("#tdis_4",{display:"block"})}}),Draggable.create("#t55",{bounds:"#sim--img",onDrag:function(){this.hitTest(".waterBath")&&gsap.to("#tdis_5",{display:"block"})}}),Draggable.create("#t66",{bounds:"#sim--img",onDrag:function(){this.hitTest(".waterBath")&&gsap.to("#tdis_6",{display:"block"})}}),Draggable.create("#t77",{bounds:"#sim--img",onDrag:function(){this.hitTest(".waterBath")&&(gsap.to("#tdis_7",{display:"block"}),D.textContent="Switch ON the waterbath. Select the timer to 10 min. Then click on start.")}})},u=function(){gsap.to(".testTubeWstand3",{display:"block"}),gsap.to("#tu7",{fillOpacity:U[1][U[0].indexOf(U[0].find(e=>e==t))]}),document.querySelector(".specSwitch").addEventListener("click",function(){if("ON"==document.querySelector(".specSwitch").textContent){document.querySelector(".specText").style.display="block",document.querySelector(".specSwitch").textContent="OFF",gsap.to("#Rectangle_7",{fill:"#738248"}),D.textContent="Place the test tube labelled as blank to spectrophotometer then click on calibrate.";let t=Math.random().toString().slice(0,4);document.querySelector(".specText").textContent=t}else"OFF"==document.querySelector(".specSwitch").textContent&&(document.querySelector(".specSwitch").textContent="ON",gsap.to("#Rectangle_7",{fill:"#7835E6"}),document.querySelector(".specText").style.display="none")}),document.querySelector(".calibrate").addEventListener("click",function(){document.querySelector(".specText").textContent="0.00",D.textContent="Click the remove button to remove the test tube. Now place each test tube one by one in the spectrophotometer and note down the reading."}),Draggable.create("#tu1",{bounds:"#sim--img",onDrag:function(){this.hitTest(".specPmeter")&&(setTimeout(()=>{gsap.to(".afterOpen",{display:"block"}),gsap.to("#dhakkanOpen",{display:"block"})},100),setTimeout(()=>{gsap.to(".afterOpen",{display:"none"}),gsap.to("#dhakkanOpen",{display:"none"})},300)),document.querySelector(".specRemove").addEventListener("click",function(){gsap.to("#tu1",{translateX:0,translateY:0})})}}),Draggable.create("#tu2",{bounds:"#sim--img",onDrag:function(){this.hitTest(".specPmeter")&&(setTimeout(()=>{gsap.to(".afterOpen",{display:"block"}),gsap.to("#dhakkanOpen",{display:"block"})},100),setTimeout(()=>{gsap.to(".afterOpen",{display:"none"}),gsap.to("#dhakkanOpen",{display:"none"})},300),document.querySelector(".specText").textContent="0.131"),document.querySelector(".specRemove").addEventListener("click",function(){gsap.to("#tu2",{translateX:0,translateY:0}),document.querySelector(".specText").textContent="0.00"})}}),Draggable.create("#tu3",{bounds:"#sim--img",onDrag:function(){this.hitTest(".specPmeter")&&(setTimeout(()=>{gsap.to(".afterOpen",{display:"block"}),gsap.to("#dhakkanOpen",{display:"block"})},100),setTimeout(()=>{gsap.to(".afterOpen",{display:"none"}),gsap.to("#dhakkanOpen",{display:"none"})},300),document.querySelector(".specText").textContent="0.23"),document.querySelector(".specRemove").addEventListener("click",function(){gsap.to("#tu3",{translateX:0,translateY:0}),document.querySelector(".specText").textContent="0.00"})}}),Draggable.create("#tu4",{bounds:"#sim--img",onDrag:function(){this.hitTest(".specPmeter")&&(setTimeout(()=>{gsap.to(".afterOpen",{display:"block"}),gsap.to("#dhakkanOpen",{display:"block"})},100),setTimeout(()=>{gsap.to(".afterOpen",{display:"none"}),gsap.to("#dhakkanOpen",{display:"none"})},300),document.querySelector(".specText").textContent="0.33"),document.querySelector(".specRemove").addEventListener("click",function(){gsap.to("#tu4",{translateX:0,translateY:0}),document.querySelector(".specText").textContent="0.00"})}}),Draggable.create("#tu5",{bounds:"#sim--img",onDrag:function(){this.hitTest(".specPmeter")&&(setTimeout(()=>{gsap.to(".afterOpen",{display:"block"}),gsap.to("#dhakkanOpen",{display:"block"})},100),setTimeout(()=>{gsap.to(".afterOpen",{display:"none"}),gsap.to("#dhakkanOpen",{display:"none"})},300),document.querySelector(".specText").textContent="0.43"),document.querySelector(".specRemove").addEventListener("click",function(){gsap.to("#tu5",{translateX:0,translateY:0}),document.querySelector(".specText").textContent="0.00"})}}),Draggable.create("#tu6",{bounds:"#sim--img",onDrag:function(){this.hitTest(".specPmeter")&&(setTimeout(()=>{gsap.to(".afterOpen",{display:"block"}),gsap.to("#dhakkanOpen",{display:"block"})},100),setTimeout(()=>{gsap.to(".afterOpen",{display:"none"}),gsap.to("#dhakkanOpen",{display:"none"})},300),document.querySelector(".specText").textContent="0.55"),document.querySelector(".specRemove").addEventListener("click",function(){gsap.to("#tu6",{translateX:0,translateY:0}),document.querySelector(".specText").textContent="0.00"})}}),Draggable.create("#tu7",{bounds:"#sim--img",onDrag:function(){D.textContent="After finding the absorbance of each solution plot the graph by taking concentration of standard DNA in ug/ml along Xaxis and absorbance at 595nm along the Y-axis.",this.hitTest(".specPmeter")&&(setTimeout(()=>{gsap.to(".afterOpen",{display:"block"}),gsap.to("#dhakkanOpen",{display:"block"})},100),setTimeout(()=>{gsap.to(".afterOpen",{display:"none"}),gsap.to("#dhakkanOpen",{display:"none"})},300),document.querySelector(".specText").textContent=U[2][U[0].indexOf(U[0].find(e=>e==t))]),document.querySelector(".specRemove").addEventListener("click",function(){gsap.to("#tu7",{translateX:0,translateY:0}),document.querySelector(".specText").textContent="0.00"})}})};a.addEventListener("click",function(){0===s?(h.style.display="block",b.style.display="none",gsap.to(".MainPpt",{translateX:0,translateY:0,rotate:90}),r(),s++):1===s?(gsap.to(".MainPpt",{translateX:0,translateY:0,rotate:90}),k.style.display="block",h.style.display="none",c(),s++):2===s?(document.querySelector(".beti").style.display="block",document.querySelector(".DISW").style.display="none",S.style.display="block",k.style.display="none",f.style.display="none",document.querySelector(".testTubeWstand2").style.display="block",document.querySelector(".testTubeWstand").style.display="none",y(),s++):3===s&&(document.querySelector(".testTubeWstand2").style.display="none",document.querySelector(".beti").style.display="none",S.style.display="none",document.querySelector(".last").style.display="block",document.querySelector(".starTimer").style.display="none",m.style.display="block",D.textContent="Switch ON the Spectrophotometer.",u(),a.style.display="none",s++)})},Q=function(){document.fullscreenElement||document.webkitFullscreenElement||document.mozFullscreenElement||document.mozFullscreenElement?J():K()};n.addEventListener("click",function(){Q()}),document.querySelector("#values-water").innerHTML=document.querySelector("#water-input").value,document.querySelector("#water-input").oninput=function(){document.querySelector("#values-water").innerHTML=this.value},A.innerHTML=F.value,F.oninput=function(){A.innerHTML=this.value}});
+(function () {
+  "use strict";
+  var ids = ["B", "S1", "S2", "S3", "S4", "S5", "U"];
+  function fail(message) { return { message: message, tone: "warn" }; }
+  function absorbance(tube, wavelength) {
+    var development = Math.min(1, tube.time / 15) * (tube.temperature >= 98 ? 1 : .3);
+    return .0011 * tube.mass * development * Math.exp(-Math.pow((wavelength - 595) / 60, 2) / 2);
+  }
+  var tools = [
+    { id: "standard", label: "DNA standard 500 µg/mL", kind: "dropper", art: "images/pippt1.svg", defaults: { amount: .2 } },
+    { id: "unknown", label: "Unknown DNA", kind: "dropper", art: "images/pippt1.svg", defaults: { amount: .5 } },
+    { id: "water", label: "Distilled water", kind: "dropper", art: "images/pippt1.svg", color: "#75a9c1", defaults: { amount: .8 } },
+    { id: "dpa", label: "DPA reagent", kind: "dropper", art: "images/pippt1.svg", defaults: { amount: 5 } },
+    { id: "rack", label: "Tube-rack carrier" },
+    { id: "clock", label: "Bath incubation clock", kind: "clock", defaults: { time: 15, temperature: 100 } },
+    { id: "cool", label: "Cooling rack" },
+    { id: "zero", label: "Blank / zero control" },
+    { id: "read", label: "Read absorbance" }
+  ];
+  ids.forEach(function (id) { tools.push({ id: "tube-" + id, label: "Cuvette from " + id, kind: "tube", color: "#628bbd" }); });
+  window.BioHandsOn.mount({
+    id: "dpa-quantification",
+    model: "Illustrative DPA colorimetry model with a simulated unknown (not a real sample). Absorbance uses a declared teaching slope of 0.0011 per µg at 595 nm. Readings and curve estimates are synthetic; displayed decimals represent calculation output, not instrument precision.",
+    guide: "Prepare individual tubes: B = 1 mL water; S1–S5 = 0.2, 0.4, 0.6, 0.8, 1.0 mL standard, each made to 1 mL with water; U = 0.5 mL unknown + 0.5 mL water. Add 5 mL DPA to every tube. Carry the rack to the boiling bath, incubate 15 min at 100 °C, then cool. Load blank B into the spectrophotometer, set 595 nm and zero; load and read each standard and U separately. Acidic DPA and a boiling bath require supervised PPE in a real lab.",
+    tools: tools,
+    fields: [
+      { id: "amount", label: "Pipette volume (mL)", min: .1, max: 5, step: .1, value: .2 },
+      { id: "time", label: "Bath incubation (min)", min: 0, max: 30, value: 15 },
+      { id: "temperature", label: "Water bath (°C)", min: 20, max: 100, value: 100 },
+      { id: "wavelength", label: "Spectrophotometer (nm)", min: 400, max: 700, value: 595 }
+    ],
+    targets: ids.map(function (id) { return { id: id, label: id === "B" ? "B · reagent blank" : id === "U" ? "U · unknown" : id + " · DNA standard" }; }).concat([{ id: "bath", label: "Boiling water bath", art: "images/waterBath.svg" }, { id: "instrument", label: "Spectrophotometer", art: "images/specPmeter.svg" }]),
+    fresh: function () {
+      var tubes = {};
+      ids.forEach(function (id) { tubes[id] = { volume: 0, sample: 0, mass: 0, dpa: 0, time: 0, temperature: 20 }; });
+      return { phase: "empty-rack", tubes: tubes, inBath: false, heated: false, cooled: false, loaded: null, zero: null, readings: {}, result: "No calibration readings yet." };
+    },
+    act: function (state, tool, target, setting) {
+      if (state.tubes[target]) {
+        if (state.inBath || state.heated) return fail("Do not pipette into hot or already reacted tubes. Reset to prepare a new assay.");
+        var tube = state.tubes[target];
+        if (tool === "standard" || tool === "unknown") {
+          if (target === "B") return fail("The reagent blank must contain no DNA. Use only distilled water and DPA.");
+          if (tool === "standard" && target === "U" || tool === "unknown" && target !== "U") return fail("Standards belong in S1–S5; unknown belongs only in U.");
+          if (tube.sample) return fail("DNA sample already pipetted into this tube. Do not double-dose.");
+          if (tube.dpa || tube.volume + setting.amount > 1.001) return fail("Prepare a total of 1 mL sample + water before adding DPA.");
+          tube.sample = setting.amount;
+          tube.mass = setting.amount * (tool === "standard" ? 500 : 600);
+          tube.volume += setting.amount;
+          state.phase = "pipetting";
+          return { message: setting.amount + " mL " + tool + " pipetted into " + target + ". Make sample + water up to 1 mL." };
+        }
+        if (tool === "water") {
+          if (tube.dpa || tube.volume + setting.amount > 1.001) return fail("That water volume would exceed the 1 mL pre-reagent total, or reagent was already added.");
+          tube.volume += setting.amount;
+          return { message: setting.amount + " mL water added to " + target + "; sample + water = " + tube.volume.toFixed(1) + " mL." };
+        }
+        if (tool === "dpa") {
+          if (Math.abs(tube.volume - 1) > .001) return fail("Make this tube to 1 mL with sample and water before adding DPA.");
+          if (target !== "B" && !tube.sample) return fail("DNA sample missing from this tube. Reset rather than treating a water-only standard.");
+          if (tube.dpa) return fail("DPA reagent already present in this tube.");
+          if (Math.abs(setting.amount - 5) > .001) return fail("This protocol uses 5 mL DPA reagent per tube, including the blank.");
+          tube.dpa = setting.amount;
+          return { message: "5 mL DPA added and gently mixed in " + target + ". Colour requires a timed boiling bath." };
+        }
+        return fail("Pipette a sample, water or DPA onto this tube. Carry cuvettes to the instrument, not into other tubes.");
+      }
+      if (target === "bath") {
+        if (tool === "rack") {
+          if (state.inBath || state.heated) return fail("Rack is already in the bath or the assay is already reacted.");
+          var incomplete = ids.filter(function (id) { return !state.tubes[id].dpa; });
+          if (incomplete.length) return fail("Prepare every tube before heating. DPA missing in: " + incomplete.join(", ") + ".");
+          state.inBath = true;
+          state.phase = "rack-in-bath";
+          return { message: "Prepared rack placed in the water bath. Set temperature and incubation, then apply the clock." };
+        }
+        if (tool === "clock") {
+          if (!state.inBath || state.heated) return fail("Put the prepared rack in the bath before one timed incubation.");
+          return { wait: true, commit: function () {
+            ids.forEach(function (id) { state.tubes[id].time = setting.time; state.tubes[id].temperature = setting.temperature; });
+            state.heated = true;
+            state.phase = "heated";
+            return { message: "Bath: " + setting.time + " min at " + setting.temperature + " °C. " + (setting.time < 15 || setting.temperature < 98 ? "Under-development: standards and unknown appear pale blue." : "Blue colour developed across the DNA series; blank stays colourless.") + " Move to the cooling rack before reading.", tone: setting.time < 15 || setting.temperature < 98 ? "warn" : "info" };
+          } };
+        }
+        if (tool === "cool") {
+          if (!state.heated || state.cooled) return fail("Heat the rack before transferring it once to the cooling rack.");
+          state.inBath = false;
+          state.cooled = true;
+          state.phase = "cooled";
+          return { message: "Rack removed to cool to room temperature (grouped qualitative operation). Transfer B to a cuvette and load the instrument." };
+        }
+        return fail("Use the rack carrier, incubation clock or cooling rack at the water bath.");
+      }
+      if (tool.indexOf("tube-") === 0) {
+        if (!state.cooled) return fail("Complete incubation and cool the tubes before loading a cuvette.");
+        state.loaded = tool.slice(5);
+        return { message: "Cuvette from " + state.loaded + " loaded. " + (state.loaded === "B" ? "Set 595 nm, then use the blank / zero control." : "Use Read absorbance at the calibrated wavelength.") };
+      }
+      if (tool === "zero") {
+        if (state.loaded !== "B") return fail("Load the reacted and cooled reagent blank B before zeroing.");
+        if (setting.wavelength !== 595) return fail("Set 595 nm for this DPA assay before zeroing.");
+        state.zero = setting.wavelength;
+        state.readings = {};
+        state.result = "Blank zeroed. Read S1–S5 and U individually.";
+        return { message: "Instrument zeroed against reagent blank at 595 nm. Previous calibration readings cleared." };
+      }
+      if (tool === "read") {
+        if (!state.loaded) return fail("Load a cooled tube’s cuvette in the spectrophotometer first.");
+        if (state.zero !== setting.wavelength) return fail("No valid blank at this wavelength. Load B and zero at 595 nm.");
+        var value = absorbance(state.tubes[state.loaded], setting.wavelength);
+        state.readings[state.loaded] = value;
+        state.phase = "reading-" + state.loaded;
+        if (ids.slice(1).every(function (id) { return state.readings[id] !== undefined; })) {
+          var points = ids.slice(1, 6).map(function (id) { return [state.tubes[id].mass, state.readings[id]]; });
+          var meanX = points.reduce(function (sum, point) { return sum + point[0]; }, 0) / 5;
+          var meanY = points.reduce(function (sum, point) { return sum + point[1]; }, 0) / 5;
+          var spread = points.reduce(function (sum, point) { return sum + Math.pow(point[0] - meanX, 2); }, 0);
+          var slope = spread ? points.reduce(function (sum, point) { return sum + (point[0] - meanX) * (point[1] - meanY); }, 0) / spread : 0;
+          var intercept = meanY - slope * meanX;
+          var masses = points.map(function (point) { return point[0]; });
+          var mass = slope > 0 ? (state.readings.U - intercept) / slope : NaN;
+          if (!Number.isFinite(mass)) state.result = "No usable calibration: no colour or distinct standards. Reset and prepare a graded DNA series.";
+          else if (mass < Math.min.apply(null, masses) || mass > Math.max.apply(null, masses)) state.result = "Unknown is outside your calibration range. Reset and repeat with a different unknown volume; do not extrapolate.";
+          else state.result = "Synthetic standard curve: A = " + slope.toFixed(5) + " × DNA µg + " + intercept.toFixed(3) + ". Unknown ≈ " + Math.round(mass) + " µg in " + state.tubes.U.sample.toFixed(1) + " mL; concentration ≈ " + Math.round(mass / state.tubes.U.sample) + " µg/mL. This estimates a simulated sample, not real analytical accuracy.";
+        }
+        return { message: state.loaded + ": synthetic A595 = " + value.toFixed(3) + ". " + state.result };
+      }
+      return fail("Only a sample cuvette, zero control or reading control belongs at the spectrophotometer.");
+    },
+    render: function (state, view) {
+      var tubes = view.art.querySelector("#tubes");
+      if (tubes) {
+        tubes.replaceChildren();
+        ids.forEach(function (id, index) {
+          var tube = state.tubes[id];
+          var horizontal = 55 + index * 75;
+          var height = Math.max(0, (tube.volume + tube.dpa) / 6 * 125);
+          var blue = Math.min(1, absorbance(tube, 595) / .55);
+          var group = view.svg("g", { "data-art-target": id, role: "button", tabindex: 0, "aria-label": "Use selected pipette on tube " + id });
+          group.appendChild(view.svg("path", { d: "M" + (horizontal - 19) + " 35H" + (horizontal + 19) + "V194Q" + horizontal + " 228 " + (horizontal - 19) + " 194Z", fill: "#fff", stroke: "#819ba7", "stroke-width": 2 }));
+          if (height) group.appendChild(view.svg("rect", { x: horizontal - 15, y: 207 - height, width: 30, height: height, rx: 10, fill: "rgb(" + Math.round(218 - 173 * blue) + "," + Math.round(234 - 125 * blue) + "," + Math.round(243 - 68 * blue) + ")" }));
+          var label = view.svg("text", { x: horizontal, y: 24, "text-anchor": "middle", fill: "#29404c" });
+          label.textContent = id;
+          group.appendChild(label);
+          tubes.appendChild(group);
+          view.targets[id].querySelector("span").textContent = (tube.volume + tube.dpa).toFixed(1) + " mL total" + (tube.dpa ? "; DPA added" : "; no DPA");
+        });
+      }
+      var bath = view.art.querySelector("#bath");
+      if (bath) { bath.style.opacity = state.inBath ? "1" : "0"; bath.style.fill = "#cde5ef"; }
+      view.targets.bath.querySelector("span").textContent = state.inBath ? (state.heated ? "Heated; remove and cool" : "Rack ready to incubate") : state.cooled ? "Rack removed and cooled" : "No prepared rack";
+      view.targets.instrument.querySelector("span").textContent = state.loaded ? "Cuvette " + state.loaded + "; " + (state.zero ? "blank zeroed at 595 nm" : "not zeroed") : "No cuvette loaded";
+      var readings = Object.keys(state.readings).map(function (id) { return id + " " + state.readings[id].toFixed(3); }).join(" · ");
+      view.observation.textContent = "Synthetic A595 readings: " + (readings || "none") + ".\n" + state.result;
+      var curve = view.art.querySelector("#bench-calibration");
+      if (!curve) {
+        curve = view.svg("svg", { id: "bench-calibration", viewBox: "0 0 340 250", role: "img", "aria-label": "Synthetic DPA calibration: DNA mass in micrograms versus absorbance at 595 nm" });
+        view.art.appendChild(curve);
+      }
+      curve.replaceChildren();
+      var points = ids.slice(1, 6).filter(function (id) { return state.readings[id] !== undefined; }).map(function (id) { return { id: id, mass: state.tubes[id].mass, value: state.readings[id] }; });
+      curve.style.display = points.length ? "block" : "none";
+      if (points.length) {
+        var maximumMass = Math.max(500, Math.max.apply(null, points.map(function (point) { return point.mass; })));
+        var maximumValue = Math.max(.6, Math.max.apply(null, points.map(function (point) { return point.value; })));
+        curve.appendChild(view.svg("path", { d: "M45 20V205H320", fill: "none", stroke: "#567280", "stroke-width": 2 }));
+        [["DNA µg", 220, 238], ["A595", 8, 18], ["0", 29, 223], [String(maximumMass), 285, 223], [maximumValue.toFixed(2), 2, 38]].forEach(function (item) { var label = view.svg("text", { x: item[1], y: item[2], fill: "#29404d" }); label.textContent = item[0]; curve.appendChild(label); });
+        points.sort(function (first, second) { return first.mass - second.mass; });
+        var coordinates = points.map(function (point) { return (45 + point.mass / maximumMass * 270) + "," + (205 - point.value / maximumValue * 180); });
+        curve.appendChild(view.svg("polyline", { points: coordinates.join(" "), fill: "none", stroke: "#568d76", "stroke-width": 2 }));
+        points.forEach(function (point) { curve.appendChild(view.svg("circle", { cx: 45 + point.mass / maximumMass * 270, cy: 205 - point.value / maximumValue * 180, r: 4, fill: "#345f92", "data-standard": point.id })); });
+      }
+    }
+  });
+})();

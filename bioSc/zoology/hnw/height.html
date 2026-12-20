@@ -2,384 +2,340 @@
 <html lang="en">
 
 <head>
-    <link href="https://vjs.zencdn.net/7.17.0/video-js.css" rel="stylesheet" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="shortcut icon" href="../../..../../../images/vlab-logo.png" type="image/x-icon">
-    <title>
-        Height and Weight Analysis
-    </title>
-    <link rel="stylesheet" href="hnw.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Height and weight of 100 individuals | Zoology | V-Lab @ ANDC</title>
+    <meta name="description" content="Represent and interpret the height and weight of about 100 people of a similar age group: theory of continuous variation, a frequency-table procedure, record sheets and an interactive variation workbench.">
+    <link rel="canonical" href="https://vai938.github.io/Virtual_Labs_ANDC/bioSc/zoology/hnw/height.html">
+    <meta name="theme-color" content="#ffffff">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="V-Lab @ ANDC">
+    <meta property="og:title" content="Height and weight of 100 individuals | V-Lab @ ANDC">
+    <meta property="og:description" content="Tally the height and weight of a sample of people into frequency tables, draw histograms and read continuous variation from them.">
+    <meta property="og:url" content="https://vai938.github.io/Virtual_Labs_ANDC/bioSc/zoology/hnw/height.html">
+    <meta property="og:image" content="https://vai938.github.io/Virtual_Labs_ANDC/images/logo.png">
+    <link rel="icon" href="../../../images/vlab-logo.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap">
+    <link rel="stylesheet" href="../../../assets/css/portal.css">
+    <link rel="stylesheet" href="../../../assets/css/experiment.css">
+    <script>document.documentElement.classList.add("js");</script>
+    <script src="../../../assets/js/portal.js" defer></script>
+    <script src="../../../assets/js/experiment.js" defer></script>
 </head>
 
 <body>
-    <header>
-        <div class="logo"><img class="logo" src="../../../images/logo.png"></div>
-        <h1>V-Lab @ ANDC</h1>
-        <ul class="navigation">
-            <li><a href="../../../index.html">Home</a></li>
-            <li><a href="../../../index.html#labs_section">Labs</a></li>
-            <li><a href="../../../index.html#team">Team</a></li>
-            <li><a href="https://www.andcollege.du.ac.in/" target="_blank" rel="noopener noreferrer">College Website</a>
-            </li>
-        </ul>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="wrap site-header__inner">
+            <a class="brand" href="../../../index.html" aria-label="V-Lab @ ANDC home">
+                <img src="../../../images/optimized/vlab-logo.webp" width="40" height="38" alt="">
+                <span class="brand__text">
+                    <span class="brand__name">V-Lab @ ANDC</span>
+                    <span class="brand__sub">Acharya Narendra Dev College, University of Delhi</span>
+                </span>
+            </a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+                <span class="nav-toggle__bars" aria-hidden="true"></span>Menu
+            </button>
+            <nav id="site-nav" class="site-nav" aria-label="Main">
+                <ul>
+                    <li><a href="../../../index.html#labs_section" aria-current="true">Experiments</a></li>
+                    <li><a href="../../../index.html#about">About</a></li>
+                    <li><a href="../../../team.html">Team</a></li>
+                    <li><a href="../../../index.html#resources">Resources</a></li>
+                </ul>
+            </nav>
+        </div>
     </header>
-    <div class="exp-heading">
-        <h1>Height and Weight Analysis</h1>
-    </div>
-    <nav>
-        <div class="boxq">
-            <a class="internal_link" href="#aim">
-                <img class="icon"
-                    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBmpbB3jSjMF-FDgIL1E-eRN6eeCDLSsvoAQ&usqp=CAU"><br>
-                Aim</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#theory">
-                <img class="icon" src="https://cdn-icons-png.flaticon.com/512/1648/1648697.png"><br>
-                Theory</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#procedure">
-                <img class="icon"
-                    src="https://cdn4.iconfinder.com/data/icons/project-management-1-11/65/23-512.png"><br>
-                Procedure</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#animation">
-                <img class="icon"
-                    src="https://static.rfstat.com/renderforest/images/v2/landing-pics/logo-animation/editable-minimal.png?v=6"><br>
-                Animation</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#simulator">
-                <img class="icon"
-                    src="https://thumbs.dreamstime.com/b/computer-simulation-icon-flat-style-vr-device-vector-illustration-black-round-background-long-shadow-technology-149360530.jpg"><br>
-                Simulator</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#observation">
-                <img class="icon"
-                    src="https://img.freepik.com/free-vector/business-management-vector_53876-44131.jpg?size=338&ext=jpg"><br>
-                Observations</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#result">
-                <img class="icon"
-                    src="https://cdn4.iconfinder.com/data/icons/collection-of-online-business-icons/64/Board_Chart_Results_Business-512.png"><br>
-                Result</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#references">
-                <img class="icon" src="https://image.pngaaa.com/134/5592134-middle.png"><br>
-                References</a>
-        </div>
-    </nav>
-    <section id="exp">
-        <div class="container">
-            <div class="box" id="aim">
-                <div class="title">
-                    <h2 class="heading">Aim</h2>
+
+    <main id="main">
+        <header class="xp-head graph-paper">
+            <div class="wrap xp-head__inner">
+                <nav class="breadcrumb" aria-label="Breadcrumb">
+                    <ol>
+                        <li><a href="../../../index.html">Home</a></li>
+                        <li><a href="../../zoo.html">Zoology</a></li>
+                        <li><span aria-current="page">Height and weight of 100 individuals</span></li>
+                    </ol>
+                </nav>
+                <h1>Height and weight of 100 individuals</h1>
+                <p class="xp-head__lede">Tally the height and weight of a sample of people into frequency tables, draw histograms and read continuous variation from them.</p>
+                <div class="xp-head__actions">
+                    <a class="button" href="hnwsim.html">Open the simulation</a>
+                    <a class="button button--quiet" href="#procedure">Read the procedure</a>
                 </div>
-                <div class="desc1">
-                    <p class="desc">Graphical representation and interpretation of data of height/weight of a sample of
-                        100 humans in relation to their age and sex.</p>
-                </div>
+                <dl class="xp-meta">
+                    <div><dt>Department</dt><dd>Zoology</dd></div>
+                    <div><dt>Technique</dt><dd>Grouped frequency distribution</dd></div>
+                    <div><dt>Simulation</dt><dd>Variation workbench with histograms and a scatter plot</dd></div>
+                </dl>
             </div>
-            <div class="box" id="apparatus">
-                <div class="title">
-                    <h2 class="heading">Requirements</h2>
-                </div>
-                <div class="desc">
-                    Data of height and weight of a sample of 100 humans along with their age (relatively same age group
-                    is preferred).
-                </div>
-            </div>
-            <div class="box" id="theory">
-                <div class="title">
-                    <h1 class="heading">Theory</h1>
-                </div>
-                <div class="desc1">
-                    <p class="desc">
-                        Variation is divergence in the structural or functional characteristics of organisms from a
-                        species or population. Genetic variation within species is the ultimate driver of evolution and
-                        phenotypic variation.
-                    </p>
-                    <p class="desc">
-                        The variational theory of evolution has a peculiar self defeating property. If evolution occurs
-                        by the differential reproduction of different variants, we expect the variant with the highest
-                        rate of reproduction eventually to take over the population and all other genotypes to
-                        disappear. But then there is no longer any variation for further evolution. The possibility of
-                        continued evolution therefore is critically dependent on renewed variation.
-                    </p>
-                    <p class="desc">
-                        Genetic variation is a measure of the genetic differences that exist within a population. The
-                        genetic variation of an entire species is often called genetic diversity. Genetic variations are
-                        the differences in DNA segments or genes between individuals and each variation of a gene is
-                        called an allele. For example, a population with many different alleles at a single chromosome
-                        locus has a high amount of genetic variation. Genetic variation is essential for natural
-                        selection because natural selection can only increase or decrease frequency of alleles that
-                        already exist in the population.
-                    </p>
-                    <p class="desc">
-                    <h3 class="heading">
-                        Genetic variation is caused by:
-                    </h3>
-                    <ul class="desc">
+        </header>
+
+        <div class="wrap xp-layout">
+            <nav class="xp-toc" aria-label="On this page">
+                <p class="xp-toc__title">On this page</p>
+                <ol>
+                    <li><a href="#aim">Aim</a></li>
+                    <li><a href="#requirements">Requirements</a></li>
+                    <li><a href="#theory">Theory</a></li>
+                    <li><a href="#procedure">Procedure</a></li>
+                    <li><a href="#simulation">Simulation</a></li>
+                    <li><a href="#observations">Observations</a></li>
+                    <li><a href="#result">Result</a></li>
+                    <li><a href="#precautions">Precautions</a></li>
+                </ol>
+                <p class="xp-toc__sim"><a class="button button--small" href="hnwsim.html">Open the simulation</a></p>
+            </nav>
+
+            <article class="xp-body">
+                <section class="xp-section" id="aim" aria-labelledby="aim-title">
+                    <h2 id="aim-title">Aim</h2>
+                    <div class="xp-prose">
+                        <p class="xp-lead">Graphical representation and interpretation of the height and weight of a sample of 100 people in relation to their age and sex.</p>
+                    </div>
+                </section>
+
+                <section class="xp-section" id="requirements" aria-labelledby="requirements-title">
+                    <h2 id="requirements-title">Requirements</h2>
+                    <ul class="xp-list">
+                        <li>Height and weight of a sample of about 100 people, with their age and sex; people of roughly the same age group are preferred</li>
+                        <li>A stadiometer or a measuring tape fixed to a wall, and a calibrated weighing scale</li>
+                        <li>Graph paper or a spreadsheet</li>
+                    </ul>
+                </section>
+
+                <section class="xp-section" id="theory" aria-labelledby="theory-title">
+                    <h2 id="theory-title">Theory</h2>
+                    <div class="xp-prose">
+                        <p><strong>Variation</strong> is divergence in the structural or functional characteristics of organisms within a species or population. Genetic variation within a species is the ultimate driver of evolution and of phenotypic variation.</p>
+                        <p>The variational theory of evolution has a peculiar self-defeating property. If evolution happens through the differential reproduction of different variants, the variant with the highest rate of reproduction should eventually take over the population and all other genotypes should disappear. There would then be no variation left for further evolution. Continued evolution therefore depends on variation being renewed.</p>
+                        <p><strong>Genetic variation</strong> is a measure of the genetic differences within a population; the genetic variation of a whole species is often called genetic diversity. Genetic variations are differences in DNA segments or genes between individuals, and each variant of a gene is called an allele. A population with many different alleles at a locus has a high amount of genetic variation. Genetic variation is essential for natural selection, because selection can only increase or decrease the frequency of alleles that already exist in the population.</p>
+                        <p>Genetic variation is caused by:</p>
+                    </div>
+                    <ul class="xp-list">
                         <li>Mutation</li>
                         <li>Random mating between organisms</li>
-                        <li>Random fertilization</li>
-                        <li>Crossing over (or recombination) between chromatids of homologous chromosomes during meiosis
-                        </li>
+                        <li>Random fertilisation</li>
+                        <li>Crossing over (recombination) between chromatids of homologous chromosomes during meiosis</li>
                     </ul>
-                    <p class="desc">
-                        The last three of these factors reshuffle alleles within a population, giving offspring
-                        combinations which differ from their parents and from others.
-                    </p>
-                    </p>
-                    <p class="desc">
-                    <h3 class="heading">
-                        Evolution and Adaptation to the Environment
-                    </h3>
-                    <p class="desc">
-                        Variation allows some individuals within a population to adapt to the changing environment.
-                        Because natural selection acts directly only on phenotypes, more genetic variation within a
-                        population usually enables more phenotypic variation. Some new alleles increase an organism&#39;s
-                        ability to survive and reproduce, which then ensures the survival of the allele in the
-                        population.
-                    </p>
-                    <p class="desc">
-                        Other new alleles may be immediately detrimental (such as a malformed oxygen-carrying protein)
-                        and organisms carrying these new mutations will die out. Neutral alleles are neither selected
-                        for nor against and usually remain in the population. Genetic variation is advantageous because
-                        it enables some individuals and, therefore, a population, to survive despite a changing
-                        environment.
-                    </p>
-                    </p>
-                    <p class="desc">
-                    <h3 class="heading">
-                        Geographic Variation
-                    </h3>
-                    <p class="desc">
-                        Some species display geographic variation as well as variation within a population. Geographic
-                        variation, or the distinctions in the genetic makeup of different populations, often occurs when
-                        populations are geographically separated by environmental barriers or when they are under
-                        selection pressures from a different environment. One example of geographic variation are
-                        clines: graded changes in a character down a geographic axis.
-                    </p>
-                    </p>
-                    <p class="desc">
-                    <h3 class="heading">
-                        Sources of Genetic Variation
-                    </h3>
-                    <p class="desc">
-                        Gene duplication, mutation, or other processes can produce new genes and alleles and increase
-                        genetic variation. New genetic variation can be created within generations in a population, so a
-                        population with rapid reproduction rates will probably have high genetic variation. However,
-                        existing genes can be arranged in new ways from chromosomal crossing over and recombination in
-                        sexual reproduction. Overall, the main sources of genetic variation are the formation of new
-                        alleles, the altering of gene number or position, rapid reproduction, and sexual reproduction.
-                    </p>
-                    <p class="desc">
-                        Human morphological variation arises from a number of factors which can be classified as either
-                        genetic or experimentally implanted into the process of evolution. Population genetics take care
-                        of variation with in a single species or group made up of same species and in case of humans as
-                        well.
-                    </p>
-                    <p class="desc">
-                    Body Size <br>Heritability estimates for the majority of body size measurement entails that
-                    about 80% of the variation in body sizes occurs as the result of genetic factors and about 20% is
-                    due to the environmental factors.
-                    </p>
-                    <p class="desc">
-                        Sexual variation in the body size is typical of humans with female being 90-95% of the sizes of
-                        the male in the majority of the populations.
-                    </p>
-                    </p>
-                    <p class="desc">
-                    <h3 class="heading">
-                        Distribution of body size
-                    </h3>
-                    <ol class="desc">
-                        <li>Europeans possess the largest body size. It is in Europe where Bergman&#39;s rule is majorly
-                            vividly applied. The largest Europeans are from the far North and people farther in South
-                            Europe are smaller.</li>
-                        <li>Africans have both world&#39;s tallest and the world’s smallest people. The Nuer, Maasai, Watusi
-                            and related people of East and Central Africa are the world&#39;s &#39;tallest&#39; and among the
-                            world&#39;s &#39;largest&#39;. The Pygmies of Congo-West Central Africa and the Khosian of Southern
-                            Africa are among the world&#39;s smallest.</li>
-                        <li>Asians and Native Americans normally fall in the middle range . Just a few in population
-                            could be taken as larger, for example, the Samoans</li>
-                    </ol>
-                    </p>
-                    <p class="desc">
-                            Body Weight: <br>
-                        <p class="desc">
-                            The majority of the variation in body weight of the humans can be classified into linear build and lateral build.
-                        </p>
-                        <p class="desc">
-                            The extreme linear build is found in the earlier mentioned tall people of the East Central Africa. These people are very tall and slender.
-                        </p>
-                        <p class="desc">
-                            The chest, shoulder and hips are extremely narrow, the narrowest in the world for their height. The limbs are very long, particularly the posterior limbs (legs).
-                        </p>
-                        <p class="desc">
-                            Laterally build people have the tendency to develop leg and broad trunks, with wider chest, shoulder and hips. Their limb bones tends to be short and the legs make less of contribution to overall height. Apaches and many South Americans and Indians exhibit lateral build. On the other hand, lateral build is found in a few Asian and countries mentioned above.
-                        </p>
-                    </p>
-                </div>
-            </div>
-            <div class="box" id="procedure">
-                <div class="title">
-                    <h2 class="heading">Procedure</h2>
-                </div>
-                <div class="desc1">
-                    <ol class="desc">
-                        <li>
-                            Collect the data for 100 individuals comprising of both male and female and are nearly of
-                            the same age group.
-                        </li>
-                        <li>
-                            Analyse the data for the variations existing in the sample group.
+                    <div class="xp-prose">
+                        <p>The last three reshuffle alleles within a population, giving offspring combinations that differ from their parents and from one another.</p>
 
-                        </li>
-                        <li>
-                            Represent the data and the analysis graphically.
-                        </li>
+                        <h3>Evolution and adaptation to the environment</h3>
+                        <p>Variation allows some individuals in a population to adapt to a changing environment. Because natural selection acts directly only on phenotypes, more genetic variation within a population usually allows more phenotypic variation. Some new alleles increase an organism’s ability to survive and reproduce, which ensures that the allele survives in the population. Others are immediately harmful, such as one that produces a malformed oxygen-carrying protein, and organisms that carry them tend to die out. Neutral alleles are neither selected for nor against and usually remain in the population. Genetic variation is therefore an advantage: it lets some individuals, and so the population, survive in a changing environment.</p>
 
-                    </ol>
-                </div>
-            </div>
-            <div class="box" id="animation">
-                <div class="title">
-                    <h2 class="heading">Animation</h2>
-                </div>
-                <div class="desc1">
-                    <p class="desc">Animation of the experiment:--</p>
-                </div>
-                <video id="my-video" class="video-js" controls width="600" poster="images/poster-dna.jpg"
-                    data-setup="{}">
-                    <source src="anime/dna-extract.mp4" type="video/mp4" />
-                </video>
-            </div>
-            <div class="box" id="simulator">
-                <div class="title">
-                    <h2 class="heading">Simulator</h2>
-                </div>
-                <a href="hnwsim.html">
-                    <div class="desc1">
-                        <p class="desc">Click here to perform the simulation</p>
+                        <h3>Geographic variation</h3>
+                        <p>Some species show geographic variation as well as variation within a population. Geographic variation, differences in the genetic make-up of different populations, often arises when populations are separated by environmental barriers or are under different selection pressures. One example is a <strong>cline</strong>: a graded change in a character along a geographic axis.</p>
+
+                        <h3>Sources of genetic variation</h3>
+                        <p>Gene duplication, mutation and other processes produce new genes and alleles and increase genetic variation. New variation can arise within a few generations, so a population that reproduces rapidly will probably have high genetic variation. Existing genes can also be arranged in new ways by crossing over and recombination in sexual reproduction. Overall, the main sources of genetic variation are new alleles, changes in gene number or position, rapid reproduction and sexual reproduction.</p>
+                        <p>Human morphological variation arises from both genetic and environmental factors. Population genetics deals with variation within a single species or group, humans included.</p>
+
+                        <h3>Body size</h3>
+                        <p>Heritability estimates for most body-size measurements suggest that about 80% of the variation in body size is due to genetic factors and about 20% to environmental factors. Humans show sexual variation in body size: in most populations women are, on average, 90 to 95% of the size of men.</p>
+                        <p>Average body size also differs between populations. Within Europe, for example, average stature tends to increase from south to north, in line with Bergmann’s rule. Some of the tallest and some of the shortest human populations both live in Africa. These are averages: the range within any population is wide and overlaps that of others.</p>
+
+                        <h3>Body weight</h3>
+                        <p>Much of the variation in human body build can be described along a range from <strong>linear build</strong> to <strong>lateral build</strong>. A linear build is tall and slender, with a narrow chest, shoulders and hips and long limbs, especially the lower limbs. A lateral build has a broad trunk with a wider chest, shoulders and hips; the limb bones are relatively short, so the legs contribute less to overall height.</p>
                     </div>
-                </a>
-            </div>
-            <div class="box" id="observation">
-                <div class="title">
-                    <h2 class="heading">
-                        Observation and Calculation
-                    </h2>
-                </div>
-                <div class="desc1">
-                    <p class="desc">
-                        Upon collecting data of individuals, take a reference of these empty tables. After running the simulator, try to generate your own data for preparing the chart.
-                    </p>
-                    <p class="desc">
-                        Calculation
-                    </p>
-                    <img src="obsv.png">
-                    <p class="desc">
-                        Observation
-                    </p>
-                    <img src="calc.png">
-                </div>
-            </div>
-            <div class="box" id="result">
-                <div class="title">
-                    <h2 class="heading">Result & Discussion</h2>
-                </div>
-                <div class="desc1">
-                    <p class="desc">
-                        The curve obtained is a <i>normal distribution</i>, with the largest number of individuals in
-                        the intermediate range, with fewer at each extreme. <i>Galton and Pearson</i> demonstrated that
-                        many traits in humans like height and weight are statistically associated between the parents
-                        and offspring. In continuous variation, individuals fall into a range of phenotypes. It is
-                        studied in a population. <i>The graph depicts continuous variation in the height and weight.
-                    </p>
-                    <p class="desc">
-                        Continous variation
-                        </i> is the combined effect of many genes (known as polygenic inheritance) and is often
-                        significantly affected by environmental influences. Most traits in animal breeding and
-                        agriculture are under polygenic control: Height, weight, stature, muscle composition, milk and
-                        egg production, speed, etc. Milk yield in cows, for example, is determined not only by their
-                        genetic make-up but is also significantly affected by environmental factors such as pasture
-                        quality and diet, weather, and the comfort of their surroundings.</p>
-                    <p class="desc">
-                        When both environment and genotype influence a trait, it is called a multifactorial trait.
-                        Continous
-                        variation is controlled by several to many genes. Genes have an additive effect on phenotype.
-                        Characteristics showing continous variation can be quantified (measured, counted, weighed,
-                        etc.).
-                        The traits showing continous variation can be analyzed using statistical tools like mean, mode,
-                        median and range. Median and range give information about the frequency distribution, or shape
-                        of
-                        the curve.Mathematically, phenotypic variance (V<sub>P</sub>) is the sum of environmental
-                        variance
-                        (V<sub>E</sub>) genetic variance (V<sub>G</sub>) and the interaction of genetics and environment
-                        (V<sub>GE</sub>). The last is usually negligible, so is left out of the calculation.
-                    </p>
-                    <p class="desc">
-                        <center>
-                            <b>
-                                V<sub>P</sub> = V<sub>E</sub> + V<sub>G</sub>
-                            </b>
-                        </center>
-                    </p>
-                    <p class="desc">
-                        Heritability is an estimate of how much variability in a population is due to genetic factors,
-                        separate from environmental factors. In genetics, statistics are all about determining the
-                        relative impacts of heredity vs environment on phenotypic variation. H<sup>2</sup>
-                        (Heritability) measures the degree to which phenotypic variance (V<sub>P</sub>) is due to
-                        genetic factors. </p>
-                    <p class="desc">
-                        Heritability (H<sup>2</sup>), defined most generally as the proportion of the total phenotypic
-                        variation that is attributable to genetic factors (technically known as “broad sense”
-                        heritability), measures the relative importance of genes in determining phenotypic variance.
-                        “Narrow sense” heritability (h<sup>2</sup>) is the proportion of total phenotypic variation that
-                        is due to additive genetic variance and is of particular interest because of its importance in
-                        determining the response of a population to natural or artificial selection.
-                    </p>
-                    <p class="desc">
-                        Awareness of the factors underlying variation in quantitative traits is central to an
-                        understanding of evolution in natural populations and for predicting responses to selective
-                        breeding in agricultural species and disease risk in human.
+                </section>
 
-                    </p>
-                    <p class="desc">
-                        A heritability index close to 1.0 indicates that environmental conditions had little impact on
-                        phenotypic variation in the population observed. A heritability index close to 0 indicates that
-                        environmental conditions were almost solely responsible for the phenotypic variation observed in
-                        the sample population.
-
-                    </p>
-
-                </div>
-
-            </div>
-            <div class="box">
-                <div class="title" id="references">
-                    <h2 class="heading">Precaution</h2>
-                </div>
-                <div class="desc1">
-                    <ol class="desc">
-                        <li>Use caution when operating the centrifuge.</li>
-                        <li>The laboratory surfaces should be very clean during all procedures used in this activity.
-                        </li>
-                        <li>Use thoroughly clean instruments and glassware. Rinse all equipment with isopropyl alcohol
-                            or acetone.</li>
-                        <li>Ethanol is highly flammable; use caution.</li>
+                <section class="xp-section" id="procedure" aria-labelledby="procedure-title">
+                    <h2 id="procedure-title">Procedure</h2>
+                    <ol class="xp-steps">
+                        <li><p><strong>Collect the data.</strong> Record the age, sex, height and weight of about 100 people, men and women, of nearly the same age group. Enter them in a record sheet like Table 1, without names.</p></li>
+                        <li><p><strong>Choose the classes.</strong> For each sex and trait, find the smallest and largest values and divide the range into classes of equal width; about 6 to 10 classes suit 50 values. Decide whether a value that falls exactly on a class limit goes to the upper or the lower class, and keep to it.</p></li>
+                        <li><p><strong>Tally the frequency table.</strong> Count the values in each class (<var>f</var><sub>i</sub>), and work out the mid-point <var>x</var><sub>i</sub>, the cumulative frequency <var>c</var><sub>f</sub>, <var>f</var><sub>i</sub><var>x</var><sub>i</sub>, <var>d</var> = <var>x</var><sub>i</sub> − <var>x̄</var> and <var>f</var><sub>i</sub><var>d</var><sup>2</sup> as in Table 2.</p></li>
+                        <li><p><strong>Calculate.</strong> Find the mean, standard deviation, median and mode with equations (1) to (4).</p></li>
+                        <li><p><strong>Draw the graphs.</strong> Draw a histogram of frequency against class for each sex and trait, join the tops of the bars at their mid-points to make a frequency polygon, and plot weight against height for each person.</p></li>
+                        <li><p><strong>Interpret.</strong> Describe the shape of each distribution, compare men and women, and relate what you see to continuous variation.</p></li>
                     </ol>
+
+                    <div class="xp-prose">
+                        <h3>Formulas for grouped data</h3>
+                    </div>
+                    <div class="xp-eq" role="math" aria-label="mean equals the sum of f i x i divided by N">
+                        <span class="xp-eq__body"><var>x̄</var> = <span class="frac"><span>Σ<var>f</var><sub>i</sub><var>x</var><sub>i</sub></span><span><var>N</var></span></span></span>
+                        <span class="xp-eq__tag">(1)</span>
+                    </div>
+                    <div class="xp-eq" role="math" aria-label="sigma equals the square root of the sum of f i d squared divided by N">
+                        <span class="xp-eq__body"><var>σ</var> = √<span class="frac"><span>Σ<var>f</var><sub>i</sub><var>d</var><sup>2</sup></span><span><var>N</var></span></span></span>
+                        <span class="xp-eq__tag">(2)</span>
+                    </div>
+                    <div class="xp-eq" role="math" aria-label="median equals L plus the quantity N over 2 minus c f, divided by f, times h">
+                        <span class="xp-eq__body">Median = <var>L</var> + <span class="frac"><span><var>N</var>/2 − <var>c</var><sub>f</sub></span><span><var>f</var></span></span> × <var>h</var></span>
+                        <span class="xp-eq__tag">(3)</span>
+                    </div>
+                    <div class="xp-eq" role="math" aria-label="mode equals L plus f 1 minus f 0, over 2 f 1 minus f 0 minus f 2, times h">
+                        <span class="xp-eq__body">Mode = <var>L</var> + <span class="frac"><span><var>f</var><sub>1</sub> − <var>f</var><sub>0</sub></span><span>2<var>f</var><sub>1</sub> − <var>f</var><sub>0</sub> − <var>f</var><sub>2</sub></span></span> × <var>h</var></span>
+                        <span class="xp-eq__tag">(4)</span>
+                    </div>
+                    <dl class="xp-symbols">
+                        <dt><var>N</var></dt><dd>number of people, Σ<var>f</var><sub>i</sub></dd>
+                        <dt><var>x</var><sub>i</sub></dt><dd>mid-point of a class, (lower limit + upper limit)/2</dd>
+                        <dt><var>d</var></dt><dd>deviation of the mid-point from the mean, <var>x</var><sub>i</sub> − <var>x̄</var></dd>
+                        <dt><var>h</var></dt><dd>class width</dd>
+                        <dt><var>L</var></dt><dd>lower limit of the median class (equation 3) or of the modal class (equation 4)</dd>
+                        <dt><var>c</var><sub>f</sub></dt><dd>cumulative frequency of the classes before the median class</dd>
+                        <dt><var>f</var>, <var>f</var><sub>1</sub></dt><dd>frequency of the median class; frequency of the modal class</dd>
+                        <dt><var>f</var><sub>0</sub>, <var>f</var><sub>2</sub></dt><dd>frequencies of the classes just before and just after the modal class</dd>
+                    </dl>
+                    <p class="xp-note"><strong>Population or sample.</strong> Equation (2) divides by <var>N</var>. When the sample is used to estimate the spread of a larger population, divide by <var>N</var> − 1 instead; for about 50 people the two differ by about 1%.</p>
+                </section>
+
+                <section class="xp-section" id="simulation" aria-labelledby="simulation-title">
+                    <h2 id="simulation-title">Simulation</h2>
+                    <div class="xp-launch">
+                        <div class="xp-launch__art graph-paper" aria-hidden="true">
+                            <svg viewBox="0 0 96 72" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 62H86"/><path d="M14 62V50H24V36H34V20H44V14H54V26H64V40H74V54H82V62"/><path d="M19 50 29 36 39 20 49 14 59 26 69 40 78 54" stroke-dasharray="3 3"/></svg>
+                        </div>
+                        <div class="xp-launch__body">
+                            <h3>Variation workbench</h3>
+                            <p>Tally the recorded height and weight of 55 men and 49 women into frequency tables and see the shape of each distribution.</p>
+                            <ul>
+                                <li>Choose the group, the trait, the class width and the boundary rule, and add your own value if you like</li>
+                                <li>See the histogram, frequency polygon, normal curve and a height–weight scatter plot</li>
+                                <li>Get the frequency table, the grouped and raw statistics and a CSV file</li>
+                            </ul>
+                            <a class="button" href="hnwsim.html">Open the simulation</a>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="xp-section" id="observations" aria-labelledby="observations-title">
+                    <h2 id="observations-title">Observations</h2>
+                    <div class="xp-prose">
+                        <p>Record the data of each person in Table 1, then tally each trait for each sex into a frequency table like Table 2. Use the simulator to check your tables and graphs.</p>
+                    </div>
+                    <div class="xp-table-wrap">
+                        <table class="xp-table xp-table--blank">
+                            <caption>Table 1. Record sheet</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">S. no.</th>
+                                    <th scope="col">Age<span class="t-unit">years</span></th>
+                                    <th scope="col">Sex</th>
+                                    <th scope="col">Height<span class="t-unit">ft</span></th>
+                                    <th scope="col">Height<span class="t-unit">cm</span></th>
+                                    <th scope="col">Weight<span class="t-unit">kg</span></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>1</td><td></td><td></td><td></td><td></td><td></td></tr>
+                                <tr><td>2</td><td></td><td></td><td></td><td></td><td></td></tr>
+                                <tr><td>3</td><td></td><td></td><td></td><td></td><td></td></tr>
+                                <tr><td>4</td><td></td><td></td><td></td><td></td><td></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="xp-table-wrap">
+                        <table class="xp-table xp-table--blank">
+                            <caption>Table 2. Grouped frequency distribution</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col" class="t-left">Class interval</th>
+                                    <th scope="col">Mid-point <var>x</var><sub>i</sub></th>
+                                    <th scope="col"><var>f</var><sub>i</sub></th>
+                                    <th scope="col"><var>c</var><sub>f</sub></th>
+                                    <th scope="col"><var>f</var><sub>i</sub><var>x</var><sub>i</sub></th>
+                                    <th scope="col"><var>d</var> = <var>x</var><sub>i</sub> − <var>x̄</var></th>
+                                    <th scope="col"><var>f</var><sub>i</sub><var>d</var><sup>2</sup></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                                <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                                <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                                <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="xp-section" id="result" aria-labelledby="result-title">
+                    <h2 id="result-title">Result</h2>
+                    <div class="xp-prose">
+                        <p>The curve obtained is close to a normal distribution: most people fall in the intermediate classes and fewer at each extreme. Galton and Pearson showed that many human traits, such as height and weight, are statistically associated between parents and offspring. In continuous variation, individuals fall into a range of phenotypes rather than into a few distinct classes, and it is studied in populations. The histograms show continuous variation in height and weight.</p>
+                        <p>Continuous variation is the combined effect of many genes (polygenic inheritance) and is often strongly affected by the environment. Most traits in animal breeding and agriculture are polygenic: height, weight, stature, muscle composition, milk and egg production, speed and so on. Milk yield in cows, for example, depends not only on the genetic make-up of the cow but also on environmental factors such as pasture quality and diet, weather and the comfort of its surroundings. A trait influenced by both genotype and environment is called a <strong>multifactorial</strong> trait. In continuous variation the genes have an additive effect on the phenotype, and the trait can be measured, counted or weighed.</p>
+                        <p>Such traits are analysed with statistics. The mean, median and mode describe the centre of the distribution and, by how far they differ, its shape; the range and standard deviation describe its spread.</p>
+                        <p>Phenotypic variance (<var>V</var><sub>P</sub>) is the sum of genetic variance (<var>V</var><sub>G</sub>), environmental variance (<var>V</var><sub>E</sub>) and the variance due to their interaction (<var>V</var><sub>GE</sub>). The interaction term is usually small and is left out:</p>
+                    </div>
+                    <div class="xp-eq" role="math" aria-label="V P equals V G plus V E">
+                        <span class="xp-eq__body"><var>V</var><sub>P</sub> = <var>V</var><sub>G</sub> + <var>V</var><sub>E</sub></span>
+                        <span class="xp-eq__tag">(5)</span>
+                    </div>
+                    <div class="xp-prose">
+                        <p><strong>Heritability</strong> estimates how much of the variability in a population is due to genetic rather than environmental factors. Broad-sense heritability is the proportion of the total phenotypic variance that is due to genetic factors:</p>
+                    </div>
+                    <div class="xp-eq" role="math" aria-label="H squared equals V G over V P">
+                        <span class="xp-eq__body"><var>H</var><sup>2</sup> = <span class="frac"><span><var>V</var><sub>G</sub></span><span><var>V</var><sub>P</sub></span></span></span>
+                        <span class="xp-eq__tag">(6)</span>
+                    </div>
+                    <div class="xp-prose">
+                        <p>Narrow-sense heritability (<var>h</var><sup>2</sup>) is the proportion of the total phenotypic variance due to additive genetic variance. It is of particular interest because it determines how a population responds to natural or artificial selection. Understanding the factors behind variation in quantitative traits is central to understanding evolution in natural populations, predicting the response to selective breeding in agriculture, and estimating disease risk in humans.</p>
+                        <p>A heritability close to 1.0 means that environmental conditions had little effect on the phenotypic variation in the population studied; a heritability close to 0 means that the variation observed was almost entirely due to the environment.</p>
+                    </div>
+                </section>
+
+                <section class="xp-section" id="precautions" aria-labelledby="precautions-title">
+                    <h2 id="precautions-title">Precautions</h2>
+                    <div class="xp-prose">
+                        <ol>
+                            <li>Measure everyone with the same instruments and record every value in the same units.</li>
+                            <li>Measure height barefoot, standing straight against the wall with the heels together, and read the scale at eye level.</li>
+                            <li>Weigh people in light clothing on a calibrated scale, checked at zero before each reading.</li>
+                            <li>Take measurements at about the same time of day, since both height and weight change slightly during the day.</li>
+                            <li>Measure only people who agree to take part, and keep the records anonymous: note age and sex, not names.</li>
+                            <li>Use the same class width and boundary rule for every table you want to compare.</li>
+                        </ol>
+                    </div>
+                </section>
+
+                <nav class="xp-end" aria-label="Experiment navigation">
+                    <a href="../../zoo.html">All zoology experiments</a>
+                    <a href="hnwsim.html">Open the simulation</a>
+                </nav>
+            </article>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="site-footer__grid">
+                <div class="college">
+                    <img src="../../../images/optimized/andc-seal.webp" width="64" height="64" loading="lazy" alt="Acharya Narendra Dev College seal">
+                    <div>
+                        <h2>Acharya Narendra Dev College</h2>
+                        <address>University of Delhi<br>Govindpuri, Kalkaji, New Delhi 110019</address>
+                        <p>Accredited ‘A’ grade by NAAC with a score of 3.31. DBT Star College.</p>
+                    </div>
                 </div>
+                <div>
+                    <h2 class="footer-title">V-Lab @ ANDC</h2>
+                    <ul>
+                        <li><a href="../../../index.html#labs_section">All experiments</a></li>
+                        <li><a href="../../../index.html#about">About the virtual lab</a></li>
+                        <li><a href="../../../team.html">Team</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2 class="footer-title">College</h2>
+                    <ul>
+                        <li><a href="https://www.andcollege.du.ac.in/" target="_blank" rel="noopener noreferrer">College website<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://www.andcollege.du.ac.in/contact" target="_blank" rel="noopener noreferrer">Contact<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="site-footer__base">
+                <p>&copy; 2026 V-Lab @ ANDC. All rights reserved.</p>
+                <p>Created and maintained by Vaibhav Thapliyal</p>
             </div>
         </div>
-    </section>
+    </footer>
 </body>
 
 </html>

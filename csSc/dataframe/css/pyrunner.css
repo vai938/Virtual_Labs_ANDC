@@ -1,0 +1,17 @@
+.py-runner { min-width: 0; }
+.py-runner__lede { max-width: 75ch; line-height: 1.65; }
+.py-presets, .py-steps { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block: 1rem; }
+.py-editor { display: block; width: 100%; min-width: 0; box-sizing: border-box; resize: vertical; tab-size: 4; font: 0.875rem/1.65 var(--mono, monospace); }
+.py-out, .py-state { max-height: 24rem; overflow: auto; white-space: pre; }
+.py-runner button { min-height: 44px; }
+.py-runner :focus-visible { outline: 2px solid var(--petrol, #126b70); outline-offset: 3px; }
+.py-out.is-error { border-color: var(--error, #b42318); }
+@media (max-width: 40rem) {
+  .py-runner .sim-block__head { flex-wrap: wrap; gap: 0.75rem; }
+  .py-runner .sim__actions { flex-wrap: wrap; }
+  .py-editor { font-size: 1rem; }
+  .py-state { font-size: 0.8125rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .py-runner *, .py-runner *::before, .py-runner *::after { scroll-behavior: auto; transition: none; animation: none; }
+}

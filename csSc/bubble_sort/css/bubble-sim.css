@@ -1,0 +1,237 @@
+/*
+ * Bubble sort visualiser: the bars, the step note and the key. Layout,
+ * controls and tables come from assets/css/experiment.css.
+ */
+
+.bars {
+  position: relative;
+  padding: 0.75rem 0.5rem 0.25rem;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-m);
+}
+
+.bars > .sim-empty {
+  border: 0;
+}
+
+.bars__row {
+  display: flex;
+  gap: 0.4rem;
+  height: 15rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bars__row--many {
+  gap: 0.2rem;
+}
+
+.bar {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-width: 0;
+  transition: transform 0.35s var(--ease);
+}
+
+/* Room above and below the bars for the value labels. */
+.bar__track {
+  position: relative;
+  flex: 1 1 auto;
+  margin: 1.4rem 0;
+}
+
+.has-negative .bar__track {
+  margin-bottom: 1.6rem;
+}
+
+.bar__fill {
+  position: absolute;
+  right: 12%;
+  left: 12%;
+  min-height: 2px;
+  border: 1px solid var(--petrol);
+  border-radius: 3px;
+  background: var(--petrol-tint);
+  transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+
+.bars__row--many .bar__fill {
+  right: 4%;
+  left: 4%;
+}
+
+.bar__value {
+  position: absolute;
+  right: -0.3rem;
+  left: -0.3rem;
+  transform: translateY(-100%);
+  padding-bottom: 0.15rem;
+  color: var(--ink);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: clip;
+}
+
+.bar__value--below {
+  transform: none;
+  padding: 0.15rem 0 0;
+}
+
+.bars__row--many .bar__value {
+  font-size: 0.6875rem;
+  font-weight: 500;
+}
+
+.bar__index {
+  flex: none;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.bar.is-compare .bar__fill {
+  border-color: var(--petrol-deep);
+  background: var(--petrol);
+}
+
+.bar.is-swap .bar__fill {
+  border-color: var(--warn);
+  background: var(--warn-tint);
+  border-width: 2px;
+}
+
+.bar.is-sorted .bar__fill {
+  border-color: var(--ok);
+  background: var(--ok-tint);
+}
+
+.bar.is-sorted.is-compare .bar__fill,
+.bar.is-sorted.is-swap .bar__fill {
+  border-color: var(--ok);
+  border-width: 2px;
+}
+
+/* The zero line, when some values are negative. */
+.bar__zero {
+  position: absolute;
+  right: -0.25rem;
+  left: -0.25rem;
+  border-top: 1px solid var(--ink-soft);
+}
+
+.bars-note {
+  min-height: 3em;
+  margin: 0.85rem 0 0;
+  color: var(--ink);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.bars-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.1rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-soft);
+  font-size: 0.8125rem;
+}
+
+.bars-key li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.bars-key__swatch {
+  width: 0.9rem;
+  height: 0.9rem;
+  border: 1px solid var(--petrol);
+  border-radius: 3px;
+  background: var(--petrol-tint);
+}
+
+.bars-key__swatch.is-compare {
+  border-color: var(--petrol-deep);
+  background: var(--petrol);
+}
+
+.bars-key__swatch.is-swap {
+  border: 2px solid var(--warn);
+  background: var(--warn-tint);
+}
+
+.bars-key__swatch.is-sorted {
+  border-color: var(--ok);
+  background: var(--ok-tint);
+}
+
+/* Play and pause share one button. */
+#play .icon-pause,
+#play.is-playing .icon-play {
+  display: none;
+}
+
+#play.is-playing .icon-pause {
+  display: block;
+}
+
+.sorted-line {
+  margin: 0.85rem 0 0;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 0.9375rem;
+  overflow-wrap: anywhere;
+}
+
+.t-mono {
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+
+@media (max-width: 40rem) {
+  /* Three buttons and the slider share the bar; the label moves below. */
+  .stepper {
+    flex-wrap: wrap;
+  }
+
+  .stepper .range {
+    flex-basis: 6rem;
+  }
+
+  .stepper__label {
+    flex-basis: 100%;
+    min-width: 0;
+  }
+
+  .bars__row {
+    height: 12rem;
+    gap: 0.25rem;
+  }
+
+  .bar__value {
+    font-size: 0.6875rem;
+  }
+
+  .bars__row--many .bar__value {
+    font-size: 0.5625rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar,
+  .bar__fill {
+    transition: none;
+  }
+}

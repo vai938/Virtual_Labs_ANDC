@@ -1,0 +1,66 @@
+/* DataFrame, set III: the DataFrame editor. Builds on ../dataframe/css/dataframe-sim.css. */
+
+.op-fields {
+  display: grid;
+  gap: 1rem;
+}
+
+.op-fields[hidden] {
+  display: none;
+}
+
+.field-stack {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.field-stack .field {
+  gap: 0.3rem;
+}
+
+.check-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+  gap: 0.45rem 0.9rem;
+}
+
+.check-grid .check {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.check code {
+  font-size: 0.875rem;
+}
+
+.output-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.output-grid .xp-output {
+  margin: 0;
+}
+
+.console--history {
+  max-height: 32rem;
+  overflow: auto;
+}
+
+.row-head.is-changed,
+.col-head.is-changed {
+  color: var(--petrol-deep);
+}
+
+.row-head.is-warn,
+.cell.is-warn {
+  background: var(--warn-tint);
+}
+
+@media (max-width: 48rem) {
+  .output-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,394 @@
+/*
+ * Genomic DNA bench: the microcentrifuge tube, the gel, the step list and
+ * the timer. Layout, controls and tables come from assets/css/experiment.css.
+ */
+
+.bench-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: stretch;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin: 0;
+  padding: 0.75rem;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-m);
+}
+
+.panel svg {
+  display: block;
+  width: 100%;
+  max-width: 15rem;
+  height: auto;
+  margin-inline: auto;
+}
+
+.panel figcaption {
+  margin-top: 0.5rem;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+@media (max-width: 40rem) {
+  .bench-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0.6rem;
+  }
+
+  .panel {
+    padding: 0.5rem;
+  }
+
+  .panel figcaption {
+    font-size: 0.8125rem;
+  }
+}
+
+/* Tube */
+.tube__wall {
+  fill: none;
+  stroke: #8fa3a0;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.tube__rim {
+  fill: #e8eeed;
+  stroke: #8fa3a0;
+  stroke-width: 1.5;
+}
+
+.tube__lid {
+  fill: none;
+  stroke: #8fa3a0;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.tube__grad {
+  stroke: #b9c8c4;
+  stroke-width: 1;
+}
+
+.tube__liquid,
+.tube__layer {
+  transition: y 0.6s var(--ease), height 0.6s var(--ease), fill 0.6s var(--ease), fill-opacity 0.6s var(--ease);
+}
+
+.tube__liquid {
+  fill: #e6dcc0;
+}
+
+.tube__layer {
+  fill: #eef4f6;
+  fill-opacity: 0;
+}
+
+.tube__pellet {
+  fill: #f4efe2;
+  stroke: #c8bfa8;
+  stroke-width: 1;
+  opacity: 0;
+  transition: opacity 0.6s var(--ease), fill 0.6s var(--ease);
+}
+
+.tube__threads,
+.tube__flecks {
+  opacity: 0;
+  transition: opacity 0.6s var(--ease);
+}
+
+.tube__threads path {
+  fill: none;
+  stroke: #8e9c99;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+.tube__flecks circle {
+  fill: #9aa7a4;
+}
+
+.pipette {
+  opacity: 0;
+  transition: opacity 0.3s var(--ease);
+}
+
+.pipette.is-on {
+  opacity: 1;
+}
+
+.pipette__body {
+  fill: var(--ink-soft);
+}
+
+.pipette__tip {
+  fill: rgba(255, 255, 255, 0.9);
+  stroke: var(--ink-soft);
+  stroke-width: 1.2;
+}
+
+.pipette__drop {
+  fill: #b9c8c4;
+}
+
+.pipette.is-on .pipette__drop {
+  animation: drip 0.7s var(--ease) infinite;
+}
+
+@keyframes drip {
+  from { transform: translateY(-4px); opacity: 1; }
+  to { transform: translateY(40px); opacity: 0; }
+}
+
+.tube.is-spinning {
+  animation: spin-shake 0.12s linear infinite;
+  transform-origin: 50% 60%;
+}
+
+@keyframes spin-shake {
+  0% { transform: translateX(-0.6px); }
+  50% { transform: translateX(0.6px); }
+  100% { transform: translateX(-0.6px); }
+}
+
+/* Gel, drawn as an inverted image: DNA is dark on a light slab */
+.gel__slab {
+  fill: #eef2f1;
+  stroke: #b9c8c4;
+  stroke-width: 1.5;
+}
+
+.gel__well {
+  fill: #ffffff;
+  stroke: #9aa9a6;
+  stroke-width: 1;
+}
+
+.gel__label {
+  fill: var(--ink-soft);
+  font-size: 12px;
+  font-weight: 600;
+  font-family: var(--font);
+}
+
+.gel__axis {
+  fill: var(--muted);
+  font-size: 13px;
+  font-family: var(--font);
+}
+
+.gel__band {
+  fill: var(--ink);
+}
+
+.gel__tag {
+  fill: var(--muted);
+  font-size: 9.5px;
+  font-family: var(--font);
+}
+
+/* Timer */
+.timer {
+  margin-top: 1rem;
+  padding: 0.75rem 0.9rem;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-m);
+}
+
+.timer__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
+
+.timer__label {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.timer__time {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.timer__track {
+  height: 6px;
+  margin-top: 0.5rem;
+  border-radius: 3px;
+  background: var(--grid-major);
+  overflow: hidden;
+}
+
+.timer__fill {
+  width: 0;
+  height: 100%;
+  background: var(--petrol);
+}
+
+/* Step list in the panel */
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: st;
+  border-top: 1px solid var(--rule);
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 0.9375rem;
+  counter-increment: st;
+}
+
+.steps li::before {
+  content: counter(st);
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 50%;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.steps li::after {
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.steps li[data-state="current"] {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.steps li[data-state="current"]::before {
+  border-color: var(--petrol);
+  background: var(--petrol);
+  color: #fff;
+}
+
+.steps li[data-state="done"] {
+  color: var(--ink-soft);
+}
+
+.steps li[data-state="done"]::before {
+  content: "✓";
+  border-color: var(--petrol);
+  color: var(--petrol);
+}
+
+.steps li[data-state="warn"] {
+  color: var(--ink-soft);
+}
+
+.steps li[data-state="warn"]::before {
+  content: "!";
+  border-color: var(--warn);
+  color: var(--warn);
+}
+
+.steps li[data-state="warn"]::after {
+  content: "check";
+  color: var(--warn);
+}
+
+.steps li[data-state="skipped"] {
+  color: var(--muted);
+  text-decoration: line-through;
+  text-decoration-color: var(--rule-strong);
+}
+
+.steps li[data-state="skipped"]::after {
+  content: "skipped";
+  color: var(--warn);
+}
+
+.step-card {
+  display: grid;
+  gap: 0.85rem;
+  padding: 1rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-m);
+  background: var(--wash);
+}
+
+.step-card h3 {
+  font-size: 1.0625rem;
+}
+
+.step-card p {
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.step-card .field__hint {
+  font-size: var(--step--1);
+}
+
+.segmented--stack {
+  flex-direction: column;
+  gap: 2px;
+}
+
+.segmented--stack span {
+  justify-items: start;
+  padding: 0.45rem 0.7rem;
+  text-align: left;
+}
+
+.verdict {
+  padding: 1rem 1.15rem;
+  border-left: 3px solid var(--ok);
+  background: var(--ok-tint);
+  color: var(--ink);
+  margin-bottom: 1rem;
+}
+
+.verdict[data-tone="warn"] {
+  border-left-color: var(--warn);
+  background: var(--warn-tint);
+}
+
+.verdict strong {
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.model-note {
+  margin-top: 0.75rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pipette.is-on .pipette__drop,
+  .tube.is-spinning {
+    animation: none;
+  }
+
+  .tube__liquid,
+  .tube__layer,
+  .tube__pellet,
+  .tube__threads,
+  .tube__flecks {
+    transition: none;
+  }
+}

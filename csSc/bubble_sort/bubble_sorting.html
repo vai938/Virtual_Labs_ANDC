@@ -2,208 +2,341 @@
 <html lang="en">
 
 <head>
-    <script src="https://cdn.jsdelivr.net/gh/CDNSFree2/PrismJS@latest/prism.min.js"></script>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>
-        Bubble Sorting
-    </title>
-    <link rel="stylesheet" href="css/bubble.css?v=1" />
-    <link rel="shortcut icon" href="../../images/vlab-logo.png" type="image/x-icon">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/CDNSFree2/PrismJS@latest/prism.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bubble sort | Computer science | V-Lab @ ANDC</title>
+    <meta name="description" content="Sort an array with bubble sort: how adjacent comparisons and swaps move the largest element to the end of each pass, a worked example, a Python program and an animated step-by-step simulator.">
+    <link rel="canonical" href="https://vai938.github.io/Virtual_Labs_ANDC/csSc/bubble_sort/bubble_sorting.html">
+    <meta name="theme-color" content="#ffffff">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="V-Lab @ ANDC">
+    <meta property="og:title" content="Bubble sort | V-Lab @ ANDC">
+    <meta property="og:description" content="Sort an array by repeatedly comparing adjacent elements and swapping those in the wrong order, and count the passes, comparisons and swaps it takes.">
+    <meta property="og:url" content="https://vai938.github.io/Virtual_Labs_ANDC/csSc/bubble_sort/bubble_sorting.html">
+    <meta property="og:image" content="https://vai938.github.io/Virtual_Labs_ANDC/images/logo.png">
+    <link rel="icon" href="../../images/vlab-logo.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap">
+    <link rel="stylesheet" href="../../assets/css/portal.css">
+    <link rel="stylesheet" href="../../assets/css/experiment.css">
+    <script>document.documentElement.classList.add("js");</script>
+    <script src="../../assets/js/portal.js" defer></script>
+    <script src="../../assets/js/experiment.js" defer></script>
+    <script src="../../assets/vendor/prism/prism.js" defer></script>
 </head>
 
 <body>
-    <header>
-        <div>
-            <img class="logo" src="../../images/logo.png">
-            <h1>V-Lab @ ANDC</h1>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="wrap site-header__inner">
+            <a class="brand" href="../../index.html" aria-label="V-Lab @ ANDC home">
+                <img src="../../images/optimized/vlab-logo.webp" width="40" height="38" alt="">
+                <span class="brand__text">
+                    <span class="brand__name">V-Lab @ ANDC</span>
+                    <span class="brand__sub">Acharya Narendra Dev College, University of Delhi</span>
+                </span>
+            </a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+                <span class="nav-toggle__bars" aria-hidden="true"></span>Menu
+            </button>
+            <nav id="site-nav" class="site-nav" aria-label="Main">
+                <ul>
+                    <li><a href="../../index.html#labs_section" aria-current="true">Experiments</a></li>
+                    <li><a href="../../index.html#about">About</a></li>
+                    <li><a href="../../team.html">Team</a></li>
+                    <li><a href="../../index.html#resources">Resources</a></li>
+                </ul>
+            </nav>
         </div>
-        <ul class="navigation">
-            <li><a href="../../index.html">Home</a></li>
-            <li><a href="../../index.html#labs_section">Labs</a></li>
-            <li><a href="../../index.html#team">Team</a></li>
-            <li><a href="https://www.andcollege.du.ac.in/" target="_blank" rel="noopener noreferrer">College Website</a>
-            </li>
-        </ul>
     </header>
-    <div class="exp-heading">
-        <h1>Bubble Sorting</h1>
-    </div>
-    <nav>
-        <div class="boxq">
-            <a class="internal_link" href="#aim">
-                <img class="icon"
-                    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBmpbB3jSjMF-FDgIL1E-eRN6eeCDLSsvoAQ&usqp=CAU"><br>
-                Aim</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#theory">
-                <img class="icon" src="https://cdn-icons-png.flaticon.com/512/1648/1648697.png"><br>
-                Theory</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#procedure">
-                <img class="icon"
-                    src="https://cdn4.iconfinder.com/data/icons/project-management-1-11/65/23-512.png"><br>
-                Procedure</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#practice">
-                <img class="icon"
-                    src="https://static.rfstat.com/renderforest/images/v2/landing-pics/logo-animation/editable-minimal.png?v=6"><br>
-                Practice</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#code">
-                <img class="icon"
-                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Python-logo-notext.svg/110px-Python-logo-notext.svg.png"><br>
-                Python Code</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#quiz">
-                <img class="icon"
-                    src="https://img.favpng.com/21/11/8/new-york-city-fotolia-stock-photography-sales-png-favpng-f9ZiUMqBcZK0LNfZPfC674ZxZ_t.jpg"><br>
-                Quiz</a>
-        </div>
-        <!-- <div class="boxq">
-            <a class="internal_link" href="#observation">
-                <img class="icon"
-                    src="https://img.freepik.com/free-vector/business-management-vector_53876-44131.jpg?size=338&ext=jpg"><br>
-                Observations</a>
-        </div> -->
-        <div class="boxq">
-            <a class="internal_link" href="#result">
-                <img class="icon"
-                    src="https://cdn4.iconfinder.com/data/icons/collection-of-online-business-icons/64/Board_Chart_Results_Business-512.png"><br>
-                Result</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#references">
-                <img class="icon" src="https://image.pngaaa.com/134/5592134-middle.png"><br>
-                References</a>
-        </div>
-    </nav>
-    <section id="exp">
-        <div class="container">
-            <div class="box" id="aim">
-                <div class="title">
-                    <h2 class="heading">Aim</h2>
-                </div>
-                <div class="desc1">
-                    <p class="desc">Sorting of an array using Bubble sorting</p>
-                </div>
-            </div>
-            <div class="box" id="theory">
-                <div class="title">
-                    <h1 class="heading">Theory</h1>
-                </div>
-                <div class="desc1">
-                    <p class="desc">
-                        Bubble sort is a simple sorting algorithm. This sorting algorithm is comparison-based algorithm
-                        in which each pair of adjacent elements is compared and the elements are swapped if they are not
-                        in order. This algorithm is not suitable for large data sets as its average and worst case
-                        complexity are of O(n2) where n is the number of items.
-                    </p>
-                </div>
-            </div>
-            <div class="box" id="procedure">
-                <div class="title">
-                    <h2 class="heading">Procedure</h2>
-                </div>
-                <div class="desc1">
-                    <ol class="desc">
-                        <p class="desc">Suppose we are trying to sort the elements in ascending order.</p>
-                        <li>First Iteration (Compare and Swap)</li>
-                        <ol class="desc" type="i">
-                            <li>Starting from the first index, compare the first and the second elements.</li>
-                            <li>If the first element is greater than the second element, they are swapped.</li>
-                            <li>Now, compare the second and the third elements. Swap them if they are not in order.
-                            </li>
-                            <li>The above process goes on until the last element.
-                            </li>
-                        </ol>
-                        <img src="images/img1.png" alt="" class="obsv-image">
-                        <li>Remaining Iteration</li>
-                        <p class="desc">
-                            The same process goes on for the remaining iterations.
-                            <br>
-                            After each iteration, the largest element among the unsorted elements is placed at the end.
-                        </p>
-                        <img src="images/img2.png" alt="" class="obsv-image">
-                        <p class="desc">In each iteration, the comparison takes place up to the last unsorted element.
-                        </p>
-                        <img src="images/img3.png" alt="" class="obsv-image">
-                        <p class="desc">The array is sorted when all the unsorted elements are placed at their correct
-                            positions.</p>
-                        <img src="images/img4.png" alt="" class="obsv-image">
+
+
+    <main id="main">
+        <header class="xp-head graph-paper">
+            <div class="wrap xp-head__inner">
+                <nav class="breadcrumb" aria-label="Breadcrumb">
+                    <ol>
+                        <li><a href="../../index.html">Home</a></li>
+                        <li><a href="../comp.html">Computer science</a></li>
+                        <li><span aria-current="page">Bubble sort</span></li>
                     </ol>
+                </nav>
+                <h1>Bubble sort</h1>
+                <p class="xp-head__lede">Sort an array by repeatedly comparing adjacent elements and swapping those in the wrong order, and count the passes, comparisons and swaps it takes.</p>
+                <div class="xp-head__actions">
+                    <a class="button" href="bubble-sim.html">Open the simulation</a>
+                    <a class="button button--quiet" href="#program">Read the program</a>
                 </div>
+                <dl class="xp-meta">
+                    <div><dt>Paper</dt><dd>Algorithms</dd></div>
+                    <div><dt>Method</dt><dd>Comparison sort with adjacent swaps</dd></div>
+                    <div><dt>Simulation</dt><dd>Animated bars with a comparison stepper</dd></div>
+                </dl>
             </div>
-            <div class="box" id="practice">
-                <div class="title">
-                    <h2 class="heading">Practice</h2>
-                </div>
-                <div class="desc1">
-                    <p class="desc">Enter an array: <br>
-                        For example if array is [1,2,3,4] <br> simply enter 1,2,3,4 <input type="text" class="inp"></p>
-                    <button class="submit">Click here</button>
-                </div>
-                <div class="desc1">
-                    <p class="desc">Here's the result</p>
-                    <p class="desc answer"></p>
-                    <br><br><br>
-                </div>
-            </div>
-            <div class="box" id="code">
-                <div class="title">
-                    <h2 class="heading">Python Code</h2>
-                    <pre>
-                        <code class="language-python line-numbers">
-                            array= eval(input("Enter the array for sorting: "))
+        </header>
 
-                            def bSort(array):
-                                for i in range(len(array)):
-                                    for j in range(len(array)-i-1):
-                                        if(array[j]> array[j+1]):
-                                            hey= array[j]
-                                            array[j]= array[j+1]
-                                            array[j+1]= hey
-                                            print(array)
+        <div class="wrap xp-layout">
+            <nav class="xp-toc" aria-label="On this page">
+                <p class="xp-toc__title">On this page</p>
+                <ol>
+                    <li><a href="#aim">Aim</a></li>
+                    <li><a href="#theory">Theory</a></li>
+                    <li><a href="#procedure">Procedure</a></li>
+                    <li><a href="#program">Program</a></li>
+                    <li><a href="#simulation">Simulation</a></li>
+                    <li><a href="#result">Result</a></li>
+                    <li><a href="#self-check">Self-check</a></li>
+                    <li><a href="#references">References</a></li>
+                </ol>
+                <p class="xp-toc__sim"><a class="button button--small" href="bubble-sim.html">Open the simulation</a></p>
+            </nav>
 
-                            bSort(array)
-                            print(array)
+            <article class="xp-body">
+                <section class="xp-section" id="aim" aria-labelledby="aim-title">
+                    <h2 id="aim-title">Aim</h2>
+                    <div class="xp-prose">
+                        <p class="xp-lead">To sort an array using bubble sort.</p>
+                    </div>
+                </section>
 
-                        </code>
-                    </pre>
+                <section class="xp-section" id="theory" aria-labelledby="theory-title">
+                    <h2 id="theory-title">Theory</h2>
+                    <div class="xp-prose">
+                        <p>Bubble sort is a simple, comparison-based sorting algorithm. Each pair of adjacent elements is compared, and the two are swapped if they are not in order. One sweep through the array is called a pass. After each pass the largest of the unsorted elements has “bubbled up” to its final place at the end, so the next pass can stop one position earlier.</p>
+                        <p>For an array of <var>n</var> elements, the program on this page makes <span class="m"><var>n</var> − 1</span> passes with <span class="m"><var>n</var> − 1, <var>n</var> − 2, …, 1</span> comparisons, which is</p>
+                    </div>
+                    <div class="xp-eq" role="math" aria-label="total comparisons equal n times n minus 1 over 2">
+                        <span class="xp-eq__body"><var>C</var> = (<var>n</var> − 1) + (<var>n</var> − 2) + … + 1 = <span class="frac"><span><var>n</var>(<var>n</var> − 1)</span><span>2</span></span></span>
+                        <span class="xp-eq__tag">(1)</span>
+                    </div>
+                    <div class="xp-prose">
+                        <p>Every swap exchanges one adjacent pair that is out of order, so the number of swaps equals the number of inversions in the array: pairs of positions (<var>i</var>, <var>j</var>) with <span class="m"><var>i</var> &lt; <var>j</var></span> but <span class="m"><var>a</var><sub><var>i</var></sub> &gt; <var>a</var><sub><var>j</var></sub></span>. A sorted array has no inversions; an array in reverse order has <span class="m"><var>n</var>(<var>n</var> − 1)/2</span> of them.</p>
+                        <h3>Properties</h3>
+                        <ul>
+                            <li><strong>Time.</strong> The average and worst cases take <span class="m">O(<var>n</var><sup>2</sup>)</span> time, so bubble sort is not suitable for large data sets. If the algorithm stops as soon as a pass makes no swaps, an array that is already sorted needs only one pass, so the best case is <span class="m">O(<var>n</var>)</span>.</li>
+                            <li><strong>Space.</strong> It sorts in place, using <span class="m">O(1)</span> extra memory.</li>
+                            <li><strong>Stability.</strong> Equal elements are never swapped, because the test is strictly “greater than”, so equal values keep their original order. Bubble sort is stable.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section class="xp-section" id="procedure" aria-labelledby="procedure-title">
+                    <h2 id="procedure-title">Procedure</h2>
+                    <div class="xp-prose">
+                        <p>Suppose we sort the elements in ascending order.</p>
+                    </div>
+                    <ol class="xp-steps">
+                        <li>
+                            <p><strong>First pass: compare and swap.</strong> Starting from the first index, compare the first and the second elements. If the first is greater than the second, swap them.</p>
+                            <p>Then compare the second and the third elements, and swap them if they are not in order. Carry on in the same way up to the last element. At the end of the pass the largest element is in the last position.</p>
+                        </li>
+                        <li><p><strong>Remaining passes.</strong> Repeat the same process. After each pass the largest of the unsorted elements is placed at the end of the unsorted part, so each pass compares only up to the last unsorted element.</p></li>
+                        <li><p><strong>Finish.</strong> The array is sorted when every element is in its correct position, after at most <span class="m"><var>n</var> − 1</span> passes.</p></li>
+                    </ol>
+                    <div class="xp-prose">
+                        <p>Table 1 follows every comparison for the array <code>[−2, 45, 0, 11, −9]</code>. In pass 1, 45 moves step by step to the end; in each later pass the next largest element settles just before the sorted part.</p>
+                    </div>
+                    <div class="xp-table-wrap">
+                        <table class="xp-table">
+                            <caption>Table 1. Bubble sort of [−2, 45, 0, 11, −9] in ascending order</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Pass</th>
+                                    <th scope="col"><var>j</var></th>
+                                    <th scope="col">Compared <var>a</var>[<var>j</var>] and <var>a</var>[<var>j</var> + 1]</th>
+                                    <th scope="col" class="t-left">Swap?</th>
+                                    <th scope="col" class="t-left">Array after the comparison</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>1</td><td>0</td><td>−2 and 45</td><td class="t-left">No</td><td class="t-left"><code>[−2, 45, 0, 11, −9]</code></td></tr>
+                                <tr><td>1</td><td>1</td><td>45 and 0</td><td class="t-left">Yes</td><td class="t-left"><code>[−2, 0, 45, 11, −9]</code></td></tr>
+                                <tr><td>1</td><td>2</td><td>45 and 11</td><td class="t-left">Yes</td><td class="t-left"><code>[−2, 0, 11, 45, −9]</code></td></tr>
+                                <tr><td>1</td><td>3</td><td>45 and −9</td><td class="t-left">Yes</td><td class="t-left"><code>[−2, 0, 11, −9, 45]</code></td></tr>
+                                <tr><td>2</td><td>0</td><td>−2 and 0</td><td class="t-left">No</td><td class="t-left"><code>[−2, 0, 11, −9, 45]</code></td></tr>
+                                <tr><td>2</td><td>1</td><td>0 and 11</td><td class="t-left">No</td><td class="t-left"><code>[−2, 0, 11, −9, 45]</code></td></tr>
+                                <tr><td>2</td><td>2</td><td>11 and −9</td><td class="t-left">Yes</td><td class="t-left"><code>[−2, 0, −9, 11, 45]</code></td></tr>
+                                <tr><td>3</td><td>0</td><td>−2 and 0</td><td class="t-left">No</td><td class="t-left"><code>[−2, 0, −9, 11, 45]</code></td></tr>
+                                <tr><td>3</td><td>1</td><td>0 and −9</td><td class="t-left">Yes</td><td class="t-left"><code>[−2, −9, 0, 11, 45]</code></td></tr>
+                                <tr class="is-final"><td>4</td><td>0</td><td>−2 and −9</td><td class="t-left">Yes</td><td class="t-left"><code>[−9, −2, 0, 11, 45]</code></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="xp-prose">
+                        <p>The sort used 4 passes, 10 comparisons (equation (1) with <span class="m"><var>n</var> = 5</span>) and 6 swaps, one for each of the 6 inversions in the original array.</p>
+                    </div>
+                </section>
+
+                <section class="xp-section" id="program" aria-labelledby="program-title">
+                    <h2 id="program-title">Program</h2>
+                    <div class="xp-prose">
+                        <p>The function <code>b_sort</code> is the algorithm above: the outer loop counts passes, the inner loop compares <code>array[j]</code> with <code>array[j + 1]</code> and swaps them through a temporary variable. It prints the array after every swap. The numbers are read as text and converted one by one, so nothing typed is run as code.</p>
+                    </div>
+                    <figure class="xp-code">
+                        <figcaption class="xp-code__bar">
+                            <span class="xp-code__name">bubble_sort.py</span>
+                            <button class="xp-code__copy" type="button">Copy</button>
+                        </figcaption>
+<pre><code class="language-python">def to_number(text):
+    """Convert one item of the input to int or float."""
+    text = text.strip()
+    try:
+        return int(text)
+    except ValueError:
+        return float(text)
+
+
+def b_sort(array):
+    """Sort array in ascending order, printing it after every swap."""
+    n = len(array)
+    for i in range(n):
+        for j in range(n - i - 1):
+            if array[j] &gt; array[j + 1]:
+                temp = array[j]
+                array[j] = array[j + 1]
+                array[j + 1] = temp
+                print(array)
+
+
+text = input("Enter the numbers to sort, separated by commas: ")
+try:
+    array = [to_number(item) for item in text.split(",")]
+except ValueError:
+    print("Enter numbers only, for example 5, 1, 4, 2")
+else:
+    b_sort(array)
+    print("Sorted:", array)</code></pre>
+                    </figure>
+                    <div class="xp-prose">
+                        <p>Output for the input <code>-2, 45, 0, 11, -9</code>: one line per swap, six in all, then the sorted array.</p>
+                    </div>
+<pre class="xp-output">Enter the numbers to sort, separated by commas: -2, 45, 0, 11, -9
+[-2, 0, 45, 11, -9]
+[-2, 0, 11, 45, -9]
+[-2, 0, 11, -9, 45]
+[-2, 0, -9, 11, 45]
+[-2, -9, 0, 11, 45]
+[-9, -2, 0, 11, 45]
+Sorted: [-9, -2, 0, 11, 45]</pre>
+                    <p class="xp-note"><strong>Stopping early.</strong> The last pass of the outer loop (<code>i = n − 1</code>) makes no comparisons. A common improvement sets a flag when a pass swaps something and breaks out of the outer loop after a pass with no swaps; the simulator lets you compare both versions.</p>
+                </section>
+
+                <section class="xp-section" id="simulation" aria-labelledby="simulation-title">
+                    <h2 id="simulation-title">Simulation</h2>
+                    <div class="xp-launch">
+                        <div class="xp-launch__art graph-paper" aria-hidden="true">
+                            <svg viewBox="0 0 96 72" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 60V44M30 60V24M46 60V36M62 60V16M78 60V52" stroke-width="7"/><path d="M28 14c4-6 12-6 16 0M44 14l-3-3m3 3-4 1"/><path d="M8 62h80"/></svg>
+                        </div>
+                        <div class="xp-launch__body">
+                            <h3>Bubble sort visualiser</h3>
+                            <p>Enter an array and watch every comparison and swap.</p>
+                            <ul>
+                                <li>Type your own numbers or use a preset; sort ascending or descending, with or without stopping early</li>
+                                <li>Animated bars highlight the pair being compared, each swap and the sorted part</li>
+                                <li>A table of passes with comparisons and swaps, CSV download and a summary</li>
+                            </ul>
+                            <a class="button" href="bubble-sim.html">Open the simulation</a>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="xp-section" id="result" aria-labelledby="result-title">
+                    <h2 id="result-title">Result</h2>
+                    <div class="xp-prose">
+                        <p>The array is sorted by bubble sort. For <var>n</var> elements the program makes <span class="m"><var>n</var>(<var>n</var> − 1)/2</span> comparisons, whatever the input, and as many swaps as there are inversions in the input. The example array of 5 elements needed 10 comparisons and 6 swaps.</p>
+                    </div>
+                </section>
+
+                <section class="xp-section" id="self-check" aria-labelledby="self-check-title">
+                    <h2 id="self-check-title">Self-check</h2>
+                    <form class="xp-quiz" novalidate>
+                        <fieldset class="xp-quiz__q" data-answer="c">
+                            <legend>1. Sorting in ascending order, where is the largest element after the first pass?</legend>
+                            <label class="xp-quiz__opt"><input type="radio" name="q1" value="a"> In the first position</label>
+                            <label class="xp-quiz__opt"><input type="radio" name="q1" value="b"> Where it started</label>
+                            <label class="xp-quiz__opt"><input type="radio" name="q1" value="c"> In the last position</label>
+                            <p class="xp-quiz__why" hidden>Once the largest element is reached it wins every comparison, so it is swapped along to the end of the array.</p>
+                        </fieldset>
+                        <fieldset class="xp-quiz__q" data-answer="b">
+                            <legend>2. How many comparisons does the program make for an array of 6 elements?</legend>
+                            <label class="xp-quiz__opt"><input type="radio" name="q2" value="a"> 6</label>
+                            <label class="xp-quiz__opt"><input type="radio" name="q2" value="b"> 15</label>
+                            <label class="xp-quiz__opt"><input type="radio" name="q2" value="c"> 36</label>
+                            <p class="xp-quiz__why" hidden>By equation (1), 6 × 5 / 2 = 15: 5 + 4 + 3 + 2 + 1.</p>
+                        </fieldset>
+                        <fieldset class="xp-quiz__q" data-answer="a">
+                            <legend>3. How many swaps does the program make for an array that is already sorted?</legend>
+                            <label class="xp-quiz__opt"><input type="radio" name="q3" value="a"> None</label>
+                            <label class="xp-quiz__opt"><input type="radio" name="q3" value="b"> One per pass</label>
+                            <label class="xp-quiz__opt"><input type="radio" name="q3" value="c"> <var>n</var>(<var>n</var> − 1)/2</label>
+                            <p class="xp-quiz__why" hidden>A sorted array has no inversions, so no comparison finds a pair out of order. The comparisons are still made unless the algorithm stops early.</p>
+                        </fieldset>
+                        <fieldset class="xp-quiz__q" data-answer="b">
+                            <legend>4. What is the worst-case time complexity of bubble sort?</legend>
+                            <label class="xp-quiz__opt"><input type="radio" name="q4" value="a"> O(<var>n</var>)</label>
+                            <label class="xp-quiz__opt"><input type="radio" name="q4" value="b"> O(<var>n</var><sup>2</sup>)</label>
+                            <label class="xp-quiz__opt"><input type="radio" name="q4" value="c"> O(<var>n</var> log <var>n</var>)</label>
+                            <p class="xp-quiz__why" hidden>The number of comparisons grows as <var>n</var>(<var>n</var> − 1)/2, which is proportional to <var>n</var><sup>2</sup>.</p>
+                        </fieldset>
+                        <div class="xp-quiz__actions">
+                            <button class="button" type="submit">Check answers</button>
+                            <button class="button button--quiet" type="reset">Clear</button>
+                            <p class="xp-quiz__score" aria-live="polite"></p>
+                        </div>
+                    </form>
+                </section>
+
+                <section class="xp-section" id="references" aria-labelledby="references-title">
+                    <h2 id="references-title">References</h2>
+                    <ol class="xp-refs">
+                        <li><span><a href="https://www.geeksforgeeks.org/bubble-sort/" target="_blank" rel="noopener noreferrer">Bubble sort<span class="visually-hidden"> (opens in a new tab)</span></a>, GeeksforGeeks.</span></li>
+                        <li><span><a href="https://en.wikipedia.org/wiki/Bubble_sort" target="_blank" rel="noopener noreferrer">Bubble sort<span class="visually-hidden"> (opens in a new tab)</span></a>, Wikipedia.</span></li>
+                    </ol>
+                </section>
+
+                <nav class="xp-end" aria-label="Experiment navigation">
+                    <a href="../comp.html">All computer science experiments</a>
+                    <a href="bubble-sim.html">Open the simulation</a>
+                </nav>
+            </article>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="site-footer__grid">
+                <div class="college">
+                    <img src="../../images/optimized/andc-seal.webp" width="64" height="64" loading="lazy" alt="Acharya Narendra Dev College seal">
+                    <div>
+                        <h2>Acharya Narendra Dev College</h2>
+                        <address>University of Delhi<br>Govindpuri, Kalkaji, New Delhi 110019</address>
+                        <p>Accredited ‘A’ grade by NAAC with a score of 3.31. DBT Star College.</p>
+                    </div>
+                </div>
+                <div>
+                    <h2 class="footer-title">V-Lab @ ANDC</h2>
+                    <ul>
+                        <li><a href="../../index.html#labs_section">All experiments</a></li>
+                        <li><a href="../../index.html#about">About the virtual lab</a></li>
+                        <li><a href="../../team.html">Team</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2 class="footer-title">College</h2>
+                    <ul>
+                        <li><a href="https://www.andcollege.du.ac.in/" target="_blank" rel="noopener noreferrer">College website<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://www.andcollege.du.ac.in/contact" target="_blank" rel="noopener noreferrer">Contact<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                    </ul>
                 </div>
             </div>
-                <!-- <div class="box" id="quiz">
-                <div class="title">
-                    <h2 class="heading">Quiz</h2>
-                </div>
-            </div> -->
-                <div class="box" id="result">
-                    <div class="title">
-                        <h2 class="heading">Result</h2>
-                    </div>
-                    <div class="desc1">
-                        <p class="desc">Hence we can perform sorting of arrays using Bubble sorting.</p>
-                    </div>
-                </div>
-                <div class="box">
-                    <div class="title" id="references">
-                        <h2 class="heading">References</h2>
-                    </div>
-                    <div class="desc1">
-                        <p class="desc"><a href="https://www.geeksforgeeks.org/bubble-sort/">Geeks for Geeks (Bubble
-                                sorting)</a></p>
-                        <p class="desc"><a href="https://en.wikipedia.org/wiki/Bubble_sort">Wikipedia (Bubble
-                                Sorting)</a></p>
-                    </div>
-                </div>
+            <div class="site-footer__base">
+                <p>&copy; 2026 V-Lab @ ANDC. All rights reserved.</p>
+                <p>Created and maintained by Vaibhav Thapliyal</p>
             </div>
-    </section>
-    <script src="js/bubble.js?v=1"></script>
+        </div>
+    </footer>
 </body>
 
 </html>

@@ -2,208 +2,293 @@
 <html lang="en">
 
 <head>
-    <script src="https://cdn.jsdelivr.net/gh/CDNSFree2/PrismJS@latest/prism.min.js"></script>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>
-        Finding roots by Iterative-Method
-    </title>
-    <link rel="stylesheet" href="css/iterative-main.css" />
-    <link rel="shortcut icon" href="../../../images/vlab-logo.png" type="image/x-icon">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/CDNSFree2/PrismJS@latest/prism.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Iterative method | Physics | V-Lab @ ANDC</title>
+    <meta name="description" content="Find roots of polynomial and transcendental equations by fixed-point iteration: rewrite f(x) = 0 as x = g(x), check |g′(x)| < 1 and iterate. Theory, procedure, a Python program and an interactive cobweb simulator.">
+    <link rel="canonical" href="https://vai938.github.io/Virtual_Labs_ANDC/phySc/mpPhy/iterative/iterative-main.html">
+    <meta name="theme-color" content="#ffffff">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="V-Lab @ ANDC">
+    <meta property="og:title" content="Iterative method | V-Lab @ ANDC">
+    <meta property="og:description" content="Find a root by rewriting the equation as x = g(x) and feeding each answer back in until the values settle on a fixed point.">
+    <meta property="og:url" content="https://vai938.github.io/Virtual_Labs_ANDC/phySc/mpPhy/iterative/iterative-main.html">
+    <meta property="og:image" content="https://vai938.github.io/Virtual_Labs_ANDC/images/logo.png">
+    <link rel="icon" href="../../../images/vlab-logo.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap">
+    <link rel="stylesheet" href="../../../assets/css/portal.css">
+    <link rel="stylesheet" href="../../../assets/css/experiment.css">
+    <script>document.documentElement.classList.add("js");</script>
+    <script src="../../../assets/js/portal.js" defer></script>
+    <script src="../../../assets/js/experiment.js" defer></script>
+    <script src="../../../assets/vendor/prism/prism.js" defer></script>
 </head>
 
 <body>
-    <header>
-        <div>
-            <img class="logo" src="../../../images/logo.png">
-            <h1>V-Lab @ ANDC</h1>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="wrap site-header__inner">
+            <a class="brand" href="../../../index.html" aria-label="V-Lab @ ANDC home">
+                <img src="../../../images/optimized/vlab-logo.webp" width="40" height="38" alt="">
+                <span class="brand__text">
+                    <span class="brand__name">V-Lab @ ANDC</span>
+                    <span class="brand__sub">Acharya Narendra Dev College, University of Delhi</span>
+                </span>
+            </a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+                <span class="nav-toggle__bars" aria-hidden="true"></span>Menu
+            </button>
+            <nav id="site-nav" class="site-nav" aria-label="Main">
+                <ul>
+                    <li><a href="../../../index.html#labs_section" aria-current="true">Experiments</a></li>
+                    <li><a href="../../../index.html#about">About</a></li>
+                    <li><a href="../../../team.html">Team</a></li>
+                    <li><a href="../../../index.html#resources">Resources</a></li>
+                </ul>
+            </nav>
         </div>
-        <ul class="navigation">
-            <li><a href="../../../index.html">Home</a></li>
-            <li><a href="../../../index.html#labs_section">Labs</a></li>
-            <li><a href="../../../index.html#team">Team</a></li>
-            <li><a href="https://www.andcollege.du.ac.in/" target="_blank" rel="noopener noreferrer">College Website</a>
-            </li>
-        </ul>
     </header>
-    <div class="exp-heading">
-        <h1> Iterative method for finding roots of polynomials</h1>
-    </div>
-    <nav>
-        <div class="boxq">
-            <a class="internal_link" href="#aim">
-                <img class="icon"
-                    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBmpbB3jSjMF-FDgIL1E-eRN6eeCDLSsvoAQ&usqp=CAU"><br>
-                Aim</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#theory">
-                <img class="icon" src="https://cdn-icons-png.flaticon.com/512/1648/1648697.png"><br>
-                Theory</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#procedure">
-                <img class="icon"
-                    src="https://cdn4.iconfinder.com/data/icons/project-management-1-11/65/23-512.png"><br>
-                Procedure</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#code">
-                <img class="icon"
-                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Python-logo-notext.svg/110px-Python-logo-notext.svg.png"><br>
-                Python Code</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#simulator">
-                <img class="icon"
-                    src="https://thumbs.dreamstime.com/b/computer-simulation-icon-flat-style-vr-device-vector-illustration-black-round-background-long-shadow-technology-149360530.jpg"><br>
-                Simulator</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#observation">
-                <img class="icon"
-                    src="https://img.freepik.com/free-vector/business-management-vector_53876-44131.jpg?size=338&ext=jpg"><br>
-                Observations</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#result">
-                <img class="icon"
-                    src="https://cdn4.iconfinder.com/data/icons/collection-of-online-business-icons/64/Board_Chart_Results_Business-512.png"><br>
-                Result</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#references">
-                <img class="icon" src="https://image.pngaaa.com/134/5592134-middle.png"><br>
-                References</a>
-        </div>
-    </nav>
-    <section id="exp">
-        <div class="container">
-            <div class="box" id="aim">
-                <div class="title">
-                    <h2 class="heading">Aim</h2>
-                </div>
-                <div class="desc1">
-                    <p class="desc">For finding the roots of linear, quadratic and third degree polynomial using
-                        Iterative-Method</p>
-                </div>
-            </div>
-            <div class="box" id="theory">
-                <div class="title">
-                    <h1 class="heading">Theory</h1>
-                </div>
-                <div class="desc1">
-                    <p class="desc">
-                    <p class="desc">The fixed point iteration method in numerical analysis is used to find an
-                        approximate solution to algebraic and transcendental equations. Sometimes, it becomes very
-                        tedious to find solutions to cubic, bi-quadratic and transcendental equations; then, we can
-                        apply specific numerical methods to find the solution; one among those methods is the fixed
-                        point iteration method.</p>
 
-                    <p class="desc">
-                        The fixed point iteration method uses the concept of a fixed point in a repeated manner to
-                        compute the solution of the given equation. A fixed point is a point in the domain of a function
-                        g such that g(x) = x. In the fixed point iteration method, the given function is algebraically
-                        converted in the form of g(x) = x.
-                    </p>
-                    <p class="desc">
-                        Suppose we have an equation f(x) = 0, for which we have to find the solution. The equation can be expressed as x = g(x). Choose g(x) such that |g'(x)| < 1 at x = xo where xo,is some initial guess called fixed point iterative scheme. Then the iterative method is applied by successive approximations given by xn = g(xn - 1), that is, x1 = g(xo), x2 = g(x1) and so on.
-                    </p>
-                    </p>
-                </div>
-            </div>
-            <div class="box" id="procedure">
-                <div class="title">
-                    <h2 class="heading">Procedure</h2>
-                </div>
-                <div class="desc1">
-                    <ol class="desc">
-                        <li>Enter the coefficients of the polynomial. </li>
-                        <li>Choose the initial value xo for the iterative method. One way to choose xo is to find the values x = a and x = b for which f(a) < 0 and f(b) > 0. By narrowing down the selection of a and b, take xo as the average of a and b.</li>
-                        <li>Express the given equation, in the form x = g(x) such that |g'(x)| < 1 at x = xo. If there more than one possibility of g(x), choose the g(x) which has the minimum value of g'(x) at x = xo.</li>
-                        <li>By applying the successive approximations xn = g(xn - 1), if f(x) is a continuous function, we get a sequence of {xn} which converges to a point x, which is the approximate solution of the given equation.</li>
-                        <li>Terminate.</li>
+    <main id="main">
+        <header class="xp-head graph-paper">
+            <div class="wrap xp-head__inner">
+                <nav class="breadcrumb" aria-label="Breadcrumb">
+                    <ol>
+                        <li><a href="../../../index.html">Home</a></li>
+                        <li><a href="../../physics.html">Physics</a></li>
+                        <li><span aria-current="page">Iterative method</span></li>
                     </ol>
+                </nav>
+                <h1>Iterative method</h1>
+                <p class="xp-head__lede">Find a root by rewriting the equation as x = g(x) and feeding each answer back in until the values settle on a fixed point.</p>
+                <div class="xp-head__actions">
+                    <a class="button" href="iterative-sim.html">Open the simulation</a>
+                    <a class="button button--quiet" href="#program">Read the Python program</a>
                 </div>
+                <dl class="xp-meta">
+                    <div><dt>Paper</dt><dd>Mathematical physics</dd></div>
+                    <div><dt>Method</dt><dd>Root finding, fixed-point iteration</dd></div>
+                    <div><dt>Simulation</dt><dd>Cobweb diagram with iteration table and convergence check</dd></div>
+                </dl>
             </div>
-            <div class="box" id="code">
-                <div class="title">
-                    <h2 class="heading">Python Code</h2>
-                </div>
-                <pre>
-                        <code class="language-python line-numbers">
-                            # Python program for implementation of Iteration-Method for algebraic equations 
-                            # Taking input for the guess
-                            a= float(input("Enter the value a: "))
-                            b= 0
-                            # Function is defined here: 2*x**3-2*x-5
-                            def iterative(x):
-                                return ((2*x+5)/2)**1/3
-                            
-                            # Root of the function is calculated here..
-                            for i in range(10):
-                                b= iterative(a)
-                                a=b
-                            
-                            # Root is displayed here.
-                            print("Root of the given function is ",b)
+        </header>
 
-                        </code>
-                    </pre>
+        <div class="wrap xp-layout">
+            <nav class="xp-toc" aria-label="On this page">
+                <p class="xp-toc__title">On this page</p>
+                <ol>
+                    <li><a href="#aim">Aim</a></li>
+                    <li><a href="#theory">Theory</a></li>
+                    <li><a href="#procedure">Procedure</a></li>
+                    <li><a href="#program">Program</a></li>
+                    <li><a href="#simulation">Simulation</a></li>
+                    <li><a href="#result">Observations and result</a></li>
+                    <li><a href="#references">References</a></li>
+                </ol>
+                <p class="xp-toc__sim"><a class="button button--small" href="iterative-sim.html">Open the simulation</a></p>
+            </nav>
 
-            </div>
-            <div class="box" id="simulator">
-                <div class="title">
-                    <h2 class="heading">Simulator</h2>
-                </div>
-                <a href="iterative-sim.html" target=_blank>
-                    <div class="desc1">
-                        <p class="desc">To calculate value of roots from Iteration-Method.</p>
+            <article class="xp-body">
+                <section class="xp-section" id="aim" aria-labelledby="aim-title">
+                    <h2 id="aim-title">Aim</h2>
+                    <div class="xp-prose">
+                        <p class="xp-lead">To find the roots of linear, quadratic and third-degree polynomials using the iterative (fixed-point iteration) method.</p>
                     </div>
-                </a>
+                </section>
+
+                <section class="xp-section" id="theory" aria-labelledby="theory-title">
+                    <h2 id="theory-title">Theory</h2>
+                    <div class="xp-prose">
+                        <h3>What is fixed-point iteration?</h3>
+                        <p>The fixed-point iteration method in numerical analysis is used to find an approximate solution of algebraic and transcendental equations. Solving cubic, biquadratic and transcendental equations exactly can be very tedious or impossible, and numerical methods are used instead; fixed-point iteration is one of them.</p>
+                        <p>A fixed point of a function <var>g</var> is a point of its domain such that</p>
+                    </div>
+                    <div class="xp-eq" role="math" aria-label="g of x equals x">
+                        <span class="xp-eq__body"><var>g</var>(<var>x</var>) = <var>x</var></span>
+                        <span class="xp-eq__tag">(1)</span>
+                    </div>
+                    <div class="xp-prose">
+                        <p>The method uses this idea repeatedly. Suppose we need a solution of <span class="m"><var>f</var>(<var>x</var>) = 0</span>. The equation is rearranged algebraically into the form <span class="m"><var>x</var> = <var>g</var>(<var>x</var>)</span>, so that a root of <var>f</var> is a fixed point of <var>g</var>. Starting from an initial guess <var>x</var><sub>0</sub>, successive approximations are given by</p>
+                    </div>
+                    <div class="xp-eq" role="math" aria-label="x n equals g of x n minus 1, for n equals 1, 2, 3 and so on">
+                        <span class="xp-eq__body"><var>x</var><sub><var>n</var></sub> = <var>g</var>(<var>x</var><sub><var>n</var>−1</sub>),&emsp;<var>n</var> = 1, 2, 3, …</span>
+                        <span class="xp-eq__tag">(2)</span>
+                    </div>
+                    <div class="xp-prose">
+                        <p>that is, <span class="m"><var>x</var><sub>1</sub> = <var>g</var>(<var>x</var><sub>0</sub>)</span>, <span class="m"><var>x</var><sub>2</sub> = <var>g</var>(<var>x</var><sub>1</sub>)</span>, and so on.</p>
+
+                        <h3>Condition for convergence</h3>
+                        <p>The iteration converges to the fixed point if <var>g</var> is continuous and</p>
+                    </div>
+                    <div class="xp-eq" role="math" aria-label="the absolute value of g prime of x is less than 1 near the root">
+                        <span class="xp-eq__body">|<var>g</var>′(<var>x</var>)| &lt; 1&emsp;near the root and at <var>x</var><sub>0</sub></span>
+                        <span class="xp-eq__tag">(3)</span>
+                    </div>
+                    <div class="xp-prose">
+                        <p>Near the root each error is multiplied by about |<var>g</var>′|, so the smaller |<var>g</var>′| is, the faster the convergence. If <span class="m">|<var>g</var>′| &gt; 1</span> the errors grow and the iteration moves away from the root, even when the starting value is close to it.</p>
+                        <h3>Example</h3>
+                        <p>The equation <span class="m">2<var>x</var><sup>3</sup> − 2<var>x</var> − 5 = 0</span> can be written as <span class="m"><var>x</var> = <var>x</var><sup>3</sup> − 5/2</span> or as <span class="m"><var>x</var> = ∛((2<var>x</var> + 5)/2)</span>. Near the root <span class="m"><var>x</var> ≈ 1.6</span>, the first form has <span class="m"><var>g</var>′ = 3<var>x</var><sup>2</sup> ≈ 7.7</span> and diverges; the second has <span class="m"><var>g</var>′ ≈ 0.13</span> and converges quickly. The program and the simulator use the second form.</p>
+                    </div>
+                </section>
+
+                <section class="xp-section" id="procedure" aria-labelledby="procedure-title">
+                    <h2 id="procedure-title">Procedure</h2>
+                    <ol class="xp-steps">
+                        <li><p><strong>Define the equation.</strong> Enter the coefficients of the polynomial.</p></li>
+                        <li><p><strong>Choose the initial value.</strong> One way is to find values <var>a</var> and <var>b</var> with <span class="m"><var>f</var>(<var>a</var>) &lt; 0</span> and <span class="m"><var>f</var>(<var>b</var>) &gt; 0</span>, narrow the interval, and take <var>x</var><sub>0</sub> as the average of <var>a</var> and <var>b</var>.</p></li>
+                        <li><p><strong>Rearrange.</strong> Express the equation in the form <span class="m"><var>x</var> = <var>g</var>(<var>x</var>)</span> such that <span class="m">|<var>g</var>′(<var>x</var>)| &lt; 1</span> at <span class="m"><var>x</var> = <var>x</var><sub>0</sub></span>. If there is more than one possible <var>g</var>(<var>x</var>), choose the one with the smallest value of |<var>g</var>′(<var>x</var><sub>0</sub>)|.</p></li>
+                        <li><p><strong>Iterate.</strong> Apply the successive approximations <span class="m"><var>x</var><sub><var>n</var></sub> = <var>g</var>(<var>x</var><sub><var>n</var>−1</sub>)</span>. If <var>g</var> is continuous and the condition holds, the sequence {<var>x</var><sub><var>n</var></sub>} converges to a point <var>x</var>, the approximate solution of the equation.</p></li>
+                        <li><p><strong>Terminate</strong> when successive values agree to the required accuracy.</p></li>
+                    </ol>
+                </section>
+
+                <section class="xp-section" id="program" aria-labelledby="program-title">
+                    <h2 id="program-title">Program</h2>
+                    <div class="xp-prose">
+                        <p>The program solves <span class="m">2<var>x</var><sup>3</sup> − 2<var>x</var> − 5 = 0</span> with <span class="m"><var>g</var>(<var>x</var>) = ∛((2<var>x</var> + 5)/2)</span>, running ten iterations from the guess entered.</p>
+                    </div>
+                    <figure class="xp-code">
+                        <figcaption class="xp-code__bar">
+                            <span class="xp-code__name">iterative.py</span>
+                            <button class="xp-code__copy" type="button">Copy</button>
+                        </figcaption>
+<pre><code class="language-python"># Fixed-point iteration for 2x^3 - 2x - 5 = 0, written as x = g(x)
+def g(x):
+    return ((2*x + 5) / 2) ** (1/3)    # cube root of (2x + 5)/2
+
+a = float(input("Enter the initial guess: "))
+for i in range(1, 11):
+    b = g(a)
+    print(f"{i:2d}  x = {b:.6f}")
+    a = b
+print("Root of the given function is", round(b, 6))</code></pre>
+                    </figure>
+                    <div class="xp-prose">
+                        <p>The exponent must be written <code>** (1/3)</code>. Without the brackets, as in an earlier version of this program, Python computes <code>(…)**1 / 3</code>, a division by three, and the loop settles on 1.25, which is not a root. Keep the starting value above −2.5, where (2<var>x</var> + 5)/2 is positive; Python’s power operator gives a complex number for the cube root of a negative value. With the guess 1 the program prints</p>
+                    </div>
+<pre class="xp-output"> 1  x = 1.518294
+ 2  x = 1.589817
+ 3  x = 1.599195
+ 4  x = 1.600416
+ 5  x = 1.600575
+ 6  x = 1.600595
+ 7  x = 1.600598
+ 8  x = 1.600598
+ 9  x = 1.600599
+10  x = 1.600599
+Root of the given function is 1.600599</pre>
+                </section>
+
+                <section class="xp-section" id="simulation" aria-labelledby="simulation-title">
+                    <h2 id="simulation-title">Simulation</h2>
+                    <div class="xp-launch">
+                        <div class="xp-launch__art graph-paper" aria-hidden="true">
+                            <svg viewBox="0 0 96 72" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 66 88 6" stroke-opacity=".35"/><path d="M8 44C30 38 56 32 88 28"/><path d="M20 66V41H41V36H48V34.5H50" stroke-opacity=".7"/><circle cx="52" cy="33" r="3.5" fill="currentColor"/></svg>
+                        </div>
+                        <div class="xp-launch__body">
+                            <h3>Fixed-point iteration explorer</h3>
+                            <p>Enter a polynomial, which is rearranged automatically, or any <var>g</var>(<var>x</var>) of your own.</p>
+                            <ul>
+                                <li>Watch the cobweb diagram step between <span class="m"><var>y</var> = <var>g</var>(<var>x</var>)</span> and <span class="m"><var>y</var> = <var>x</var></span></li>
+                                <li>See |<var>g</var>′| at the root and whether the condition for convergence holds</li>
+                                <li>Every iteration is tabulated and can be downloaded as a CSV file</li>
+                            </ul>
+                            <a class="button" href="iterative-sim.html">Open the simulation</a>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="xp-section" id="result" aria-labelledby="result-title">
+                    <h2 id="result-title">Observations and result</h2>
+                    <div class="xp-prose">
+                        <p>Tabulate the iterations and plot <var>x</var><sub><var>n</var></sub> against <var>n</var>. For <span class="m">2<var>x</var><sup>3</sup> − 2<var>x</var> − 5 = 0</span> with <span class="m"><var>x</var><sub>0</sub> = 1</span>:</p>
+                    </div>
+                    <div class="xp-table-wrap xp-table-wrap--measure">
+                        <table class="xp-table">
+                            <caption>Fixed-point iteration with <var>g</var>(<var>x</var>) = ∛((2<var>x</var> + 5)/2)</caption>
+                            <thead>
+                                <tr><th scope="col"><var>n</var></th><th scope="col"><var>x</var><sub><var>n</var></sub></th><th scope="col">|<var>x</var><sub><var>n</var></sub> − <var>x</var><sub><var>n</var>−1</sub>|</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>1</td><td>1.518294</td><td>0.518294</td></tr>
+                                <tr><td>2</td><td>1.589817</td><td>0.071523</td></tr>
+                                <tr><td>3</td><td>1.599195</td><td>0.009378</td></tr>
+                                <tr><td>4</td><td>1.600416</td><td>0.001222</td></tr>
+                                <tr><td>5</td><td>1.600575</td><td>1.59 × 10<sup>−4</sup></td></tr>
+                                <tr><td>6</td><td>1.600595</td><td>2.07 × 10<sup>−5</sup></td></tr>
+                                <tr><td>7</td><td>1.600598</td><td>2.69 × 10<sup>−6</sup></td></tr>
+                                <tr><td>8</td><td>1.600598</td><td>3.50 × 10<sup>−7</sup></td></tr>
+                                <tr><td>9</td><td>1.600599</td><td>4.55 × 10<sup>−8</sup></td></tr>
+                                <tr class="is-final"><td>10</td><td>1.600599</td><td>5.93 × 10<sup>−9</sup></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="xp-prose">
+                        <p>Each difference is about 0.13 times the one before, the value of |<var>g</var>′| at the root.</p>
+                        <h3>Result</h3>
+                        <p>The root of the given polynomial is found by the iterative method. For <span class="m">2<var>x</var><sup>3</sup> − 2<var>x</var> − 5 = 0</span> the root is <strong><var>x</var> ≈ 1.600599</strong>.</p>
+                        <h3>Discussion</h3>
+                    </div>
+                    <ul class="xp-list">
+                        <li>The form <span class="m"><var>x</var> = <var>g</var>(<var>x</var>)</span> can be chosen in many ways, but we choose a <var>g</var>(<var>x</var>) for which <span class="m">|<var>g</var>′(<var>x</var>)| &lt; 1</span> at <var>x</var><sub>0</sub>.</li>
+                        <li>The fixed-point iteration method gives a sequence <var>x</var><sub><var>n</var></sub> that converges to the root of the given equation.</li>
+                        <li>The smaller the value of |<var>g</var>′(<var>x</var>)|, the faster the convergence and the fewer iterations are needed for the approximate solution.</li>
+                        <li>The method is useful for finding real roots of equations, including those written as infinite series.</li>
+                    </ul>
+                </section>
+
+                <section class="xp-section" id="references" aria-labelledby="references-title">
+                    <h2 id="references-title">References</h2>
+                    <ol class="xp-refs">
+                        <li><span><a href="https://byjus.com/maths/fixed-point-iteration/" target="_blank" rel="noopener noreferrer">Fixed point iteration<span class="visually-hidden"> (opens in a new tab)</span></a>, BYJU’S.</span></li>
+                        <li><span><a href="https://en.wikipedia.org/wiki/Root-finding_algorithms" target="_blank" rel="noopener noreferrer">Root-finding algorithms<span class="visually-hidden"> (opens in a new tab)</span></a>, Wikipedia.</span></li>
+                    </ol>
+                </section>
+
+                <nav class="xp-end" aria-label="Experiment navigation">
+                    <a href="../../physics.html">All physics experiments</a>
+                    <a href="iterative-sim.html">Open the simulation</a>
+                </nav>
+            </article>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="site-footer__grid">
+                <div class="college">
+                    <img src="../../../images/optimized/andc-seal.webp" width="64" height="64" loading="lazy" alt="Acharya Narendra Dev College seal">
+                    <div>
+                        <h2>Acharya Narendra Dev College</h2>
+                        <address>University of Delhi<br>Govindpuri, Kalkaji, New Delhi 110019</address>
+                        <p>Accredited ‘A’ grade by NAAC with a score of 3.31. DBT Star College.</p>
+                    </div>
+                </div>
+                <div>
+                    <h2 class="footer-title">V-Lab @ ANDC</h2>
+                    <ul>
+                        <li><a href="../../../index.html#labs_section">All experiments</a></li>
+                        <li><a href="../../../index.html#about">About the virtual lab</a></li>
+                        <li><a href="../../../team.html">Team</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2 class="footer-title">College</h2>
+                    <ul>
+                        <li><a href="https://www.andcollege.du.ac.in/" target="_blank" rel="noopener noreferrer">College website<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://www.andcollege.du.ac.in/contact" target="_blank" rel="noopener noreferrer">Contact<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                    </ul>
+                </div>
             </div>
-            <div class="box" id="observation">
-                <div class="title">
-                    <h2 class="heading">Observations</h2>
-                </div>
-                <div class="desc1">
-                    <p class="desc">Take Observations from the method and tabulate it for the given intervals.
-                </div>
-                <div class="desc1">
-                    <p class="desc">Plot a graph also. (function vs root).
-                </div>
-                <img src="images/iterative-graph.png" class="sec-img2" />
-            </div>
-            <div class="box" id="result">
-                <div class="title">
-                    <h2 class="heading">Result</h2>
-                </div>
-                <div class="desc1">
-                    <p class="desc">Hence we findout the roots for the given polynomial.</p>
-                </div>
-                <div class="desc1">
-                        <ol class="desc">
-                            <li>The form of x = g(x) can be chosen in many ways. But we choose g(x) for which |g'(x)| < 1 at x = xo.</li>
-                            <li>By the fixed-point iteration method, we get a sequence of xn, which converges to the root of the given equation.</li>
-                            <li>Lower the value of g'(x), fewer the iterations are required to get the approximate solution.</li>
-                            <li>The rate of convergence is more if the value of g'(x) is smaller.</li>
-                            <li>The method is useful for finding the real roots of the equation, which is the form of an infinite series.</li>
-                        </ol>
-                </div>
-            </div>
-            <div class="box">
-                <div class="title" id="references">
-                    <h2 class="heading">References</h2>
-                </div>
-                <div class="desc1">
-                    <p class="desc"><a href='https://byjus.com/maths/fixed-point-iteration/' target="_blank">Iteration-Method
-                            Byju's</a></p>
-                    <p class="desc"><a
-                            href="https://en.wikipedia.org/wiki/Root-finding_algorithms" target="_blank" >wikipedia</a></p>
-                </div>
+            <div class="site-footer__base">
+                <p>&copy; 2026 V-Lab @ ANDC. All rights reserved.</p>
+                <p>Created and maintained by Vaibhav Thapliyal</p>
             </div>
         </div>
-    </section>
+    </footer>
 </body>
 
 </html>

@@ -16,10 +16,33 @@ Reference conversions, copy from these:
 
 - `phySc/mpPhy/bisection/` - theory with equations, a C++ program, a worked table, an input-driven simulator with a plot and an iteration stepper.
 - `phySc/electronics/malus/` - figures, symbol lists, a blank record table, a laser note, an apparatus simulator with SVG drawings, readings table, CSV export and fitted graphs.
-- `bioSc/botany/gram-staining/` - requirements, reagent steps, an expected-results table, a self-check quiz and a step-by-step procedure simulator.
+- `bioSc/botany/gram-staining/` - requirements, reagent steps, an expected-results table, a self-check quiz and a hands-on staining bench.
 
 The site is plain HTML, CSS and JavaScript served by GitHub Pages. There
 is no build step; keep it that way.
+
+### Preserve the experiment
+
+The simulator is a working virtual laboratory, not an illustrated procedure.
+Read the original simulator before changing it. Preserve its apparatus,
+drag-and-drop mechanics, switches, measurement controls and observable results.
+Keep the improved page frame, but never replace a working bench with a sequence
+of pictures or a Next button.
+
+Students must perform meaningful actions: place the specimen, choose and apply
+a reagent, set a time or speed, operate the equipment and take a reading. Offer
+keyboard and touch alternatives to dragging. Wrong actions need useful feedback,
+and Reset must restore the initial equipment and specimen state.
+
+Numerical experiments are different: iteration stepping is appropriate when the
+student controls the function and parameters and sees the method's geometry and
+observation table change. Provide run, pause and reset as well as individual steps.
+Electronics benches require operating controls and meters, not just a calculator.
+State explicitly when an output is an idealised or qualitative simulation.
+
+Do not preserve a copied, unrelated protocol merely because it was in the old
+script. Use the experiment's actual theory and procedure, and explain that repair
+in the validation report.
 
 ---
 
@@ -467,7 +490,7 @@ Every control has a visible label, its unit and its range.
 | `VLab.compile(source, ["x"])` | Parses a maths expression into a function. Supports `+ − * / ^`, implicit multiplication (`2x`, `x sin(x)`), `|x|`, `pi`, `e`, sin cos tan asin acos atan sinh cosh tanh exp ln log (base 10) log10 log2 sqrt cbrt abs floor ceil sign. Throws `SyntaxError` with a readable message. **Never use `eval` or `new Function`.** |
 | `VLab.plot(el, opts)` | Responsive SVG chart. Returns `{ update(opts) }`. Options: `label` (accessible name), `xLabel`, `yLabel`, `x`/`y` `{min, max}`, `aspect`, `zero`, `series: [{ name, points: [[x, y], …], style: "line" \| "points" \| "both" \| "step", color: 1–4 \| "muted", dashed, width, radius, hollow }]`, `marks: [{ x, y, label, color }]`, `bands: [{ x1, x2, color }]`. Lines break at `NaN` and at poles. A legend appears when two or more series have names. |
 | `VLab.fmt(n, digits)` | Formats a number: true minus sign, trailing zeros trimmed, `1.2 × 10⁻⁷` for very small or large values. |
-| `VLab.downloadCSV(filename, rows)` | `rows` is an array of arrays; the first row is the header. |
+| `VLab.downloadCSV(filename, rows)` | `rows` is an array of arrays; the first row is the header. Quotes embedded delimiters and protects user-entered text against spreadsheet formulas without changing numeric values. |
 | `VLab.syncRange(input)` | Refresh a `.range` track after setting its value from script. |
 | `VLab.prefersReducedMotion()` | `true` when the user asked for reduced motion. Skip animations (jump to the end state) when it is. |
 
@@ -480,7 +503,7 @@ separate from rendering, as in `malus.js` and `bisection-sim.js`.
 | Found in the old page | Replace with |
 | --- | --- |
 | Plotly | `VLab.plot` |
-| GSAP | CSS transitions, or `requestAnimationFrame` with a reduced-motion check |
+| GSAP and Draggable | Keep when they power working apparatus. Pin an exact version; self-host with its licence or use CDN scripts with verified SRI and `crossorigin="anonymous"`. Native pointer controls are also suitable if they preserve the interaction. Honour reduced motion. |
 | video.js and empty "Animation" sections | Remove. If a real video file exists, a native `<video controls>` in an `.xp-figure` |
 | CodeMirror, chart.js or anything from a CDN with `@latest` | Remove, or self-host a pinned version under `assets/vendor/{lib}/` with its licence header |
 | Bootstrap, jQuery, Font Awesome, old per-page CSS | Remove; the shared CSS covers it |
@@ -513,6 +536,9 @@ Links
 
 Simulator correctness
 
+- [ ] Original apparatus and meaningful interactions are preserved or repaired, not replaced by a slideshow.
+- [ ] Students can perform the protocol with both pointer/touch and keyboard controls, including a wrong-action path.
+- [ ] Equipment settings affect the experiment; observations reflect the specimen's current state, not a prerecorded result.
 - [ ] Read the old script line by line. Fix logic bugs (wrong sign tests, arrays never cleared, wrong units, off-by-one, divide by zero, NaN shown to the user).
 - [ ] Check outputs against hand or Python calculations for at least three cases, including an edge case. Write the numbers in your report.
 - [ ] Invalid input gives a clear status message, never a broken table or a console error.

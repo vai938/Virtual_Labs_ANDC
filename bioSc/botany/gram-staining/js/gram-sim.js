@@ -1,585 +1,138 @@
-/*
- * Gram staining simulation.
- *
- * The smear goes through the six steps of the procedure. A small model
- * tracks how much crystal violet each kind of cell holds (0 to 1) and how
- * much safranin it has taken up, and colours the cells in the microscope
- * field from those two numbers.
- *
- * The model is qualitative, built on the standard behaviour of the stain:
- *   - crystal violet stains every cell (full colour after about 30 s);
- *   - iodine forms the crystal violet-iodine complex (complete after ~30 s);
- *   - 95% ethanol washes the stain out of Gram-negative cells within a few
- *     seconds; Gram-positive cells hold the complex for about 30 s and then
- *     start to lose it (over-decolourisation). Without iodine, Gram-positive
- *     cells also lose the stain quickly;
- *   - safranin colours any cell that has lost the crystal violet pink;
- *   - if the smear is not heat-fixed, many cells wash off at the first rinse.
- */
 (function () {
   "use strict";
-
-  var V = window.VLab;
-  var $ = function (id) { return document.getElementById(id); };
-  var SVG_NS = "http://www.w3.org/2000/svg";
-
-  var ORGANISMS = {
-    saureus: { name: "Staphylococcus aureus", short: "S. aureus", gram: "pos", shape: "Cocci in grape-like clusters", kind: "cocci" },
-    bsubtilis: { name: "Bacillus subtilis", short: "B. subtilis", gram: "pos", shape: "Rods, single or in short chains", kind: "chains" },
-    ecoli: { name: "Escherichia coli", short: "E. coli", gram: "neg", shape: "Short rods, single", kind: "rods" }
-  };
-
-  var SAMPLES = {
-    mixed: { label: "Mixed smear", orgs: ["saureus", "ecoli"] },
-    saureus: { label: "S. aureus", species: true, orgs: ["saureus"] },
-    bsubtilis: { label: "B. subtilis", species: true, orgs: ["bsubtilis"] },
-    ecoli: { label: "E. coli", species: true, orgs: ["ecoli"] }
-  };
-
-  var STEPS = [
-    {
-      id: "fix", title: "Heat-fix the smear", button: "Heat-fix the smear",
-      text: "Pass the air-dried slide, smear side up, through the flame two or three times so the cells stick to the glass."
-    },
-    {
-      id: "cv", title: "Primary stain: crystal violet", button: "Apply crystal violet", reagent: "Crystal violet",
-      text: "Flood the smear with crystal violet, then rinse gently with water.",
-      time: { min: 10, max: 120, step: 5, value: 60, hint: "Recommended: 60 s." }, color: "#5b2a86"
-    },
-    {
-      id: "iodine", title: "Mordant: Gram’s iodine", button: "Apply Gram’s iodine", reagent: "Gram’s iodine",
-      text: "Flood the smear with Gram’s iodine, then rinse gently with water.",
-      time: { min: 10, max: 120, step: 5, value: 60, hint: "Recommended: 60 s." }, color: "#8a5a12"
-    },
-    {
-      id: "decol", title: "Decolourise: 95% ethanol", button: "Decolourise", reagent: "95% ethanol",
-      text: "Add ethanol drop by drop until the run-off is nearly colourless, then rinse with water at once. This step decides the result.",
-      time: { min: 0, max: 90, step: 1, value: 15, hint: "Recommended: 10 to 20 s. Try 3 s or 60 s to see what goes wrong." }, color: "#cfe3ea"
-    },
-    {
-      id: "saf", title: "Counterstain: safranin", button: "Apply safranin", reagent: "Safranin",
-      text: "Flood the smear with safranin, then rinse gently with water.",
-      time: { min: 10, max: 120, step: 5, value: 60, hint: "Recommended: 60 s." }, color: "#c8416a"
-    },
-    {
-      id: "observe", title: "Blot dry and observe", button: "Observe under oil immersion",
-      text: "Blot the slide dry without rubbing, add a drop of immersion oil and examine it under the 100× objective."
-    }
-  ];
-
-  var COLORS = {
-    blank: [226, 219, 207],
-    pink: [208, 84, 122],
-    purple: [76, 40, 124]
-  };
-
-  var state;
-  var busy = false;
-  var reduce = V.prefersReducedMotion();
-
-  function freshState(sample) {
-    return {
-      sample: sample,
-      step: 0,
-      fixed: null,
-      washed: false,
-      cv: { pos: 0, neg: 0 },
-      iodine: 0,
-      saf: 0,
-      skipped: {},
-      log: [],
-      observed: false,
-      last: "None"
-    };
-  }
-
-  /* ---------- Cells ---------- */
-  function rng(seed) {
-    // mulberry32: small, fast, deterministic
-    return function () {
-      seed |= 0;
-      seed = (seed + 0x6d2b79f5) | 0;
-      var t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
-      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-    };
-  }
-
-  function drawCells() {
-    var group = $("cells");
-    group.innerHTML = "";
-    var orgs = SAMPLES[state.sample].orgs;
-    var rand = rng(orgs.join("").length * 7919 + 17);
-    var placed = [];
-    var mixed = orgs.length > 1;
-
-    function free(x, y, r) {
-      if (Math.hypot(x, y) > 128 - r) return false;
-      for (var i = 0; i < placed.length; i++) {
-        if (Math.hypot(x - placed[i][0], y - placed[i][1]) < r + placed[i][2]) return false;
+  var violet = "#65318e";
+  var pink = "#d85a83";
+  var pale = "#dad9d2";
+  function fail(message) { return { message: message, tone: "warn" }; }
+  window.BioHandsOn.mount({
+    id: "gram-staining",
+    model: "Qualitative Gram-stain model: stain retention and cell shapes are schematic, not measured diagnostic results.",
+    guide: "Place a thin smear, air-dry, heat-fix (2–3 passes), flood with crystal violet (60 s), wash, iodine (60 s), wash, decolorizer (10–20 s), wash, safranin (45 s), wash and dry. Place immersion oil on the slide, carry it to the microscope and focus at 100×. Apply the clock to the slide while a reagent is on it; washes are separate apparatus actions.",
+    timeUnit: "s",
+    tools: [
+      { id: "sample", label: "Bacterial specimen", kind: "slide" },
+      { id: "dry", label: "Air-dry / blot", defaults: { time: 30 } },
+      { id: "flame", label: "Heat-fix flame", color: "#bd7635", defaults: { amount: 2 } },
+      { id: "violet", label: "Crystal violet", kind: "dropper", color: violet, defaults: { time: 60, amount: 4 } },
+      { id: "iodine", label: "Gram’s iodine", kind: "dropper", color: "#9c703d", defaults: { time: 60, amount: 4 } },
+      { id: "alcohol", label: "Decolorizer", kind: "dropper", defaults: { time: 15, amount: 4 } },
+      { id: "safranin", label: "Safranin", kind: "dropper", color: pink, defaults: { time: 45, amount: 4 } },
+      { id: "water", label: "Gentle water wash", kind: "dropper", color: "#77aebf" },
+      { id: "clock", label: "Incubation clock", kind: "clock" },
+      { id: "oil", label: "Immersion oil", kind: "dropper", color: "#c5ae5f", defaults: { amount: 1 } },
+      { id: "carrier", label: "Slide carrier", kind: "slide" },
+      { id: "focus", label: "Focus knob" }
+    ],
+    fields: [
+      { id: "sample", label: "Specimen (place to apply)", value: "mixed", options: [{ value: "mixed", label: "Mixed cocci and rods" }, { value: "saureus", label: "S. aureus" }, { value: "bsubtilis", label: "B. subtilis" }, { value: "ecoli", label: "E. coli" }] },
+      { id: "amount", label: "Drops / flame passes (1–10)", min: 1, max: 10, value: 4 },
+      { id: "time", label: "Exposure / drying (s)", min: 0, max: 180, value: 60 },
+      { id: "objective", label: "Microscope objective", value: "100", options: [{ value: "40", label: "40×, dry" }, { value: "100", label: "100×, oil immersion" }] },
+      { id: "focus", label: "Focus dial (0–100; near 50)", min: 0, max: 100, value: 50 }
+    ],
+    targets: [{ id: "slide", label: "Glass slide / staining rack" }, { id: "microscope", label: "Microscope stage" }],
+    fresh: function () { return { phase: "empty", sample: "mixed", placed: false, fixed: false, dry: false, wet: null, exposure: null, washed: null, positive: pale, negative: pale, lost: false, iodine: false, oil: false, scopeLoaded: false, viewed: false, decTime: null, cvTime: 0 }; },
+    act: function (state, tool, target, setting) {
+      if (target === "microscope") {
+        if (tool === "carrier") {
+          if (!state.placed || !state.dry || state.wet) return fail("The microscope needs a dry slide. Remove reagent with water and blot first.");
+          if (setting.objective === "100" && !state.oil) return fail("Add immersion oil to the slide before using the 100× oil objective.");
+          state.scopeLoaded = true;
+          state.viewed = false;
+          return { message: "Slide placed on microscope. Use the focus knob; the field is out of focus." };
+        }
+        if (tool === "focus") {
+          if (!state.scopeLoaded) return fail("Carry the slide to the microscope first.");
+          if (setting.objective === "100" && !state.oil) return fail("The 100× objective needs immersion oil.");
+          state.viewed = Math.abs(setting.focus - 50) <= 5;
+          state.phase = state.viewed ? "observed" : "out-of-focus";
+          return { message: state.viewed ? (state.lost ? "No retained cells: washing removed the unfixed smear. Reset and heat-fix a dry smear." : "Field focused. Compare cocci and rods with the stain colours; these schematic colours are not a clinical identification.") : "Field blurred. Adjust the focus dial nearer 50.", tone: state.viewed ? "info" : "warn" };
+        }
+        return fail("That apparatus belongs on the staining rack, not on the microscope optics.");
       }
-      return true;
-    }
-
-    function spot(r) {
-      for (var tries = 0; tries < 400; tries++) {
-        var x = (rand() * 2 - 1) * 128;
-        var y = (rand() * 2 - 1) * 128;
-        if (free(x, y, r)) {
-          placed.push([x, y, r]);
-          return [x, y];
-        }
+      if (state.scopeLoaded) return fail("Reset to prepare a fresh slide; keep wet reagents away from the microscope.");
+      if (tool === "sample") {
+        if (state.placed) return fail("A specimen is already on this slide. Reset to change it.");
+        state.placed = true;
+        state.sample = setting.sample;
+        state.phase = "wet-smear";
+        return { message: "Thin wet smear placed on glass. Air-dry before heat-fixing." };
       }
-      return null;
-    }
-
-    function rod(org, x, y, len, wid, ang) {
-      var el = document.createElementNS(SVG_NS, "rect");
-      el.setAttribute("class", "cell");
-      el.setAttribute("x", (-len / 2).toFixed(1));
-      el.setAttribute("y", (-wid / 2).toFixed(1));
-      el.setAttribute("width", len.toFixed(1));
-      el.setAttribute("height", wid.toFixed(1));
-      el.setAttribute("rx", (wid / 2).toFixed(1));
-      el.setAttribute("transform", "translate(" + x.toFixed(1) + " " + y.toFixed(1) + ") rotate(" + ang.toFixed(0) + ")");
-      el.setAttribute("data-org", org);
-      group.appendChild(el);
-    }
-
-    function coccus(org, x, y, r) {
-      var el = document.createElementNS(SVG_NS, "circle");
-      el.setAttribute("class", "cell");
-      el.setAttribute("cx", x.toFixed(1));
-      el.setAttribute("cy", y.toFixed(1));
-      el.setAttribute("r", r.toFixed(1));
-      el.setAttribute("data-org", org);
-      group.appendChild(el);
-    }
-
-    orgs.forEach(function (key) {
-      var kind = ORGANISMS[key].kind;
-      var i, p;
-      if (kind === "cocci") {
-        var clusters = mixed ? 7 : 11;
-        for (i = 0; i < clusters; i++) {
-          p = spot(17);
-          if (!p) continue;
-          var n = 6 + Math.floor(rand() * 5);
-          for (var k = 0; k < n; k++) {
-            var a = rand() * Math.PI * 2;
-            var d = k === 0 ? 0 : 6 + rand() * 7;
-            coccus(key, p[0] + Math.cos(a) * d, p[1] + Math.sin(a) * d, 5.2);
-          }
-        }
-      } else if (kind === "rods") {
-        var rods = mixed ? 24 : 38;
-        for (i = 0; i < rods; i++) {
-          p = spot(11);
-          if (p) rod(key, p[0], p[1], 18 + rand() * 5, 8, rand() * 180);
-        }
-      } else {
-        var chains = 14;
-        for (i = 0; i < chains; i++) {
-          var count = 2 + Math.floor(rand() * 3);
-          var len = 25;
-          p = spot(12 + count * 6);
-          if (!p) continue;
-          var ang = rand() * Math.PI;
-          for (var j = 0; j < count; j++) {
-            var off = (j - (count - 1) / 2) * (len + 2);
-            rod(key, p[0] + Math.cos(ang) * off, p[1] + Math.sin(ang) * off, len, 9, (ang * 180) / Math.PI);
-          }
-        }
+      if (!state.placed) return fail("Place the bacterial specimen on the glass slide first.");
+      if (tool === "dry") {
+        if (state.wet) return fail("Wash away the reagent before blotting; do not dry a flooded stain.");
+        if (setting.time < 20) return fail("Too little drying time. A wet smear must not be passed through a flame.");
+        state.dry = true;
+        state.phase = "dry-slide";
+        return { message: "Slide air-dried / blotted. The smear is dry." };
       }
-    });
-  }
-
-  /* ---------- Colour model ---------- */
-  function mix(a, b, t) {
-    return [0, 1, 2].map(function (i) { return Math.round(a[i] + (b[i] - a[i]) * t); });
-  }
-
-  function cellColor(gram) {
-    var base = mix(COLORS.blank, COLORS.pink, state.saf);
-    return mix(base, COLORS.purple, state.cv[gram]);
-  }
-
-  function rgb(c) {
-    return "rgb(" + c.join(",") + ")";
-  }
-
-  function category(gram) {
-    var cv = state.cv[gram];
-    if (cv > 0.6) return "purple";
-    if (cv < 0.25) return state.saf > 0.5 ? "pink" : "colourless";
-    return "purple-pink";
-  }
-
-  var CATEGORY_TEXT = {
-    purple: "Purple",
-    pink: "Pink",
-    colourless: "Almost colourless",
-    "purple-pink": "Mixed purple and pink"
-  };
-
-  function reactionFor(cat) {
-    if (cat === "purple") return "Gram-positive";
-    if (cat === "pink") return "Gram-negative";
-    return "Cannot be read";
-  }
-
-  function paint() {
-    var orgs = SAMPLES[state.sample].orgs;
-    var cells = $("cells").querySelectorAll(".cell");
-    Array.prototype.forEach.call(cells, function (cell, index) {
-      var org = ORGANISMS[cell.getAttribute("data-org")];
-      var c = cellColor(org.gram);
-      cell.style.fill = rgb(c);
-      cell.style.stroke = rgb(mix(c, [40, 30, 30], 0.25));
-      // Unfixed smears lose roughly three cells in five at the first rinse.
-      cell.style.opacity = state.washed && index % 5 < 3 ? "0" : "1";
-    });
-    var avg = orgs
-      .map(function (k) { return cellColor(ORGANISMS[k].gram); })
-      .reduce(function (acc, c) { return [acc[0] + c[0], acc[1] + c[1], acc[2] + c[2]]; }, [0, 0, 0])
-      .map(function (v) { return Math.round(v / orgs.length); });
-    $("smear").style.fill = rgb(avg);
-    $("smear").classList.toggle("is-fixed", state.fixed === true);
-  }
-
-  function describeCells() {
-    return SAMPLES[state.sample].orgs
-      .map(function (k) {
-        return ORGANISMS[k].short + ": " + CATEGORY_TEXT[category(ORGANISMS[k].gram)].toLowerCase();
-      })
-      .join("; ");
-  }
-
-  /* ---------- Steps ---------- */
-  function applyModel(step, t) {
-    switch (step.id) {
-      case "fix":
+      if (tool === "flame") {
+        if (!state.dry || state.wet) return fail("Do not heat a wet slide. Air-dry it first.");
+        if (state.washed || state.cvTime) return fail("Heat-fix before staining, not after applying reagents.");
+        if (setting.amount < 2 || setting.amount > 3) return fail("Use 2–3 brief flame passes; excessive heating damages morphology.");
         state.fixed = true;
-        return "Cells killed and fixed to the slide.";
-      case "cv":
-        var amount = Math.min(1, t / 30);
-        state.cv.pos = Math.max(state.cv.pos, amount);
-        state.cv.neg = Math.max(state.cv.neg, amount);
-        return amount >= 1 ? "Every cell stained purple." : "Cells stained only pale purple: the staining time was short.";
-      case "iodine":
-        state.iodine = Math.min(1, t / 30);
-        if (state.cv.pos === 0) return "No crystal violet to bind: no visible change.";
-        return "Crystal violet–iodine complex formed; cells stay purple.";
-      case "decol":
-        var grip = t <= 30 ? 1 : Math.exp(-(t - 30) / 15);
-        var keep = state.iodine * grip + (1 - state.iodine) * Math.exp(-t / 8);
-        state.cv.pos *= keep;
-        state.cv.neg *= Math.exp(-t / 3);
-        return describeCells() + ".";
-      case "saf":
-        state.saf = Math.min(1, t / 30);
-        return describeCells() + ".";
-    }
-    return "";
-  }
-
-  function checkWash() {
-    // The first rinse removes many cells from a smear that was not heat-fixed.
-    if (state.fixed === false && !state.washed) {
-      state.washed = true;
-      return " Many cells washed off: the smear was not heat-fixed.";
-    }
-    return "";
-  }
-
-  function addLog(action, time, effect) {
-    state.log.push({ n: state.log.length + 1, action: action, time: time, effect: effect });
-    renderLog();
-  }
-
-  function renderLog() {
-    var body = $("log-body");
-    body.innerHTML = "";
-    if (!state.log.length) {
-      body.innerHTML = '<tr><td colspan="4" class="t-left"><span class="field__hint">No steps performed yet.</span></td></tr>';
-      return;
-    }
-    state.log.forEach(function (entry) {
-      var tr = document.createElement("tr");
-      [entry.n, entry.action, entry.time, entry.effect].forEach(function (v, i) {
-        var td = document.createElement("td");
-        td.textContent = v;
-        if (i === 1 || i === 3) td.className = "t-left";
-        tr.appendChild(td);
-      });
-      body.appendChild(tr);
-    });
-  }
-
-  function setStatus(message, tone) {
-    var s = $("status");
-    s.textContent = message || "";
-    if (tone) s.setAttribute("data-tone", tone);
-    else s.removeAttribute("data-tone");
-  }
-
-  function renderSteps() {
-    Array.prototype.forEach.call($("steps").children, function (li, i) {
-      var st = i < state.step ? (state.skipped[i] ? "skipped" : "done") : i === state.step && !state.observed ? "current" : i === state.step ? "done" : "todo";
-      li.setAttribute("data-state", st);
-      if (i === state.step && !state.observed) li.setAttribute("aria-current", "step");
-      else li.removeAttribute("aria-current");
-    });
-  }
-
-  function renderCard() {
-    var done = state.observed;
-    var step = STEPS[Math.min(state.step, STEPS.length - 1)];
-    $("card-title").textContent = done ? "Procedure complete" : step.title;
-    $("card-text").textContent = done ? "Read the result below, or start a new slide to try different times." : step.text;
-    var hasTime = !done && !!step.time;
-    $("time-field").hidden = !hasTime;
-    if (hasTime) {
-      var input = $("time");
-      input.min = step.time.min;
-      input.max = step.time.max;
-      input.step = step.time.step;
-      input.value = step.time.value;
-      $("time-label").textContent = step.reagent + " time";
-      $("time-hint").textContent = step.time.hint;
-      $("time-out").textContent = input.value + " s";
-      V.syncRange(input);
-    }
-    $("apply").textContent = done ? "Observed" : step.button;
-    $("apply").disabled = done || busy;
-    $("skip").hidden = done || step.id === "observe";
-    $("skip").disabled = busy;
-    $("time").disabled = busy;
-    $("sample").disabled = busy;
-    $("reset").disabled = busy;
-
-    var sample = SAMPLES[state.sample];
-    $("ro-sample").innerHTML = sample.species ? "<i>" + sample.label + "</i>" : sample.label;
-    $("ro-step").textContent = done ? "Complete" : state.step + 1 + " of " + STEPS.length;
-    $("ro-last").textContent = state.last;
-    $("slide-cap").textContent = state.fixed === true ? "Smear heat-fixed" : state.fixed === false ? "Smear not fixed" : "Smear not yet fixed";
-    $("stage-note").textContent = done ? "Observed under oil immersion" : state.step === 0 ? "Fresh smear, unstained" : "After: " + state.last.toLowerCase();
-  }
-
-  function render() {
-    renderSteps();
-    renderCard();
-    paint();
-  }
-
-  /* ---------- Animation ---------- */
-  function animateReagent(step, seconds, done) {
-    var timer = $("timer");
-    var fill = $("timer-fill");
-    var pool = $("pool");
-    var dropper = $("dropper");
-    timer.hidden = false;
-    $("timer-label").textContent = step.reagent || step.title;
-    pool.style.fill = step.color || "#cfe3ea";
-
-    if (reduce) {
-      fill.style.width = "100%";
-      $("timer-time").textContent = seconds + " s of " + seconds + " s";
-      $("timer-label").textContent = (step.reagent || step.title) + " applied and rinsed off";
-      done();
-      return;
-    }
-
-    pool.classList.add("is-on");
-    dropper.classList.add("is-on");
-    var duration = 1400 + Math.min(seconds, 120) * 8;   // shown much faster than real time
-    var start = null;
-    function frame(ts) {
-      if (start === null) start = ts;
-      var p = Math.min(1, (ts - start) / duration);
-      fill.style.width = (p * 100).toFixed(1) + "%";
-      $("timer-time").textContent = Math.round(p * seconds) + " s of " + seconds + " s";
-      if (p < 1) {
-        window.requestAnimationFrame(frame);
-      } else {
-        dropper.classList.remove("is-on");
-        $("timer-label").textContent = "Rinsing with water";
-        setTimeout(function () {
-          pool.classList.remove("is-on");
-          $("timer-label").textContent = (step.reagent || step.title) + " applied and rinsed off";
-          done();
-        }, 450);
+        return { message: "Dry smear heat-fixed with " + setting.amount + " brief passes." };
       }
+      if (tool === "clock") {
+        if (!state.wet) return fail("Flood the slide with a stain before starting its exposure clock.");
+        if (state.exposure !== null) return fail("This exposure is complete. Wash before adding another reagent.");
+        return { wait: true, commit: function () {
+          state.exposure = setting.time;
+          if (state.wet === "violet") {
+            state.cvTime = setting.time;
+            state.positive = state.negative = setting.time < 30 ? "#aa89c2" : violet;
+          } else if (state.wet === "iodine") state.iodine = setting.time >= 45;
+          else if (state.wet === "alcohol") {
+            state.decTime = setting.time;
+            state.negative = setting.time < 10 ? violet : pale;
+            state.positive = !state.iodine || setting.time > 30 ? pale : (state.cvTime < 30 ? "#aa89c2" : violet);
+          } else if (state.wet === "safranin") {
+            if (state.negative === pale) state.negative = setting.time >= 30 ? pink : "#e8b2c3";
+            if (state.positive === pale) state.positive = setting.time >= 30 ? pink : "#e8b2c3";
+          }
+          return { message: "Exposure: " + setting.time + " s. " + (state.wet === "alcohol" && (setting.time < 10 || setting.time > 30) ? "Decolorization outside the teaching range: too short leaves rods purple; too long strips positive cells too." : "Stain retention updated. Wash gently with water now."), tone: setting.time === 0 ? "warn" : "info" };
+        } };
+      }
+      if (tool === "water") {
+        if (!state.fixed) {
+          state.lost = true;
+          state.phase = "cells-washed-off";
+          return fail("Unfixed cells washed off the slide. The lost smear cannot be recovered; reset.");
+        }
+        if (!state.wet) return fail("No reagent to wash off.");
+        if (state.exposure === null) return fail("The stain has not been incubated. Apply the clock before washing.");
+        state.washed = state.wet;
+        state.wet = null;
+        state.exposure = null;
+        state.pool = null;
+        state.dry = false;
+        state.phase = "washed-" + state.washed;
+        return { message: "Gentle wash removed excess reagent without scrubbing the smear." };
+      }
+      if (tool === "oil") {
+        if (!state.dry || state.wet || state.washed !== "safranin") return fail("Finish the stain, wash and dry the slide before adding immersion oil.");
+        state.oil = true;
+        return { message: "Immersion oil placed on the dry stained smear. Carry the slide to the microscope." };
+      }
+      var previous = { violet: null, iodine: "violet", alcohol: "iodine", safranin: "alcohol" };
+      if (!(tool in previous)) return fail("Choose a reagent, drying tool or clock for this slide.");
+      if (state.lost) return fail("The cells have washed off. Reset to prepare another smear.");
+      if (!state.fixed) return fail("Air-dry and heat-fix the specimen before staining.");
+      if (state.wet) return fail("One reagent is already on the slide. Incubate it, then wash before changing reagents.");
+      if (state.washed !== previous[tool]) return fail("Wrong reagent for the current slide: use crystal violet → wash → iodine → wash → decolorizer → wash → safranin.");
+      if (setting.amount < 3) return fail("Too few drops to flood this smear. Use at least 3 drops in this schematic bench.");
+      state.wet = tool;
+      state.dry = false;
+      state.exposure = null;
+      state.pool = tool === "violet" ? violet : tool === "iodine" ? "#a47d48" : tool === "safranin" ? pink : "#d6e4eb";
+      state.phase = "flooded-" + tool;
+      return { message: "Smear flooded with " + tool + ". Start the incubation clock, then wash separately." };
+    },
+    render: function (state, view) {
+      window.BioStainScene.render(state, view, false);
+      view.targets.slide.querySelector("span").textContent = state.placed ? (state.wet ? state.wet + " on slide" : state.phase.replace(/-/g, " ")) : "Empty glass slide";
+      view.targets.microscope.querySelector("span").textContent = state.scopeLoaded ? (state.viewed ? "Focused field" : "Slide loaded; focus needed") : "No slide loaded";
+      view.observation.textContent = state.viewed ? "Observed colours: Gram-positive cells " + (state.positive === violet ? "purple" : state.positive === pale ? "unstained" : "pale / pink") + "; Gram-negative rods " + (state.negative === violet ? "purple (under-decolorized)" : state.negative === pale ? "unstained" : "pink") + ". " + (state.lost ? "The field contains no retained cells." : "Cell positions and morphology are illustrative.") : "Slide state: " + state.phase.replace(/-/g, " ") + ". Observe colours only after carrying and focusing the slide.";
     }
-    window.requestAnimationFrame(frame);
-  }
-
-  function finish(message, tone) {
-    busy = false;
-    render();
-    if (message) setStatus(message, tone);
-  }
-
-  function apply() {
-    if (busy || state.observed) return;
-    var step = STEPS[state.step];
-
-    if (step.id === "observe") {
-      state.observed = true;
-      state.last = "Observed";
-      addLog("Blot dry, observe under oil immersion", "–", describeCells() + ".");
-      showResult();
-      render();
-      setStatus("");
-      return;
-    }
-
-    if (step.id === "fix") {
-      applyModel(step, 0);
-      state.last = "Heat fixing";
-      addLog("Heat-fix the smear", "–", "Cells killed and fixed to the slide.");
-      state.step += 1;
-      render();
-      setStatus("Smear fixed. Next, apply the primary stain.");
-      return;
-    }
-
-    var t = Number($("time").value);
-    busy = true;
-    renderCard();
-    setStatus("");
-    animateReagent(step, t, function () {
-      var effect = applyModel(step, t) + checkWash();
-      state.last = step.reagent;
-      addLog(step.reagent + ", then rinse", t + " s", effect);
-      state.step += 1;
-      var tone = /washed off|pale|no visible/i.test(effect) ? "warn" : null;
-      finish(effect, tone);
-    });
-  }
-
-  function skip() {
-    if (busy || state.observed) return;
-    var step = STEPS[state.step];
-    if (step.id === "observe") return;
-    state.skipped[state.step] = true;
-    var effect = "No change.";
-    if (step.id === "fix") {
-      state.fixed = false;
-      effect = "Smear left unfixed; cells may wash off when rinsed.";
-    } else if (step.id === "iodine") {
-      effect = "No mordant: the crystal violet is not locked into the cells.";
-    } else if (step.id === "saf") {
-      effect = "No counterstain: decolourised cells stay colourless.";
-    } else if (step.id === "cv") {
-      effect = "No primary stain: Gram-positive cells will have nothing to keep.";
-    } else if (step.id === "decol") {
-      effect = "Not decolourised: every cell keeps the crystal violet.";
-    }
-    state.last = "Skipped " + (step.reagent || "heat fixing").toLowerCase();
-    addLog("Skipped: " + step.title.replace(/^.*?: /, ""), "–", effect);
-    state.step += 1;
-    render();
-    setStatus(effect, "warn");
-  }
-
-  /* ---------- Result ---------- */
-  function showResult() {
-    var orgs = SAMPLES[state.sample].orgs;
-    var body = $("result-body");
-    body.innerHTML = "";
-    var problems = [];
-    orgs.forEach(function (k) {
-      var org = ORGANISMS[k];
-      var cat = category(org.gram);
-      var seen = reactionFor(cat);
-      var correct = org.gram === "pos" ? "Gram-positive" : "Gram-negative";
-      var tr = document.createElement("tr");
-      var c = rgb(cellColor(org.gram));
-      tr.innerHTML =
-        "<td><i>" + org.name + "</i></td>" +
-        '<td class="t-left">' + org.shape + "</td>" +
-        '<td class="t-left"><span class="swatch" style="background:' + c + '"></span>' + CATEGORY_TEXT[cat] + "</td>" +
-        '<td class="t-left">' + seen + "</td>" +
-        '<td class="t-left">' + correct + "</td>";
-      body.appendChild(tr);
-      if (seen !== correct) problems.push({ org: org, cat: cat });
-    });
-    $("result-wrap").hidden = false;
-
-    var verdict = $("verdict");
-    verdict.className = "verdict";
-    var title;
-    var text;
-    if (!problems.length) {
-      title = "Correct Gram reaction";
-      text = orgs.map(function (k) {
-        var o = ORGANISMS[k];
-        return o.short + " is " + (o.gram === "pos" ? "Gram-positive (purple)" : "Gram-negative (pink)");
-      }).join("; ") + ".";
-      verdict.removeAttribute("data-tone");
-    } else {
-      verdict.setAttribute("data-tone", "warn");
-      title = "The stain did not give the correct reaction";
-      text = problems.map(function (p) { return explain(p.org, p.cat); }).join(" ");
-    }
-    if (state.washed) text += " Fewer cells are visible because the smear was not heat-fixed.";
-    verdict.innerHTML = "<strong></strong><span></span>";
-    verdict.querySelector("strong").textContent = title;
-    verdict.querySelector("span").textContent = text;
-  }
-
-  function explain(org, cat) {
-    var name = org.short;
-    if (org.gram === "pos") {
-      if (state.skipped[1] || state.cv.pos === 0) return name + " has no crystal violet to keep, so it cannot show as Gram-positive.";
-      if (state.skipped[2]) return name + " lost the crystal violet because the iodine step was skipped, so it looks Gram-negative.";
-      if (cat === "colourless") return name + " lost the crystal violet and, with no safranin, is almost invisible.";
-      return name + " was over-decolourised: it lost the crystal violet and looks Gram-negative. Decolourise for 10 to 20 s.";
-    }
-    if (cat === "purple" || cat === "purple-pink") {
-      if (state.skipped[3]) return name + " kept the crystal violet because the decolourising step was skipped, so it looks Gram-positive.";
-      return name + " was under-decolourised: it kept the crystal violet and looks Gram-positive. Decolourise for 10 to 20 s.";
-    }
-    if (cat === "colourless") return name + " is almost colourless because the safranin counterstain was skipped.";
-    return name + " could not be read.";
-  }
-
-  function clearResult() {
-    var verdict = $("verdict");
-    verdict.className = "sim-empty";
-    verdict.removeAttribute("data-tone");
-    verdict.textContent = "Finish the procedure and observe the slide to see the Gram reaction.";
-    $("result-wrap").hidden = true;
-    $("result-body").innerHTML = "";
-  }
-
-  function reset() {
-    if (busy) return;
-    state = freshState($("sample").value);
-    $("timer").hidden = true;
-    $("timer-fill").style.width = "0";
-    clearResult();
-    drawCells();
-    renderLog();
-    render();
-    setStatus("New slide with a smear of " + SAMPLES[state.sample].label + ". Start by heat-fixing it.");
-  }
-
-  /* ---------- Wiring ---------- */
-  $("apply").addEventListener("click", apply);
-  $("skip").addEventListener("click", skip);
-  $("reset").addEventListener("click", reset);
-  $("sample").addEventListener("change", reset);
-  $("time").addEventListener("input", function (e) {
-    $("time-out").textContent = e.target.value + " s";
   });
-  window.matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", function (mq) {
-    reduce = mq.matches;
-  });
-
-  state = freshState($("sample").value);
-  drawCells();
-  render();
-  setStatus("Start by heat-fixing the smear.");
 })();

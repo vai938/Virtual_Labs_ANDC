@@ -1,103 +1,55 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Monte Carlo Method</title>
-    <link rel="shortcut icon" href="../../../images/vlab-logo.png" type="image/x-icon">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <title>Monte Carlo estimate of π | V-Lab @ ANDC</title>
+    <link rel="icon" href="../../../images/vlab-logo.png">
+    <link rel="stylesheet" href="../../../assets/css/portal.css">
+    <link rel="stylesheet" href="../../../assets/css/experiment.css">
     <link rel="stylesheet" href="css/style_monte-sim.css">
-    <script src='https://cdn.plot.ly/plotly-2.4.2.min.js'></script>
-    <style>
-        #canvas1 {
-            display: flex;
-            border: 3px solid orange;
-            background: black;
-            margin: auto;
-            margin-top: 3vh;
-            margin-bottom: 3vh;
-        }
-    </style>
-
+    <script>document.documentElement.classList.add("js");</script>
+    <script src="../../../assets/js/portal.js" defer></script>
+    <script src="../../../assets/js/experiment.js" defer></script>
+    <script src="js/mnty.js" defer></script>
 </head>
-
 <body>
-    <header>
-        <div>
-            <img class="logo" src="../../../images/logo.png">
-            <h1>V-Lab @ ANDC</h1>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <div class="wrap site-header__inner">
+            <a class="brand" href="../../../index.html" aria-label="V-Lab @ ANDC home">
+                <img src="../../../images/optimized/vlab-logo.webp" width="40" height="38" alt="">
+                <span class="brand__text">
+                    <span class="brand__name">V-Lab @ ANDC</span>
+                    <span class="brand__sub">Acharya Narendra Dev College, University of Delhi</span>
+                </span>
+            </a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+                <span class="nav-toggle__bars" aria-hidden="true"></span>Menu
+            </button>
+            <nav id="site-nav" class="site-nav" aria-label="Main">
+                <ul>
+                    <li><a href="../../../index.html#labs_section" aria-current="true">Experiments</a></li>
+                    <li><a href="../../../index.html#about">About</a></li>
+                    <li><a href="../../../team.html">Team</a></li>
+                    <li><a href="../../../index.html#resources">Resources</a></li>
+                </ul>
+            </nav>
         </div>
-        <ul class="navigation">
-            <li><a href="../../../index.html">Home</a></li>
-            <li><a href="../../../index.html#labs_section">Labs</a></li>
-            <li><a href="../../../index.html#team">Team</a></li>
-            <li><a href="https://www.andcollege.du.ac.in/" target="_blank" rel="noopener noreferrer">College Website</a>
-            </li>
-        </ul>
     </header>
-    <div class="container">
-        <div class="myHead">
-            <div class="heading--1">
-                <h1>Calculating Pi(π)</h1>
-            </div>
-            <div class="heading--2">
-                <h1> Using Monte Carlo Simulation
-            </div>
-        </div>
-        <div class="explanation">
-            <h3>How it Works:</h3> <br>
-            The Monte Carlo method is a method of computing Pi(π). The way it works is by creating a
-            small
-            circle inside a square. The square should have a circle in it that covers it from top to bottom. A
-            small
-            arc will be placed in a random location of this square.
-            If the arc lands inside of the circle, the amount of circles inside increments by one. To calculate
-            π
-            you must do the following formula:
-            <div class="math1">
-                &#960; = 4 × (Points Inside Circle ÷ Total Points)
-            </div>
-            The higher the values of the points the closer it is to π. Enter total number of points and press
-            Start button to start the
-            simulation.
-        </div>
-        <div class="monte-method">
-            <canvas id="canvas1">
-                This is a simulation
-            </canvas>
-            <input type="number" name="inputnumber" id="inp1" value="" placeholder="Enter the number of point you want">
-            <div class="btn">
-                <button id="start">Start</button>
-            </div>
-            <div id="click_downlsoad">
-                <button id="click_download">File Download</button>
-            </div>
-            <table>
-                <tr>
-                    <th>Points Inside:</th>
-                    <th>Points Outside:</th>
-                    <th>Total Points:</th>
-                </tr>
-                <tr>
-                    <td id="inside">0</td>
-                    <td id="outside">0</td>
-                    <td id="total">0</td>
-                </tr>
-            </table>
-            <table>
-                <tr>
-                    <th>Estimated value of Pi(π) is</th>
-                </tr>
-                <tr>
-                    <td id="pi">0</td>
-                </tr>
-            </table>
-            <div id="graph">
-            </div>
-        </div>
-    </div>
-    <script src="js/mnty.js"></script>
-</body>
 
+    <main id="main">
+        <header class="sim-head"><div class="wrap sim-head__inner">
+            <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../../index.html">Home</a></li><li><a href="../../physics.html">Physics</a></li><li><a href="monte-main.html">Theory and procedure</a></li><li><span aria-current="page">Simulation</span></li></ol></nav>
+            <div class="sim-head__row"><div><h1>Monte Carlo estimate of π</h1><p class="sim-head__sub">Set your own parameters, then step or run the experiment and record observations.</p></div><a class="button button--quiet button--small" href="monte-main.html">Theory</a></div>
+        </div></header>
+        <div class="wrap sim">
+            <section class="sim__stage" aria-labelledby="stage-title"><div class="sim__stage-bar"><h2 class="sim__stage-title" id="stage-title">Uniform points in a square</h2></div><svg id="sample-plot" viewBox="0 0 400 400" role="img" aria-label="Monte Carlo samples: green inside the unit circle, orange outside"><rect x="20" y="20" width="360" height="360" fill="none" stroke="currentColor"/><circle cx="200" cy="200" r="180" fill="none" stroke="currentColor"/><path d="M20 200H380M200 20V380" stroke="currentColor" opacity=".2"/><g id="points"></g></svg><div class="stepper"><button class="icon-button icon-button--play" type="button" id="step-play" aria-label="Run steps" aria-pressed="false">▶</button><button class="icon-button" type="button" id="step-prev" aria-label="Previous step">←</button><label class="visually-hidden" for="step-range">Current step</label><input class="range" id="step-range" type="range" min="0" max="0" value="0" step="1"><button class="icon-button" type="button" id="step-next" aria-label="Next step">→</button><output class="stepper__label" id="step-label" for="step-range">Start</output></div><dl class="readouts"><div class="readout"><dt>Inside</dt><dd id="inside">0</dd></div><div class="readout"><dt>Outside</dt><dd id="outside">0</dd></div><div class="readout"><dt>Total</dt><dd id="total">0</dd></div><div class="readout readout--key"><dt>π ≈ 4 × inside / total</dt><dd id="pi">–</dd></div></dl></section>
+            <aside class="sim__panel" aria-labelledby="panel-title"><div class="sim__panel-head"><h2 id="panel-title">Set up the problem</h2></div><form class="sim__panel-body" id="setup" novalidate><div class="field"><label class="field__label" for="samples">Number of samples</label><input class="input input--mono" id="samples" value="1000" type="number" min="1" max="2000" step="1"></div><div class="field"><label class="field__label" for="seed">Random seed (repeatable)</label><input class="input input--mono" id="seed" value="12345" type="number" min="1" max="4294967295" step="1"></div><p class="field__hint">Each step generates one uniform point (x, y) in [−1, 1]². A point is inside when x² + y² ≤ 1. Run can be paused and resumed; Reset cancels it. Estimates fluctuate and need not improve every step.</p><div class="sim__actions"><button class="button" type="submit">Set up &amp; run</button><button class="button button--quiet" type="reset">Reset</button></div><p id="status" class="sim-status" role="status" aria-live="polite"></p></form></aside>
+            <div class="sim__results"><section class="sim-block"><div class="sim-block__head"><h2>Convergence of π</h2></div><div id="conv-plot"></div></section><section class="sim-block"><div class="sim-block__head"><h2>Observation table</h2><button class="button button--quiet button--small" id="download" type="button" disabled>Download CSV</button></div><div class="xp-table-wrap"><table class="xp-table"><thead><tr><th scope="col">Sample</th><th scope="col">x</th><th scope="col">y</th><th scope="col">Inside?</th><th scope="col">Inside count</th><th scope="col">π estimate</th><th scope="col">|π estimate − π|</th></tr></thead><tbody id="table-body"></tbody></table></div></section></div>
+        </div>
+    </main>
+    <footer class="site-footer"><div class="wrap">V-Lab @ ANDC · Acharya Narendra Dev College</div></footer>
+</body>
 </html>

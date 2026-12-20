@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Gram staining simulation | V-Lab @ ANDC</title>
-    <meta name="description" content="Stain a virtual bacterial smear step by step with crystal violet, Gram's iodine, alcohol and safranin, and watch Gram-positive and Gram-negative cells change colour under the microscope.">
+    <meta name="description" content="Stain a virtual bacterial smear with apparatus with crystal violet, Gram's iodine, alcohol and safranin, and watch Gram-positive and Gram-negative cells change colour under the microscope.">
     <link rel="canonical" href="https://vai938.github.io/Virtual_Labs_ANDC/bioSc/botany/gram-staining/gram-sim.html">
     <meta name="theme-color" content="#ffffff">
     <link rel="icon" href="../../../images/vlab-logo.png" type="image/png">
@@ -15,9 +15,12 @@
     <link rel="stylesheet" href="../../../assets/css/portal.css">
     <link rel="stylesheet" href="../../../assets/css/experiment.css">
     <link rel="stylesheet" href="css/gram-sim.css">
+    <link rel="stylesheet" href="../hands-on.css">
     <script>document.documentElement.classList.add("js");</script>
     <script src="../../../assets/js/portal.js" defer></script>
     <script src="../../../assets/js/experiment.js" defer></script>
+    <script src="../hands-on.js" defer></script>
+    <script src="../stain-scene.js" defer></script>
     <script src="js/gram-sim.js" defer></script>
 </head>
 
@@ -72,15 +75,8 @@
         </header>
 
         <div class="wrap sim">
-            <section class="sim__stage" aria-labelledby="stage-title">
-                <div class="sim__stage-bar">
-                    <h2 class="sim__stage-title" id="stage-title">Slide and microscope field</h2>
-                    <span id="stage-note">Fresh smear, unstained</span>
-                </div>
-                <div class="sim__canvas graph-paper">
-                    <div class="bench-grid">
-                        <figure class="panel">
-                            <svg class="slide" viewBox="0 0 300 150" role="img" aria-labelledby="slide-desc">
+            <noscript>This hands-on bench needs JavaScript. The linked theory and procedure remain available without it.</noscript>
+            <svg class="slide" viewBox="0 0 300 150" role="img" aria-labelledby="slide-desc">
                                 <desc id="slide-desc">A glass slide with a bacterial smear, seen from above. Reagents flood the slide during each step.</desc>
                                 <rect class="slide__glass" x="20" y="62" width="260" height="76" rx="4"/>
                                 <rect class="slide__frost" x="20" y="62" width="58" height="76" rx="4"/>
@@ -92,10 +88,7 @@
                                     <circle class="dropper__drop" id="drop" cx="180" cy="58" r="3.5"/>
                                 </g>
                             </svg>
-                            <figcaption id="slide-cap">Smear not yet fixed</figcaption>
-                        </figure>
-                        <figure class="panel">
-                            <svg class="scope" id="field" viewBox="-150 -150 300 300" role="img" aria-labelledby="field-desc">
+            <svg class="scope" id="field" viewBox="-150 -150 300 300" role="img" aria-labelledby="field-desc">
                                 <desc id="field-desc">Microscope field under the oil-immersion objective.</desc>
                                 <defs>
                                     <clipPath id="field-clip"><circle r="138"/></clipPath>
@@ -104,116 +97,6 @@
                                 <g id="cells" clip-path="url(#field-clip)"></g>
                                 <circle class="field__ring" r="138"/>
                             </svg>
-                            <figcaption>Microscope field, oil immersion 100×</figcaption>
-                        </figure>
-                    </div>
-                    <div class="timer" id="timer" hidden>
-                        <div class="timer__row">
-                            <span class="timer__label" id="timer-label">Crystal violet</span>
-                            <span class="timer__time" id="timer-time">0 s</span>
-                        </div>
-                        <div class="timer__track"><div class="timer__fill" id="timer-fill"></div></div>
-                    </div>
-                </div>
-                <dl class="readouts" aria-live="polite">
-                    <div class="readout"><dt>Organism</dt><dd id="ro-sample">Mixed smear</dd></div>
-                    <div class="readout"><dt>Step</dt><dd id="ro-step">1 of 6</dd></div>
-                    <div class="readout readout--key"><dt>Last reagent</dt><dd id="ro-last">None</dd></div>
-                </dl>
-            </section>
-
-            <aside class="sim__panel" aria-labelledby="panel-title">
-                <div class="sim__panel-head">
-                    <h2 id="panel-title">Procedure</h2>
-                    <p>Do the steps in order. Each reagent is rinsed off with water when its time is up.</p>
-                </div>
-                <div class="sim__panel-body">
-                    <div class="field">
-                        <label class="field__label" for="sample">Organism</label>
-                        <select class="select" id="sample">
-                            <option value="mixed">Mixed: S. aureus and E. coli</option>
-                            <option value="saureus">Staphylococcus aureus</option>
-                            <option value="bsubtilis">Bacillus subtilis</option>
-                            <option value="ecoli">Escherichia coli</option>
-                        </select>
-                        <p class="field__hint">Changing the organism starts a new slide.</p>
-                    </div>
-
-                    <ol class="steps" id="steps">
-                        <li data-step="0">Heat-fix the smear</li>
-                        <li data-step="1">Crystal violet</li>
-                        <li data-step="2">Gram’s iodine</li>
-                        <li data-step="3">Decolourise with 95% ethanol</li>
-                        <li data-step="4">Safranin</li>
-                        <li data-step="5">Blot dry and observe</li>
-                    </ol>
-
-                    <div class="step-card" id="step-card">
-                        <h3 id="card-title">Heat-fix the smear</h3>
-                        <p id="card-text">Pass the air-dried slide through the flame two or three times so the cells stick to the glass.</p>
-                        <div class="field" id="time-field" hidden>
-                            <label class="field__label" for="time"><span id="time-label">Time</span> <output class="field__value" id="time-out" for="time">60 s</output></label>
-                            <input class="range" type="range" id="time" min="0" max="120" step="5" value="60" aria-describedby="time-hint">
-                            <p class="field__hint" id="time-hint">Recommended: 60 s.</p>
-                        </div>
-                        <div class="sim__actions">
-                            <button class="button" type="button" id="apply">Heat-fix the smear</button>
-                            <button class="button button--quiet" type="button" id="skip">Skip this step</button>
-                        </div>
-                    </div>
-
-                    <p class="sim-status" id="status" role="status"></p>
-
-                    <div class="sim__actions">
-                        <button class="button button--quiet" type="button" id="reset">Start a new slide</button>
-                    </div>
-                </div>
-            </aside>
-
-            <div class="sim__results">
-                <section class="sim-block" aria-labelledby="result-title">
-                    <div class="sim-block__head">
-                        <h2 id="result-title">Result</h2>
-                    </div>
-                    <div id="verdict" class="sim-empty">Finish the procedure and observe the slide to see the Gram reaction.</div>
-                    <div class="xp-table-wrap" id="result-wrap" hidden>
-                        <table class="xp-table">
-                            <thead>
-                                <tr>
-                                    <th scope="col">Organism</th>
-                                    <th scope="col" class="t-left">Shape and arrangement</th>
-                                    <th scope="col" class="t-left">Colour seen</th>
-                                    <th scope="col" class="t-left">Reaction seen</th>
-                                    <th scope="col" class="t-left">Correct reaction</th>
-                                </tr>
-                            </thead>
-                            <tbody id="result-body"></tbody>
-                        </table>
-                    </div>
-                </section>
-
-                <section class="sim-block" aria-labelledby="log-title">
-                    <div class="sim-block__head">
-                        <h2 id="log-title">Procedure record</h2>
-                        <p>Every step you performed, in order</p>
-                    </div>
-                    <div class="xp-table-wrap">
-                        <table class="xp-table">
-                            <thead>
-                                <tr>
-                                    <th scope="col">Step</th>
-                                    <th scope="col" class="t-left">Action</th>
-                                    <th scope="col">Time</th>
-                                    <th scope="col" class="t-left">Effect on the cells</th>
-                                </tr>
-                            </thead>
-                            <tbody id="log-body">
-                                <tr><td colspan="4" class="t-left"><span class="field__hint">No steps performed yet.</span></td></tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </section>
-            </div>
         </div>
     </main>
 

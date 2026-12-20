@@ -2,624 +2,476 @@
 <html lang="en">
 
 <head>
-    <script src="https://cdn.jsdelivr.net/gh/CDNSFree2/PrismJS@latest/prism.min.js"></script>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>
-        Data-Frame
-    </title>
-    <link rel="stylesheet" href="dataFrame.css" />
-
-    <link rel="shortcut icon" href="../../images/vlab-logo.png" type="image/x-icon">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/CDNSFree2/PrismJS@latest/prism.min.css">
-
-     <!-- setting colour in text  --> 
-     <script language="javascript" type="text/javascript" src="https://codemirror.net/lib/codemirror.js"></script>
-     <script language="javascript" type="text/javascript" src="https://codemirror.net/mode/perl/perl.js"></script>
-     
-     <link rel="stylesheet" type="text/css" href="https://codemirror.net/lib/codemirror.css"></link>
-     <link rel="stylesheet" type="text/css" href="https://codemirror.net/theme/abbott.css"></link>
- 
-      <!-- ended here  -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Adding, updating and deleting DataFrame data | Computer science | V-Lab @ ANDC</title>
+    <meta name="description" content="Add rows and columns to a pandas DataFrame with loc and concat, update single values with at, and delete rows and columns with drop: theory, programs with their output and a simulation.">
+    <link rel="canonical" href="https://vai938.github.io/Virtual_Labs_ANDC/csSc/crud_df/addupdatedelete.html">
+    <meta name="theme-color" content="#ffffff">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="V-Lab @ ANDC">
+    <meta property="og:title" content="Adding, updating and deleting DataFrame data | V-Lab @ ANDC">
+    <meta property="og:description" content="Add, update and delete rows and columns of a pandas DataFrame with loc, concat, at and drop.">
+    <meta property="og:url" content="https://vai938.github.io/Virtual_Labs_ANDC/csSc/crud_df/addupdatedelete.html">
+    <meta property="og:image" content="https://vai938.github.io/Virtual_Labs_ANDC/images/logo.png">
+    <link rel="icon" href="../../images/vlab-logo.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap">
+    <link rel="stylesheet" href="../../assets/css/portal.css">
+    <link rel="stylesheet" href="../../assets/css/experiment.css">
+    <script>document.documentElement.classList.add("js");</script>
+    <script src="../../assets/js/portal.js" defer></script>
+    <script src="../../assets/js/experiment.js" defer></script>
+    <script src="../../assets/vendor/prism/prism.js" defer></script>
 </head>
 
 <body>
-    <header>
-        <div class="logo"><img class="logo" src="../../images/logo.png"></div>
-        <h1>V-Lab @ ANDC</h1>
-        <ul class="navigation">
-            <li><a href="../../index.html">Home</a></li>
-            <li><a href="../../index.html#labs_section">Labs</a></li>
-            <li><a href="../../index.html#team">Team</a></li>
-            <li><a href="https://www.andcollege.du.ac.in/" target="_blank" rel="noopener noreferrer">College
-                    Website</a>
-            </li>
-        </ul>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="wrap site-header__inner">
+            <a class="brand" href="../../index.html" aria-label="V-Lab @ ANDC home">
+                <img src="../../images/optimized/vlab-logo.webp" width="40" height="38" alt="">
+                <span class="brand__text">
+                    <span class="brand__name">V-Lab @ ANDC</span>
+                    <span class="brand__sub">Acharya Narendra Dev College, University of Delhi</span>
+                </span>
+            </a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+                <span class="nav-toggle__bars" aria-hidden="true"></span>Menu
+            </button>
+            <nav id="site-nav" class="site-nav" aria-label="Main">
+                <ul>
+                    <li><a href="../../index.html#labs_section" aria-current="true">Experiments</a></li>
+                    <li><a href="../../index.html#about">About</a></li>
+                    <li><a href="../../team.html">Team</a></li>
+                    <li><a href="../../index.html#resources">Resources</a></li>
+                </ul>
+            </nav>
+        </div>
     </header>
-    <div class="exp-heading">
-        <h1>DATA FRAMES</h1>
-    </div>
-    <nav>
-        <div class="boxq">
-            <a class="internal_link" href="#aim">
-                <img class="icon"
-                    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBmpbB3jSjMF-FDgIL1E-eRN6eeCDLSsvoAQ&usqp=CAU"><br>
-                Aim</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#theory">
-                <img class="icon" src="https://cdn-icons-png.flaticon.com/512/1648/1648697.png"><br>
-                Theory</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#procedure">
-                <img class="icon"
-                    src="https://cdn4.iconfinder.com/data/icons/project-management-1-11/65/23-512.png"><br>
-                Procedure</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#practice">
-                <img class="icon"
-                    src="https://static.rfstat.com/renderforest/images/v2/landing-pics/logo-animation/editable-minimal.png?v=6"><br>
-                Practice</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#code">
-                <img class="icon"
-                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Python-logo-notext.svg/110px-Python-logo-notext.svg.png"><br>
-                Python Code</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#quiz">
-                <img class="icon"
-                    src="https://img.favpng.com/21/11/8/new-york-city-fotolia-stock-photography-sales-png-favpng-f9ZiUMqBcZK0LNfZPfC674ZxZ_t.jpg"><br>
-                Quiz</a>
-        </div>
-        <!-- <div class="boxq">
-            <a class="internal_link" href="#observation">
-                <img class="icon"
-                    src="https://img.freepik.com/free-vector/business-management-vector_53876-44131.jpg?size=338&ext=jpg"><br>
-                Observations</a>
-        </div> -->
-        <div class="boxq">
-            <a class="internal_link" href="#result">
-                <img class="icon"
-                    src="https://cdn4.iconfinder.com/data/icons/collection-of-online-business-icons/64/Board_Chart_Results_Business-512.png"><br>
-                Result</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#references">
-                <img class="icon" src="https://image.pngaaa.com/134/5592134-middle.png"><br>
-                References</a>
-        </div>
-    </nav>
-    <section id="exp">
-        <div class="container">
-            <div class="box" id="aim">
-                <div class="title">
-                    <h2 class="heading">Aim</h2>
-                </div>
-                <div class="desc1">
-                    <p class="desc">To add, delete and update data in a DataFrame</p>
-                </div>
-            </div>
-            <div class="box" id="theory">
-                <div class="title">
-                    <h1 class="heading">Theory</h1><br>
-                </div>
-                <div class="desc1">
-                    <div class="add_theory">
-                        <h3>What is Adding Rows in DataFrame</h3><br>
-                        <p>The addition of content in the data frame is referred to as adding rows in a dataframe .
-                            There are many ways to add rows in a data frame out of which we detail three different
-                            methods below::</p>
-                        <h4>Sample DataFrame:</h4>
-                        <p class="code_view">
-                            import pandas as pd <br>
-                            info= {<br>
-                            "Num":[12,14,13,12,14,13,15],<br>
-                            "NAME":['John','Camili','Rheana','Joseph','Amanti','Alexa','Siri']<br>
-                            }<br>
-                            data = pd.DataFrame(info)<br>
-                            print("Original Data frame:\n")<br>
-                            print(data)<br>
-                        </p>
-                        <h3 style="padding: 10px 10px;">Method to add data to data frame</h3>
-                        <h4  style="padding: 10px 20px; ">Using Python loc() method to add a single row in the dataframe.</h4>
-                        <p style="padding-left: 20px;">
-                            Python loc() method enables us to add one row at the specified location of the data
-                            frame at a time. In order to add a row at the end of a data frame,
-                            len(dataFrame.index) is used which gives the total number of rows in the data frame. <br>
-                            Syntax: <br>
-                            dataFrame.loc[len(dataFramef.index)]=' values ' <br>
-                            Example: <br>
-                            dataFrame.loc[len(dataFrame.index)] = [ 18 , 'Amit'] <br>
-                        </p>
-                    </div>
-                    <div class="del_thoery">
-                        <h3>What is deleting row in dataframe</h3>
-                        <p style="padding:5px 20px;">The deleting of existing data in the data frame is referred to as deleting. Out of multiple
-                            ways for deleting the content of a data frame, we detail one methods for "Deleting the
-                            DataFrame" below:
-                        </p>
-                        <h3>Method to add data to data frame</h3>
-                        <h4 style="padding: 10px 10px;">Using python drop method to delete a column or row
-                        </h4>
-                        <p style="padding-left: 20px;">The default way to use “drop” to remove columns is to provide the column names to be deleted
-                            along with specifying the “axis” parameter to be 1. <br>
-                            Syntax : <br>
-                            DataFrame.drop(labels=None, axis=0, index=None, columns=None, level=None, inplace=False,
-                            errors='raise')<br>
-                            Example :<br>
 
-                        </p>
-                        <p class="code_view">
-                            data = data.drop(columns="anyName") <br>
-                            data = data.drop(columns=["anyName", "anyOtherName"])<br>
-                            data = data.drop(columns=data.columns[3])<br>
-                            data = data.drop(labels=0, axis=0)<br>
-                            data = data.drop(labels=[1,15,20], axis=0)<br>
-                        </p>
-                    </div>
-                    <div class="updt_theory">
-                        <h3>What is updating single element of row in dataframe</h3>
-                        <p style="padding-left: 30px;">
-                            The modification of existing data in the data frame is referred to as updating. Out of
-                            multiple ways for updating the content of a data frame, we detail four different methods
-                            forn "Updating the DataFrame" below:
-                        </p>
-                        <h3>Method to update data to data frame</h3>
-                        <h4 style="padding: 10px 30px;">Using Python at() method to update a single element of a row</h4>
-                        <p style="padding-left: 40px;">Python at() method enables us to update the value of one element in a data frame at a time .
-                            <br>
-                            Syntax: <br>
-                            dataframe.at[index,'column-name']='new value' <br>
-                            Example: <br>
-                        </p>
-                        <p class="code_view">
-                            df.at[‘Row1’,,'Name']='Siya Agarwal' <br>
-                            df.at[‘Row2’, 'Name']='Nilesh Pandey' <br>
-                            print(df) <br>
-                        </p>
-                    </div>
-                </div>
-            </div>
-            <div class="box" id="procedure">
-                <div class="title">
-                    <h2 class="heading">Procedure</h2>
-                </div>
-                <div class="desc1">
+    <main id="main">
+        <header class="xp-head graph-paper">
+            <div class="wrap xp-head__inner">
+                <nav class="breadcrumb" aria-label="Breadcrumb">
                     <ol>
-                        <li>On the first page, a DataFrame is provided that will be used throughout the experiment.</li>
-                        <li>A code section is provided on the left side, where all the sample codes are displayed</li>
-                        <li>A run button is provided at the bottom.
-                        </li>
-                        <li>The output section is given on the right side, where all the generated outputs are
-                            displayed.</li>
-                        <li>Various methods are available in Python to add rows in the dataframe. Hence a list of the
-                            different techniques and their codes is provided in a dropdown menu, which can be accessed
-                            through the "Method" button.</li>
-                        <li>Select the desired method and run the respective code.
-                        </li>
-                        <li>A "Try Yourself" button is also provided to try other code combinations.
-                        </li>
+                        <li><a href="../../index.html">Home</a></li>
+                        <li><a href="../comp.html">Computer science</a></li>
+                        <li><span aria-current="page">DataFrame, set III</span></li>
                     </ol>
+                </nav>
+                <h1>Adding, updating and deleting DataFrame data</h1>
+                <p class="xp-head__lede">Add rows with <code>loc</code> and <code>pd.concat()</code>, add a column, change single values with <code>at</code>, and delete rows and columns with <code>drop()</code>.</p>
+                <div class="xp-head__actions">
+                    <a class="button" href="crud-sim.html">Open the simulation</a>
+                    <a class="button button--quiet" href="#program">Read the program</a>
                 </div>
+                <dl class="xp-meta">
+                    <div><dt>Paper</dt><dd>Data handling with pandas</dd></div>
+                    <div><dt>Language</dt><dd>Python 3 with pandas</dd></div>
+                    <div><dt>Simulation</dt><dd>DataFrame editor that runs in the browser</dd></div>
+                </dl>
             </div>
-            <div class="box" id="practice">
-                <div class="title">
-                    <h2 class="heading">Practice</h2>
-                </div>
-                <div class="desc1">
-                    <h1 class="instruc">Instructions:</h1>
-                    <p class="detl">Just click the next button to see which element goes to which position.</p>
-                </div>
-                <div class="practice">
-                    <div class="container_add">
-                        <h3>ADD A DATA IN A DATAFRAME</h3>
-                        <h4 style="font-weight: 200;" class="detl-1">On runing:
-                            pandas.DataFrame([[1,2,3],[4,5,6],[7,8,9]],
-                            [0,1,2],['One','Two','Three'] )</h4>
-                        <div class="cont">
-                            <h1 class="anim an--1">[</h1>
-                            <h1 class="anim an--2">[</h1>
-                            <h1 class="anim an--3">1</h1>
-                            <h1>,</h1>
-                            <h1 class="anim an--4">2</h1>
-                            <h1>,</h1>
-                            <h1 class="anim an--5">3</h1>
-                            <h1 class="anim an--6">]</h1>
-                            <h1>,</h1>
-                            <h1 class="anim an--7">[</h1>
-                            <h1 class="anim an--8">4</h1>
-                            <h1>,</h1>
-                            <h1 class="anim an--9">5</h1>
-                            <h1>,</h1>
-                            <h1 class="anim an--10">6</h1>
-                            <h1 class="anim an--11">]</h1>
-                            <h1>,</h1>
-                            <h1 class="anim an--12">[</h1>
-                            <h1 class="anim an--13">7</h1>
-                            <h1>,</h1>
-                            <h1 class="anim an--14">8</h1>
-                            <h1>,</h1>
-                            <h1 class="anim an--15">9</h1>
-                            <h1 class="anim an--16">]</h1>
-                            <h1 class="anim an--17">]</h1>
-                        </div>
-                        <div class="tbl">
-                            <table class="table-anim">
-                                <tr>
-                                    <td colspan="4">Name of Columns</td>
-                                </tr>
-                                <tr>
-                                    <td>Row Index</td>
-                                    <td>'One'</td>
-                                    <td>'Two'</td>
-                                    <td>'Three'</td>
-                                </tr>
-                                <tr class="rw--1">
-                                    <td>0</td>
-                                    <td class="tblDt dt--3">1</td>
-                                    <td class="tblDt dt--4">2</td>
-                                    <td class="tblDt dt--5">3</td>
-                                </tr>
-                                <tr class="rw--7">
-                                    <td>1</td>
-                                    <td class="tblDt dt--8">4</td>
-                                    <td class="tblDt dt--9">5</td>
-                                    <td class="tblDt dt--10">6</td>
-                                </tr>
-                                <tr class="rw--12">
-                                    <td>2</td>
-                                    <td class="tblDt dt--13">7</td>
-                                    <td class="tblDt dt--14">8</td>
-                                    <td class="tblDt dt--15">9</td>
-                                </tr>
-                            </table>
-                        </div>
-                        <h1 class="obs">Observation</h1>
-                        <div class="observ">
-                            <p class="det det--1"></p>
-                            <p class="det det--2">The start of row 0</p>
-                            <p class="det det--3">The element 1 of sub-list 1 is assigned to [ 0 , 0 ] in the DataFrame
-                            </p>
-                            <p class="det det--4">The element 2 of sub-list 1 is assigned to [ 0 , 1 ] in the DataFrame
-                            </p>
-                            <p class="det det--5">The element 3 of sub-list 2 is assigned to [ 0 , 2 ] in the DataFrame
-                            </p>
-                            <p class="det det--6">The end of row 0</p>
-                            <p class="det det--7">The start of row 1</p>
-                            <p class="det det--8">The element 4 of sub-list 2 is assigned to [ 1 , 0 ] in the DataFrame
-                            </p>
-                            <p class="det det--9">The element 5 of sub-list 2 is assigned to [ 1 , 1 ] in the DataFrame
-                            </p>
-                            <p class="det det--10">The element 6 of sub-list 3 is assigned to [ 1 , 2 ] in the DataFrame
-                            </p>
-                            <p class="det det--11">The end of row 1</p>
-                            <p class="det det--12">The start of row 2</p>
-                            <p class="det det--13">The element 7 of sub-list 3 is assigned to [ 2 , 0 ] in the DataFrame
-                            </p>
-                            <p class="det det--14">The element 8 of sub-list 3 is assigned to [ 2 , 1 ] in the DataFrame
-                            </p>
-                            <p class="det det--15">The element 9 of sub-list 4 is assigned to [ 2 , 2 ] in the DataFrame
-                            </p>
-                            <p class="det det--16">The end of row 2</p>
-                            <p class="det det--17">The end of row 3</p>
-                        </div>
-                        <button class="nxt">Next</button>
+        </header>
+
+        <div class="wrap xp-layout">
+            <nav class="xp-toc" aria-label="On this page">
+                <p class="xp-toc__title">On this page</p>
+                <ol>
+                    <li><a href="#aim">Aim</a></li>
+                    <li><a href="#theory">Theory</a></li>
+                    <li><a href="#procedure">Procedure</a></li>
+                    <li><a href="#program">Program</a></li>
+                    <li><a href="#simulation">Simulation</a></li>
+                    <li><a href="#result">Result</a></li>
+                    <li><a href="#self-check">Self-check</a></li>
+                    <li><a href="#references">References</a></li>
+                </ol>
+                <p class="xp-toc__sim"><a class="button button--small" href="crud-sim.html">Open the simulation</a></p>
+            </nav>
+
+            <article class="xp-body">
+                <section class="xp-section" id="aim" aria-labelledby="aim-title">
+                    <h2 id="aim-title">Aim</h2>
+                    <div class="xp-prose">
+                        <p class="xp-lead">To add, update and delete rows and columns of a DataFrame.</p>
                     </div>
-                    <div class="container-delete">
-                        <b style="padding-left: 60px;">
-                            DELETE A DATA IN A DATAFRAME
-                        </b>
-                        <h4>Python drop() method to delete rows/columns in a DataFrame.</h4>
-                        <h4> Syntax:</h4>
-                        <p class="detl-1">df = pandas.DataFrame([[1,2,3],[4,5,6],[7,8,9]], [0,1,2],['One','Two','Three']
-                            )</p>
-                        <p class="detl-1" style="color: red;" id="del-reflct"> df.drop( 1, axis =0 , inplace = True)</p>
-                        <div class="tbl">
-                            <table class="table-anim">
-                                <tr>
-                                    <td colspan="4">Name of Columns</td>
-                                </tr>
-                                <tr>
-                                    <td>Row Index</td>
-                                    <td>'One'</td>
-                                    <td>'Two'</td>
-                                    <td>'Three'</td>
-                                </tr>
-                                <tr>
-                                    <td>0</td>
-                                    <td>1</td>
-                                    <td>2</td>
-                                    <td>3</td>
-                                </tr>
-                                <tr id="del">
-                                    <td>1</td>
-                                    <td>4</td>
-                                    <td>5</td>
-                                    <td>6</td>
-                                </tr>
-                                <tr>
-                                    <td>2</td>
-                                    <td>7</td>
-                                    <td>8</td>
-                                    <td>9</td>
-                                </tr>
-                            </table>
-                        </div>
-                        <h1 class="obs">Observation</h1>
-                        <div class="observ-uptd detl-1">
-                            <p class="dlt-obs-1">click on delete to delete second row with the help of above dataframe
-                                delete code</p>
-                            <p class="dlt-obs-2" style="display: none;">click on reset for doing it again</p>
-                        </div>
-                        <button id="dlt-btn" onclick="Delete()" class="dlt">DELETE</button>
+                </section>
+
+                <section class="xp-section" id="theory" aria-labelledby="theory-title">
+                    <h2 id="theory-title">Theory</h2>
+                    <div class="xp-prose">
+                        <p class="xp-lead">A DataFrame can grow and shrink after it is created: rows and columns can be added and removed, and single values can be changed.</p>
+                        <p>The examples in this section use the DataFrame below.</p>
                     </div>
-                    <div class="container-update">
-                        <b>
-                            UPDATE A DATA IN A DATAFRAME
-                        </b>
-                        <h4>Python replace() method to update values in a DataFrame.</h4>
-                        <h4> Syntax:</h4>
-                        <p class="detl-1">df = pandas.DataFrame([[1,2,3],[4,5,6],[7,8,9]], [0,1,2],['One','Two','Three']
-                            )</p>
-                        <p class="detl-1" style="color: red;" id="updt-reflct"> df.replace(to_replace =2,value =3)</p>
-                        <div class="tbl">
-                            <table class="table-anim">
-                                <tr>
-                                    <td colspan="4">Name of Columns</td>
-                                </tr>
-                                <tr>
-                                    <td>Row Index</td>
-                                    <td>'One'</td>
-                                    <td>'Two'</td>
-                                    <td>'Three'</td>
-                                </tr>
-                                <tr>
-                                    <td>0</td>
-                                    <td>1</td>
-                                    <td id="updt-2->3">2</td>
-                                    <td>3</td>
-                                </tr>
-                                <tr>
-                                    <td>1</td>
-                                    <td>4</td>
-                                    <td>5</td>
-                                    <td>6</td>
-                                </tr>
-                                <tr>
-                                    <td>2</td>
-                                    <td>7</td>
-                                    <td>8</td>
-                                    <td>9</td>
-                                </tr>
-                            </table>
-                        </div>
-                        <h1 class="obs">Observation</h1>
-                        <div class="observ-uptd detl-1">
-                            <p class="obs-1">chick on update to replace value 2 with 3 with the help of above dataframe
-                                replace code</p>
-                            <p class="obs-2" style="display: none;">click on reset for doing it again</p>
-                        </div>
-                        <button id="updt-btn" onclick="update()" class="updt">Update</button>
+                    <figure class="xp-code">
+                        <figcaption class="xp-code__bar">
+                            <span class="xp-code__name">sample.py</span>
+                            <button class="xp-code__copy" type="button">Copy</button>
+                        </figcaption>
+<pre><code class="language-python">import pandas as pd
+
+info = {"Num": [12, 14, 13, 12, 14, 13, 15],
+        "NAME": ['John', 'Camili', 'Rheana', 'Joseph', 'Amanti', 'Alexa', 'Siri']}
+data = pd.DataFrame(info)
+print("Original DataFrame:")
+print(data)</code></pre>
+                    </figure>
+<pre class="xp-output">Original DataFrame:
+   Num    NAME
+0   12    John
+1   14  Camili
+2   13  Rheana
+3   12  Joseph
+4   14  Amanti
+5   13   Alexa
+6   15    Siri</pre>
+
+                    <div class="xp-prose">
+                        <h3>Adding a row with loc</h3>
+                        <p><code>loc</code> selects rows and columns by their labels. Assigning a list of values to a row label that does not exist yet adds a new row with that label. With the default labels 0, 1, 2, …, the next free label is the number of rows, <code>len(data.index)</code>:</p>
                     </div>
-                </div>
-            </div>
-            <div class="box" id="code">
-                <div class="title">
-                    <h2 class="heading">Python Code</h2>
-                     <select name="select methods" id="method">
-                        <option value="m1" class="methods">Method 1</option>
-                        <option value="m2" class="methods">Method 2</option>
-                        <option value="m3" class="methods">Method 3</option>
-                        <option value="m4" class="methods">Method 4</option>
-                        <option value="m5" class="methods">Method 5</option>
-                        <option value="m6" class="methods">Method 6</option>
-                    </select>
-                    <span class="desc-p2">Using python loc() method to add row in dataframe.</span>
-                    <!--
-                    <iframe src="https://www.online-python.com/rIVlbs6AC7" width="100%" height="700" frameborder="2"
-                        marginwidth="0" marginheight="0" allowfullscreen class="code-1 codes"></iframe>
-                    <iframe src="https://www.online-python.com/vIzhYrkgNJ" width="100%" height="700" frameborder="2"
-                        marginwidth="0" marginheight="0" allowfullscreen class="code-2 codes"></iframe>
-                    <iframe src="https://www.online-python.com/96PIXZ7SxC" width="100%" height="700" frameborder="2"
-                        marginwidth="0" marginheight="0" allowfullscreen class="code-3 codes"></iframe>
-                    <iframe src="https://www.online-python.com/rB2YdXTGgW" width="100%" height="700" frameborder="2"
-                        marginwidth="0" marginheight="0" allowfullscreen class="code-4 codes"></iframe>
-                    <iframe src="https://www.online-python.com/9Ed4ieI5w0" width="100%" height="700" frameborder="2"
-                        marginwidth="0" marginheight="0" allowfullscreen class="code-5 codes"></iframe>
-                    <iframe src="https://www.online-python.com/GYnCs8OJVW" width="100%" height="700" frameborder="2"
-                        marginwidth="0" marginheight="0" allowfullscreen class="code-6 codes"></iframe> -->
-                        <form action="/runcode" method="post">
-                            <!-- {% csrf_token %} -->
-                            <div class="main">
-                        <div class="form-group" >
-                          <div class="label">
-                          <label for="codearea" id="lb">Code Area</label>
-                        </div>
-                          <div class="input">
-                           
-                          <textarea type="text" class="form-control" id="icodearea" name="codearea" rows="10" onkeydown="if(event.keyCode===9){var v=this.value,s=this.selectionStart,e=this.selectionEnd;this.value=v.substring(0, s)+'\t'+v.substring(e);this.selectionStart=this.selectionEnd=s+1;return false;}">import pandas as pd
-data ={'Name':['Siya','Nilesh','Amit'
-                ,'Rishabh','Shahnawaz'],
-'Marks':[20,10,15,5,10]} 
-df=pd.DataFrame(data) 
+                    <figure class="xp-code">
+                        <figcaption class="xp-code__bar">
+                            <span class="xp-code__name">add_row.py</span>
+                            <button class="xp-code__copy" type="button">Copy</button>
+                        </figcaption>
+<pre><code class="language-python">data.loc[len(data.index)] = [18, 'Amit']
+print(data)</code></pre>
+                    </figure>
+<pre class="xp-output">   Num    NAME
+0   12    John
+1   14  Camili
+2   13  Rheana
+3   12  Joseph
+4   14  Amanti
+5   13   Alexa
+6   15    Siri
+7   18    Amit</pre>
+                    <div class="xp-prose">
+                        <p>The list must give one value per column, in column order. If the label already exists, <code>loc</code> overwrites that row instead of adding one. This happens after a row has been deleted: the number of rows is then smaller than the largest label, so <code>len(data.index)</code> can name a row that is still there.</p>
+
+                        <h3>Adding rows with pd.concat()</h3>
+                        <p><code>pd.concat([df, df2])</code> returns a new DataFrame with the rows of <code>df2</code> below those of <code>df</code>. Pass <code>ignore_index=True</code> to number the rows 0, 1, 2, … again; without it the labels of both frames are kept and may repeat. Columns that only one frame has are filled with <code>NaN</code> in the other's rows.</p>
+                        <p>Older material uses <code>df.append(df2)</code> for this. <code>DataFrame.append()</code> was deprecated in pandas 1.4 and removed in pandas 2.0, so it now raises <code>AttributeError</code>; use <code>pd.concat()</code> instead.</p>
+
+                        <h3>Adding a column</h3>
+                        <p>Assigning a list to a new column label, <code>df['Grade'] = ['A', 'C', 'B', 'D', 'C']</code>, adds a column. The list needs one value per row.</p>
+
+                        <h3>Updating a value with at</h3>
+                        <p><code>df.at[row_label, column_label] = value</code> changes the single value at that row and column. Both labels must exist. The syntax is:</p>
+                    </div>
+<pre class="xp-output">DataFrame.at[row_label, column_label] = new_value</pre>
+                    <div class="xp-prose">
+                        <p>For example, <code>df.at['Row1', 'Name'] = 'Siya Agarwal'</code> changes the name in row <code>Row1</code>. The new value must suit the column: in pandas 3, putting 18.5 into a column of whole numbers raises <code>TypeError: Invalid value '18.5' for dtype 'int64'</code>, where pandas 2 converted the column to decimals with a warning.</p>
+
+                        <h3>Deleting rows and columns with drop()</h3>
+                        <p><code>drop()</code> returns a new DataFrame without the rows or columns named; assign the result to keep it. Its main forms are:</p>
+                    </div>
+<pre class="xp-output">DataFrame.drop(labels=None, axis=0, index=None, columns=None, inplace=False)</pre>
+                    <dl class="xp-symbols">
+                        <dt><code>labels</code></dt><dd>the row or column labels to delete, one label or a list</dd>
+                        <dt><code>axis</code></dt><dd>where <code>labels</code> are looked for: 0 (or <code>'index'</code>) for rows, 1 (or <code>'columns'</code>) for columns</dd>
+                        <dt><code>index</code>, <code>columns</code></dt><dd>another way to name rows or columns, without <code>axis</code>: <code>drop(index=2)</code>, <code>drop(columns='NAME')</code></dd>
+                        <dt><code>inplace</code></dt><dd>if <code>True</code>, change the DataFrame itself and return <code>None</code></dd>
+                    </dl>
+                    <figure class="xp-code">
+                        <figcaption class="xp-code__bar">
+                            <span class="xp-code__name">drop.py</span>
+                            <button class="xp-code__copy" type="button">Copy</button>
+                        </figcaption>
+<pre><code class="language-python">print(data.drop(columns="NAME"))          # delete a column by its label
+print(data.drop(columns=data.columns[1]))  # the same column, by its position
+print(data.drop(labels=0, axis=0))         # delete the row labelled 0
+print(data.drop(labels=[1, 5], axis=0))    # delete rows 1 and 5</code></pre>
+                    </figure>
+                    <div class="xp-prose">
+                        <p>Here <code>data</code> is the sample DataFrame of seven rows. The first two calls print the <code>Num</code> column alone; the last two print:</p>
+                    </div>
+<pre class="xp-output">   Num    NAME
+1   14  Camili
+2   13  Rheana
+3   12  Joseph
+4   14  Amanti
+5   13   Alexa
+6   15    Siri
+   Num    NAME
+0   12    John
+2   13  Rheana
+3   12  Joseph
+4   14  Amanti
+6   15    Siri</pre>
+                    <div class="xp-prose">
+                        <p>The remaining rows keep their labels. Dropping a label that does not exist raises <code>KeyError</code>, for example <code>KeyError: '[9] not found in axis'</code>.</p>
+                    </div>
+                </section>
+
+                <section class="xp-section" id="procedure" aria-labelledby="procedure-title">
+                    <h2 id="procedure-title">Procedure</h2>
+                    <ol class="xp-steps">
+                        <li><p><strong>Look at the starting DataFrame.</strong> The simulation starts from five students and their marks.</p></li>
+                        <li><p><strong>Choose an operation.</strong> Add a row with <code>loc</code>, add rows with <code>pd.concat()</code>, add a column, update a value with <code>at</code>, or delete a row or a column with <code>drop()</code>.</p></li>
+                        <li><p><strong>Fill in the values and apply.</strong> The statement is added to the program, the table changes and the printed DataFrame appears in the output history.</p></li>
+                        <li><p><strong>Experiment.</strong> Delete a row, then add one with <code>loc</code> to see a row overwritten. Undo a step or reset to start again.</p></li>
+                    </ol>
+                </section>
+
+                <section class="xp-section" id="program" aria-labelledby="program-title">
+                    <h2 id="program-title">Program</h2>
+                    <div class="xp-prose">
+                        <h3>Adding a row with loc</h3>
+                    </div>
+                    <figure class="xp-code">
+                        <figcaption class="xp-code__bar">
+                            <span class="xp-code__name">loc_add.py</span>
+                            <button class="xp-code__copy" type="button">Copy</button>
+                        </figcaption>
+<pre><code class="language-python">import pandas as pd
+
+data = {'Name': ['Siya', 'Nilesh', 'Amit', 'Rishabh', 'Shahnawaz'],
+        'Marks': [20, 10, 15, 5, 10]}
+df = pd.DataFrame(data)
+print(df)
+
+# Add a row at the end with loc
 df.loc[len(df.index)] = ['Amit', 18]
-print(df)                   </textarea>
-                        </div>
-                        </div>
-                      
-                        <div class="form-group" >
-                          
-                          <label for="output" id="out">Output</label>
-                          <div class="output">
-                      
-                          <textarea type="text" class="form-control" id="output" name="output" rows="4" disabled> {{ output }} 
-                          </textarea>
-                        </div>
-                      </div>
-                      </div>
-                        <button type="submit" id="btn1" class="btn btn-primary">Submit</button><br>
-                        <button type="reset" id="btn2" class="btn btn-primary">Reset</button> 
-                        <button type="submit" id="btn3" class="btn btn-primary">Next</button>
-                      </form>
-                    <div style="height: 100px; width: 100px;"></div>
-                </div>
-            </div>
-            <div class="box" id="quiz">
-                <div class="title">
-                    <h2 class="heading" id="quiz1">Quiz</h2>
-                </div>
+print(df)</code></pre>
+                    </figure>
+<pre class="xp-output">        Name  Marks
+0       Siya     20
+1     Nilesh     10
+2       Amit     15
+3    Rishabh      5
+4  Shahnawaz     10
+        Name  Marks
+0       Siya     20
+1     Nilesh     10
+2       Amit     15
+3    Rishabh      5
+4  Shahnawaz     10
+5       Amit     18</pre>
 
-                <br>
-                <div class="quiz_cont" id="quiz">
-                    <div class="quiz_head">
-                        <h2 id="ques">Q1. In given code dataframe ‘D1’ has ___ rows and ____ columns.<br><br>
-
-                            &nbsp &nbsp import pandas as pd <br>
-                            &nbsp &nbsp LoD = [{‘a’:10, ‘b’:20}, {‘a’:5, ‘b’:10, ‘c’:20},{‘a’:7, ‘d’:10, ‘e’:20}] <br>
-                            &nbsp &nbsp D1 = pd.DataFrame(LoD) <br>
-                            <ul type="none" class="opts"><br>
-                                <li onclick="selected(this)" class="wrng-ans">
-                                    3,3
-                                </li>
-
-                                <li onclick="selected(this)" class="rigt-ans">
-                                    3,5
-                                </li>
-                                <li onclick="selected(this)" class="wrng-ans">
-                                    None of the above
-                                </li>
-
-                            </ul>
-                        </h2>
-                        <h2 id="ques"><br> Q2. Which method is used to add a new row to a DataFrame <br>
-                            <br>
-                            <ul type="none" class="opts">
-                                <li onclick="selected(this)" class="wrng-ans">
-                                    rloc[]
-                                </li>
-
-                                <li onclick="selected(this)" class="wrng-ans">
-                                    iloc[]
-                                </li>
-                                <li onclick="selected(this)" class="rigt-ans">
-                                    loc[]
-                                </li>
-
-                            </ul>
-                        </h2>
-                        <h2 id="ques"> <br> Q3. Which method is used to delete row or column in DataFrame? <br>
-                            <br>
-                            <ul type="none" class="opts">
-                                <li onclick="selected(this)" class="rigt-ans">
-                                    drop()
-                                </li>
-
-                                <li onclick="selected(this)" class="wrng-ans">
-                                    delete()
-                                </li>
-
-
-                                <li onclick="selected(this)" class="wrng-ans">
-                                    loc[]
-                                </li>
-
-                            </ul>
-                        </h2>
-                        <h2 id="ques"><br> Q4. To delete a row, the parameter axis of function drop( ) is assigned the
-                            value ______
-                            <br>
-
-
-                            <br>
-                            <ul type="none" class="opts">
-                                <li onclick="selected(this)" class="wrng-ans">
-                                    2
-                                </li>
-
-                                <li onclick="selected(this)" class="rigt-ans">
-                                    1
-                                </li>
-
-
-                                <li onclick="selected(this)" class="wrng-ans">
-                                    3
-                                </li>
-
-                            </ul>
-                        </h2>
-                        <h2 id="ques"><br> Q5. We can use the __ method to merge two DataFrames <br>
-
-
-                            <br>
-                            <ol type="none" class="opts">
-                                <li onclick="selected(this)" class="wrng-ans">
-                                    join()
-                                </li>
-
-                                <li onclick="selected(this)" class="wrng-ans">
-                                    drop()
-                                </li>
-
-
-                                <li onclick="selected(this)" class="rigt-ans">
-                                    append()
-                                </li>
-
-                            </ol>
-                        </h2>
-
+                    <div class="xp-prose">
+                        <h3>Adding rows with pd.concat()</h3>
                     </div>
+                    <figure class="xp-code">
+                        <figcaption class="xp-code__bar">
+                            <span class="xp-code__name">concat_add.py</span>
+                            <button class="xp-code__copy" type="button">Copy</button>
+                        </figcaption>
+<pre><code class="language-python">import pandas as pd
 
+data = {'Name': ['Siya', 'Nilesh', 'Amit', 'Rishabh', 'Shahnawaz'],
+        'Marks': [20, 10, 15, 5, 10]}
+df = pd.DataFrame(data)
+
+# Add the rows of a second DataFrame with concat
+data2 = {'Name': ['Amit', 'Divyam', 'Taneesha', 'Sahiba', 'Piyush'],
+         'Marks': [18, 15, 17, 19, 12]}
+df2 = pd.DataFrame(data2)
+df = pd.concat([df, df2], ignore_index=True)
+print(df)</code></pre>
+                    </figure>
+<pre class="xp-output">        Name  Marks
+0       Siya     20
+1     Nilesh     10
+2       Amit     15
+3    Rishabh      5
+4  Shahnawaz     10
+5       Amit     18
+6     Divyam     15
+7   Taneesha     17
+8     Sahiba     19
+9     Piyush     12</pre>
+
+                    <div class="xp-prose">
+                        <h3>Updating with at and deleting with drop()</h3>
+                    </div>
+                    <figure class="xp-code">
+                        <figcaption class="xp-code__bar">
+                            <span class="xp-code__name">update_delete.py</span>
+                            <button class="xp-code__copy" type="button">Copy</button>
+                        </figcaption>
+<pre><code class="language-python">import pandas as pd
+
+data = {'Name': ['Siya', 'Nilesh', 'Amit', 'Rishabh', 'Shahnawaz'],
+        'Marks': [20, 10, 15, 5, 10]}
+df = pd.DataFrame(data, index=['Row1', 'Row2', 'Row3', 'Row4', 'Row5'])
+
+# Update single elements with at
+df.at['Row1', 'Name'] = 'Siya Agarwal'
+df.at['Row2', 'Name'] = 'Nilesh Pandey'
+print(df)
+
+# Delete a row and a column with drop
+df = df.drop(labels='Row4', axis=0)
+df = df.drop(columns='Marks')
+print(df)</code></pre>
+                    </figure>
+<pre class="xp-output">               Name  Marks
+Row1   Siya Agarwal     20
+Row2  Nilesh Pandey     10
+Row3           Amit     15
+Row4        Rishabh      5
+Row5      Shahnawaz     10
+               Name
+Row1   Siya Agarwal
+Row2  Nilesh Pandey
+Row3           Amit
+Row5      Shahnawaz</pre>
+
+                    <div class="xp-prose">
+                        <h3>A row overwritten after a delete</h3>
+                        <p>After row 2 is deleted the frame has four rows, so <code>len(df.index)</code> is 4. Row 4 still exists, and <code>loc</code> overwrites Shahnawaz instead of adding a row.</p>
+                    </div>
+                    <figure class="xp-code">
+                        <figcaption class="xp-code__bar">
+                            <span class="xp-code__name">overwrite.py</span>
+                            <button class="xp-code__copy" type="button">Copy</button>
+                        </figcaption>
+<pre><code class="language-python">import pandas as pd
+
+df = pd.DataFrame({'Name': ['Siya', 'Nilesh', 'Amit', 'Rishabh', 'Shahnawaz'],
+                   'Marks': [20, 10, 15, 5, 10]})
+df = df.drop(labels=2, axis=0)
+df.loc[len(df.index)] = ['Amit', 18]
+print(df)</code></pre>
+                    </figure>
+<pre class="xp-output">      Name  Marks
+0     Siya     20
+1   Nilesh     10
+3  Rishabh      5
+4     Amit     18</pre>
+                    <p class="xp-note"><strong>Note.</strong> The outputs on this page were produced with pandas 3.1. To add a row safely after deleting rows, use a label that cannot exist, such as <code>df.index.max() + 1</code>, or use <code>pd.concat()</code> with <code>ignore_index=True</code>.</p>
+                </section>
+
+                <section class="xp-section" id="simulation" aria-labelledby="simulation-title">
+                    <h2 id="simulation-title">Simulation</h2>
+                    <div class="xp-launch">
+                        <div class="xp-launch__art graph-paper" aria-hidden="true">
+                            <svg viewBox="0 0 96 72" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="12" width="48" height="48" rx="3"/><path d="M12 24h48M30 12v48M12 36h48M12 48h48"/><path d="M68 30h16M68 42h16M76 22v16" stroke-width="3"/></svg>
+                        </div>
+                        <div class="xp-launch__body">
+                            <h3>DataFrame editor</h3>
+                            <p>Apply <code>loc</code>, <code>pd.concat()</code>, <code>at</code> and <code>drop()</code> to a DataFrame of students and marks, one statement at a time.</p>
+                            <ul>
+                                <li>The program grows with each statement; undo and reset are always there</li>
+                                <li>Warnings when a row is overwritten or a column changes type</li>
+                                <li>The printed output after every step, and a CSV download</li>
+                            </ul>
+                            <a class="button" href="crud-sim.html">Open the simulation</a>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="xp-section" id="result" aria-labelledby="result-title">
+                    <h2 id="result-title">Result</h2>
+                    <div class="xp-prose">
+                        <p>Rows were added with <code>loc</code> and <code>pd.concat()</code>, a column was added, single values were updated with <code>at</code>, and rows and columns were deleted with <code>drop()</code>.</p>
+                    </div>
+                </section>
+
+                <section class="xp-section" id="self-check" aria-labelledby="self-check-title">
+                    <h2 id="self-check-title">Self-check</h2>
+                    <form class="xp-quiz" novalidate>
+                        <fieldset class="xp-quiz__q" data-answer="b">
+                            <legend>1. What is the shape of <code>D1</code>?</legend>
+<pre class="xp-output">import pandas as pd
+LoD = [{'a': 10, 'b': 20}, {'a': 5, 'b': 10, 'c': 20}, {'a': 7, 'd': 10, 'e': 20}]
+D1 = pd.DataFrame(LoD)</pre>
+                            <label class="xp-quiz__opt"><input type="radio" name="q1" value="a"> 3 rows, 3 columns</label>
+                            <label class="xp-quiz__opt"><input type="radio" name="q1" value="b"> 3 rows, 5 columns</label>
+                            <label class="xp-quiz__opt"><input type="radio" name="q1" value="c"> 3 rows, 6 columns</label>
+                            <p class="xp-quiz__why" hidden>Each dictionary is a row, and the columns are every key that appears: a, b, c, d and e. <code>D1.shape</code> is <code>(3, 5)</code>.</p>
+                        </fieldset>
+                        <fieldset class="xp-quiz__q" data-answer="a">
+                            <legend>2. Which accessor adds a row to a DataFrame by assigning to a new row label?</legend>
+                            <label class="xp-quiz__opt"><input type="radio" name="q2" value="a"> <code>loc[]</code></label>
+                            <label class="xp-quiz__opt"><input type="radio" name="q2" value="b"> <code>iloc[]</code></label>
+                            <label class="xp-quiz__opt"><input type="radio" name="q2" value="c"> <code>at[]</code></label>
+                            <p class="xp-quiz__why" hidden><code>loc</code> works with labels and adds a row when the label is new. <code>iloc</code> works with positions and cannot add rows; <code>at</code> sets one value in an existing row.</p>
+                        </fieldset>
+                        <fieldset class="xp-quiz__q" data-answer="b">
+                            <legend>3. Which method deletes rows or columns from a DataFrame?</legend>
+                            <label class="xp-quiz__opt"><input type="radio" name="q3" value="a"> <code>remove()</code></label>
+                            <label class="xp-quiz__opt"><input type="radio" name="q3" value="b"> <code>drop()</code></label>
+                            <label class="xp-quiz__opt"><input type="radio" name="q3" value="c"> <code>delete()</code></label>
+                            <p class="xp-quiz__why" hidden>DataFrames have a <code>drop()</code> method; there is no <code>remove()</code> or <code>delete()</code> method.</p>
+                        </fieldset>
+                        <fieldset class="xp-quiz__q" data-answer="a">
+                            <legend>4. Which call deletes the rows labelled 1 and 3?</legend>
+                            <label class="xp-quiz__opt"><input type="radio" name="q4" value="a"> <code>df.drop(labels=[1, 3], axis=0)</code></label>
+                            <label class="xp-quiz__opt"><input type="radio" name="q4" value="b"> <code>df.drop(labels=[1, 3], axis=1)</code></label>
+                            <label class="xp-quiz__opt"><input type="radio" name="q4" value="c"> <code>df.drop(columns=[1, 3])</code></label>
+                            <p class="xp-quiz__why" hidden>Rows are axis 0. <code>axis=1</code> and <code>columns=</code> look for columns labelled 1 and 3, and raise <code>KeyError</code> if there are none.</p>
+                        </fieldset>
+                        <fieldset class="xp-quiz__q" data-answer="c">
+                            <legend>5. In pandas 2.0 and later, which call adds the rows of <code>df2</code> below those of <code>df</code>?</legend>
+                            <label class="xp-quiz__opt"><input type="radio" name="q5" value="a"> <code>df.append(df2)</code></label>
+                            <label class="xp-quiz__opt"><input type="radio" name="q5" value="b"> <code>df.at[len(df)] = df2</code></label>
+                            <label class="xp-quiz__opt"><input type="radio" name="q5" value="c"> <code>pd.concat([df, df2], ignore_index=True)</code></label>
+                            <p class="xp-quiz__why" hidden><code>DataFrame.append()</code> was removed in pandas 2.0 and now raises <code>AttributeError</code>. <code>at</code> sets one value, not a frame of rows.</p>
+                        </fieldset>
+                        <div class="xp-quiz__actions">
+                            <button class="button" type="submit">Check answers</button>
+                            <button class="button button--quiet" type="reset">Clear</button>
+                            <p class="xp-quiz__score" aria-live="polite"></p>
+                        </div>
+                    </form>
+                </section>
+
+                <section class="xp-section" id="references" aria-labelledby="references-title">
+                    <h2 id="references-title">References</h2>
+                    <ol class="xp-refs">
+                        <li><span><a href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.loc.html" target="_blank" rel="noopener noreferrer">pandas.DataFrame.loc<span class="visually-hidden"> (opens in a new tab)</span></a>, <a href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.at.html" target="_blank" rel="noopener noreferrer">pandas.DataFrame.at<span class="visually-hidden"> (opens in a new tab)</span></a>, <a href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.drop.html" target="_blank" rel="noopener noreferrer">pandas.DataFrame.drop<span class="visually-hidden"> (opens in a new tab)</span></a> and <a href="https://pandas.pydata.org/docs/reference/api/pandas.concat.html" target="_blank" rel="noopener noreferrer">pandas.concat<span class="visually-hidden"> (opens in a new tab)</span></a>, pandas API reference.</span></li>
+                        <li><span><a href="https://pandas.pydata.org/docs/whatsnew/v2.0.0.html" target="_blank" rel="noopener noreferrer">What’s new in 2.0.0<span class="visually-hidden"> (opens in a new tab)</span></a>, pandas release notes (removal of <code>DataFrame.append</code>).</span></li>
+                        <li><span><a href="https://www.w3schools.com/python/pandas/pandas_dataframes.asp" target="_blank" rel="noopener noreferrer">Pandas DataFrames<span class="visually-hidden"> (opens in a new tab)</span></a>, W3Schools.</span></li>
+                    </ol>
+                </section>
+
+                <nav class="xp-end" aria-label="Experiment navigation">
+                    <a href="../comp.html">All computer science experiments</a>
+                    <a href="crud-sim.html">Open the simulation</a>
+                </nav>
+            </article>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="site-footer__grid">
+                <div class="college">
+                    <img src="../../images/optimized/andc-seal.webp" width="64" height="64" loading="lazy" alt="Acharya Narendra Dev College seal">
+                    <div>
+                        <h2>Acharya Narendra Dev College</h2>
+                        <address>University of Delhi<br>Govindpuri, Kalkaji, New Delhi 110019</address>
+                        <p>Accredited ‘A’ grade by NAAC with a score of 3.31. DBT Star College.</p>
+                    </div>
+                </div>
+                <div>
+                    <h2 class="footer-title">V-Lab @ ANDC</h2>
+                    <ul>
+                        <li><a href="../../index.html#labs_section">All experiments</a></li>
+                        <li><a href="../../index.html#about">About the virtual lab</a></li>
+                        <li><a href="../../team.html">Team</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2 class="footer-title">College</h2>
+                    <ul>
+                        <li><a href="https://www.andcollege.du.ac.in/" target="_blank" rel="noopener noreferrer">College website<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://www.andcollege.du.ac.in/contact" target="_blank" rel="noopener noreferrer">Contact<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                    </ul>
                 </div>
             </div>
-            <div class="box" id="result">
-                <div class="title">
-                    <h2 class="heading">Result</h2>
-                </div>
-                <div class="desc1">
-                    <p class="desc">Hence we can add, delete or update data in a DataFrame by any of these methods. Data
-                        represented in table is more preferred over linear arrays.</p>
-                </div>
-            </div>
-            <div class="box">
-                <div class="title" id="references">
-                    <h2 class="heading">References</h2>
-                </div>
-                <div class="desc1">
-                    <p class="desc"><a href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html">Python
-                            docs
-                            - DataFrame</a></p>
-                    <p class="desc"><a href="https://www.w3schools.com/python/pandas/pandas_dataframes.asp">DataFrame on
-                            w3schools</a></p>
-                </div>
+            <div class="site-footer__base">
+                <p>&copy; 2026 V-Lab @ ANDC. All rights reserved.</p>
+                <p>Created and maintained by Vaibhav Thapliyal</p>
             </div>
         </div>
-        </div>
-    </section>
-    <script src="dataFrame.js"></script>
-    <script>
-        // simulation part 
-
-    // function to change the colour of the text area 
-    var editor = CodeMirror.fromTextArea(document.getElementById('codearea'), {
-    lineNumbers: true,
-    mode: 'text/x-perl',
-    theme: 'abbott',
-});
-// function ends here 
-
-(async function (){return await output})().then(data => {
-    console.log(data);
-    
-},error => {
-    console.log(error);
-    throw error;
-});
-  
-    </script>
+    </footer>
 </body>
 
 </html>

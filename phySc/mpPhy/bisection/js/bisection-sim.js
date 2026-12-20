@@ -10,7 +10,11 @@
 (function () {
   "use strict";
 
-  var V = window.VLab;
+  var V = Object.create(window.VLab);
+  V.compile = function (source, variables) {
+    if (String(source).length > 500) throw new Error("Keep expressions within 500 characters.");
+    return window.VLab.compile(source, variables);
+  };
   var $ = function (id) { return document.getElementById(id); };
 
   var form = $("setup");
@@ -26,7 +30,8 @@
   var download = $("download");
 
   var run = null;          // result of the last successful run
-  var shown = 0;           // iteration shown on the graph (0 = starting interval)
+  var shown = 0;
+  var player = window.SimPlayer({ play: $("step-play"), prev: stepPrev, next: stepNext, range: stepRange, tbody: tableBody, noun: "iteration" });           // iteration shown on the graph (0 = starting interval)
   var stagePlot = null;
   var convPlot = null;
 
@@ -100,7 +105,7 @@
     var start = { a: a, b: b, fa: fa, fb: fb };
     if (fa === 0) return { start: start, rows: [], root: a, froot: 0, reason: "f(a) is exactly zero, so a is a root." };
     if (fb === 0) return { start: start, rows: [], root: b, froot: 0, reason: "f(b) is exactly zero, so b is a root." };
-    if (fa * fb > 0) {
+    if ((fa > 0) === (fb > 0)) {
       var err = new Error(
         "f(a) = " + V.fmt(fa, 4) + " and f(b) = " + V.fmt(fb, 4) + " have the same sign, so this interval does not bracket a root. Try a different interval."
       );
@@ -121,7 +126,7 @@
       rows.push({ n: i, a: a, b: b, c: c, fa: fa, fb: fb, fc: fc, err: errBound });
       if (fc === 0) { reason = "f(c) is exactly zero."; break; }
       if (errBound < tol) { reason = "Error bound fell below " + V.fmt(tol) + "."; break; }
-      if (fa * fc < 0) { b = c; fb = fc; }
+      if ((fa > 0) !== (fc > 0)) { b = c; fb = fc; }
       else { a = c; fa = fc; }
     }
     var last = rows[rows.length - 1];
@@ -214,6 +219,7 @@
     V.syncRange(stepRange);
     stepPrev.disabled = k <= 0;
     stepNext.disabled = k >= run.rows.length;
+    player.sync(k);
   }
 
   function drawConvergence() {
@@ -260,6 +266,7 @@
       frag.appendChild(row);
     });
     tableBody.appendChild(frag);
+    player.sync(shown);
   }
 
   function fillSummary() {
@@ -270,8 +277,25 @@
   }
 
   /* ---------- Events ---------- */
+  function clearRun() {
+    player.stop();
+    run = null;
+    shown = 0;
+    stepRange.max = "0";
+    stepRange.value = "0";
+    stepPrev.disabled = true;
+    stepNext.disabled = true;
+    stepLabel.textContent = "Start";
+    if (stagePlot) stagePlot.update({ series: [], label: "Set up a valid problem to begin" });
+    Array.prototype.forEach.call(document.querySelectorAll('[id^="ro-"]'), function (element) { element.textContent = "–"; });
+    fillTable(); fillSummary(); drawConvergence();
+    download.disabled = true;
+    player.sync(0);
+  }
+
   function solve(event) {
     if (event) event.preventDefault();
+    clearRun();
     setStatus("");
     var fn;
     try {
@@ -283,7 +307,8 @@
     var a = num("ia");
     var b = num("ib");
     var maxIter = num("iters");
-    var tol = Number($("tol").value);
+    var tol = num("tol");
+    if (!Number.isFinite(tol) || tol <= 0 || tol > 1) { $("tol").setAttribute("aria-invalid", "true"); setStatus("Tolerance must be greater than 0 and at most 1.", "error"); return; }
     if (!Number.isFinite(a) || !Number.isFinite(b)) { setStatus("Enter numbers for both ends of the interval.", "error"); return; }
     if (a === b) { setStatus("The two ends of the interval must be different.", "error"); return; }
     if (!Number.isInteger(maxIter) || maxIter < 1 || maxIter > 100) {
@@ -321,7 +346,7 @@
     run.csvLabel = fn.csvLabel;
     $("stage-fn").textContent = "f(x) = " + fn.label;
     stepRange.max = String(run.rows.length);
-    shown = run.rows.length;
+    shown = 0;
     drawStage();
     fillTable();
     fillSummary();
@@ -332,8 +357,10 @@
     var scale = Math.max(Math.abs(run.start.fa), Math.abs(run.start.fb));
     if (run.rows.length > 3 && Math.abs(run.froot) > scale) {
       setStatus("f(c) grows instead of shrinking, so the sign change is a discontinuity (a pole), not a root.", "warn");
+    } else if (!Number.isFinite(run.root) || /not a real number/.test(run.reason)) {
+      setStatus(run.reason, "error");
     } else if (/Iteration limit/.test(run.reason) && run.rows.length && run.rows[run.rows.length - 1].err >= tol) {
-      setStatus("Root ≈ " + V.fmt(run.root, 8) + ". The tolerance was not reached; allow more iterations for more accuracy.", "ok");
+      setStatus("Approximation ≈ " + V.fmt(run.root, 8) + ". The tolerance was not reached; allow more iterations for more accuracy.", "warn");
     } else {
       setStatus("Root ≈ " + V.fmt(run.root, 8) + " after " + run.rows.length + " iteration" + (run.rows.length === 1 ? "" : "s") + ".", "ok");
     }
@@ -346,7 +373,7 @@
     form.querySelector("input[name='mode'][value='" + value + "']").checked = true;
   }
 
-  form.addEventListener("submit", solve);
+  form.addEventListener("submit", function (event) { solve(event); player.start(); });
 
   form.addEventListener("change", function (event) {
     if (event.target.name === "mode") setMode(event.target.value);
@@ -366,6 +393,7 @@
       $("ia").value = parts[2]; $("ib").value = parts[3];
     }
     solve();
+    player.start();
   });
 
   form.addEventListener("reset", function () {

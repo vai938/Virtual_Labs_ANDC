@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Feulgen reaction simulation | V-Lab @ ANDC</title>
+    <meta name="description" content="Stain a virtual slide of Carnoy-fixed ciliates with apparatus with the Feulgen reaction: acid hydrolysis, Schiff's reagent and washing, and watch the nuclei turn magenta under the microscope.">
+    <link rel="canonical" href="https://vai938.github.io/Virtual_Labs_ANDC/bioSc/zoology/dna/dna-sim.html">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="icon" href="../../../images/vlab-logo.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap">
+    <link rel="stylesheet" href="../../../assets/css/portal.css">
+    <link rel="stylesheet" href="../../../assets/css/experiment.css">
+    <link rel="stylesheet" href="../css/cytochem-bench.css">
+    <link rel="stylesheet" href="../../botany/hands-on.css">
+    <script>document.documentElement.classList.add("js");</script>
+    <script src="../../../assets/js/portal.js" defer></script>
+    <script src="../../../assets/js/experiment.js" defer></script>
+    <script src="../../botany/hands-on.js" defer></script>
+    <script src="../../botany/stain-scene.js" defer></script>
+    <script src="js/dna-sim.js" defer></script>
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="wrap site-header__inner">
+            <a class="brand" href="../../../index.html" aria-label="V-Lab @ ANDC home">
+                <img src="../../../images/optimized/vlab-logo.webp" width="40" height="38" alt="">
+                <span class="brand__text">
+                    <span class="brand__name">V-Lab @ ANDC</span>
+                    <span class="brand__sub">Acharya Narendra Dev College, University of Delhi</span>
+                </span>
+            </a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+                <span class="nav-toggle__bars" aria-hidden="true"></span>Menu
+            </button>
+            <nav id="site-nav" class="site-nav" aria-label="Main">
+                <ul>
+                    <li><a href="../../../index.html#labs_section" aria-current="true">Experiments</a></li>
+                    <li><a href="../../../index.html#about">About</a></li>
+                    <li><a href="../../../team.html">Team</a></li>
+                    <li><a href="../../../index.html#resources">Resources</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        <header class="sim-head">
+            <div class="wrap sim-head__inner">
+                <nav class="breadcrumb" aria-label="Breadcrumb">
+                    <ol>
+                        <li><a href="../../../index.html">Home</a></li>
+                        <li><a href="../../zoo.html">Zoology</a></li>
+                        <li><a href="dna.html">Presence of DNA in ciliates</a></li>
+                        <li><span aria-current="page">Simulation</span></li>
+                    </ol>
+                </nav>
+                <div class="sim-head__row">
+                    <div>
+                        <h1>Feulgen reaction bench</h1>
+                        <p class="sim-head__sub">Take a slide of fixed ciliates through the Feulgen reaction and see how hydrolysis time and each step change the colour of the nuclei.</p>
+                    </div>
+                    <div class="sim-head__links">
+                        <a class="button button--quiet button--small" href="dna.html#theory">Principle</a>
+                        <a class="button button--quiet button--small" href="dna.html#procedure">Procedure</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="wrap sim">
+            <noscript>This hands-on bench needs JavaScript. The linked theory and procedure remain available without it.</noscript>
+            <svg class="slide" viewBox="0 0 300 150" role="img" aria-labelledby="slide-desc">
+                                <desc id="slide-desc">A glass slide carrying fixed ciliates, seen from above. Reagents cover the slide during each step.</desc>
+                                <rect class="slide__glass" x="20" y="62" width="260" height="76" rx="4"/>
+                                <rect class="slide__frost" x="20" y="62" width="58" height="76" rx="4"/>
+                                <text class="slide__label" x="49" y="104" text-anchor="middle">Carnoy</text>
+                                <ellipse class="slide__spot" id="spot" cx="180" cy="100" rx="50" ry="22"/>
+                                <rect class="slide__pool" id="pool" x="86" y="68" width="188" height="64" rx="10"/>
+                                <rect class="slide__shade" id="shade" x="20" y="62" width="260" height="76" rx="4"/>
+                                <g class="dropper" id="dropper">
+                                    <path class="dropper__bulb" d="M172 6h16v14a8 8 0 0 1-16 0z"/>
+                                    <path class="dropper__glass" d="M176 26h8v18l-4 8-4-8z"/>
+                                    <circle class="dropper__drop" cx="180" cy="58" r="3.5"/>
+                                </g>
+                            </svg>
+            <svg class="scope" id="field" viewBox="-150 -150 300 300" role="img" aria-labelledby="field-desc">
+                                <desc id="field-desc">Microscope field showing fixed ciliates. Their cytoplasm, macronucleus and micronucleus take the colour the stain gives them.</desc>
+                                <defs>
+                                    <clipPath id="field-clip"><circle r="138"/></clipPath>
+                                </defs>
+                                <circle class="field__bg" id="field-bg" r="138"/>
+                                <g id="cells" clip-path="url(#field-clip)"></g>
+                                <circle class="field__haze" id="haze" r="138"/>
+                                <circle class="field__ring" r="138"/>
+                            </svg>
+        </div>
+    </main>
+
+    <footer class="site-footer site-footer--slim">
+        <div class="wrap">
+            <div class="site-footer__base">
+                <p>&copy; 2026 V-Lab @ ANDC, Acharya Narendra Dev College, University of Delhi.</p>
+                <p><a href="dna.html">Back to the experiment</a></p>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>

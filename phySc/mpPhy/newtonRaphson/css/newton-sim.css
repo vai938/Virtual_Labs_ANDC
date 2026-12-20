@@ -1,0 +1,85 @@
+/* Newton-Raphson simulator: page-specific layout only. Shared styles live in assets/css/experiment.css. */
+
+.plot-figure {
+  margin: 0;
+  min-width: 0;
+}
+
+.sim-grid-2 {
+  align-items: start;
+}
+
+.app-intro {
+  max-width: 68ch;
+  margin-bottom: 1rem;
+  color: var(--muted);
+}
+
+.app-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.app-form .field {
+  margin: 0;
+  min-width: 14rem;
+}
+
+.app-results {
+  display: grid;
+  gap: 1.5rem;
+}
+
+/* Step-by-step playback (js/sim-player.js). */
+.icon-button--play {
+  border-color: var(--petrol);
+  background: var(--petrol);
+  color: #fff;
+}
+
+.icon-button--play:hover {
+  border-color: var(--petrol-deep);
+  background: var(--petrol-deep);
+  color: #fff;
+}
+
+.icon-button--play[aria-pressed="true"] {
+  background: var(--paper);
+  color: var(--petrol);
+}
+
+.xp-table tbody tr.is-current td {
+  background: var(--petrol-tint);
+  color: var(--petrol-deep);
+}
+
+.xp-table tbody tr.sim-pending td {
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-style: italic;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .xp-table tbody tr.is-current td {
+    animation: row-in 0.35s var(--ease) both;
+  }
+
+  @keyframes row-in {
+    from { background: rgba(255, 255, 255, 0); }
+  }
+}
+
+@media (max-width: 479px) {
+  .stepper {
+    flex-wrap: wrap;
+  }
+
+  .stepper__label {
+    flex-basis: 100%;
+    order: 5;
+    min-width: 0;
+  }
+}

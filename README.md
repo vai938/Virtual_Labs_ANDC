@@ -6,11 +6,11 @@ Virtual Labs is an initiative of the Ministry of Human Resource Development (now
 
 Live site: <https://vai938.github.io/Virtual_Labs_ANDC/>
 
-Each experiment page is organised the same way: aim, theory and procedure, then a simulator, animation or worked code, with observations, results and references where they apply. Students can read the background and run the experiment on one page.
+Each experiment has aim, theory and procedure, with observations, results and references where they apply, and links to its interactive simulator. Students operate apparatus, apply reagents and record observations, or run and step an algorithm with a live geometric or execution trace.
 
 ## Experiments
 
-The landing page lists all 34 experiments and has a search box. Each subject also has its own page.
+The landing page lists all 36 experiments and has a search box. Each subject also has its own page.
 
 ### Physics: `phySc/physics.html`
 
@@ -67,6 +67,8 @@ Computational physics (`phySc/compPhysics/`)
 | Zoology | Proteins by mercuric bromophenol blue | `zoology/mbb/mbb.html` |
 | Zoology | PAS reaction for mucopolysaccharides | `zoology/pas/pas.html` |
 | Zoology | Height and weight of 100 individuals | `zoology/hnw/height.html` |
+| Zoology | Regulation of the lac operon | `zoology/lac_operon/lac_operon.html` |
+| Zoology | Qualitative tests for carbohydrates | `zoology/dna-extract.html` |
 
 ### Computer science: `csSc/comp.html`
 
@@ -124,8 +126,10 @@ Then open <http://localhost:8000/>. Opening `index.html` directly from disk also
 
 GitHub Pages publishes the `main` branch. Anything merged into `main` is live within a few minutes. Links inside the site should stay relative: the site is served from `/Virtual_Labs_ANDC/`, so root-absolute paths such as `/index.html` break once deployed.
 
-## Known gaps
+## Simulation design and limits
 
-- Several biology experiments reference video files (`*.mp4`) that are not in the repository, so their animation sections are empty.
-- The Python code runners in the computer science experiments post to a `/runcode` endpoint that needs a backend; GitHub Pages cannot provide one.
-- `csSc/p_num/dataFrame.html` loads its quiz and practice files from root-absolute paths, which do not resolve on GitHub Pages.
+- The original plasmid and genomic DNA apparatus and protocol scripts are retained inside a responsive frame. Native movement controls support dragging, keyboard operation and full-size equipment settings without a fullscreen requirement or a runtime CDN dependency.
+- Biology benches model specimen changes qualitatively. Electronics use stated idealised circuit models. Neither represents validated laboratory measurements or substitutes for supervised practical work.
+- Numerical simulators support individual steps, run/pause, live geometry and observation tables. The algorithm and inputs remain visible to the student.
+- Computer science runners use a bounded, explicitly documented Python subset, not a Python installation or an unrestricted interpreter. They run offline without a `/runcode` service; unsupported syntax returns a readable error.
+- Experiment conversion requirements, including preserving apparatus interactions and validating wrong-action/reset paths, are in [`docs/experiment-template.md`](docs/experiment-template.md).

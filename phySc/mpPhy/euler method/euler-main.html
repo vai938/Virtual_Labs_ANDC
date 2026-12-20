@@ -2,225 +2,329 @@
 <html lang="en">
 
 <head>
-    <script src="https://cdn.jsdelivr.net/gh/CDNSFree2/PrismJS@latest/prism.min.js"></script>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>
-        Euler's method
-    </title>
-    <link rel="stylesheet" href="css/euler-main.css" />
-    <link rel="shortcut icon" href="../../../images/vlab-logo.png" type="image/x-icon">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/CDNSFree2/PrismJS@latest/prism.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Euler’s method | Physics | V-Lab @ ANDC</title>
+    <meta name="description" content="Solve a first-order ordinary differential equation with Euler’s method: theory and derivation, procedure, a Python program and an interactive ODE solver with plots and error analysis.">
+    <link rel="canonical" href="https://vai938.github.io/Virtual_Labs_ANDC/phySc/mpPhy/euler%20method/euler-main.html">
+    <meta name="theme-color" content="#ffffff">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="V-Lab @ ANDC">
+    <meta property="og:title" content="Euler’s method | V-Lab @ ANDC">
+    <meta property="og:description" content="Solve a first-order ordinary differential equation step by step, following the tangent line from a known starting value.">
+    <meta property="og:url" content="https://vai938.github.io/Virtual_Labs_ANDC/phySc/mpPhy/euler%20method/euler-main.html">
+    <meta property="og:image" content="https://vai938.github.io/Virtual_Labs_ANDC/images/logo.png">
+    <link rel="icon" href="../../../images/vlab-logo.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap">
+    <link rel="stylesheet" href="../../../assets/css/portal.css">
+    <link rel="stylesheet" href="../../../assets/css/experiment.css">
+    <script>document.documentElement.classList.add("js");</script>
+    <script src="../../../assets/js/portal.js" defer></script>
+    <script src="../../../assets/js/experiment.js" defer></script>
+    <script src="../../../assets/vendor/prism/prism.js" defer></script>
 </head>
 
 <body>
-    <header>
-        <div>
-            <img class="logo" src="../../../images/logo.png">
-            <h1>V-Lab @ ANDC</h1>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="wrap site-header__inner">
+            <a class="brand" href="../../../index.html" aria-label="V-Lab @ ANDC home">
+                <img src="../../../images/optimized/vlab-logo.webp" width="40" height="38" alt="">
+                <span class="brand__text">
+                    <span class="brand__name">V-Lab @ ANDC</span>
+                    <span class="brand__sub">Acharya Narendra Dev College, University of Delhi</span>
+                </span>
+            </a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+                <span class="nav-toggle__bars" aria-hidden="true"></span>Menu
+            </button>
+            <nav id="site-nav" class="site-nav" aria-label="Main">
+                <ul>
+                    <li><a href="../../../index.html#labs_section" aria-current="true">Experiments</a></li>
+                    <li><a href="../../../index.html#about">About</a></li>
+                    <li><a href="../../../team.html">Team</a></li>
+                    <li><a href="../../../index.html#resources">Resources</a></li>
+                </ul>
+            </nav>
         </div>
-        <ul class="navigation">
-            <li><a href="../../../index.html">Home</a></li>
-            <li><a href="../../../index.html#labs_section">Labs</a></li>
-            <li><a href="../../../index.html#team">Team</a></li>
-            <li><a href="https://www.andcollege.du.ac.in/" target="_blank" rel="noopener noreferrer">College Website</a>
-            </li>
-        </ul>
     </header>
-    <div class="exp-heading">
-        <h1> Euler's method for Ordinary Differential Equation</h1>
-    </div>
-    <nav>
-        <div class="boxq">
-            <a class="internal_link" href="#aim">
-                <img class="icon"
-                    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBmpbB3jSjMF-FDgIL1E-eRN6eeCDLSsvoAQ&usqp=CAU"><br>
-                Aim</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#theory">
-                <img class="icon" src="https://cdn-icons-png.flaticon.com/512/1648/1648697.png"><br>
-                Theory</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#procedure">
-                <img class="icon"
-                    src="https://cdn4.iconfinder.com/data/icons/project-management-1-11/65/23-512.png"><br>
-                Procedure</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#code">
-                <img class="icon"
-                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Python-logo-notext.svg/110px-Python-logo-notext.svg.png"><br>
-                Python Code</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#simulator">
-                <img class="icon"
-                    src="https://thumbs.dreamstime.com/b/computer-simulation-icon-flat-style-vr-device-vector-illustration-black-round-background-long-shadow-technology-149360530.jpg"><br>
-                Simulator</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#observation">
-                <img class="icon"
-                    src="https://img.freepik.com/free-vector/business-management-vector_53876-44131.jpg?size=338&ext=jpg"><br>
-                Observations</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#result">
-                <img class="icon"
-                    src="https://cdn4.iconfinder.com/data/icons/collection-of-online-business-icons/64/Board_Chart_Results_Business-512.png"><br>
-                Result</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#references">
-                <img class="icon" src="https://image.pngaaa.com/134/5592134-middle.png"><br>
-                References</a>
-        </div>
-    </nav>
-    <section id="exp">
-        <div class="container">
-            <div class="box" id="aim">
-                <div class="title">
-                    <h2 class="heading">Aim</h2>
-                </div>
-                <div class="desc1">
-                    <p class="desc">To Solve Ordinary Differential Equation using Euler's method</p>
-                </div>
-            </div>
-            <div class="box" id="theory">
-                <div class="title">
-                    <h1 class="heading">Theory</h1>
-                </div>
-                <div class="desc1">
-                    <p class="desc">
-                    <h2 class="desc-heading">What is Euler's rule ?</h2>
-                    <p class="desc">In mathematics and computational science, the Euler method (also called forward Euler method) is a first-order numerical procedure for solving ordinary differential equations (ODEs) with a given initial value. It is the most basic explicit method for numerical integration of ordinary differential equations and is the simplest Runge-Kutta method. The Euler method is named after Leonhard Euler, who treated it in his book Institutionum calculi integralis (published 1768-1870).
 
-                        The Euler method is a first-order method, which means that the local error (error per step) is proportional to the square of the step size, and the global error (error at a given time) is proportional to the step size. The Euler method often serves as the basis to construct more complex methods, e.g., predictor-corrector method.</p>
-                    <img src="images/eu-img1.png" class="sec-img1">
-                    <h2 class="desc">
-                        Derivation of Euler's Formula:</h2>
-                        <p class="desc">The Euler method can be derived in a number of ways. Firstly, there is the geometrical description above.
-
-                            Another possibility is to consider the Taylor expansion of the function y and t0 :</p>
-                            <img src="images/eu-img2.png" class="sec-img3" alt="">
-                            <p class="desc">
-                                The differential equation states that y'=f(t,y). If this is substituted in the Taylor expansion and the quadratic and higher-order terms are ignored, the Euler method arises. The Taylor expansion is used below to analyze the error committed by the Euler method, and it can be extended to produce Runge-Kutta methods.
-                                <br>
-                                A closely related derivation is to substitute the forward finite difference formula for the derivative, <br> <br>
-                                y'(t0) ≈ y(t0 + h) - y(t0)/h
-                        </p>
-                    <p class="desc">
-                        in the differential equation y'=f(t,y). Again, this yields the Euler method.[8] A similar computation leads to the midpoint method and the backward Euler method.
-
-Finally, one can integrate the differential equation from t0 to t0 + h and apply the fundamental theorem of calculus to get:
-<img src="images/eu-img3.png" class="sec-img3" alt="">
-Now approximate the integral by the left-hand rectangle method (with only one rectangle):
-<img src="images/eu-img4.png" alt="" class="sec-img3">
-
-Combining both equations, one finds again the Euler method. This line of thought can be continued to arrive at various linear multistep methods.
-                    </p>
-                </p>
-                </div>
-            </div>
-            <div class="box" id="procedure">
-                <div class="title">
-                    <h2 class="heading">Procedure</h2>
-                </div>
-                <div class="desc1">
-                    <ol class="desc">
-                        <li>Define function f(x)</li>
-                        <li>Enter initial value of x0 and y0 </li>
-                        <li>Enter the value of x for which y is to be calculated</li>
-                        <li>Enter number of iterations</li>
-                        <li>calculate step size (h)= (x-x0)/n</li>
-                        <li>Using for loop: <br> i=1:n <br> x(i+1) = x(i) + h <br>
-                        yp(i+1) = y(i) + h * f(x(i),y(i))</li>
-                        <li>Display the answer</li>
+    <main id="main">
+        <header class="xp-head graph-paper">
+            <div class="wrap xp-head__inner">
+                <nav class="breadcrumb" aria-label="Breadcrumb">
+                    <ol>
+                        <li><a href="../../../index.html">Home</a></li>
+                        <li><a href="../../physics.html">Physics</a></li>
+                        <li><span aria-current="page">Euler’s method</span></li>
                     </ol>
+                </nav>
+                <h1>Euler’s method</h1>
+                <p class="xp-head__lede">Solve a first-order ordinary differential equation step by step, following the tangent line from a known starting value.</p>
+                <div class="xp-head__actions">
+                    <a class="button" href="euler-sim.html">Open the simulation</a>
+                    <a class="button button--quiet" href="#program">Read the Python program</a>
                 </div>
+                <dl class="xp-meta">
+                    <div><dt>Paper</dt><dd>Mathematical physics</dd></div>
+                    <div><dt>Method</dt><dd>Initial value problems, first order</dd></div>
+                    <div><dt>Simulation</dt><dd>ODE solver with slope field, table and error plot</dd></div>
+                </dl>
             </div>
-            <div class="box" id="code">
-                <div class="title">
-                    <h2 class="heading">Python Code</h2>
-                </div>
-                <pre>
-                        <code class="language-python line-numbers">
-                            # Euler method in Python
-                            import numpy as np
-                            import matplotlib.pyplot as plt
-                            
-                            plt.style.use('seaborn-poster')
-                            # Define parameters
-                            f = lambda t, s: np.exp(-t) # ODE
-                            h = 0.1 # Step size
-                            t = np.arange(0, 1 + h, h) # Numerical grid
-                            s0 = -1 # Initial Condition
-                            
-                            s = np.zeros(len(t))
-                            s[0] = s0
-                            
-                            for i in range(0, len(t) - 1):
-                                s[i + 1] = s[i] + h*f(t[i], s[i])
-                            
-                            print(s)
-                            plt.figure(figsize = (12, 8))
-                            plt.plot(t, s, 'bo--', label='Approximate')
-                            plt.plot(t, -np.exp(-t), 'g', label='Exact')
-                            plt.title('Approximate and Exact Solution \
-                            for Simple ODE')
-                            plt.xlabel('t')
-                            plt.ylabel('f(t)')
-                            plt.grid()
-                            plt.legend(loc='lower right')
-                            plt.show()
+        </header>
 
-                        </code>
-                    </pre>
+        <div class="wrap xp-layout">
+            <nav class="xp-toc" aria-label="On this page">
+                <p class="xp-toc__title">On this page</p>
+                <ol>
+                    <li><a href="#aim">Aim</a></li>
+                    <li><a href="#theory">Theory</a></li>
+                    <li><a href="#procedure">Procedure</a></li>
+                    <li><a href="#program">Program</a></li>
+                    <li><a href="#simulation">Simulation</a></li>
+                    <li><a href="#result">Observations and result</a></li>
+                    <li><a href="#references">References</a></li>
+                </ol>
+                <p class="xp-toc__sim"><a class="button button--small" href="euler-sim.html">Open the simulation</a></p>
+            </nav>
 
-            </div>
-            <div class="box" id="simulator">
-                <div class="title">
-                    <h2 class="heading">Simulator</h2>
-                </div>
-                <a href="euler-sim.html" target=_blank>
-                    <div class="desc1">
-                        <p class="desc">Click here to perform simulation</p>
+            <article class="xp-body">
+                <section class="xp-section" id="aim" aria-labelledby="aim-title">
+                    <h2 id="aim-title">Aim</h2>
+                    <div class="xp-prose">
+                        <p class="xp-lead">To solve an ordinary differential equation using Euler’s method.</p>
                     </div>
-                </a>
+                </section>
+
+                <section class="xp-section" id="theory" aria-labelledby="theory-title">
+                    <h2 id="theory-title">Theory</h2>
+                    <div class="xp-prose">
+                        <h3>What is Euler’s method?</h3>
+                        <p>In mathematics and computational science, the Euler method (also called the forward Euler method) is a first-order numerical procedure for solving ordinary differential equations (ODEs) with a given initial value. It is the most basic explicit method for the numerical integration of ODEs and is the simplest Runge–Kutta method. It is named after Leonhard Euler, who described it in his <i>Institutionum calculi integralis</i> (published 1768–1770).</p>
+                        <p>We want to solve the initial value problem</p>
+                    </div>
+                    <div class="xp-eq" role="math" aria-label="y prime equals f of x and y, with y of x zero equal to y zero">
+                        <span class="xp-eq__body"><span class="frac"><span>d<var>y</var></span><span>d<var>x</var></span></span> = <var>f</var>(<var>x</var>, <var>y</var>),&emsp;<var>y</var>(<var>x</var><sub>0</sub>) = <var>y</var><sub>0</sub></span>
+                        <span class="xp-eq__tag">(1)</span>
+                    </div>
+                    <div class="xp-prose">
+                        <p>on a grid of points <span class="m"><var>x</var><sub><var>i</var></sub> = <var>x</var><sub>0</sub> + <var>i</var><var>h</var></span> with step size <var>h</var>. At any point (<var>x</var><sub><var>i</var></sub>, <var>y</var><sub><var>i</var></sub>) the differential equation gives the slope of the solution curve. Euler’s method follows the tangent line with that slope for a distance <var>h</var> to reach the next point:</p>
+                    </div>
+                    <div class="xp-eq" role="math" aria-label="y i plus 1 equals y i plus h times f of x i and y i">
+                        <span class="xp-eq__body"><var>y</var><sub><var>i</var>+1</sub> = <var>y</var><sub><var>i</var></sub> + <var>h</var> <var>f</var>(<var>x</var><sub><var>i</var></sub>, <var>y</var><sub><var>i</var></sub>),&emsp;<var>x</var><sub><var>i</var>+1</sub> = <var>x</var><sub><var>i</var></sub> + <var>h</var></span>
+                        <span class="xp-eq__tag">(2)</span>
+                    </div>
+                    <div class="xp-prose">
+                        <p>Starting from the given value <var>y</var><sub>0</sub>, equation (2) is applied repeatedly until the required value of <var>x</var> is reached. The values <var>y</var><sub><var>i</var></sub> approximate the solution <var>y</var>(<var>x</var><sub><var>i</var></sub>).</p>
+
+                        <h3>Derivation from the Taylor series</h3>
+                        <p>Expand the solution <var>y</var> about <var>x</var><sub>0</sub>:</p>
+                    </div>
+                    <div class="xp-eq" role="math" aria-label="y of x zero plus h equals y of x zero plus h y prime of x zero plus one half h squared y double prime of x zero plus order h cubed">
+                        <span class="xp-eq__body"><var>y</var>(<var>x</var><sub>0</sub> + <var>h</var>) = <var>y</var>(<var>x</var><sub>0</sub>) + <var>h</var><var>y</var>′(<var>x</var><sub>0</sub>) + <span class="frac"><span>1</span><span>2</span></span><var>h</var><sup>2</sup><var>y</var>″(<var>x</var><sub>0</sub>) + <var>O</var>(<var>h</var><sup>3</sup>)</span>
+                        <span class="xp-eq__tag">(3)</span>
+                    </div>
+                    <div class="xp-prose">
+                        <p>The differential equation states that <span class="m"><var>y</var>′ = <var>f</var>(<var>x</var>, <var>y</var>)</span>. Substituting this in equation (3) and ignoring the quadratic and higher-order terms gives Euler’s method. The same expansion is used below to analyse the error, and it can be extended to produce the Runge–Kutta methods.</p>
+
+                        <h3>Derivation from a finite difference</h3>
+                        <p>A closely related derivation replaces the derivative by the forward difference</p>
+                    </div>
+                    <div class="xp-eq" role="math" aria-label="y prime of x zero is approximately y of x zero plus h minus y of x zero, all over h">
+                        <span class="xp-eq__body"><var>y</var>′(<var>x</var><sub>0</sub>) ≈ <span class="frac"><span><var>y</var>(<var>x</var><sub>0</sub> + <var>h</var>) − <var>y</var>(<var>x</var><sub>0</sub>)</span><span><var>h</var></span></span></span>
+                        <span class="xp-eq__tag">(4)</span>
+                    </div>
+                    <div class="xp-prose">
+                        <p>in the differential equation <span class="m"><var>y</var>′ = <var>f</var>(<var>x</var>, <var>y</var>)</span>. Again this yields Euler’s method. A similar computation leads to the midpoint method and the backward Euler method.</p>
+
+                        <h3>Derivation by integration</h3>
+                        <p>Finally, integrate the differential equation from <var>x</var><sub>0</sub> to <var>x</var><sub>0</sub> + <var>h</var> and apply the fundamental theorem of calculus:</p>
+                    </div>
+                    <div class="xp-eq" role="math" aria-label="y of x zero plus h minus y of x zero equals the integral from x zero to x zero plus h of f of x and y of x, d x">
+                        <span class="xp-eq__body"><var>y</var>(<var>x</var><sub>0</sub> + <var>h</var>) − <var>y</var>(<var>x</var><sub>0</sub>) = ∫<sub><var>x</var><sub>0</sub></sub><sup><var>x</var><sub>0</sub>+<var>h</var></sup> <var>f</var>(<var>x</var>, <var>y</var>(<var>x</var>)) d<var>x</var></span>
+                        <span class="xp-eq__tag">(5)</span>
+                    </div>
+                    <div class="xp-prose">
+                        <p>Now approximate the integral by the left-hand rectangle rule, with only one rectangle:</p>
+                    </div>
+                    <div class="xp-eq" role="math" aria-label="the integral is approximately h times f of x zero and y of x zero">
+                        <span class="xp-eq__body">∫<sub><var>x</var><sub>0</sub></sub><sup><var>x</var><sub>0</sub>+<var>h</var></sup> <var>f</var>(<var>x</var>, <var>y</var>(<var>x</var>)) d<var>x</var> ≈ <var>h</var> <var>f</var>(<var>x</var><sub>0</sub>, <var>y</var>(<var>x</var><sub>0</sub>))</span>
+                        <span class="xp-eq__tag">(6)</span>
+                    </div>
+                    <div class="xp-prose">
+                        <p>Combining equations (5) and (6) gives Euler’s method once more. This line of thought can be continued to arrive at the linear multistep methods.</p>
+
+                        <h3>Error</h3>
+                        <p>Euler’s method is a first-order method. The local error, made in a single step, is proportional to <var>h</var><sup>2</sup> (the term dropped from equation (3)); the global error at a fixed value of <var>x</var> is proportional to <var>h</var>. Halving the step size therefore roughly halves the error at the end of the interval. The method often serves as the basis for more accurate schemes, such as the predictor–corrector <a href="../modified%20euler%20method/eulerM-main.html">modified Euler method</a>.</p>
+                    </div>
+                    <p class="xp-note"><strong>Stability.</strong> For a rapidly decaying equation such as <span class="m"><var>y</var>′ = −<var>k</var><var>y</var></span>, Euler’s method is stable only when <span class="m"><var>h</var> &lt; 2/<var>k</var></span>. With a larger step the computed values oscillate and grow, even though the true solution decays. The simulator has an example of this.</p>
+                </section>
+
+                <section class="xp-section" id="procedure" aria-labelledby="procedure-title">
+                    <h2 id="procedure-title">Procedure</h2>
+                    <ol class="xp-steps">
+                        <li><p><strong>Define the function.</strong> Write the equation in the form <span class="m"><var>y</var>′ = <var>f</var>(<var>x</var>, <var>y</var>)</span>.</p></li>
+                        <li><p><strong>Initial values.</strong> Enter <var>x</var><sub>0</sub> and <var>y</var><sub>0</sub>.</p></li>
+                        <li><p><strong>End point.</strong> Enter the value of <var>x</var> at which <var>y</var> is required.</p></li>
+                        <li><p><strong>Number of steps.</strong> Enter the number of steps <var>n</var>.</p></li>
+                        <li><p><strong>Step size.</strong> Calculate <span class="m"><var>h</var> = (<var>x</var> − <var>x</var><sub>0</sub>) / <var>n</var></span>.</p></li>
+                        <li><p><strong>Iterate.</strong> For <span class="m"><var>i</var> = 0, 1, …, <var>n</var> − 1</span>, compute <span class="m"><var>y</var><sub><var>i</var>+1</sub> = <var>y</var><sub><var>i</var></sub> + <var>h</var> <var>f</var>(<var>x</var><sub><var>i</var></sub>, <var>y</var><sub><var>i</var></sub>)</span> and <span class="m"><var>x</var><sub><var>i</var>+1</sub> = <var>x</var><sub><var>i</var></sub> + <var>h</var></span>.</p></li>
+                        <li><p><strong>Display the answer.</strong> <var>y</var><sub><var>n</var></sub> is the approximate value of <var>y</var> at the end point.</p></li>
+                    </ol>
+                </section>
+
+                <section class="xp-section" id="program" aria-labelledby="program-title">
+                    <h2 id="program-title">Program</h2>
+                    <div class="xp-prose">
+                        <p>The program solves <span class="m"><var>ds</var>/<var>dt</var> = e<sup>−<var>t</var></sup></span> with <span class="m"><var>s</var>(0) = −1</span> on [0, 1] with <span class="m"><var>h</var> = 0.1</span>, prints the approximate values and plots them against the exact solution <span class="m"><var>s</var>(<var>t</var>) = −e<sup>−<var>t</var></sup></span>.</p>
+                    </div>
+                    <figure class="xp-code">
+                        <figcaption class="xp-code__bar">
+                            <span class="xp-code__name">euler.py</span>
+                            <button class="xp-code__copy" type="button">Copy</button>
+                        </figcaption>
+<pre><code class="language-python"># Euler method in Python
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Define parameters
+f = lambda t, s: np.exp(-t)     # ODE: ds/dt = exp(-t)
+h = 0.1                         # step size
+t = np.arange(0, 1 + h, h)      # numerical grid
+s0 = -1                         # initial condition
+
+# Explicit Euler method
+s = np.zeros(len(t))
+s[0] = s0
+for i in range(0, len(t) - 1):
+    s[i + 1] = s[i] + h * f(t[i], s[i])
+
+print(s)
+
+plt.figure(figsize=(12, 8))
+plt.plot(t, s, 'bo--', label='Approximate')
+plt.plot(t, -np.exp(-t), 'g', label='Exact')
+plt.title('Approximate and exact solution for a simple ODE')
+plt.xlabel('t')
+plt.ylabel('s(t)')
+plt.grid()
+plt.legend(loc='lower right')
+plt.show()</code></pre>
+                    </figure>
+                    <div class="xp-prose">
+                        <p>The program prints the eleven values in the table below, from −1 at <span class="m"><var>t</var> = 0</span> to −0.335747 at <span class="m"><var>t</var> = 1</span>, and draws Figure 1.</p>
+                    </div>
+                </section>
+
+                <section class="xp-section" id="simulation" aria-labelledby="simulation-title">
+                    <h2 id="simulation-title">Simulation</h2>
+                    <div class="xp-launch">
+                        <div class="xp-launch__art graph-paper" aria-hidden="true">
+                            <svg viewBox="0 0 96 72" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 64C30 58 52 40 88 10" stroke-opacity=".35"/><path d="M8 64l20-8 20-12 20-14 20-18"/><circle cx="8" cy="64" r="3" fill="currentColor"/><circle cx="28" cy="56" r="2.5"/><circle cx="48" cy="44" r="2.5"/><circle cx="68" cy="30" r="2.5"/><circle cx="88" cy="12" r="3" fill="currentColor"/></svg>
+                        </div>
+                        <div class="xp-launch__body">
+                            <h3>Euler ODE solver</h3>
+                            <p>Type any first-order equation <span class="m"><var>y</var>′ = <var>f</var>(<var>x</var>, <var>y</var>)</span>, an initial value and an end point.</p>
+                            <ul>
+                                <li>Change the number of steps and watch the tangent-line steps on the slope field</li>
+                                <li>Compare with the exact solution, or with an accurate reference when none is known</li>
+                                <li>See the error fall with the step size, and download the table as a CSV file</li>
+                            </ul>
+                            <a class="button" href="euler-sim.html">Open the simulation</a>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="xp-section" id="result" aria-labelledby="result-title">
+                    <h2 id="result-title">Observations and result</h2>
+                    <div class="xp-prose">
+                        <p>Tabulate the values given by the method at each step and plot them against <var>x</var>. For the program above:</p>
+                    </div>
+                    <div class="xp-table-wrap xp-table-wrap--measure">
+                        <table class="xp-table">
+                            <caption>Euler’s method for <var>ds</var>/<var>dt</var> = e<sup>−<var>t</var></sup>, <var>s</var>(0) = −1, <var>h</var> = 0.1</caption>
+                            <thead>
+                                <tr><th scope="col"><var>i</var></th><th scope="col"><var>t</var><sub><var>i</var></sub></th><th scope="col"><var>s</var><sub><var>i</var></sub> (Euler)</th><th scope="col">Exact −e<sup>−<var>t</var></sup></th><th scope="col">Error</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>0</td><td>0.0</td><td>−1.000000</td><td>−1.000000</td><td>0</td></tr>
+                                <tr><td>1</td><td>0.1</td><td>−0.900000</td><td>−0.904837</td><td>0.004837</td></tr>
+                                <tr><td>2</td><td>0.2</td><td>−0.809516</td><td>−0.818731</td><td>0.009214</td></tr>
+                                <tr><td>3</td><td>0.3</td><td>−0.727643</td><td>−0.740818</td><td>0.013175</td></tr>
+                                <tr><td>4</td><td>0.4</td><td>−0.653561</td><td>−0.670320</td><td>0.016759</td></tr>
+                                <tr><td>5</td><td>0.5</td><td>−0.586529</td><td>−0.606531</td><td>0.020001</td></tr>
+                                <tr><td>6</td><td>0.6</td><td>−0.525876</td><td>−0.548812</td><td>0.022935</td></tr>
+                                <tr><td>7</td><td>0.7</td><td>−0.470995</td><td>−0.496585</td><td>0.025590</td></tr>
+                                <tr><td>8</td><td>0.8</td><td>−0.421337</td><td>−0.449329</td><td>0.027992</td></tr>
+                                <tr><td>9</td><td>0.9</td><td>−0.376404</td><td>−0.406570</td><td>0.030166</td></tr>
+                                <tr class="is-final"><td>10</td><td>1.0</td><td>−0.335747</td><td>−0.367879</td><td>0.032133</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <figure class="xp-figure">
+                        <img src="images/result.png" width="753" height="500" loading="lazy" decoding="async" alt="Graph of s against t from 0 to 1. The Euler values, blue points joined by a dashed line, rise from −1 to about −0.34 and lie slightly above the green exact curve, which ends near −0.37.">
+                        <figcaption>Figure 1. Output of the program: Euler values (points) and the exact solution (line).</figcaption>
+                    </figure>
+                    <div class="xp-prose">
+                        <h3>Result</h3>
+                        <p>The ordinary differential equation has been solved using Euler’s method. With <span class="m"><var>h</var> = 0.1</span>, <span class="m"><var>s</var>(1) ≈ −0.335747</span>, against the exact value −0.367879.</p>
+                        <h3>Discussion</h3>
+                        <p>The error grows steadily along the interval because each step follows the tangent at the start of the step, and the solution curve bends away from it. Since the method is first order, halving <var>h</var> roughly halves the error at <span class="m"><var>t</var> = 1</span>.</p>
+                    </div>
+                </section>
+
+                <section class="xp-section" id="references" aria-labelledby="references-title">
+                    <h2 id="references-title">References</h2>
+                    <ol class="xp-refs">
+                        <li><span><a href="https://tutorial.math.lamar.edu/classes/de/eulersmethod.aspx" target="_blank" rel="noopener noreferrer">Euler’s method<span class="visually-hidden"> (opens in a new tab)</span></a>, Paul’s Online Notes, Lamar University.</span></li>
+                        <li><span><a href="https://en.wikipedia.org/wiki/Euler_method" target="_blank" rel="noopener noreferrer">Euler method<span class="visually-hidden"> (opens in a new tab)</span></a>, Wikipedia.</span></li>
+                    </ol>
+                </section>
+
+                <nav class="xp-end" aria-label="Experiment navigation">
+                    <a href="../../physics.html">All physics experiments</a>
+                    <a href="euler-sim.html">Open the simulation</a>
+                </nav>
+            </article>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="site-footer__grid">
+                <div class="college">
+                    <img src="../../../images/optimized/andc-seal.webp" width="64" height="64" loading="lazy" alt="Acharya Narendra Dev College seal">
+                    <div>
+                        <h2>Acharya Narendra Dev College</h2>
+                        <address>University of Delhi<br>Govindpuri, Kalkaji, New Delhi 110019</address>
+                        <p>Accredited ‘A’ grade by NAAC with a score of 3.31. DBT Star College.</p>
+                    </div>
+                </div>
+                <div>
+                    <h2 class="footer-title">V-Lab @ ANDC</h2>
+                    <ul>
+                        <li><a href="../../../index.html#labs_section">All experiments</a></li>
+                        <li><a href="../../../index.html#about">About the virtual lab</a></li>
+                        <li><a href="../../../team.html">Team</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2 class="footer-title">College</h2>
+                    <ul>
+                        <li><a href="https://www.andcollege.du.ac.in/" target="_blank" rel="noopener noreferrer">College website<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://www.andcollege.du.ac.in/contact" target="_blank" rel="noopener noreferrer">Contact<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                    </ul>
+                </div>
             </div>
-            <div class="box" id="observation">
-                <div class="title">
-                    <h2 class="heading">Observations</h2>
-                </div>
-                <div class="desc1">
-                    <p class="desc">Take Observations from the method and tabulate it for the given intervals.
-                </div>
-                <div class="desc1">
-                    <p class="desc">Plot a graph also. (Value vs Function).
-                </div>
-                <img src="images/result.png" class="sec-img2" />
-            </div>
-            <div class="box" id="result">
-                <div class="title">
-                    <h2 class="heading">Result</h2>
-                </div>
-                <div class="desc1">
-                    <p class="desc">Hence we have calculated the value of Ordinary Differential Equation using Euler's method.</p>
-                </div>
-            </div>
-            <div class="box">
-                <div class="title" id="references">
-                    <h2 class="heading">References</h2>
-                </div>
-                <div class="desc1">
-                    <p class="desc"><a href='https://tutorial.math.lamar.edu/classes/de/eulersmethod.aspx'>Euler's method tutorial maths</a></p>
-                    <p class="desc"><a
-                            href="https://en.wikipedia.org/wiki/Euler_method#:~:text=The%20Euler%20method%20is%20a,proportional%20to%20the%20step%20size.">Euler's method Wikipedia</a></p>
-                </div>
+            <div class="site-footer__base">
+                <p>&copy; 2026 V-Lab @ ANDC. All rights reserved.</p>
+                <p>Created and maintained by Vaibhav Thapliyal</p>
             </div>
         </div>
-    </section>
+    </footer>
 </body>
 
 </html>
