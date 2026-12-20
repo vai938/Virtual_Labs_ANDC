@@ -379,6 +379,7 @@
   }
 
   function recordW1() {
+    if (state.step !== 0) return;
     state.salt = 0;
     weigh();
     state.w1 = state.weighed;
@@ -388,6 +389,7 @@
   }
 
   function addSalt() {
+    if (state.step !== 1) return;
     state.salt = round4(state.salt + rand(0.15, 0.25));
     state.weighedFresh = false;
     state.weighed = null;
@@ -396,6 +398,7 @@
   }
 
   function removeSalt() {
+    if (state.step !== 1) return;
     state.salt = round4(Math.max(0, state.salt - rand(0.05, 0.12)));
     state.weighedFresh = false;
     state.weighed = null;
@@ -404,6 +407,7 @@
   }
 
   function weighSalt() {
+    if (state.step !== 1) return;
     weigh();
     var m = state.weighed - state.w1;
     if (m < 0.9) setStatus("Bottle and salt: " + state.weighed.toFixed(4) + " g, so about " + m.toFixed(4) + " g of salt. Add a little more (aim for 0.98 g).", "warn");
@@ -413,6 +417,7 @@
   }
 
   function recordW2() {
+    if (state.step !== 1 || !state.weighedFresh) return;
     var m = state.weighed - state.w1;
     if (m < 0.9 || m > 1.1) {
       setStatus("The salt must be between 0.90 and 1.10 g for an N/40 solution; you have " + m.toFixed(4) + " g. Adjust it and weigh again.", "error");
@@ -425,6 +430,7 @@
   }
 
   function transfer() {
+    if (state.step !== 2 || state.transferred) return;
     var left = round4(rand(0.0005, 0.003));
     state.salt = Math.min(state.salt, left);
     state.transferred = true;
@@ -435,6 +441,7 @@
   }
 
   function recordW3() {
+    if (state.step !== 2 || !state.transferred) return;
     weigh();
     state.w3 = state.weighed;
     state.step = 3;
@@ -443,6 +450,7 @@
   }
 
   function makeUp() {
+    if (state.step !== 3) return;
     state.made = true;
     state.nStd = normalityFromMass(state.w2 - state.w3);
     state.step = 4;
