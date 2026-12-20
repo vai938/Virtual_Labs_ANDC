@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Casting plastic impressions simulation | V-Lab @ ANDC</title>
+    <meta name="description" content="Cast a shoe print in sand with plaster of Paris step by step: build a boundary, fix the print, mix and pour the plaster, let it set and harden, and see how every choice changes the detail kept in the cast.">
+    <link rel="canonical" href="https://vai938.github.io/Virtual_Labs_ANDC/bioSc/bms/plasmid-imp.html">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="icon" href="../../images/vlab-logo.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap">
+    <link rel="stylesheet" href="../../assets/css/portal.css">
+    <link rel="stylesheet" href="../../assets/css/experiment.css">
+    <link rel="stylesheet" href="css/casting-sim.css">
+    <script>document.documentElement.classList.add("js");</script>
+    <script src="../../assets/js/portal.js" defer></script>
+    <script src="../../assets/js/experiment.js" defer></script>
+    <script src="js/casting-sim.js" defer></script>
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="wrap site-header__inner">
+            <a class="brand" href="../../index.html" aria-label="V-Lab @ ANDC home">
+                <img src="../../images/optimized/vlab-logo.webp" width="40" height="38" alt="">
+                <span class="brand__text">
+                    <span class="brand__name">V-Lab @ ANDC</span>
+                    <span class="brand__sub">Acharya Narendra Dev College, University of Delhi</span>
+                </span>
+            </a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+                <span class="nav-toggle__bars" aria-hidden="true"></span>Menu
+            </button>
+            <nav id="site-nav" class="site-nav" aria-label="Main">
+                <ul>
+                    <li><a href="../../index.html#labs_section" aria-current="true">Experiments</a></li>
+                    <li><a href="../../index.html#about">About</a></li>
+                    <li><a href="../../team.html">Team</a></li>
+                    <li><a href="../../index.html#resources">Resources</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        <header class="sim-head">
+            <div class="wrap sim-head__inner">
+                <nav class="breadcrumb" aria-label="Breadcrumb">
+                    <ol>
+                        <li><a href="../../index.html">Home</a></li>
+                        <li><a href="../bms.html">Biomedical science</a></li>
+                        <li><a href="plastic_impression.html">Plastic impressions of footprints</a></li>
+                        <li><span aria-current="page">Simulation</span></li>
+                    </ol>
+                </nav>
+                <div class="sim-head__row">
+                    <div>
+                        <h1>Casting bench</h1>
+                        <p class="sim-head__sub">Cast a shoe print in sand with plaster of Paris and see how each step decides the detail the cast keeps.</p>
+                    </div>
+                    <div class="sim-head__links">
+                        <a class="button button--quiet button--small" href="plastic_impression.html#theory">Principle</a>
+                        <a class="button button--quiet button--small" href="plastic_impression.html#procedure">Procedure</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="wrap sim">
+            <section class="sim__stage" aria-labelledby="stage-title">
+                <div class="sim__stage-bar">
+                    <h2 class="sim__stage-title" id="stage-title">Sand tray and cast</h2>
+                    <span id="stage-note">Fresh shoe print in sand</span>
+                </div>
+                <div class="sim__canvas graph-paper">
+                    <div class="bench-grid">
+                        <figure class="panel">
+                            <svg class="tray" viewBox="0 0 240 300" role="img" aria-labelledby="tray-desc">
+                                <desc id="tray-desc">Top view of a tray of sand with a shoe print. A boundary, fixative and plaster appear as you carry out each step; after hardening the lifted cast is shown in place of the print.</desc>
+                                <defs>
+                                    <path id="sole-path" d="M120 30c34 0 52 22 52 58 0 26-12 40-12 62 0 18 14 30 14 56 0 34-22 64-54 64s-50-28-50-60c0-24 12-38 12-60 0-24-14-38-14-64 0-36 22-56 52-56z"/>
+                                    <clipPath id="sole-clip"><use href="#sole-path"/></clipPath>
+                                </defs>
+                                <rect class="sand" x="6" y="6" width="228" height="288" rx="6"/>
+                                <g id="grains" class="grains"></g>
+                                <rect class="frame" id="frame" x="40" y="16" width="160" height="268" rx="10"/>
+                                <g id="print">
+                                    <use href="#sole-path" class="print__hollow"/>
+                                    <g clip-path="url(#sole-clip)" id="tread" class="tread"></g>
+                                </g>
+                                <use href="#sole-path" class="mist" id="mist"/>
+                                <g id="cast" class="cast">
+                                    <use href="#sole-path" class="cast__body" id="cast-body"/>
+                                    <g clip-path="url(#sole-clip)">
+                                        <g id="cast-tread" class="cast__tread"></g>
+                                        <g id="cast-flaws"></g>
+                                    </g>
+                                    <path id="cast-crack" class="cast__crack" d=""/>
+                                </g>
+                                <rect class="spill" id="spill" x="18" y="250" width="204" height="36" rx="12"/>
+                            </svg>
+                            <figcaption id="tray-cap">Print in sand, seen from above</figcaption>
+                        </figure>
+                        <figure class="panel">
+                            <svg class="section" viewBox="0 0 240 170" role="img" aria-labelledby="section-desc">
+                                <desc id="section-desc">Cross-section through the print: sand with the hollow of the sole, the fixative layer, the poured plaster and the bowl of mixed plaster.</desc>
+                                <rect class="air" x="0" y="0" width="240" height="170"/>
+                                <path class="sand" d="M0 96h68l6 22 10 4 10-4 8 4 10-4 10 4 10-4 10 4 10-4 6-22h82v74H0z"/>
+                                <g class="posts" id="posts"><rect x="40" y="80" width="6" height="16"/><rect x="178" y="80" width="6" height="16"/></g>
+                                <path class="section__fix" id="fixline" d="M68 96l6 22 10 4 10-4 8 4 10-4 10 4 10-4 10 4 10-4 6-22"/>
+                                <path class="section__plaster" id="pour-fill" d="M46 96h22l6 22 10 4 10-4 8 4 10-4 10 4 10-4 10 4 10-4 6-22h20v-14H46z"/>
+                                <g id="bowl" class="bowl">
+                                    <path class="bowl__body" d="M150 18h70l-8 30h-54z"/>
+                                    <path class="bowl__mix" id="bowl-mix" d="M154 26h62l-5 20h-52z"/>
+                                    <g id="lumps"></g>
+                                </g>
+                                <path class="stream" id="stream" d="M156 40C140 50 120 60 72 84"/>
+                            </svg>
+                            <figcaption id="section-cap">Cross-section through the print</figcaption>
+                        </figure>
+                    </div>
+                    <div class="timer" id="timer" hidden>
+                        <div class="timer__row">
+                            <span class="timer__label" id="timer-label">Fixative</span>
+                            <span class="timer__time" id="timer-time">0 min</span>
+                        </div>
+                        <div class="timer__track"><div class="timer__fill" id="timer-fill"></div></div>
+                    </div>
+                </div>
+                <dl class="readouts" aria-live="polite">
+                    <div class="readout"><dt>Step</dt><dd id="ro-step">1 of 7</dd></div>
+                    <div class="readout readout--small"><dt>Last action</dt><dd id="ro-last">None</dd></div>
+                    <div class="readout readout--key"><dt>Detail retained</dt><dd id="ro-score">–</dd></div>
+                </dl>
+            </section>
+
+            <aside class="sim__panel" aria-labelledby="panel-title">
+                <div class="sim__panel-head">
+                    <h2 id="panel-title">Procedure</h2>
+                    <p>Do the steps in order. Each step has its own material, amount and time; you can also skip a step to see what goes wrong.</p>
+                </div>
+                <div class="sim__panel-body">
+                    <ol class="steps" id="steps">
+                        <li>Document the print, build a boundary</li>
+                        <li>Spray the fixative</li>
+                        <li>Mix the plaster of Paris</li>
+                        <li>Pour the plaster</li>
+                        <li>Let it set, then lift</li>
+                        <li>Harden in a box, then rinse</li>
+                        <li>Examine the cast</li>
+                    </ol>
+
+                    <div class="step-card" id="step-card">
+                        <h3 id="card-title">Document the print and build a boundary</h3>
+                        <p id="card-text"></p>
+                        <dl class="step-facts" id="card-facts"></dl>
+
+                        <div class="field" id="f-time" hidden>
+                            <label class="field__label" for="time"><span id="time-label">Time</span> <output class="field__value" id="time-out" for="time">5 min</output></label>
+                            <input class="range" type="range" id="time" min="0" max="10" step="1" value="5" aria-describedby="time-hint">
+                            <div class="range-scale" aria-hidden="true"><span id="scale-min">0</span><span id="scale-mid">5</span><span id="scale-max">10</span></div>
+                            <p class="field__hint" id="time-hint">Recommended: about 5 min.</p>
+                        </div>
+
+                        <div id="f-mix" hidden>
+                            <div class="field">
+                                <label class="field__label" for="ratio">Water per 100 g plaster <output class="field__value" id="ratio-out" for="ratio">65 mL</output></label>
+                                <input class="range" type="range" id="ratio" min="35" max="100" step="5" value="65" aria-describedby="ratio-hint">
+                                <div class="range-scale" aria-hidden="true"><span>35 mL</span><span>65 mL</span><span>100 mL</span></div>
+                                <p class="field__hint" id="ratio-hint">Aim for a thick paste that still pours (about 55 to 75 mL here). Consistency: <span id="ratio-word">thick but pourable</span>.</p>
+                            </div>
+                            <label class="check"><input type="checkbox" id="stir" checked> Add the water slowly and stir until there are no lumps</label>
+                        </div>
+
+                        <fieldset class="segmented" id="f-pour" hidden>
+                            <legend class="visually-hidden">How to pour</legend>
+                            <label><input type="radio" name="pour" value="side" checked><span>From one end, let it flow</span></label>
+                            <label><input type="radio" name="pour" value="direct"><span>Straight onto the print</span></label>
+                        </fieldset>
+
+                        <div class="sim__actions">
+                            <button class="button" type="button" id="apply">Build the boundary</button>
+                            <button class="button button--quiet" type="button" id="skip">Skip this step</button>
+                        </div>
+                    </div>
+
+                    <p class="sim-status" id="status" role="status"></p>
+
+                    <div class="sim__actions">
+                        <button class="button button--quiet" type="button" id="reset">Start a new print</button>
+                    </div>
+                </div>
+            </aside>
+
+            <div class="sim__results">
+                <section class="sim-block" aria-labelledby="result-title">
+                    <div class="sim-block__head">
+                        <h2 id="result-title">Result</h2>
+                        <p>A qualitative model: the score shows how each choice affects a cast, not a measured value.</p>
+                    </div>
+                    <div id="verdict" class="sim-empty">Finish the procedure and examine the cast to see how much detail it kept.</div>
+                    <dl class="readouts readouts--boxed" id="summary" hidden>
+                        <div class="readout"><dt>Tread detail</dt><dd id="sum-detail">–</dd></div>
+                        <div class="readout"><dt>Edges</dt><dd id="sum-edges">–</dd></div>
+                        <div class="readout"><dt>Strength</dt><dd id="sum-strength">–</dd></div>
+                        <div class="readout readout--key"><dt>Overall</dt><dd id="sum-overall">–</dd></div>
+                    </dl>
+                </section>
+
+                <section class="sim-block" aria-labelledby="log-title">
+                    <div class="sim-block__head">
+                        <h2 id="log-title">Procedure record</h2>
+                        <div class="sim__actions">
+                            <button class="button button--quiet button--small" type="button" id="download" disabled>Download CSV</button>
+                        </div>
+                    </div>
+                    <div class="xp-table-wrap">
+                        <table class="xp-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">S. no.</th>
+                                    <th scope="col" class="t-left">Step</th>
+                                    <th scope="col" class="t-left">Material and amount</th>
+                                    <th scope="col">Time</th>
+                                    <th scope="col" class="t-left">What you see</th>
+                                </tr>
+                            </thead>
+                            <tbody id="log-body">
+                                <tr><td colspan="5" class="t-left"><span class="field__hint">No steps performed yet.</span></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer site-footer--slim">
+        <div class="wrap">
+            <div class="site-footer__base">
+                <p>&copy; 2026 V-Lab @ ANDC, Acharya Narendra Dev College, University of Delhi.</p>
+                <p><a href="plastic_impression.html">Back to the experiment</a></p>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
