@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Casting plastic impressions simulation | V-Lab @ ANDC</title>
+    <meta name="description" content="Cast a shoe print in sand with plaster of Paris with apparatus: build a boundary, fix the print, mix and pour the plaster, let it set and harden, and see how every choice changes the detail kept in the cast.">
+    <link rel="canonical" href="https://vai938.github.io/Virtual_Labs_ANDC/bioSc/bms/plasmid-imp.html">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="icon" href="../../images/vlab-logo.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap">
+    <link rel="stylesheet" href="../../assets/css/portal.css">
+    <link rel="stylesheet" href="../../assets/css/experiment.css">
+    <link rel="stylesheet" href="css/casting-sim.css">
+    <link rel="stylesheet" href="../botany/hands-on.css">
+    <script>document.documentElement.classList.add("js");</script>
+    <script src="../../assets/js/portal.js" defer></script>
+    <script src="../../assets/js/experiment.js" defer></script>
+    <script src="../botany/hands-on.js" defer></script>
+    <script src="js/casting-sim.js" defer></script>
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="wrap site-header__inner">
+            <a class="brand" href="../../index.html" aria-label="V-Lab @ ANDC home">
+                <img src="../../images/optimized/vlab-logo.webp" width="40" height="38" alt="">
+                <span class="brand__text">
+                    <span class="brand__name">V-Lab @ ANDC</span>
+                    <span class="brand__sub">Acharya Narendra Dev College, University of Delhi</span>
+                </span>
+            </a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+                <span class="nav-toggle__bars" aria-hidden="true"></span>Menu
+            </button>
+            <nav id="site-nav" class="site-nav" aria-label="Main">
+                <ul>
+                    <li><a href="../../index.html#labs_section" aria-current="true">Experiments</a></li>
+                    <li><a href="../../index.html#about">About</a></li>
+                    <li><a href="../../team.html">Team</a></li>
+                    <li><a href="../../index.html#resources">Resources</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        <header class="sim-head">
+            <div class="wrap sim-head__inner">
+                <nav class="breadcrumb" aria-label="Breadcrumb">
+                    <ol>
+                        <li><a href="../../index.html">Home</a></li>
+                        <li><a href="../bms.html">Biomedical science</a></li>
+                        <li><a href="plastic_impression.html">Plastic impressions of footprints</a></li>
+                        <li><span aria-current="page">Simulation</span></li>
+                    </ol>
+                </nav>
+                <div class="sim-head__row">
+                    <div>
+                        <h1>Casting bench</h1>
+                        <p class="sim-head__sub">Cast a shoe print in sand with plaster of Paris and see how each step decides the detail the cast keeps.</p>
+                    </div>
+                    <div class="sim-head__links">
+                        <a class="button button--quiet button--small" href="plastic_impression.html#theory">Principle</a>
+                        <a class="button button--quiet button--small" href="plastic_impression.html#procedure">Procedure</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="wrap sim">
+            <noscript>This hands-on bench needs JavaScript. The linked theory and procedure remain available without it.</noscript>
+            <svg class="tray" viewBox="0 0 240 300" role="img" aria-labelledby="tray-desc">
+                                <desc id="tray-desc">Top view of a tray of sand with a shoe print. A boundary, fixative and plaster appear as you carry out each step; after hardening the lifted cast is shown in place of the print.</desc>
+                                <defs>
+                                    <path id="sole-path" d="M120 30c34 0 52 22 52 58 0 26-12 40-12 62 0 18 14 30 14 56 0 34-22 64-54 64s-50-28-50-60c0-24 12-38 12-60 0-24-14-38-14-64 0-36 22-56 52-56z"/>
+                                    <clipPath id="sole-clip"><use href="#sole-path"/></clipPath>
+                                </defs>
+                                <rect class="sand" x="6" y="6" width="228" height="288" rx="6"/>
+                                <g id="grains" class="grains"></g>
+                                <rect class="frame" id="frame" x="40" y="16" width="160" height="268" rx="10"/>
+                                <g id="print">
+                                    <use href="#sole-path" class="print__hollow"/>
+                                    <g clip-path="url(#sole-clip)" id="tread" class="tread"></g>
+                                </g>
+                                <use href="#sole-path" class="mist" id="mist"/>
+                                <g id="cast" class="cast">
+                                    <use href="#sole-path" class="cast__body" id="cast-body"/>
+                                    <g clip-path="url(#sole-clip)">
+                                        <g id="cast-tread" class="cast__tread"></g>
+                                        <g id="cast-flaws"></g>
+                                    </g>
+                                    <path id="cast-crack" class="cast__crack" d=""/>
+                                </g>
+                                <rect class="spill" id="spill" x="18" y="250" width="204" height="36" rx="12"/>
+                            </svg>
+        </div>
+    </main>
+
+    <footer class="site-footer site-footer--slim">
+        <div class="wrap">
+            <div class="site-footer__base">
+                <p>&copy; 2026 V-Lab @ ANDC, Acharya Narendra Dev College, University of Delhi.</p>
+                <p><a href="plastic_impression.html">Back to the experiment</a></p>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>

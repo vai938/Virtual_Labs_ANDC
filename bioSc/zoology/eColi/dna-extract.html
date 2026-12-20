@@ -2,279 +2,303 @@
 <html lang="en">
 
 <head>
-    <link href="https://vjs.zencdn.net/7.17.0/video-js.css" rel="stylesheet" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="shortcut icon" href="../../../images/vlab-logo.png" type="image/x-icon">
-    <title>
-        DNA Extraction from E.coli
-    </title>
-    <link rel="stylesheet" href="css/style_dna-extract.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Isolation of genomic DNA from E. coli | Zoology | V-Lab @ ANDC</title>
+    <meta name="description" content="Isolate genomic DNA from E. coli DH5α cells by SDS lysis and isopropanol precipitation: principle, reagents, step-by-step procedure, expected gel result and an interactive bench simulation.">
+    <link rel="canonical" href="https://vai938.github.io/Virtual_Labs_ANDC/bioSc/zoology/eColi/dna-extract.html">
+    <meta name="theme-color" content="#ffffff">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="V-Lab @ ANDC">
+    <meta property="og:title" content="Isolation of genomic DNA from E. coli | V-Lab @ ANDC">
+    <meta property="og:description" content="Pellet E. coli cells, lyse them with SDS, precipitate the DNA with isopropanol and check it on an agarose gel.">
+    <meta property="og:url" content="https://vai938.github.io/Virtual_Labs_ANDC/bioSc/zoology/eColi/dna-extract.html">
+    <meta property="og:image" content="https://vai938.github.io/Virtual_Labs_ANDC/images/logo.png">
+    <link rel="icon" href="../../../images/vlab-logo.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap">
+    <link rel="stylesheet" href="../../../assets/css/portal.css">
+    <link rel="stylesheet" href="../../../assets/css/experiment.css">
+    <script>document.documentElement.classList.add("js");</script>
+    <script src="../../../assets/js/portal.js" defer></script>
+    <script src="../../../assets/js/experiment.js" defer></script>
 </head>
 
 <body>
-    <header>
-        <div>
-            <img class="logo" src="../../../images/logo.png">
-            <h1>V-Lab @ ANDC</h1>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="wrap site-header__inner">
+            <a class="brand" href="../../../index.html" aria-label="V-Lab @ ANDC home">
+                <img src="../../../images/optimized/vlab-logo.webp" width="40" height="38" alt="">
+                <span class="brand__text">
+                    <span class="brand__name">V-Lab @ ANDC</span>
+                    <span class="brand__sub">Acharya Narendra Dev College, University of Delhi</span>
+                </span>
+            </a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+                <span class="nav-toggle__bars" aria-hidden="true"></span>Menu
+            </button>
+            <nav id="site-nav" class="site-nav" aria-label="Main">
+                <ul>
+                    <li><a href="../../../index.html#labs_section" aria-current="true">Experiments</a></li>
+                    <li><a href="../../../index.html#about">About</a></li>
+                    <li><a href="../../../team.html">Team</a></li>
+                    <li><a href="../../../index.html#resources">Resources</a></li>
+                </ul>
+            </nav>
         </div>
-        <ul class="navigation">
-            <li><a href="../../../index.html">Home</a></li>
-            <li><a href="../../../index.html#labs_section">Labs</a></li>
-            <li><a href="../../../index.html#team">Team</a></li>
-            <li><a href="https://www.andcollege.du.ac.in/" target="_blank" rel="noopener noreferrer">College Website</a>
-            </li>
-        </ul>
     </header>
-    <div class="exp-heading">
-        <h1>DNA Extraction from <em>E. coli</em></h1>
-    </div>
-    <nav>
-        <div class="boxq">
-            <a class="internal_link" href="#aim">
-                <img class="icon"
-                    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBmpbB3jSjMF-FDgIL1E-eRN6eeCDLSsvoAQ&usqp=CAU"><br>
-                Aim</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#theory">
-                <img class="icon" src="https://cdn-icons-png.flaticon.com/512/1648/1648697.png"><br>
-                Theory</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#procedure">
-                <img class="icon"
-                    src="https://cdn4.iconfinder.com/data/icons/project-management-1-11/65/23-512.png"><br>
-                Procedure</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#animation">
-                <img class="icon"
-                    src="https://static.rfstat.com/renderforest/images/v2/landing-pics/logo-animation/editable-minimal.png?v=6"><br>
-                Animation</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#simulator">
-                <img class="icon"
-                    src="https://thumbs.dreamstime.com/b/computer-simulation-icon-flat-style-vr-device-vector-illustration-black-round-background-long-shadow-technology-149360530.jpg"><br>
-                Simulator</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#observation">
-                <img class="icon"
-                    src="https://img.freepik.com/free-vector/business-management-vector_53876-44131.jpg?size=338&ext=jpg"><br>
-                Observations</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#result">
-                <img class="icon"
-                    src="https://cdn4.iconfinder.com/data/icons/collection-of-online-business-icons/64/Board_Chart_Results_Business-512.png"><br>
-                Result</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#references">
-                <img class="icon" src="https://image.pngaaa.com/134/5592134-middle.png"><br>
-                References</a>
-        </div>
-    </nav>
-    <section id="exp">
-        <div class="container">
-            <div class="box" id="aim">
-                <div class="title">
-                    <h2 class="heading">Aim</h2>
-                </div>
-                <div class="desc1">
-                    <p class="desc">Isolation of Genomic DNA from E. coli DH5&#945; cells.</p>
-                </div>
-            </div>
-            <div class="box" id="apparatus">
-                <div class="title">
-                    <h2 class="heading">Apparatus</h2>
-                </div>
-                <div class="desc1">
-                    <h2 class="desc">Biological</h2>
-                    <p class="desc">Overnight grown culture of E. coli.</p>
-                </div>
-                <div class="desc1">
-                    <h2 class="desc">Chemicals</h2>
-                    <p class="desc">A. Luria Broth medium to grow E. coli:
-                        Tryptone - 1.0g
-                        Yeast extract - 0.5g
-                        NaCl - 0.5g
-                        Glucose - 0.1g
-                        Dissolve the components in 75ml of distilled water, adjust the pH to 7.6 and finally make the
-                        volume to 100ml. Sterilize by autoclaving</p>
-                    <p class="desc">B. GTE mix:
-                        50mM Glucose
-                        50mM Tris-HCl
-                        10mM EDTA
-                        Sterilize by autoclaving</p>
 
-                    <p class="desc">C. 10mM NaCl
-                        Sterilize by autoclaving</p>
-
-                    <p class="desc">D. 10% SDS
-                        Dissolve 10g of SDS in 80 ml of distilled water adjust pH to 7.2. Raise the volume to 100ml.
-                        Do not Autoclave.
-                    </p>
-                </div>
-                <div class="desc1">
-                    <h2 class="desc">Glassware/Plastic ware</h2>
-                    <p class="desc">All glassware and plastic ware used should be sterilized:</p>
-                    <ol class="desc">
-                        <li>Conical flasks 100 ml</li>
-                        <li>plates</li>
-                        <li>Eppendroffs</li>
-                        <li>Micro tips</li>
-                        <li>Pipettes</li>
+    <main id="main">
+        <header class="xp-head graph-paper">
+            <div class="wrap xp-head__inner">
+                <nav class="breadcrumb" aria-label="Breadcrumb">
+                    <ol>
+                        <li><a href="../../../index.html">Home</a></li>
+                        <li><a href="../../zoo.html">Zoology</a></li>
+                        <li><span aria-current="page">Genomic DNA from <i>E. coli</i></span></li>
                     </ol>
+                </nav>
+                <h1>Isolation of genomic DNA from <i>E. coli</i></h1>
+                <p class="xp-head__lede">Pellet <i>E. coli</i> DH5α cells, lyse them with SDS, precipitate the released DNA with isopropanol and check its size and integrity on an agarose gel.</p>
+                <div class="xp-head__actions">
+                    <a class="button" href="e-coli.html">Open the simulation</a>
+                    <a class="button button--quiet" href="#procedure">Read the procedure</a>
                 </div>
-                <div class="desc1">
-                    <h2 class="desc">Instruments/ equipment</h2>
-                    <ol class="desc">
+                <dl class="xp-meta">
+                    <div><dt>Department</dt><dd>Zoology</dd></div>
+                    <div><dt>Technique</dt><dd>Detergent lysis and alcohol precipitation</dd></div>
+                    <div><dt>Simulation</dt><dd>Drag-and-drop lab bench with a centrifuge</dd></div>
+                </dl>
+            </div>
+        </header>
+
+        <div class="wrap xp-layout">
+            <nav class="xp-toc" aria-label="On this page">
+                <p class="xp-toc__title">On this page</p>
+                <ol>
+                    <li><a href="#aim">Aim</a></li>
+                    <li><a href="#requirements">Requirements</a></li>
+                    <li><a href="#theory">Principle</a></li>
+                    <li><a href="#procedure">Procedure</a></li>
+                    <li><a href="#simulation">Simulation</a></li>
+                    <li><a href="#result">Observations and result</a></li>
+                    <li><a href="#precautions">Precautions</a></li>
+                    <li><a href="#self-check">Self-check</a></li>
+                </ol>
+                <p class="xp-toc__sim"><a class="button button--small" href="e-coli.html">Open the simulation</a></p>
+            </nav>
+
+            <article class="xp-body">
+                <section class="xp-section" id="aim" aria-labelledby="aim-title">
+                    <h2 id="aim-title">Aim</h2>
+                    <div class="xp-prose">
+                        <p class="xp-lead">To isolate genomic DNA from <i>E. coli</i> DH5α cells.</p>
+                    </div>
+                </section>
+
+                <section class="xp-section" id="requirements" aria-labelledby="requirements-title">
+                    <h2 id="requirements-title">Requirements</h2>
+                    <div class="xp-prose">
+                        <h3>Biological material</h3>
+                    </div>
+                    <ul class="xp-list">
+                        <li>Overnight culture of <i>E. coli</i> DH5α</li>
+                    </ul>
+                    <div class="xp-prose">
+                        <h3>Reagents</h3>
+                    </div>
+                    <ol class="xp-steps">
+                        <li><p><strong>Luria–Bertani (LB) broth</strong> to grow <i>E. coli</i>: tryptone 1.0 g, yeast extract 0.5 g, NaCl 0.5 g and glucose 0.1 g. Dissolve in 75 ml of distilled water, adjust the pH to 7.6 and make the volume up to 100 ml. Sterilise by autoclaving.</p></li>
+                        <li><p><strong>GTE mix:</strong> 50 mM glucose, 50 mM Tris-HCl and 10 mM EDTA. Sterilise by autoclaving.</p></li>
+                        <li><p><strong>10 mM NaCl.</strong> Sterilise by autoclaving.</p></li>
+                        <li><p><strong>10% SDS:</strong> dissolve 10 g of sodium dodecyl sulphate in 80 ml of distilled water, adjust the pH to 7.2 and make the volume up to 100 ml. Do not autoclave. Dilute ten-fold to 1% for the lysis step.</p></li>
+                        <li><p><strong>For precipitation and analysis:</strong> ice-cold isopropanol, 70% ethanol, TE buffer or sterile double-distilled water, gel loading buffer and an agarose gel.</p></li>
+                    </ol>
+                    <div class="xp-prose">
+                        <h3>Glassware and plasticware</h3>
+                        <p>Sterilise all glassware and plasticware before use.</p>
+                    </div>
+                    <ul class="xp-list xp-list--cols">
+                        <li>Conical flasks, 100 ml</li>
+                        <li>Petri plates</li>
+                        <li>Microcentrifuge tubes, 1.5 ml</li>
+                        <li>Micropipette tips</li>
+                        <li>Pipettes</li>
+                    </ul>
+                    <div class="xp-prose">
+                        <h3>Instruments</h3>
+                    </div>
+                    <ul class="xp-list xp-list--cols">
                         <li>Orbital shaker</li>
                         <li>pH meter</li>
                         <li>Micropipettes</li>
                         <li>Weighing balance</li>
-                        <li>Centrifuge</li>
-                    </ol>
-                </div>
-            </div>
-            <div class="box" id="theory">
-                <div class="title">
-                    <h1 class="heading">Principle</h1>
-                </div>
-                <div class="desc1">
-                    <p class="desc">
-                    <h2 class="desc-heading">Isolation of genomic DNA</h2>
-                    <p class="desc">The isolation of genomic DNA is important as it serves as one of the important
-                        starting materials of many further experiments, such as PCR, restriction digestion and whole
-                        genome sequencing, etc. There are several basic steps in DNA extraction. The five steps are as
-                        follows:</p>
-                    <p class="desc">
-                    <ol class="desc">
-                        <li>
-                            <h3 class="desc-heading">Homogenization or disruption of cells</h3>
-                            <p class="desc">The cell must first be lysed (broken open) to release the nucleus in
-                                eukaryotes or nuleoid in prokaryotes. Cells are broken by grinding, tissue
-                                homogenization, or treatment with Iysozyme</p>
-                        </li>
-                        <li>
-                            <h3 class="desc-heading">Inhibition of DNAase: </h3>
-                            <p class="desc">At this point the DNA must be protected from enzymes that will degrade it,
-                                causing shearing. Many of the nucleases present in cells can digest nucleic acids. When
-                                the cell is disrupted, the nucleases can cause extensive hydrolysis. Nucleases
-                                apparently present on human fingertips are notorious for causing spurious degradation of
-                                nucleic acids during purification. Chelating agents are added to remove metal ions
-                                required for nuclease activity.</p>
-                        </li>
-                        <li>
-                            <h3 class="desc-heading">Dissociation of nucleoprotein complexes </h3>
-                            <p class="desc">DNA-protein interactions are disrupted with SDS, phenol, or broad spectrum
-                                proteolytic enzymes as pronase or proteinase K. Alkaline pH and high concentration of
-                                salts improve the efficiency of the process.</p>
-                        </li>
-                        <li>
-                            <h3 class="desc-heading">Removal of contaminating materials</h3>
-                            <p class="desc">Contaminating molecules especially proteins are removed by treatment with
-                                phenol or chloroform-isoamyl alcohol or phenol chloroform. Proteins can also be removed
-                                by salting out proteins by sodium acetate.</p>
-                        </li>
-                        <li>
-                            <h3 class="desc-heading">Precipitation of DNA</h3>
-                            <p class="desc">Once the DNA is released, it must be precipitated in alcohol (with salt).
-                                The DNA in the aqueous phase is precipitated with cold (0oC) ethanol. The precipitate is
-                                usually redissolved in buffer and treated with phenol or organic solvent to remove the
-                                last traces of protein, followed by reprecipitation with cold ethanol. RNA is removed by
-                                limited treatment with deoxyribonuclease-free ribonuclease.</p>
-                        </li>
-                        <li>
-                            <h3 class="desc-heading">Washing of DNA:</h3>
-                            <p class="desc">Final step is the washing of DNA with 70% ethanol to remove the traces of
-                                salt used in precipitation step. This is followed by drying and dissolving in double
-                                distilled water or TE buffer.</p>
-                        </li>
-                    </ol>
-                    </p>
-                </div>
-            </div>
-            <div class="box" id="procedure">
-                <div class="title">
-                    <h2 class="heading">Procedure</h2>
-                </div>
-                <div class="desc1">
-                    <ol class="desc">
-                        <li>Take 1.5 ml of overnight grown culture of <em>E. coli</em> in microfuge tube. </li>
-                        <li>Centrifuge at 10,000 rpm for 5 minutes to obtain pellet </li>
-                        <li>Incubate at room temperature for 5 minutes.</li>
-                        <li>Add 400 &#956;l of 1% SDS and at room temperature for 5 minutes.</li>
-                        <li>Add 60 &#956;l of 10mM NaCl and 700 &#956;l of isopropanol in ice.</li>
-                        <li>Invert mix.</li>
-                        <li>Centrifuge at 10,000 rpm for 20 minutes.</li>
-                        <li>Dissolve in 50 &#956;l of TE buffer/ddH2O.</li>
-                        <li>Add the loading buffer and subject it to gel electrophoresis.</li>
-                    </ol>
-                </div>
-            </div>
-            <div class="box" id="animation">
-                <div class="title">
-                    <h2 class="heading">Animation</h2>
-                </div>
-                <div class="desc1">
-                    <p class="desc">Animation of the experiment:--</p>
-                </div>
-                <video id="my-video" class="video-js" controls width="600" poster="images/poster-dna.jpg"
-                    data-setup="{}">
-                    <source src="anime/dna-extract.mp4" type="video/mp4" />
-                </video>
-            </div>
-            <div class="box" id="simulator">
-                <div class="title">
-                    <h2 class="heading">Simulator</h2>
-                </div>
-                <a href="e-coli.html">
-                    <div class="desc1">
-                        <p class="desc">Click here to perform the simulation</p>
-                    </div>
-                </a>
-            </div>
-            <div class="box" id="result">
-                <div class="title">
-                    <h2 class="heading">Result & Discussion</h2>
-                </div>
-                <div class="desc1">
-                    <p class="desc">(PASTE THE WELL LABELLED GEL PHOTOGRPAPH)</p>
-                </div>
-                <div class="desc1">
-                    <p class="desc">Nucleic acids are the most polar of the biopolymers and are therefore soluble in
-                        polar solvents and precipitated by nonpolar solvents. It is also imperative to mention here,
-                        that the source of DNA isolation is an important consideration for the protocol to be followed
-                        and the quality as well as the purity of the product obtained. The extracted DNA was dissolved
-                        in TE buffer. The quality of DNA was judged by the electrophoresis. On electrophoresis one band
-                        was observed near the well which clearly indicate that the band is of high molecular weight and
-                        thus it&#39;s a genomic DNA. Since there only one band is seen on the gel, so no shearing of DNA has
-                        taken place.</p>
-                </div>
+                        <li>Microcentrifuge</li>
+                        <li>Agarose gel electrophoresis unit and gel documentation system</li>
+                    </ul>
+                </section>
 
-            </div>
-            <div class="box">
-                <div class="title" id="references">
-                    <h2 class="heading">Precaution</h2>
-                </div>
-                <div class="desc1">
-                    <ol class="desc">
-                        <li>Use caution when operating the centrifuge.</li>
-                        <li>The laboratory surfaces should be very clean during all procedures used in this activity.
-                        </li>
-                        <li>Use thoroughly clean instruments and glassware. Rinse all equipment with isopropyl alcohol
-                            or acetone.</li>
-                        <li>Ethanol is highly flammable; use caution.</li>
+                <section class="xp-section" id="theory" aria-labelledby="theory-title">
+                    <h2 id="theory-title">Principle</h2>
+                    <div class="xp-prose">
+                        <p>Genomic DNA is the starting material for many further experiments, such as PCR, restriction digestion and whole-genome sequencing. In prokaryotes such as <i>E. coli</i> it is a single, large, circular, double-stranded molecule that lies in the cytoplasm in a region called the nucleoid. Every extraction method works through the same basic steps.</p>
+                    </div>
+                    <ol class="xp-steps">
+                        <li><p><strong>Disruption of the cells.</strong> The cells must first be lysed (broken open) to release the DNA from the nucleoid in prokaryotes or the nucleus in eukaryotes. Cells are broken by grinding, by tissue homogenisation, with detergents or with the enzyme lysozyme.</p></li>
+                        <li><p><strong>Inhibition of DNases.</strong> Once the cell is opened, its nucleases can hydrolyse the DNA and shear it into small pieces. Nucleases from the skin of the fingertips are a well-known cause of DNA degradation during purification. Chelating agents such as EDTA remove the metal ions (Mg<sup>2+</sup>) that the nucleases need.</p></li>
+                        <li><p><strong>Dissociation of nucleoprotein complexes.</strong> DNA–protein interactions are disrupted with SDS, phenol or broad-spectrum proteases such as pronase or proteinase K. Alkaline pH and a high salt concentration make this more efficient.</p></li>
+                        <li><p><strong>Removal of contaminants.</strong> Contaminating molecules, especially proteins, are removed with phenol, chloroform–isoamyl alcohol or phenol–chloroform. Proteins can also be removed by salting them out with a concentrated salt such as sodium acetate.</p></li>
+                        <li><p><strong>Precipitation of DNA.</strong> The released DNA is precipitated with alcohol in the presence of salt. Cold (0&nbsp;°C) ethanol or isopropanol is used. The precipitate may be redissolved, extracted again to remove the last traces of protein and precipitated a second time. RNA is removed by treatment with DNase-free ribonuclease (RNase).</p></li>
+                        <li><p><strong>Washing of DNA.</strong> The pellet is washed with 70% ethanol to remove the salt left from the precipitation step, dried and dissolved in double-distilled water or TE buffer.</p></li>
                     </ol>
+                    <div class="xp-prose">
+                        <h3>What each reagent does in this protocol</h3>
+                    </div>
+                    <ul class="xp-list">
+                        <li><strong>GTE:</strong> glucose keeps the suspension isotonic, Tris holds the pH and EDTA chelates the Mg<sup>2+</sup> that DNases need.</li>
+                        <li><strong>1% SDS:</strong> an anionic detergent that dissolves the membranes, denatures proteins and frees the DNA. The lysate becomes clear and viscous.</li>
+                        <li><strong>NaCl:</strong> its Na<sup>+</sup> ions neutralise the negative phosphate backbone so that the DNA can come out of solution in alcohol.</li>
+                        <li><strong>Isopropanol:</strong> DNA is insoluble in it and precipitates as white threads. Long genomic DNA is fragile, so the tube is mixed by gentle inversion, never vortexed.</li>
+                        <li><strong>70% ethanol:</strong> washes away salt and detergent but does not dissolve the DNA.</li>
+                    </ul>
+                </section>
+
+                <section class="xp-section" id="procedure" aria-labelledby="procedure-title">
+                    <h2 id="procedure-title">Procedure</h2>
+                    <ol class="xp-steps">
+                        <li><p><strong>Harvest the cells.</strong> Take 1.5 ml of the overnight culture of <i>E. coli</i> in a microcentrifuge tube. Centrifuge at 10,000 rpm for 5 minutes and discard the supernatant, keeping the cell pellet.</p></li>
+                        <li><p><strong>Resuspend.</strong> Add 100 µl of GTE mix and resuspend the pellet completely by pipetting. Incubate at room temperature for 5 minutes.</p></li>
+                        <li><p><strong>Lyse.</strong> Add 400 µl of 1% SDS and mix gently. Incubate at room temperature for 5 minutes; the suspension turns clear and viscous.</p></li>
+                        <li><p><strong>Precipitate.</strong> Add 60 µl of 10 mM NaCl and 700 µl of ice-cold isopropanol, keeping the tube on ice.</p></li>
+                        <li><p><strong>Mix by inversion.</strong> Invert the tube gently several times until white threads of DNA appear. Do not vortex.</p></li>
+                        <li><p><strong>Pellet the DNA.</strong> Centrifuge at 10,000 rpm for 20 minutes and discard the supernatant.</p></li>
+                        <li><p><strong>Wash.</strong> Rinse the pellet with 70% ethanol, centrifuge briefly, discard the ethanol and let the pellet air-dry.</p></li>
+                        <li><p><strong>Dissolve.</strong> Dissolve the DNA in 50 µl of TE buffer or double-distilled water.</p></li>
+                        <li><p><strong>Check on a gel.</strong> Mix an aliquot with loading buffer and run it on an agarose gel.</p></li>
+                    </ol>
+                </section>
+
+                <section class="xp-section" id="simulation" aria-labelledby="simulation-title"><span id="simulator"></span><span id="animation"></span>
+                    <h2 id="simulation-title">Simulation</h2>
+                    <div class="xp-launch">
+                        <div class="xp-launch__art graph-paper" aria-hidden="true">
+                            <svg viewBox="0 0 96 72" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 10h26"/><path d="M28 10v32l9 18 9-18V10"/><path d="M28 30h18"/><path d="M35 52h4" stroke-width="4"/><rect x="58" y="12" width="28" height="48" rx="2"/><path d="M63 19h7M74 19h7"/><path d="M63 26h7M74 26h7" stroke-width="3.5"/></svg>
+                        </div>
+                        <div class="xp-launch__body">
+                            <h3>Genomic DNA bench</h3>
+                            <p>Work at the lab bench in full screen: move the tubes and pipettes yourself and run the centrifuge at each stage of the extraction.</p>
+                            <ul>
+                                <li>Drag the culture tube, the Eppendorf tube and the pipettes to where each step needs them</li>
+                                <li>Set the centrifuge speed and timer, switch it on and start the spin</li>
+                                <li>Follow the instruction panel through lysis, salt, isopropanol and the final wash</li>
+                            </ul>
+                            <a class="button" href="e-coli.html">Open the simulation</a>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="xp-section" id="result" aria-labelledby="result-title"><span id="observation"></span>
+                    <h2 id="result-title">Observations and result</h2>
+                    <div class="xp-prose">
+                        <p>Nucleic acids are the most polar of the biopolymers, so they dissolve in polar solvents and are precipitated by less polar solvents such as alcohols. The source of the DNA decides which protocol to follow, and the protocol decides the quality and purity of the product.</p>
+                        <p>The extracted DNA is dissolved in TE buffer and its quality is judged by agarose gel electrophoresis. A single band close to the well shows DNA of high molecular weight, as expected for genomic DNA. A sharp band with no smear below it shows that the DNA has not been sheared. Because this protocol has no RNase step, a diffuse band of RNA may also be seen near the bottom of the gel.</p>
+                        <h3>Result</h3>
+                        <p>Record whether a high-molecular-weight band was obtained and whether the DNA was intact (sharp band) or sheared (smear).</p>
+                    </div>
+                </section>
+
+                <section class="xp-section" id="precautions" aria-labelledby="precautions-title"><span id="references"></span>
+                    <h2 id="precautions-title">Precautions</h2>
+                    <div class="xp-prose">
+                        <ol>
+                            <li>Mix by gentle inversion after adding SDS and isopropanol. Vortexing shears long genomic DNA.</li>
+                            <li>Use caution when operating the centrifuge. Balance the rotor with a tube of equal volume opposite yours and close the lid before starting.</li>
+                            <li>Keep laboratory surfaces very clean during the whole procedure, and wear gloves so that nucleases from the skin do not reach the DNA.</li>
+                            <li>Use thoroughly clean instruments and glassware. Rinse equipment with isopropyl alcohol or acetone.</li>
+                            <li>Ethanol and isopropanol are highly flammable. Keep them away from flames.</li>
+                            <li><i>E. coli</i> DH5α is a biosafety level 1 organism. Wear a lab coat and gloves, wipe the bench with disinfectant before and after work, and autoclave cultures, used tubes and tips before disposal.</li>
+                            <li>SDS powder and solutions irritate the skin, eyes and airways. Weigh the powder carefully and avoid inhaling it.</li>
+                            <li>Handle gel stains such as ethidium bromide with gloves, as they bind DNA and are mutagenic. Shield your eyes and skin from UV light on the transilluminator.</li>
+                        </ol>
+                    </div>
+                </section>
+
+                <section class="xp-section" id="self-check" aria-labelledby="self-check-title">
+                    <h2 id="self-check-title">Self-check</h2>
+                    <form class="xp-quiz" novalidate>
+                        <fieldset class="xp-quiz__q" data-answer="b">
+                            <legend>1. Why does the GTE mix contain EDTA?</legend>
+                            <label class="xp-quiz__opt"><input type="radio" name="q1" value="a"> To dissolve the cell membrane</label>
+                            <label class="xp-quiz__opt"><input type="radio" name="q1" value="b"> To chelate the Mg<sup>2+</sup> ions that DNases need</label>
+                            <label class="xp-quiz__opt"><input type="radio" name="q1" value="c"> To precipitate the DNA</label>
+                            <p class="xp-quiz__why" hidden>Without Mg<sup>2+</sup> the nucleases released from the cell cannot degrade the DNA.</p>
+                        </fieldset>
+                        <fieldset class="xp-quiz__q" data-answer="c">
+                            <legend>2. Which reagent lyses the cells in this protocol?</legend>
+                            <label class="xp-quiz__opt"><input type="radio" name="q2" value="a"> Isopropanol</label>
+                            <label class="xp-quiz__opt"><input type="radio" name="q2" value="b"> 70% ethanol</label>
+                            <label class="xp-quiz__opt"><input type="radio" name="q2" value="c"> 1% SDS</label>
+                            <p class="xp-quiz__why" hidden>SDS is a detergent: it dissolves the membranes and denatures proteins, so the lysate turns clear and viscous.</p>
+                        </fieldset>
+                        <fieldset class="xp-quiz__q" data-answer="a">
+                            <legend>3. The gel shows a long smear instead of one band near the well. What is the most likely cause?</legend>
+                            <label class="xp-quiz__opt"><input type="radio" name="q3" value="a"> The DNA was sheared by vortexing or rough pipetting</label>
+                            <label class="xp-quiz__opt"><input type="radio" name="q3" value="b"> The pellet was washed with 70% ethanol</label>
+                            <label class="xp-quiz__opt"><input type="radio" name="q3" value="c"> The cells were resuspended in GTE</label>
+                            <p class="xp-quiz__why" hidden>Intact genomic DNA is very long and runs as one band close to the well. Shearing breaks it into pieces of many sizes, which run as a smear.</p>
+                        </fieldset>
+                        <div class="xp-quiz__actions">
+                            <button class="button" type="submit">Check answers</button>
+                            <button class="button button--quiet" type="reset">Clear</button>
+                            <p class="xp-quiz__score" aria-live="polite"></p>
+                        </div>
+                    </form>
+                </section>
+
+                <nav class="xp-end" aria-label="Experiment navigation">
+                    <a href="../../zoo.html">All zoology experiments</a>
+                    <a href="e-coli.html">Open the simulation</a>
+                </nav>
+            </article>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="site-footer__grid">
+                <div class="college">
+                    <img src="../../../images/optimized/andc-seal.webp" width="64" height="64" loading="lazy" alt="Acharya Narendra Dev College seal">
+                    <div>
+                        <h2>Acharya Narendra Dev College</h2>
+                        <address>University of Delhi<br>Govindpuri, Kalkaji, New Delhi 110019</address>
+                        <p>Accredited ‘A’ grade by NAAC with a score of 3.31. DBT Star College.</p>
+                    </div>
                 </div>
+                <div>
+                    <h2 class="footer-title">V-Lab @ ANDC</h2>
+                    <ul>
+                        <li><a href="../../../index.html#labs_section">All experiments</a></li>
+                        <li><a href="../../../index.html#about">About the virtual lab</a></li>
+                        <li><a href="../../../team.html">Team</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2 class="footer-title">College</h2>
+                    <ul>
+                        <li><a href="https://www.andcollege.du.ac.in/" target="_blank" rel="noopener noreferrer">College website<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://www.andcollege.du.ac.in/contact" target="_blank" rel="noopener noreferrer">Contact<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="site-footer__base">
+                <p>&copy; 2026 V-Lab @ ANDC. All rights reserved.</p>
+                <p>Created and maintained by Vaibhav Thapliyal</p>
             </div>
         </div>
-    </section>
-    <!-- VideoJS to beautify video player -->
-    <script src="https://vjs.zencdn.net/7.17.0/video.min.js"></script>
+    </footer>
 </body>
 
 </html>

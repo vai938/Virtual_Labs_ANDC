@@ -2,213 +2,320 @@
 <html lang="en">
 
 <head>
-    <script src="https://cdn.jsdelivr.net/gh/CDNSFree2/PrismJS@latest/prism.min.js"></script>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>
-       Modified Euler's method
-    </title>
-    <link rel="stylesheet" href="css/eulerM-main.css" />
-    <link rel="shortcut icon" href="../../../images/vlab-logo.png" type="image/x-icon">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/CDNSFree2/PrismJS@latest/prism.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Modified Euler’s method | Physics | V-Lab @ ANDC</title>
+    <meta name="description" content="Solve a first-order ordinary differential equation with the modified Euler (predictor–corrector) method: theory, truncation error, procedure, a Python program and an interactive solver with error analysis.">
+    <link rel="canonical" href="https://vai938.github.io/Virtual_Labs_ANDC/phySc/mpPhy/modified%20euler%20method/eulerM-main.html">
+    <meta name="theme-color" content="#ffffff">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="V-Lab @ ANDC">
+    <meta property="og:title" content="Modified Euler’s method | V-Lab @ ANDC">
+    <meta property="og:description" content="Solve a first-order ordinary differential equation by predicting each step with Euler’s method and correcting it with the average of the slopes at both ends.">
+    <meta property="og:url" content="https://vai938.github.io/Virtual_Labs_ANDC/phySc/mpPhy/modified%20euler%20method/eulerM-main.html">
+    <meta property="og:image" content="https://vai938.github.io/Virtual_Labs_ANDC/images/logo.png">
+    <link rel="icon" href="../../../images/vlab-logo.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap">
+    <link rel="stylesheet" href="../../../assets/css/portal.css">
+    <link rel="stylesheet" href="../../../assets/css/experiment.css">
+    <script>document.documentElement.classList.add("js");</script>
+    <script src="../../../assets/js/portal.js" defer></script>
+    <script src="../../../assets/js/experiment.js" defer></script>
+    <script src="../../../assets/vendor/prism/prism.js" defer></script>
 </head>
 
 <body>
-    <header>
-        <div>
-            <img class="logo" src="../../../images/logo.png">
-            <h1>V-Lab @ ANDC</h1>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="wrap site-header__inner">
+            <a class="brand" href="../../../index.html" aria-label="V-Lab @ ANDC home">
+                <img src="../../../images/optimized/vlab-logo.webp" width="40" height="38" alt="">
+                <span class="brand__text">
+                    <span class="brand__name">V-Lab @ ANDC</span>
+                    <span class="brand__sub">Acharya Narendra Dev College, University of Delhi</span>
+                </span>
+            </a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+                <span class="nav-toggle__bars" aria-hidden="true"></span>Menu
+            </button>
+            <nav id="site-nav" class="site-nav" aria-label="Main">
+                <ul>
+                    <li><a href="../../../index.html#labs_section" aria-current="true">Experiments</a></li>
+                    <li><a href="../../../index.html#about">About</a></li>
+                    <li><a href="../../../team.html">Team</a></li>
+                    <li><a href="../../../index.html#resources">Resources</a></li>
+                </ul>
+            </nav>
         </div>
-        <ul class="navigation">
-            <li><a href="../../../index.html">Home</a></li>
-            <li><a href="../../../index.html#labs_section">Labs</a></li>
-            <li><a href="../../../index.html#team">Team</a></li>
-            <li><a href="https://www.andcollege.du.ac.in/" target="_blank" rel="noopener noreferrer">College Website</a>
-            </li>
-        </ul>
     </header>
-    <div class="exp-heading">
-        <h1>Modified Euler's method for Ordinary Differential Equation</h1>
-    </div>
-    <nav>
-        <div class="boxq">
-            <a class="internal_link" href="#aim">
-                <img class="icon"
-                    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBmpbB3jSjMF-FDgIL1E-eRN6eeCDLSsvoAQ&usqp=CAU"><br>
-                Aim</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#theory">
-                <img class="icon" src="https://cdn-icons-png.flaticon.com/512/1648/1648697.png"><br>
-                Theory</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#procedure">
-                <img class="icon"
-                    src="https://cdn4.iconfinder.com/data/icons/project-management-1-11/65/23-512.png"><br>
-                Procedure</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#code">
-                <img class="icon"
-                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Python-logo-notext.svg/110px-Python-logo-notext.svg.png"><br>
-                Python Code</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#simulator">
-                <img class="icon"
-                    src="https://thumbs.dreamstime.com/b/computer-simulation-icon-flat-style-vr-device-vector-illustration-black-round-background-long-shadow-technology-149360530.jpg"><br>
-                Simulator</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#observation">
-                <img class="icon"
-                    src="https://img.freepik.com/free-vector/business-management-vector_53876-44131.jpg?size=338&ext=jpg"><br>
-                Observations</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#result">
-                <img class="icon"
-                    src="https://cdn4.iconfinder.com/data/icons/collection-of-online-business-icons/64/Board_Chart_Results_Business-512.png"><br>
-                Result</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#references">
-                <img class="icon" src="https://image.pngaaa.com/134/5592134-middle.png"><br>
-                References</a>
-        </div>
-    </nav>
-    <section id="exp">
-        <div class="container">
-            <div class="box" id="aim">
-                <div class="title">
-                    <h2 class="heading">Aim</h2>
-                </div>
-                <div class="desc1">
-                    <p class="desc">To Solve Ordinary Differential Equation using Modified Euler's method</p>
-                </div>
-            </div>
-            <div class="box" id="theory">
-                <div class="title">
-                    <h1 class="heading">Theory</h1>
-                </div>
-                <div class="desc1">
-                    <p class="desc">
-                    <h2 class="desc-heading">What is Modified Euler's rule ?</h2>
-                    <p class="desc">The Euler forward scheme may be very easy to implement but it can't give accurate solutions. A very small step size is required for any meaningful result. In this scheme, since, the starting point of each sub-interval is used to find the slope of the solution curve,  the solution would be correct only if the function is linear. So an improvement over this is to take the arithmetic average of the slopes at xi  and xi+1(that is, at the end points of each sub-interval). The scheme so obtained is called modified Euler's method. It works first by approximating a value to yi+1 and then improving it by making use of average slope. <br>
-                        yi+1	= yi+ h/2 (y'i + y'i+1) <br>
-                        = yi + h/2(f(xi, yi) + f(xi+1, yi+1)) <br> <br>
-                        If Euler's method is used to find the first approximation of yi+1 then  <br>
-                        yi+1 = yi + 0.5h(fi  + f(xi+1, yi + hfi))</p>
-                    <h2 class="desc">
-                        Truncation error:</h2>
-                        <p class="desc">yi+1 = yi + h y'i  + h2yi'' /2  + h3yi''' /3! + h4yiiv /4! + ...  <br> fi+1 = y'i+1  =  y'i + h y''i  + h2yi'''' /2  + h3yiiv /3! + h4yiv /4! + ... <br>
-                            By substituting these expansions in the Modified Euler formula gives <br>
-                            <img src="images/img-1.png" alt="" class="sec-img3"></p>
-                </p>
-                </div>
-            </div>
-            <div class="box" id="procedure">
-                <div class="title">
-                    <h2 class="heading">Procedure</h2>
-                </div>
-                <div class="desc1">
-                    <ol class="desc">
-                        <li>Define function f(x)</li>
-                        <li>Enter initial value of x0 and y0 </li>
-                        <li>Enter the value of x for which y is to be calculated</li>
-                        <li>Enter number of iterations</li>
-                        <li>calculate step size (h)= (x-x0)/n</li>
-                        <li>Using for loop: <br> i=1:n <br> x(i+1) = x(i) + h <br>
-                        yp(i+1) = y(i) + h * f(x(i),y(i))</li>
-                        <li>y(i+1) = y(i) + h * 0.5 * f[x(i),y(i) + f(x(i+1),yp(i+1))]</li>
-                        <li>Display the answer</li>
+
+    <main id="main">
+        <header class="xp-head graph-paper">
+            <div class="wrap xp-head__inner">
+                <nav class="breadcrumb" aria-label="Breadcrumb">
+                    <ol>
+                        <li><a href="../../../index.html">Home</a></li>
+                        <li><a href="../../physics.html">Physics</a></li>
+                        <li><span aria-current="page">Modified Euler’s method</span></li>
                     </ol>
+                </nav>
+                <h1>Modified Euler’s method</h1>
+                <p class="xp-head__lede">Solve a first-order ordinary differential equation by predicting each step with Euler’s method and correcting it with the average of the slopes at both ends.</p>
+                <div class="xp-head__actions">
+                    <a class="button" href="eulerM-sim.html">Open the simulation</a>
+                    <a class="button button--quiet" href="#program">Read the Python program</a>
                 </div>
+                <dl class="xp-meta">
+                    <div><dt>Paper</dt><dd>Mathematical physics</dd></div>
+                    <div><dt>Method</dt><dd>Initial value problems, predictor–corrector</dd></div>
+                    <div><dt>Simulation</dt><dd>ODE solver with a plot of the solution and a CSV download</dd></div>
+                </dl>
             </div>
-            <div class="box" id="code">
-                <div class="title">
-                    <h2 class="heading">Python Code</h2>
-                </div>
-                <pre>
-                        <code class="language-python line-numbers">
-                            # Modified Euler method in Python
-                            import numpy as np
-                            import matplotlib.pyplot as plt
-                            
-                            plt.style.use('seaborn-poster')
-                            # Define parameters
-                            f = lambda t, s: np.exp(-t) # ODE
-                            h = 0.1 # Step size
-                            t = np.arange(0, 1 + h, h) # Numerical grid
-                            s0 = -1 # Initial Condition
-                            
-                            s = np.zeros(len(t))
-                            sp= np.zeros(len(t))
-                            s[0] = s0
-                            sp[0] = s0
-                            
-                            for i in range(0, len(t) - 1):
-                                s[i + 1] = s[i] + h*f(t[i], s[i])
-                                sp[i+1]= s[i] + h*0.5*(f(t[i],s[i]) + f(t[i+1], s[i+1]))
-                            
-                            print(sp)
-                            plt.figure(figsize = (12, 8))
-                            plt.plot(t, s, 'bo--', label='Approximate')
-                            plt.plot(t, -np.exp(-t), 'g', label='Exact')
-                            plt.title('Approximate and Exact Solution \
-                            for Simple ODE')
-                            plt.xlabel('t')
-                            plt.ylabel('f(t)')
-                            plt.grid()
-                            plt.legend(loc='lower right')
-                            plt.show()
+        </header>
 
-                        </code>
-                    </pre>
+        <div class="wrap xp-layout">
+            <nav class="xp-toc" aria-label="On this page">
+                <p class="xp-toc__title">On this page</p>
+                <ol>
+                    <li><a href="#aim">Aim</a></li>
+                    <li><a href="#theory">Theory</a></li>
+                    <li><a href="#procedure">Procedure</a></li>
+                    <li><a href="#program">Program</a></li>
+                    <li><a href="#simulation">Simulation</a></li>
+                    <li><a href="#result">Observations and result</a></li>
+                    <li><a href="#references">References</a></li>
+                </ol>
+                <p class="xp-toc__sim"><a class="button button--small" href="eulerM-sim.html">Open the simulation</a></p>
+            </nav>
 
-            </div>
-            <div class="box" id="simulator">
-                <div class="title">
-                    <h2 class="heading">Simulator</h2>
-                </div>
-                <a href="eulerM-sim.html" target=_blank>
-                    <div class="desc1">
-                        <p class="desc">Click here to perform simulation</p>
+            <article class="xp-body">
+                <section class="xp-section" id="aim" aria-labelledby="aim-title">
+                    <h2 id="aim-title">Aim</h2>
+                    <div class="xp-prose">
+                        <p class="xp-lead">To solve an ordinary differential equation using the modified Euler method.</p>
                     </div>
-                </a>
+                </section>
+
+                <section class="xp-section" id="theory" aria-labelledby="theory-title">
+                    <h2 id="theory-title">Theory</h2>
+                    <div class="xp-prose">
+                        <h3>What is the modified Euler method?</h3>
+                        <p>The forward <a href="../euler%20method/euler-main.html">Euler scheme</a> for <span class="m"><var>y</var>′ = <var>f</var>(<var>x</var>, <var>y</var>)</span>, <span class="m"><var>y</var>(<var>x</var><sub>0</sub>) = <var>y</var><sub>0</sub></span>, is very easy to implement but is not accurate: a very small step size is needed for a meaningful result. Because it uses only the slope at the start of each sub-interval, it would be exact only if the solution were a straight line.</p>
+                        <p>An improvement is to take the arithmetic average of the slopes at <var>x</var><sub><var>i</var></sub> and <var>x</var><sub><var>i</var>+1</sub>, the two ends of the sub-interval. The scheme obtained is called the modified Euler method:</p>
+                    </div>
+                    <div class="xp-eq" role="math" aria-label="y i plus 1 equals y i plus h over 2 times, f of x i and y i, plus f of x i plus 1 and y i plus 1">
+                        <span class="xp-eq__body"><var>y</var><sub><var>i</var>+1</sub> = <var>y</var><sub><var>i</var></sub> + <span class="frac"><span><var>h</var></span><span>2</span></span>[<var>f</var>(<var>x</var><sub><var>i</var></sub>, <var>y</var><sub><var>i</var></sub>) + <var>f</var>(<var>x</var><sub><var>i</var>+1</sub>, <var>y</var><sub><var>i</var>+1</sub>)]</span>
+                        <span class="xp-eq__tag">(1)</span>
+                    </div>
+                    <div class="xp-prose">
+                        <p>The unknown <var>y</var><sub><var>i</var>+1</sub> appears on both sides, so the method works in two stages. It first approximates <var>y</var><sub><var>i</var>+1</sub> by an Euler step, the <em>predictor</em>,</p>
+                    </div>
+                    <div class="xp-eq" role="math" aria-label="y star equals y i plus h times f of x i and y i">
+                        <span class="xp-eq__body"><var>y</var>*<sub><var>i</var>+1</sub> = <var>y</var><sub><var>i</var></sub> + <var>h</var> <var>f</var>(<var>x</var><sub><var>i</var></sub>, <var>y</var><sub><var>i</var></sub>)</span>
+                        <span class="xp-eq__tag">(2)</span>
+                    </div>
+                    <div class="xp-prose">
+                        <p>and then improves it with the average slope, the <em>corrector</em>:</p>
+                    </div>
+                    <div class="xp-eq" role="math" aria-label="y i plus 1 equals y i plus h over 2 times, f of x i and y i, plus f of x i plus 1 and y star">
+                        <span class="xp-eq__body"><var>y</var><sub><var>i</var>+1</sub> = <var>y</var><sub><var>i</var></sub> + <span class="frac"><span><var>h</var></span><span>2</span></span>[<var>f</var>(<var>x</var><sub><var>i</var></sub>, <var>y</var><sub><var>i</var></sub>) + <var>f</var>(<var>x</var><sub><var>i</var>+1</sub>, <var>y</var>*<sub><var>i</var>+1</sub>)]</span>
+                        <span class="xp-eq__tag">(3)</span>
+                    </div>
+                    <div class="xp-prose">
+                        <p>This is why the modified Euler method is also called a predictor–corrector method (with a single correction it is also known as Heun’s method). The corrector may be applied repeatedly. For the first step, writing <var>y</var><sub>1</sub><sup>(<var>n</var>)</sup> for the <var>n</var>th approximation to <var>y</var><sub>1</sub>,</p>
+                    </div>
+                    <div class="xp-eq" role="math" aria-label="y 1 to the n plus 1 equals y 0 plus h over 2 times, f of x 0 and y 0, plus f of x 1 and y 1 to the n, for n equals 0, 1, 2 and so on">
+                        <span class="xp-eq__body"><var>y</var><sub>1</sub><sup>(<var>n</var>+1)</sup> = <var>y</var><sub>0</sub> + <span class="frac"><span><var>h</var></span><span>2</span></span>[<var>f</var>(<var>x</var><sub>0</sub>, <var>y</var><sub>0</sub>) + <var>f</var>(<var>x</var><sub>1</sub>, <var>y</var><sub>1</sub><sup>(<var>n</var>)</sup>)],&emsp;<var>n</var> = 0, 1, 2, …</span>
+                        <span class="xp-eq__tag">(4)</span>
+                    </div>
+                    <div class="xp-prose">
+                        <p>The iteration starts with Euler’s formula, <span class="m"><var>y</var><sub>1</sub><sup>(0)</sup> = <var>y</var><sub>0</sub> + <var>h</var> <var>f</var>(<var>x</var><sub>0</sub>, <var>y</var><sub>0</sub>)</span>, and is repeated until two successive approximations agree to the required accuracy. Repeating the corrector converges to the solution of equation (1); it does not reduce the error of the method itself.</p>
+
+                        <h3>Truncation error</h3>
+                        <p>Write <var>y</var>′<sub><var>i</var></sub> = <var>f</var>(<var>x</var><sub><var>i</var></sub>, <var>y</var><sub><var>i</var></sub>) and expand the exact solution and its slope about <var>x</var><sub><var>i</var></sub>:</p>
+                    </div>
+                    <div class="xp-eq" role="math" aria-label="y i plus 1 equals y i plus h y prime i plus h squared over 2 y double prime i plus h cubed over 6 y triple prime i plus and so on">
+                        <span class="xp-eq__body"><var>y</var><sub><var>i</var>+1</sub> = <var>y</var><sub><var>i</var></sub> + <var>h</var><var>y</var>′<sub><var>i</var></sub> + <span class="frac"><span><var>h</var><sup>2</sup></span><span>2</span></span><var>y</var>″<sub><var>i</var></sub> + <span class="frac"><span><var>h</var><sup>3</sup></span><span>3!</span></span><var>y</var>‴<sub><var>i</var></sub> + …</span>
+                        <span class="xp-eq__tag">(5)</span>
+                    </div>
+                    <div class="xp-eq" role="math" aria-label="y prime i plus 1 equals y prime i plus h y double prime i plus h squared over 2 y triple prime i plus and so on">
+                        <span class="xp-eq__body"><var>y</var>′<sub><var>i</var>+1</sub> = <var>y</var>′<sub><var>i</var></sub> + <var>h</var><var>y</var>″<sub><var>i</var></sub> + <span class="frac"><span><var>h</var><sup>2</sup></span><span>2</span></span><var>y</var>‴<sub><var>i</var></sub> + …</span>
+                        <span class="xp-eq__tag">(6)</span>
+                    </div>
+                    <div class="xp-prose">
+                        <p>Substituting equation (6) in equation (1) gives</p>
+                    </div>
+                    <div class="xp-eq" role="math" aria-label="y i plus h over 2 times, y prime i plus y prime i plus 1, equals y i plus h y prime i plus h squared over 2 y double prime i plus h cubed over 4 y triple prime i plus and so on">
+                        <span class="xp-eq__body"><var>y</var><sub><var>i</var></sub> + <span class="frac"><span><var>h</var></span><span>2</span></span>(<var>y</var>′<sub><var>i</var></sub> + <var>y</var>′<sub><var>i</var>+1</sub>) = <var>y</var><sub><var>i</var></sub> + <var>h</var><var>y</var>′<sub><var>i</var></sub> + <span class="frac"><span><var>h</var><sup>2</sup></span><span>2</span></span><var>y</var>″<sub><var>i</var></sub> + <span class="frac"><span><var>h</var><sup>3</sup></span><span>4</span></span><var>y</var>‴<sub><var>i</var></sub> + …</span>
+                        <span class="xp-eq__tag">(7)</span>
+                    </div>
+                    <div class="xp-prose">
+                        <p>Equations (5) and (7) agree up to the <var>h</var><sup>2</sup> term. The difference in the <var>h</var><sup>3</sup> term, <span class="m">(1/6 − 1/4) <var>h</var><sup>3</sup><var>y</var>‴ = −<var>h</var><sup>3</sup><var>y</var>‴/12</span>, is the local truncation error per step. Over a fixed interval there are about 1/<var>h</var> steps, so the global error is proportional to <var>h</var><sup>2</sup>: the method is second order, against first order for Euler’s method. Halving <var>h</var> divides the error by about four.</p>
+                    </div>
+                </section>
+
+                <section class="xp-section" id="procedure" aria-labelledby="procedure-title">
+                    <h2 id="procedure-title">Procedure</h2>
+                    <ol class="xp-steps">
+                        <li><p><strong>Define the function.</strong> Write the equation in the form <span class="m"><var>y</var>′ = <var>f</var>(<var>x</var>, <var>y</var>)</span>.</p></li>
+                        <li><p><strong>Initial values.</strong> Enter <var>x</var><sub>0</sub> and <var>y</var><sub>0</sub>.</p></li>
+                        <li><p><strong>End point.</strong> Enter the value of <var>x</var> at which <var>y</var> is required.</p></li>
+                        <li><p><strong>Number of steps.</strong> Enter the number of steps <var>n</var>.</p></li>
+                        <li><p><strong>Step size.</strong> Calculate <span class="m"><var>h</var> = (<var>x</var> − <var>x</var><sub>0</sub>) / <var>n</var></span>.</p></li>
+                        <li><p><strong>Predict.</strong> For <span class="m"><var>i</var> = 0, 1, …, <var>n</var> − 1</span>: <span class="m"><var>x</var><sub><var>i</var>+1</sub> = <var>x</var><sub><var>i</var></sub> + <var>h</var></span> and <span class="m"><var>y</var>* = <var>y</var><sub><var>i</var></sub> + <var>h</var> <var>f</var>(<var>x</var><sub><var>i</var></sub>, <var>y</var><sub><var>i</var></sub>)</span>.</p></li>
+                        <li><p><strong>Correct.</strong> <span class="m"><var>y</var><sub><var>i</var>+1</sub> = <var>y</var><sub><var>i</var></sub> + 0.5 <var>h</var> [<var>f</var>(<var>x</var><sub><var>i</var></sub>, <var>y</var><sub><var>i</var></sub>) + <var>f</var>(<var>x</var><sub><var>i</var>+1</sub>, <var>y</var>*)]</span>. The corrected value, not the predictor, is used in the next step.</p></li>
+                        <li><p><strong>Display the answer.</strong> <var>y</var><sub><var>n</var></sub> is the approximate value of <var>y</var> at the end point.</p></li>
+                    </ol>
+                </section>
+
+                <section class="xp-section" id="program" aria-labelledby="program-title">
+                    <h2 id="program-title">Program</h2>
+                    <div class="xp-prose">
+                        <p>The program solves <span class="m"><var>ds</var>/<var>dt</var> = e<sup>−<var>t</var></sup></span>, <span class="m"><var>s</var>(0) = −1</span>, on [0, 1] with <span class="m"><var>h</var> = 0.1</span> and plots the result against the exact solution <span class="m"><var>s</var>(<var>t</var>) = −e<sup>−<var>t</var></sup></span>.</p>
+                    </div>
+                    <figure class="xp-code">
+                        <figcaption class="xp-code__bar">
+                            <span class="xp-code__name">modified_euler.py</span>
+                            <button class="xp-code__copy" type="button">Copy</button>
+                        </figcaption>
+<pre><code class="language-python"># Modified Euler (predictor-corrector) method in Python
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Define parameters
+f = lambda t, s: np.exp(-t)     # ODE: ds/dt = exp(-t)
+h = 0.1                         # step size
+t = np.arange(0, 1 + h, h)      # numerical grid
+s0 = -1                         # initial condition
+
+s = np.zeros(len(t))
+s[0] = s0
+for i in range(0, len(t) - 1):
+    sp = s[i] + h * f(t[i], s[i])                              # predictor
+    s[i + 1] = s[i] + h * 0.5 * (f(t[i], s[i]) + f(t[i + 1], sp))  # corrector
+
+print(s)
+
+plt.figure(figsize=(12, 8))
+plt.plot(t, s, 'bo--', label='Modified Euler')
+plt.plot(t, -np.exp(-t), 'g', label='Exact')
+plt.title('Approximate and exact solution for a simple ODE')
+plt.xlabel('t')
+plt.ylabel('s(t)')
+plt.grid()
+plt.legend(loc='lower right')
+plt.show()</code></pre>
+                    </figure>
+                    <div class="xp-prose">
+                        <p>The program prints the values in the table below. At <span class="m"><var>t</var> = 1</span> it gives −0.367353, against −0.335747 from Euler’s method with the same step and the exact value −0.367879.</p>
+                    </div>
+                </section>
+
+                <section class="xp-section" id="simulation" aria-labelledby="simulation-title">
+                    <h2 id="simulation-title">Simulation</h2>
+                    <div class="xp-launch">
+                        <div class="xp-launch__art graph-paper" aria-hidden="true">
+                            <svg viewBox="0 0 96 72" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 60C34 54 58 38 86 12" stroke-opacity=".35"/><path d="M10 60 48 50" stroke-dasharray="4 4" stroke-opacity=".6"/><path d="M10 60 48 42"/><circle cx="10" cy="60" r="3" fill="currentColor"/><circle cx="48" cy="50" r="3"/><circle cx="48" cy="42" r="3" fill="currentColor"/><path d="M48 42 86 14"/></svg>
+                        </div>
+                        <div class="xp-launch__body">
+                            <h3>Modified Euler ODE solver</h3>
+                            <p>Type the right-hand side <var>f</var>(<var>x</var>, <var>y</var>) as an expression such as <code>x+y</code>, then say where to start and where to stop.</p>
+                            <ul>
+                                <li>Enter the initial values of <var>x</var> and <var>y</var>, the number of iterations and the final value of <var>x</var></li>
+                                <li>Shows the result and plots the corrected values against <var>x</var></li>
+                                <li>File Download saves the computed values as a CSV file</li>
+                            </ul>
+                            <a class="button" href="eulerM-sim.html">Open the simulation</a>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="xp-section" id="result" aria-labelledby="result-title">
+                    <h2 id="result-title">Observations and result</h2>
+                    <div class="xp-prose">
+                        <p>Tabulate the values given by the method at each step and plot them against <var>x</var>. For the program above:</p>
+                    </div>
+                    <div class="xp-table-wrap xp-table-wrap--measure">
+                        <table class="xp-table">
+                            <caption>Modified Euler method for <var>ds</var>/<var>dt</var> = e<sup>−<var>t</var></sup>, <var>s</var>(0) = −1, <var>h</var> = 0.1</caption>
+                            <thead>
+                                <tr><th scope="col"><var>i</var></th><th scope="col"><var>t</var><sub><var>i</var></sub></th><th scope="col"><var>s</var><sub><var>i</var></sub></th><th scope="col">Exact −e<sup>−<var>t</var></sup></th><th scope="col">Error</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>0</td><td>0.0</td><td>−1.000000</td><td>−1.000000</td><td>0</td></tr>
+                                <tr><td>1</td><td>0.1</td><td>−0.904758</td><td>−0.904837</td><td>7.9 × 10<sup>−5</sup></td></tr>
+                                <tr><td>2</td><td>0.2</td><td>−0.818580</td><td>−0.818731</td><td>1.51 × 10<sup>−4</sup></td></tr>
+                                <tr><td>3</td><td>0.3</td><td>−0.740602</td><td>−0.740818</td><td>2.16 × 10<sup>−4</sup></td></tr>
+                                <tr><td>4</td><td>0.4</td><td>−0.670045</td><td>−0.670320</td><td>2.75 × 10<sup>−4</sup></td></tr>
+                                <tr><td>5</td><td>0.5</td><td>−0.606203</td><td>−0.606531</td><td>3.28 × 10<sup>−4</sup></td></tr>
+                                <tr><td>6</td><td>0.6</td><td>−0.548436</td><td>−0.548812</td><td>3.76 × 10<sup>−4</sup></td></tr>
+                                <tr><td>7</td><td>0.7</td><td>−0.496166</td><td>−0.496585</td><td>4.19 × 10<sup>−4</sup></td></tr>
+                                <tr><td>8</td><td>0.8</td><td>−0.448870</td><td>−0.449329</td><td>4.59 × 10<sup>−4</sup></td></tr>
+                                <tr><td>9</td><td>0.9</td><td>−0.406075</td><td>−0.406570</td><td>4.94 × 10<sup>−4</sup></td></tr>
+                                <tr class="is-final"><td>10</td><td>1.0</td><td>−0.367353</td><td>−0.367879</td><td>5.27 × 10<sup>−4</sup></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="xp-prose">
+                        <h3>Result</h3>
+                        <p>The ordinary differential equation has been solved using the modified Euler method. With <span class="m"><var>h</var> = 0.1</span>, <span class="m"><var>s</var>(1) ≈ −0.367353</span>, against the exact value −0.367879.</p>
+                        <h3>Discussion</h3>
+                        <p>With the same step size the error at <span class="m"><var>t</var> = 1</span> is about 5.3 × 10<sup>−4</sup>, some sixty times smaller than the 0.0321 left by <a href="../euler%20method/euler-main.html">Euler’s method</a>, for two evaluations of <var>f</var> per step instead of one.</p>
+                    </div>
+                </section>
+
+                <section class="xp-section" id="references" aria-labelledby="references-title">
+                    <h2 id="references-title">References</h2>
+                    <ol class="xp-refs">
+                        <li><span><a href="https://www.goseeko.com/blog/what-is-eulers-modified-method/" target="_blank" rel="noopener noreferrer">What is Euler’s modified method?<span class="visually-hidden"> (opens in a new tab)</span></a>, Goseeko.</span></li>
+                        <li><span><a href="https://en.wikipedia.org/wiki/Euler_method" target="_blank" rel="noopener noreferrer">Euler method<span class="visually-hidden"> (opens in a new tab)</span></a>, Wikipedia.</span></li>
+                    </ol>
+                </section>
+
+                <nav class="xp-end" aria-label="Experiment navigation">
+                    <a href="../../physics.html">All physics experiments</a>
+                    <a href="eulerM-sim.html">Open the simulation</a>
+                </nav>
+            </article>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="site-footer__grid">
+                <div class="college">
+                    <img src="../../../images/optimized/andc-seal.webp" width="64" height="64" loading="lazy" alt="Acharya Narendra Dev College seal">
+                    <div>
+                        <h2>Acharya Narendra Dev College</h2>
+                        <address>University of Delhi<br>Govindpuri, Kalkaji, New Delhi 110019</address>
+                        <p>Accredited ‘A’ grade by NAAC with a score of 3.31. DBT Star College.</p>
+                    </div>
+                </div>
+                <div>
+                    <h2 class="footer-title">V-Lab @ ANDC</h2>
+                    <ul>
+                        <li><a href="../../../index.html#labs_section">All experiments</a></li>
+                        <li><a href="../../../index.html#about">About the virtual lab</a></li>
+                        <li><a href="../../../team.html">Team</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2 class="footer-title">College</h2>
+                    <ul>
+                        <li><a href="https://www.andcollege.du.ac.in/" target="_blank" rel="noopener noreferrer">College website<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://www.andcollege.du.ac.in/contact" target="_blank" rel="noopener noreferrer">Contact<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                    </ul>
+                </div>
             </div>
-            <div class="box" id="observation">
-                <div class="title">
-                    <h2 class="heading">Observations</h2>
-                </div>
-                <div class="desc1">
-                    <p class="desc">Take Observations from the method and tabulate it for the given intervals.
-                </div>
-                <div class="desc1">
-                    <p class="desc">Plot a graph also. (Value vs Function).
-                </div>
-                <img src="images/img4.png" class="sec-img2" />
-            </div>
-            <div class="box" id="result">
-                <div class="title">
-                    <h2 class="heading">Result</h2>
-                </div>
-                <div class="desc1">
-                    <p class="desc">Hence we have calculated the value of Ordinary Differential Equation using Modified Euler's method.</p>
-                </div>
-            </div>
-            <div class="box">
-                <div class="title" id="references">
-                    <h2 class="heading">References</h2>
-                </div>
-                <div class="desc1">
-                    <p class="desc"><a href='https://www.goseeko.com/blog/what-is-eulers-modified-method/'>Modified Euler's method Goseeko</a></p>
-                    <p class="desc"><a
-                            href="https://en.wikipedia.org/wiki/Euler_method#:~:text=The%20Euler%20method%20is%20a,proportional%20to%20the%20step%20size.">Modified Euler's method Wikipedia</a></p>
-                </div>
+            <div class="site-footer__base">
+                <p>&copy; 2026 V-Lab @ ANDC. All rights reserved.</p>
+                <p>Created and maintained by Vaibhav Thapliyal</p>
             </div>
         </div>
-    </section>
+    </footer>
 </body>
 
 </html>

@@ -3,82 +3,238 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="hnwsim.css">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <title>Height and Weight Analysis</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Height and weight variation simulation | V-Lab @ ANDC</title>
+    <meta name="description" content="Tally the height and weight of 55 men and 49 women into a grouped frequency table, work out the mean, standard deviation, median and mode, and draw the histogram, frequency polygon and a height–weight scatter plot.">
+    <link rel="canonical" href="https://vai938.github.io/Virtual_Labs_ANDC/bioSc/zoology/hnw/hnwsim.html">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="icon" href="../../../images/vlab-logo.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap">
+    <link rel="stylesheet" href="../../../assets/css/portal.css">
+    <link rel="stylesheet" href="../../../assets/css/experiment.css">
+    <link rel="stylesheet" href="css/hnw-sim.css">
+    <script>document.documentElement.classList.add("js");</script>
+    <script src="../../../assets/js/portal.js" defer></script>
+    <script src="../../../assets/js/experiment.js" defer></script>
+    <script src="js/hnw-sim.js" defer></script>
 </head>
 
 <body>
-    <header>
-        <div><img class="logo" src="../../../images/logo.png">
-            <h1>V-Lab @ ANDC</h1>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="wrap site-header__inner">
+            <a class="brand" href="../../../index.html" aria-label="V-Lab @ ANDC home">
+                <img src="../../../images/optimized/vlab-logo.webp" width="40" height="38" alt="">
+                <span class="brand__text">
+                    <span class="brand__name">V-Lab @ ANDC</span>
+                    <span class="brand__sub">Acharya Narendra Dev College, University of Delhi</span>
+                </span>
+            </a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+                <span class="nav-toggle__bars" aria-hidden="true"></span>Menu
+            </button>
+            <nav id="site-nav" class="site-nav" aria-label="Main">
+                <ul>
+                    <li><a href="../../../index.html#labs_section" aria-current="true">Experiments</a></li>
+                    <li><a href="../../../index.html#about">About</a></li>
+                    <li><a href="../../../team.html">Team</a></li>
+                    <li><a href="../../../index.html#resources">Resources</a></li>
+                </ul>
+            </nav>
         </div>
-        <ul class="navigation">
-            <li><a href="../../../index.html">Home</a></li>
-            <li><a href="../../../index.html#labs_section">Labs</a></li>
-            <li><a href="../../../index.html#team">Team</a></li>
-            <li><a href="https://www.andcollege.du.ac.in/" target="_blank" rel="noopener noreferrer">College Website</a>
-            </li>
-        </ul>
     </header>
-    <section>
-        <div class="heading">
-            <h1>Height and Weight Analysis Lab</h1>
-        </div>
-        <div class="foreword">
-            <h4>Instructions</h4>
-                <p>
-                    1. Please provide your details such as, Name, Gender, Height, Weight.
-                </p>
-                <p>
-                    2. Click on submit to analyze the data given by you and stored on the server.
-                </p>
-                <p>
-                    3. You will see results on the basis of your detals.
-                </p>
-        </div>
-        <div class="form">
-            <div class="col">
-                <label for="name">Your Name:-</label>
-                <input type="text" name="" id="name" value="" required autocomplete="off">
-            </div>
-            <div class="col">
-                <label for="gender">Your Gender:-</label>
-                <select name="" id="gender">
-                    <option value="null">Click Here</option>
-                    <option value="m">Male</option>
-                    <option value="f">Female</option>
-                </select>
-            </div>
-            <div class="col">
-                <label for="height">Your Height:-</label>
-                <input type="text" name="" id="height" required autocomplete="off">
-            </div>
-            <div class="col">
-                <label for="weight">Your Weight:-</label>
-                <input type="text" name="" id="weight" required autocomplete="off">
-            </div>
-            <div class="col">
-                <button id="submit">Submit</button>
-                <button id="reset">Reset</button>
-            </div>
-        </div>
-        <div class="table-holder">
-            <div class="table-main">
 
+    <main id="main">
+        <header class="sim-head">
+            <div class="wrap sim-head__inner">
+                <nav class="breadcrumb" aria-label="Breadcrumb">
+                    <ol>
+                        <li><a href="../../../index.html">Home</a></li>
+                        <li><a href="../../zoo.html">Zoology</a></li>
+                        <li><a href="height.html">Height and weight of 100 individuals</a></li>
+                        <li><span aria-current="page">Simulation</span></li>
+                    </ol>
+                </nav>
+                <div class="sim-head__row">
+                    <div>
+                        <h1>Variation workbench</h1>
+                        <p class="sim-head__sub">Choose a data set and a class interval, tally the frequency table and read the shape of the distribution.</p>
+                    </div>
+                    <div class="sim-head__links">
+                        <a class="button button--quiet button--small" href="height.html#theory">Theory</a>
+                        <a class="button button--quiet button--small" href="height.html#procedure">Procedure</a>
+                    </div>
+                </div>
             </div>
-            <div class="table-analyze">
-            </div>
-        </div>
-        <div class="graph-area">
-            <canvas id="myChart"></canvas><br><br>
-            <canvas id="myChart2"></canvas>
-        </div>
-    </section>
+        </header>
 
-    <script src="hnwsim.js"></script>
+        <div class="wrap sim">
+            <section class="sim__stage" aria-labelledby="stage-title">
+                <div class="sim__stage-bar">
+                    <h2 class="sim__stage-title" id="stage-title">Histogram and frequency polygon</h2>
+                    <span id="stage-note">No data tallied yet</span>
+                </div>
+                <div class="sim__canvas graph-paper">
+                    <div id="hist-plot"><p class="sim-empty">The histogram appears when you tally the data.</p></div>
+                </div>
+                <dl class="readouts" aria-live="polite">
+                    <div class="readout"><dt>People <var>N</var></dt><dd id="ro-n">–</dd></div>
+                    <div class="readout"><dt>Classes</dt><dd id="ro-k">–</dd></div>
+                    <div class="readout readout--key"><dt>Grouped mean <var>x̄</var></dt><dd id="ro-mean">–</dd></div>
+                    <div class="readout"><dt>Your value, <var>z</var></dt><dd id="ro-mine">–</dd></div>
+                </dl>
+            </section>
+
+            <aside class="sim__panel" aria-labelledby="panel-title">
+                <div class="sim__panel-head">
+                    <h2 id="panel-title">Procedure</h2>
+                    <p>Work down the three steps, then tally. Change the class width and tally again to see how it changes the picture.</p>
+                </div>
+                <form class="sim__panel-body" id="setup" novalidate>
+                    <ol class="hnw-steps">
+                        <li>
+                            <h3 class="hnw-steps__title">Choose the data</h3>
+                            <div class="field-row">
+                                <div class="field">
+                                    <label class="field__label" for="sex">Group</label>
+                                    <select class="select" id="sex">
+                                        <option value="male">Men (55)</option>
+                                        <option value="female">Women (49)</option>
+                                    </select>
+                                </div>
+                                <div class="field">
+                                    <label class="field__label" for="variable">Trait</label>
+                                    <select class="select" id="variable">
+                                        <option value="height">Height (cm)</option>
+                                        <option value="weight">Weight (kg)</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </li>
+                        <li>
+                            <h3 class="hnw-steps__title">Choose the classes</h3>
+                            <div class="field">
+                                <label class="field__label" for="width">Class width <output class="field__value" id="width-out" for="width">4 cm</output></label>
+                                <input class="range" type="range" id="width" min="1" max="10" step="1" value="4" aria-describedby="width-hint">
+                                <div class="range-scale" aria-hidden="true"><span>1</span><span>5</span><span>10</span></div>
+                                <p class="field__hint" id="width-hint">The workbook used 4. Try 1 or 10 to see what goes wrong.</p>
+                            </div>
+                            <div class="field">
+                                <label class="field__label" for="start">First class starts at</label>
+                                <div class="input-unit"><input class="input" id="start" type="number" step="0.1" inputmode="decimal" value="158" aria-describedby="start-hint"><span data-unit>cm</span></div>
+                                <p class="field__hint" id="start-hint">The first class must start at or below the smallest value.</p>
+                            </div>
+                            <div class="field">
+                                <label class="field__label" for="boundary">A value on a class limit goes to</label>
+                                <select class="select" id="boundary" aria-describedby="boundary-hint">
+                                    <option value="upper">The class that starts there, [a, b)</option>
+                                    <option value="lower">The class that ends there, (a, b]</option>
+                                </select>
+                                <p class="field__hint" id="boundary-hint">Decide once and use it for every value. The original workbook used (a, b].</p>
+                            </div>
+                        </li>
+                        <li>
+                            <h3 class="hnw-steps__title">Locate your own value</h3>
+                            <div class="field">
+                                <label class="field__label" for="mine">Your height or weight</label>
+                                <div class="input-unit"><input class="input" id="mine" type="number" step="0.1" inputmode="decimal" autocomplete="off" aria-describedby="mine-hint"><span data-unit>cm</span></div>
+                                <p class="field__hint" id="mine-hint">Optional. It stays in this page: nothing you type is stored or sent anywhere.</p>
+                            </div>
+                        </li>
+                    </ol>
+                    <p class="sim-status" id="status" role="status"></p>
+                    <div class="sim__actions">
+                        <button class="button" type="submit">Tally and analyse</button>
+                        <button class="button button--quiet" type="button" id="reset">Reset</button>
+                    </div>
+                </form>
+            </aside>
+
+            <div class="sim__results">
+                <section class="sim-block" aria-labelledby="sum-title">
+                    <div class="sim-block__head">
+                        <h2 id="sum-title">Summary statistics</h2>
+                        <p>Grouped value / value from the raw data, in <span class="sum-unit">cm</span></p>
+                    </div>
+                    <dl class="readouts readouts--boxed">
+                        <div class="readout readout--key"><dt>Mean <var>x̄</var></dt><dd id="sum-mean">–</dd></div>
+                        <div class="readout"><dt><var>σ</var> = √(Σ<var>fd</var><sup>2</sup>/<var>N</var>)</dt><dd id="sum-sdp">–</dd></div>
+                        <div class="readout"><dt><var>s</var> = √(Σ<var>fd</var><sup>2</sup>/(<var>N</var> − 1))</dt><dd id="sum-sds">–</dd></div>
+                        <div class="readout"><dt>Median</dt><dd id="sum-median">–</dd></div>
+                        <div class="readout readout--small"><dt>Mode (grouped)</dt><dd id="sum-mode">–</dd></div>
+                        <div class="readout readout--small"><dt>Range</dt><dd id="sum-range">–</dd></div>
+                    </dl>
+                    <p class="hnw-formula" id="sum-formula"></p>
+                    <p class="field__hint">The workbook used the population form <var>σ</var>. For a sample that estimates a larger population, <var>s</var> with <var>N</var> − 1 is the better estimate; with about 50 people the two differ by about 1%.</p>
+                </section>
+
+                <section class="sim-block" aria-labelledby="obs-title">
+                    <div class="sim-block__head">
+                        <h2 id="obs-title">Frequency table</h2>
+                        <div class="sim__actions">
+                            <button class="button button--quiet button--small" type="button" id="download" disabled>Download CSV</button>
+                        </div>
+                    </div>
+                    <div class="xp-table-wrap">
+                        <table class="xp-table">
+                            <caption>Grouped frequency distribution; the median class is shaded. Values in <span id="table-unit">cm</span>.</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col" class="t-left">Class interval</th>
+                                    <th scope="col">Mid-point <var>x</var><sub>i</sub></th>
+                                    <th scope="col">Frequency <var>f</var><sub>i</sub></th>
+                                    <th scope="col">Cumulative <var>c</var><sub>f</sub></th>
+                                    <th scope="col"><var>f</var><sub>i</sub><var>x</var><sub>i</sub></th>
+                                    <th scope="col"><var>d</var> = <var>x</var><sub>i</sub> − <var>x̄</var></th>
+                                    <th scope="col"><var>f</var><sub>i</sub><var>d</var><sup>2</sup></th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-body">
+                                <tr><td colspan="7" class="t-left"><span class="field__hint">Tally the data to fill the frequency table.</span></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="sim-block" aria-labelledby="int-title">
+                    <div class="sim-block__head">
+                        <h2 id="int-title">Interpretation</h2>
+                    </div>
+                    <p id="interpretation" class="sim-empty">Tally the data to see what the distribution shows.</p>
+                    <p class="hnw-mine" id="mine-row" hidden><strong>Your value.</strong> <span id="mine-text"></span></p>
+                </section>
+
+                <section class="sim-block" aria-labelledby="scatter-title">
+                    <div class="sim-block__head">
+                        <h2 id="scatter-title">Height and weight together</h2>
+                        <p>Each point is one person</p>
+                    </div>
+                    <figure class="plot-figure">
+                        <div id="scatter-plot"></div>
+                        <figcaption class="plot__caption">Weight against height for all 104 people. Taller people tend to be heavier, but the points scatter widely.</figcaption>
+                    </figure>
+                    <dl class="readouts readouts--boxed">
+                        <div class="readout"><dt>Pearson <var>r</var>, men</dt><dd id="r-male">–</dd></div>
+                        <div class="readout"><dt>Pearson <var>r</var>, women</dt><dd id="r-female">–</dd></div>
+                        <div class="readout readout--key"><dt>Pearson <var>r</var>, everyone</dt><dd id="r-all">–</dd></div>
+                    </dl>
+                    <p class="field__hint">Within each sex the correlation is moderate (about 0.5). It is stronger for everyone together because men are, on average, both taller and heavier, which stretches the cloud of points.</p>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer site-footer--slim">
+        <div class="wrap">
+            <div class="site-footer__base">
+                <p>&copy; 2026 V-Lab @ ANDC, Acharya Narendra Dev College, University of Delhi.</p>
+                <p><a href="height.html">Back to the experiment</a></p>
+            </div>
+        </div>
+    </footer>
 </body>
 
 </html>

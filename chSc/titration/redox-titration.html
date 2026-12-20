@@ -2,415 +2,499 @@
 <html lang="en">
 
 <head>
-    <link href="https://vjs.zencdn.net/7.17.0/video-js.css" rel="stylesheet" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="shortcut icon" href="../../images/vlab-logo.png" type="image/x-icon">
-    <title>
-        Redox-Titration
-    </title>
-    <link rel="stylesheet" href="css/redox-titration.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Redox titration | Chemistry | V-Lab @ ANDC</title>
+    <meta name="description" content="Estimate the strength of a Mohr’s salt solution by titrating it against potassium dichromate standardised with a Mohr’s salt solution you prepare: principle, procedure, observation tables and a step-by-step titration simulation.">
+    <link rel="canonical" href="https://vai938.github.io/Virtual_Labs_ANDC/chSc/titration/redox-titration.html">
+    <meta name="theme-color" content="#ffffff">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="V-Lab @ ANDC">
+    <meta property="og:title" content="Redox titration | V-Lab @ ANDC">
+    <meta property="og:description" content="Standardise potassium dichromate with a Mohr’s salt solution you prepare, then use it to find the strength of an unknown Mohr’s salt solution.">
+    <meta property="og:url" content="https://vai938.github.io/Virtual_Labs_ANDC/chSc/titration/redox-titration.html">
+    <meta property="og:image" content="https://vai938.github.io/Virtual_Labs_ANDC/images/logo.png">
+    <link rel="icon" href="../../images/vlab-logo.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap">
+    <link rel="stylesheet" href="../../assets/css/portal.css">
+    <link rel="stylesheet" href="../../assets/css/experiment.css">
+    <script>document.documentElement.classList.add("js");</script>
+    <script src="../../assets/js/portal.js" defer></script>
+    <script src="../../assets/js/experiment.js" defer></script>
 </head>
 
 <body>
-    <header>
-        <div>
-            <img class="logo" src="../../images/logo.png">
-            <h1>V-Lab @ ANDC</h1>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="wrap site-header__inner">
+            <a class="brand" href="../../index.html" aria-label="V-Lab @ ANDC home">
+                <img src="../../images/optimized/vlab-logo.webp" width="40" height="38" alt="">
+                <span class="brand__text">
+                    <span class="brand__name">V-Lab @ ANDC</span>
+                    <span class="brand__sub">Acharya Narendra Dev College, University of Delhi</span>
+                </span>
+            </a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+                <span class="nav-toggle__bars" aria-hidden="true"></span>Menu
+            </button>
+            <nav id="site-nav" class="site-nav" aria-label="Main">
+                <ul>
+                    <li><a href="../../index.html#labs_section" aria-current="true">Experiments</a></li>
+                    <li><a href="../../index.html#about">About</a></li>
+                    <li><a href="../../team.html">Team</a></li>
+                    <li><a href="../../index.html#resources">Resources</a></li>
+                </ul>
+            </nav>
         </div>
-        <ul class="navigation">
-            <li><a href="../../index.html">Home</a></li>
-            <li><a href="../../index.html#labs_section">Labs</a></li>
-            <li><a href="../../index.html#team">Team</a></li>
-            <li><a href="https://www.andcollege.du.ac.in/" target="_blank" rel="noopener noreferrer">College Website</a>
-            </li>
-        </ul>
     </header>
-    <div class="exp-heading">
-        <h1>Redox-Titration</h1>
-    </div>
-    <nav>
-        <div class="boxq">
-            <a class="internal_link" href="#aim">
-                <img class="icon"
-                    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBmpbB3jSjMF-FDgIL1E-eRN6eeCDLSsvoAQ&usqp=CAU"><br>
-                Aim</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#theory">
-                <img class="icon" src="https://cdn-icons-png.flaticon.com/512/1648/1648697.png"><br>
-                Theory</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#procedure">
-                <img class="icon"
-                    src="https://cdn4.iconfinder.com/data/icons/project-management-1-11/65/23-512.png"><br>
-                Procedure</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#animation">
-                <img class="icon"
-                    src="https://static.rfstat.com/renderforest/images/v2/landing-pics/logo-animation/editable-minimal.png?v=6"><br>
-                Animation</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#simulator">
-                <img class="icon"
-                    src="https://thumbs.dreamstime.com/b/computer-simulation-icon-flat-style-vr-device-vector-illustration-black-round-background-long-shadow-technology-149360530.jpg"><br>
-                Simulator</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#observation">
-                <img class="icon"
-                    src="https://img.freepik.com/free-vector/business-management-vector_53876-44131.jpg?size=338&ext=jpg"><br>
-                Observations</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#result">
-                <img class="icon"
-                    src="https://cdn4.iconfinder.com/data/icons/collection-of-online-business-icons/64/Board_Chart_Results_Business-512.png"><br>
-                Result</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#references">
-                <img class="icon" src="https://image.pngaaa.com/134/5592134-middle.png"><br>
-                References</a>
-        </div>
-    </nav>
-    <section id="exp">
-        <div class="container">
-            <div class="box" id="aim">
-                <div class="title">
-                    <h2 class="heading">Aim</h2>
+
+    <main id="main">
+        <header class="xp-head graph-paper">
+            <div class="wrap xp-head__inner">
+                <nav class="breadcrumb" aria-label="Breadcrumb">
+                    <ol>
+                        <li><a href="../../index.html">Home</a></li>
+                        <li><a href="../chemistry.html">Chemistry</a></li>
+                        <li><span aria-current="page">Redox titration</span></li>
+                    </ol>
+                </nav>
+                <h1>Redox titration</h1>
+                <p class="xp-head__lede">Standardise potassium dichromate with a Mohr’s salt solution you prepare yourself, then use it to find the strength of a Mohr’s salt solution of unknown concentration.</p>
+                <div class="xp-head__actions">
+                    <a class="button" href="redox-titration-sim.html">Open the simulation</a>
+                    <a class="button button--quiet" href="#procedure">Read the procedure</a>
                 </div>
-                <div class="desc1">
-                    <p class="desc">To estimate the strength of given Mohr&#39;s salt solution by titrating against
-                        Potassium dichromate solution. Standardize the Potassium dichromate solution
-                        with (approx. 0.025N) standard Mohr&#39;s salt solution prepared by you.</p>
-                </div>
+                <dl class="xp-meta">
+                    <div><dt>Department</dt><dd>Chemistry</dd></div>
+                    <div><dt>Technique</dt><dd>Redox titration, diphenylamine and ferricyanide indicators</dd></div>
+                    <div><dt>Simulation</dt><dd>Drag-and-drop bench with balance, pipette and burette</dd></div>
+                </dl>
             </div>
-            <div class="box" id="apparatus">
-                <div class="title">
-                    <h2 class="heading">Apparatus</h2>
-                </div>
-                <div class="desc1">
-                    <h2 class="desc">Chemicals</h2>
-                    <ol class="desc">
-                        <li>Mohr&#39;s Salt</li>
-                        <li>Potassium dichromate</li>
-                        <li>Sulphuric acid</li>
-                        <li>Diphenylamine</li>
-                        <li>Phosphoric acid</li>
-                    </ol>
-                </div>
-                <div class="desc1">
-                    <h2 class="desc">Glassware/Plastic ware</h2>
-                    <p class="desc">All glassware and plastic ware used should be sterilized:</p>
-                    <ol class="desc">
-                        <li>Conical flasks 100 ml</li>
-                        <li>Weighing bottle</li>
-                        <li>Spatula</li>
-                        <li>Micro tips</li>
-                        <li>Pipettes</li>
-                        <li>Funnel</li>
-                        <li>Burette</li>
-                    </ol>
-                </div>
-                <div class="desc1">
-                    <h2 class="desc">Instruments/ equipment</h2>
-                    <ol class="desc">
-                        <li>Weighing balance</li>
-                    </ol>
-                </div>
-            </div>
-            <div class="box" id="theory">
-                <div class="title">
-                    <h1 class="heading">Principle</h1>
-                </div>
-                <div class="desc1">
-                    <p class="desc">
-                    <h2 class="desc-heading">Redox-Titration</h2>
-                    <p class="desc">Redox stands for Reduction - Oxidation <br>
-                        Redox titrations involve the titration of an oxidizing agent (or oxidant) with a
-                        reducing agent (or reductant) or vice versa. There must be a sufficiently large
-                        difference between the oxidizing and reducing capabilities of theses agents for the
-                        reaction to undergo completion with a sharp end point. <br>
-                        Oxidation process involves loss of electrons while reduction process involves gain
-                        of electrons. <br>
-                        Thus an oxidizing agent is one which accepts electrons while a reducing agent is
-                        one which loses the electrons. <br>
-                        An oxidizing agent oxidizes the other substance by stripping off electrons from it.
-                        A reducing agent reduces the other substance by donating electrons to it.
-                        Oxidation and reduction reactions always occur simultaneously. One can not take
-                        place in isolation from the other. During a redox reaction the oxidizing agent itself
-                        undergoes reduction while the reducing agent undergoes its oxidation. <br>
-                        <img src="images/ch1.png" width="50%" height="30%" alt=""> <br>
-                        <img src="images/ch2.png" width="50%" height="100%" alt=""><br>
-                        <img src="images/ch3.png" width="50%" height="30%" alt=""> <br>
+        </header>
 
-                    </p>
-                    <p class="desc">
-                    <ol class="desc">
-                        <li>
-                            <h3 class="desc-heading">pH dependence of oxidizing behaviour</h3>
-                            <p class="desc">It is important to note that for many oxidants the pH of the medium is
-                                of great importance and hence their oxidizing strength may vary depending on the
-                                medium in which its reaction is studied. For example potassium permanganate is
-                                oxidizing agent in all three mediums, acid, alkaline and neutral. However it is
-                                strongest in acidic medium.</p>
-                        </li>
-                        <li>
-                            <h3 class="desc-heading">Redox Indicators </h3>
-                            <p class="desc">A redox indicator should be capable of producing a sudden potential change
-                                in the vicinity of the equivalence point during a redox titration. For this the the
-                                indicator itself should be redox active i.e., capable of undergoing a reversible
-                                oxidation or reduction process. The oxidized and reduced form of the indicator
-                                should have a contrast difference in the colours. <br>
-                                <b>ln<sub>oxd</sub> + ne = ln<sub>red</sub></b> <br>
-                                At potential E, the ratio of the concentration of oxidized and reduced forms is given
-                                by the Nernst equation <br>
-                                <b>E= E<sup>0</sup> + RT/nF ln [ln<sub>oxd</sub>]/[ln<sub>red</sub>] </b>
-                            </p>
-                        </li>
-                        <li>
-                            <h3 class="desc-heading">Type of Redox Indicators </h3>
-                            <p class="desc">
-                            <ol style="margin-left: 100px;">
-                                <li>Self indicator</li>
-                                <li>Internal indicator</li>
-                                <li>External indicator</li>
-                                <li>Potentiometric methods</li>
-                            </ol>
-                            </p>
-                            <br>
-                        </li>
-                    </ol>
+        <div class="wrap xp-layout">
+            <nav class="xp-toc" aria-label="On this page">
+                <p class="xp-toc__title">On this page</p>
+                <ol>
+                    <li><a href="#aim">Aim</a></li>
+                    <li><a href="#apparatus">Apparatus</a></li>
+                    <li><a href="#theory">Principle</a></li>
+                    <li><a href="#procedure">Procedure</a></li>
+                    <li><a href="#simulation">Simulation</a></li>
+                    <li><a href="#observations">Observations</a></li>
+                    <li><a href="#result">Result</a></li>
+                    <li><a href="#precautions">Precautions</a></li>
+                    <li><a href="#references">References</a></li>
+                </ol>
+                <p class="xp-toc__sim"><a class="button button--small" href="redox-titration-sim.html">Open the simulation</a></p>
+            </nav>
 
-                    <h2 class="desc-heading">Titration of Potassium dichromate with
-                        Mohr&#39;s salt.</h2>
-                    <br>
-                    <ol class="desc">
-                        <p class="desc">
-                            Potassium dichromate is also a very strong oxidizing agent <pre>(E<sup>0</sup><sub>red</sub>=+1.33V)</pre> However
-                            it is not as strong oxidizing agent as permanganate is <pre>(E<sup>0</sup><sub>red</sub>=+1.51V).</pre> Still it is widely
-                            used in redox titrations because of several advantages over permanganate. Unlike
-                            potassium permanganate, potassium dichromate is available in high purity and is
-                            highly stable up to its melting point. Its aqueous solutions are not attacked by
-                            oxidisable impurities like rubber or any other organic matter and thus composition
-                            of aqueous solution does not change on keeping. The aqueous solutions are quite
-                            stable towards light. It is thus an excellent primary standard and its standard
-                            solutions can be prepared by direct weighing of an amount of it and dissolving in a
-                            known volume of distilled water.
-                        </p>
-                        <li>
-                            <h3 class="desc-heading">Potassium dichromate acts as oxidizing agent in acidic medium only:
-                            </h3>
-                            <p class="desc">The neutral aqueous solution of Potassium dichromate is 1:1 equilibrium
-                                mixture of
-                                dichromate and chromate, a consequence of hydrolysis of dichromate ions. <br>
-                                <img src="images/ch4.png" width="50%" height="30%" alt=""> <br>
-                                Chromate ions are weaker oxidizing agent than dichromate. Thus oxidizing strength
-                                of dichromate is reduced in neutral solution. The above hydrolysis reaction however
-                                can be reversed by adding acid to the solution and this explains the necessity of
-                                acidic medium for the reaction. <br> <br>
-                                Also the reduction reaction of dichromate can be represented as: <br>
-                                <img src="images/ch5.png" width="50%" height="30%" alt=""> <br>
-                                This reaction clearly shows the involvement of <pre>H<sup>+</sup> in the reduction half reaction.</pre> <br>
-                                The medium is generally acidified with dil. H<sub>2</sub>SO<sub>4</sub>. Unlike
-                                permanganate case, cold
-                                HCl can be used here for acidifying the reaction mixture provided the acid
-                                concentration does not increase beyond 1-2 M. <br>
-                                Though the dichromate solutions are intensely orange coloured solutions and a
-                                single drop of it imparts yellow colour to a colourless solution, it can&#39;t be used as a
-                                self indicator like KMnO<sub>4</sub>. This is because its reduction product
-                                (Cr3<sup>+</sup>) is green which
-                                hinders the visual detection of end point by observing dichromate colour. Thus an
-                                indicator is must required in this titration. The indicator should be redox active and
-                                must be properly chosen keeping in mind the electrode potential values of the
-                                reducing agent being titrated with dichromate. Suitable indicators for dichromate
-                                titrations are Diphenylamine (specifically sodium diphenylamine
-
-                                sulphonate)(0.2%aq. Soln) in presence of orthophosphoric acid, and N-
-                                phenylanthranilic acid (0.1% soln. in 0.005 M NaOH).
-                            </p>
-                        </li>
-                        <li>
-                            <h3 class="desc-heading">Mohr&#39;s Salt</h3>
-                            <p class="desc">The reducing agent used in this titration is Mohr&#39;s salt which is a double
-                                salt. Its
-                                composition is
-                                <pre>FeSO<sub>4</sub>.(NH<sub>4</sub>)<sub>2</sub>SO<sub>4</sub>.6H<sub>2</sub>O.</pre> The redox
-                                active species in this compound is
-                                Fe<sup>2+</sup> whose oxidation can be represented as: <br>
-                                Fe<sup>2+</sup> --> Fe<sup>3+</sup> + e<sup>-</sup></p> <br>
-                            Mohr&#39;s salt is a primary standard and therefore its standard solution can be easily
-                            prepared by direct weighing a known quantity of it and dissolving in a known volume
-                            of distilled water. However The Ferrous ions in aqueous solutions are highly
-                            susceptible towards hydrolysis resulting in precipitation of ferrous hydroxide. <br>
-                            <img src="images/ch6.png" width="50%" height="30%" alt=""> <br>
-                            The reaction sequence however can be reversed by adding acid. Hence while
-                            preparing standard solution of Mohr&#39;s salt it is necessary to add about 1 ml of dil.
-                            H2SO4 to the measuring flask. Simple Ferrous sulphate is not a primary standard and
-                            hence can never be used for preparing the standard solution. The solid sample of
-                            ferrous sulphate contains a high percentage of ferric ions produced by aerial
-                            oxidation of the ferrous ions. Thus composition is not accurately known. <br>
-                            The reaction between Potassium dichromate and Mohr&#39;s salt can be represented as: <br>
-                            <img src="images/ch7.png" width="50%" height="30%" alt=""> <br>
-                            The end point of the titration as indicated earlier has to be defined with the help of
-                            an indicator.
-                            Diphenylamine is one such indicator (internal indicator as it is added to the reaction
-                            mixture). The end point is marked with an intense blue violet colouration. The
-                            reduction potential value of this system is E<sup>0</sup><sub>red</sub> = +0.76V which is
-                            very near to that of
-                            ferrous- ferric system (E<sup>0</sup><sub>red</sub> = + 0.77V). Thus phosphoric acid is
-                            required in this
-                            titration as it reacts with the product ( yellow ) Fe3<sup>+</sup> ion to form the complex
-                            ion
-                            [Fe(HPO<sub>4</sub>)]<sup>+</sup>
-
-                            , thus lowering the formal potential of the Fe(III)/Fe(II) system thereby
-
-                            increasing its reducing power. Thus the end point is sharper.
-                            <br>
-                            The diphenyl amine (I) undergoes oxidation first into a colourless diphenylbenzidine
-                            (II) which is the real indicator and is reversibly further oxidized to diphenylbenzidine
-                            violet (III).
-                            The titrations done here are double titrations. This means in the first titration
-                            K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub> is standardized by titrating with a standard solution of Mohr&#39;s salt and in the
-                            second titration this standardized K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub> is titrated against a given oxalate ion
-                            solution of unknown strength.
-                        </li>
-                    </ol>
-                    </p>
-                </div>
-            </div>
-            <div class="box" id="procedure">
-                <div class="title">
-                    <h2 class="heading">Procedure</h2>
-                </div>
-                <div class="desc1">
-                    <ol class="desc">
-                        <li>Preparation of standard solution of Mohr&#39;s salt (roughly N/40)
-                            <p class="desc">Take a clean dry weighing bottle. Weigh it when empty without the bottle lid. (as
-                                demonstrated in lab session) This is weight of empty weighing bottle (w1).
-                                Now put an approximate quantity of Mohr&#39;s salt to be weighed in the weighing
-                                bottle. Weigh again. In case the added amount is too much than required , take out
-                                some with the help of a clean spatula and weigh the weighing bottle. In case the
-                                added amount is less than required, add some more into the weighing bottle. (Never
-                                add compound to the weighing bottle, when it is still placed on the pan of the
-                                
-                                weighing balance. Always take it out, and then add or remove the compound). Note
-                                down the weighing readings as weight of weighing bottle with the compound (w2)
-                                Transfer the compound into 100 mL measuring flask with the help of a funnel and
-                                keep the weighing bottle back on the pan of weighing balance. Note down the
-                                weight as weight of weighing bottle after transference of compound (w3). The
-                                difference of (w3) and (w2) gives the amount of compound actually transferred to the
-                                measuring flask.
-                                Dissolve the solid in minimum amount of water. Add a few drops of conc. H2SO4 acid.
-                                Shake and make up the volume till the 100 ml mark on the flask. Put the stopper on
-                                the flask and shake a number of times, vigorously to homogenize the solution</p>
-                        </li> <br>
-                        <li>Standardisation of K2Cr2O7 soln. by titrating with standard Mohr&#39;s salt solution
-                            <p class="desc">
-                                <u>Using Internal Indicator Diphenylamine</u>
-                                <ul>
-                                    <li>Pipette out 10 mL of Mohr&#39;s salt solution in the conical flask .</li>
-                                    <li>Add approximately 10 mL of dil. H2SO4 to the same flask.</li>
-                                    <li>Add 2 drops of the indicator diphenylamine and 2 mL of 1:1 ortho H3PO4.</li>
-                                    <li>Titrate the reaction mixture with potassium dichromate solution taken in
-                                        burette till a colour change from light green to blue- violet is obtained.</li>
-                                    <li>Repeat the titration for three concordant readings.</li>
-                                </ul>
-                            </p>
-                            <p class="desc">
-                                <u>Using External Indicator Potassium Ferricyanide</u>
-                                <ul>
-                                    <li>Take a clean grooved tile. Add 2 drops of the indicator-Potassium
-                                        Ferricyanide (2% aq. Soln.) in each groove.</li>
-                                    <li>Pipette out 10 mL of Mohr&#39;s salt solution in the conical flask .</li>
-                                    <li>Add approximately 10 mL of dil. H2SO4 to the same flask.</li>
-                                    <li>Titrate the reaction mixture with potassium dichromate solution taken in
-                                        burette. Stop at the point when some green colour in the solution starts
-                                        appearing.</li>
-                                    <li>Dip a clean glass rod in the reaction mixture and then in the indicator taken
-                                        on the grooved tile.</li>
-                                    <li>Notice the colour. A prussian blue (Turnbull&#39;s blue) colouration or precipitate
-                                        indicates the presence of reactant Fe2+ in the solution.</li>
-                                    <li>Continue the titration again with the same reaction mixture. Again after
-                                        adding about 1 mL, repeat the indicator step and observe.</li>
-                                    <li>Repeat above two steps till no prussian blue colouration is observed when
-                                        reaction mixture is added to the indicator.</li>
-                                    <li>Repeat the titration again, now checking the reaction mixture near end point
-                                        after interval of 0.1 mL addition of Dichromate each time.</li>
-                                    <li>Repeat the titration for three concordant readings.</li>
-                                </ul>
-                            </p>
-                        </li> <br>
-                        <li>Titration of Standardised K2Cr2O7 soln. with Mohr&#39;s salt solution of
-                            unknown strength.
-                        <p class="desc">
-                            Repeat the above titration, now taking Mohr&#39;s salt solution (whose
-concentration is to be determined) in place of standard Mohr&#39;s salt solution.
-                        </p></li>
-                    </ol>
-                </div>
-            </div>
-            <!-- <div class="box" id="animation">
-                <div class="title">
-                    <h2 class="heading">Animation</h2>
-                </div>
-                <div class="desc1">
-                    <p class="desc">Animation of the experiment:--</p>
-                </div>
-                <video id="my-video" class="video-js" controls width="600" poster="images/poster-dna.jpg"
-                    data-setup="{}">
-                    <source src="anime/dna-extract.mp4" type="video/mp4" />
-                </video>
-            </div> -->
-            <div class="box" id="simulator">
-                <div class="title">
-                    <h2 class="heading">Simulator</h2>
-                </div>
-                <a href="redox-titration-sim.html">
-                    <div class="desc1">
-                        <p class="desc">Click here to perform the simulation</p>
+            <article class="xp-body">
+                <section class="xp-section" id="aim" aria-labelledby="aim-title">
+                    <h2 id="aim-title">Aim</h2>
+                    <div class="xp-prose">
+                        <p class="xp-lead">To estimate the strength of a given Mohr’s salt solution by titrating it against potassium dichromate solution, after standardising the potassium dichromate with a standard (about 0.025 N) Mohr’s salt solution prepared by you.</p>
                     </div>
-                </a>
-            </div>
-            <div class="box" id="observation">
-                <div class="title">
-                    <h2 class="heading">Observation</h2>
-                </div>
-                        <img src="images/ch8.png" width="50%" height="100%" alt=""> <br>
-                        <img src="images/ch9.png" width="50%" height="100%" alt=""> <br>
-                        <img src="images/ch10.png" width="50%" height="100%" alt=""> <br>
-                        <img src="images/ch11.png" width="50%" height="100%" alt="">
-                </div>
+                </section>
 
-            <div class="box" id="result">
-                <div class="title">
-                    <h2 class="heading">Result & Discussion</h2>
-                </div>
-                <div class="desc1">
-                    <p class="desc">The strength of given Mohr&#39;s salt solution was found to be....................g/L</p>
-                </div>
+                <section class="xp-section" id="apparatus" aria-labelledby="apparatus-title">
+                    <h2 id="apparatus-title">Apparatus</h2>
+                    <div class="xp-prose">
+                        <h3>Chemicals</h3>
+                    </div>
+                    <ul class="xp-list xp-list--cols">
+                        <li>Mohr’s salt, FeSO<sub>4</sub>·(NH<sub>4</sub>)<sub>2</sub>SO<sub>4</sub>·6H<sub>2</sub>O</li>
+                        <li>Potassium dichromate, K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub></li>
+                        <li>Dilute and concentrated sulphuric acid</li>
+                        <li>Diphenylamine indicator</li>
+                        <li>Orthophosphoric acid (1:1)</li>
+                        <li>Potassium ferricyanide, 2% aqueous (external indicator)</li>
+                    </ul>
+                    <div class="xp-prose">
+                        <h3>Glassware</h3>
+                        <p>All glassware must be clean and rinsed with distilled water; rinse the burette and pipette with the solution they will hold.</p>
+                    </div>
+                    <ul class="xp-list xp-list--cols">
+                        <li>Weighing bottle with lid</li>
+                        <li>Spatula</li>
+                        <li>Funnel</li>
+                        <li>100 mL measuring flask with stopper</li>
+                        <li>10 mL pipette with a pipette filler</li>
+                        <li>Burette (50 mL) on a stand</li>
+                        <li>Conical flasks, 100 mL</li>
+                        <li>Measuring cylinder</li>
+                        <li>Grooved (spot) tile and glass rod</li>
+                        <li>Wash bottle with distilled water</li>
+                    </ul>
+                    <div class="xp-prose">
+                        <h3>Instruments</h3>
+                    </div>
+                    <ul class="xp-list">
+                        <li>Analytical weighing balance</li>
+                    </ul>
+                </section>
 
-            </div>
-            <div class="box">
-                <div class="title" id="references">
-                    <h2 class="heading">References</h2>
-                </div>
-                <div class="desc1">
-                    <ol class="desc">
-                        <li>Vogel&#39;s Textbook of Quantitative Chemical Analysis</li>
-                        <li>Analytical Chemistry by G.D.Christian
+                <section class="xp-section" id="theory" aria-labelledby="theory-title">
+                    <h2 id="theory-title">Principle</h2>
+                    <div class="xp-prose">
+                        <h3>Redox titrations</h3>
+                        <p>Redox stands for reduction–oxidation. A redox titration is the titration of an oxidising agent (oxidant) with a reducing agent (reductant), or the reverse. The oxidising and reducing abilities of the two reagents must differ enough for the reaction to go to completion with a sharp end point.</p>
+                        <p>Oxidation is the loss of electrons and reduction is the gain of electrons. An oxidising agent accepts electrons and so oxidises the other substance; a reducing agent donates electrons and so reduces it. Oxidation and reduction always occur together: during a redox reaction the oxidising agent is itself reduced while the reducing agent is oxidised.</p>
+                    </div>
+                    <div class="xp-eq" role="math" aria-label="Reduction: oxidant plus n electrons gives reductant. Oxidation: reductant gives oxidant plus n electrons.">
+                        <span class="xp-eq__body">Reduction: Oxidant + <var>n</var>e<sup>−</sup> → Reductant<br>Oxidation: Reductant → Oxidant + <var>n</var>e<sup>−</sup></span>
+                    </div>
+                    <div class="xp-table-wrap">
+                        <table class="xp-table">
+                            <caption>Table 1. Common oxidising and reducing agents and their standard reduction potentials</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col" class="t-left">Reagent</th>
+                                    <th scope="col" class="t-left">Half-reaction</th>
+                                    <th scope="col"><var>E</var>°<sub>red</sub><span class="t-unit">V</span></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><th scope="row" class="t-left" colspan="3">Oxidising agents</th></tr>
+                                <tr><td class="t-left">KMnO<sub>4</sub> in dilute H<sub>2</sub>SO<sub>4</sub></td><td class="t-left">MnO<sub>4</sub><sup>−</sup> + 8H<sup>+</sup> + 5e<sup>−</sup> → Mn<sup>2+</sup> + 4H<sub>2</sub>O</td><td>+1.51</td></tr>
+                                <tr><td class="t-left">K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub> in dilute H<sub>2</sub>SO<sub>4</sub></td><td class="t-left">Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup> + 14H<sup>+</sup> + 6e<sup>−</sup> → 2Cr<sup>3+</sup> + 7H<sub>2</sub>O</td><td>+1.33</td></tr>
+                                <tr><td class="t-left">Iodine solution</td><td class="t-left">I<sub>2</sub> + 2e<sup>−</sup> → 2I<sup>−</sup></td><td>+0.54</td></tr>
+                                <tr><th scope="row" class="t-left" colspan="3">Reducing agents</th></tr>
+                                <tr><td class="t-left">Mohr’s salt, FeSO<sub>4</sub>·(NH<sub>4</sub>)<sub>2</sub>SO<sub>4</sub>·6H<sub>2</sub>O</td><td class="t-left">Fe<sup>2+</sup> → Fe<sup>3+</sup> + e<sup>−</sup></td><td>+0.77</td></tr>
+                                <tr><td class="t-left">Oxalic acid, H<sub>2</sub>C<sub>2</sub>O<sub>4</sub>·2H<sub>2</sub>O</td><td class="t-left">C<sub>2</sub>O<sub>4</sub><sup>2−</sup> → 2CO<sub>2</sub> + 2e<sup>−</sup></td><td>–</td></tr>
+                                <tr><td class="t-left">Sodium thiosulphate, Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub>·5H<sub>2</sub>O</td><td class="t-left">2S<sub>2</sub>O<sub>3</sub><sup>2−</sup> → S<sub>4</sub>O<sub>6</sub><sup>2−</sup> + 2e<sup>−</sup></td><td>+0.08</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="xp-prose">
+                        <p>The potentials are those of the reduction half-reactions (for the reducing agents, of the reverse of the reaction shown). Dichromate is a moderately strong oxidising agent whose oxidising ability depends strongly on pH, decreasing rapidly as the solution becomes more neutral.</p>
+
+                        <h3>pH dependence of oxidising behaviour</h3>
+                        <p>For many oxidants the pH of the medium is very important, so their oxidising strength depends on the medium in which the reaction is carried out. Potassium permanganate, for example, oxidises in acidic, alkaline and neutral media, but it is strongest in acid.</p>
+
+                        <h3>Redox indicators</h3>
+                        <p>A redox indicator must respond to the sudden change of potential near the equivalence point of a redox titration. It must itself be redox active, that is, capable of reversible oxidation or reduction, and its oxidised and reduced forms must have clearly different colours.</p>
+                    </div>
+                    <div class="xp-eq" role="math" aria-label="In oxidised plus n electrons equals In reduced">
+                        <span class="xp-eq__body">In<sub>ox</sub> + <var>n</var>e<sup>−</sup> ⇌ In<sub>red</sub></span>
+                        <span class="xp-eq__tag">(1)</span>
+                    </div>
+                    <div class="xp-prose">
+                        <p>At a potential <var>E</var>, the ratio of the concentrations of the oxidised and reduced forms is given by the Nernst equation:</p>
+                    </div>
+                    <div class="xp-eq" role="math" aria-label="E equals E zero plus R T over n F times natural log of In oxidised over In reduced">
+                        <span class="xp-eq__body"><var>E</var> = <var>E</var>° + <span class="frac"><span><var>RT</var></span><span><var>nF</var></span></span> ln <span class="frac"><span>[In<sub>ox</sub>]</span><span>[In<sub>red</sub>]</span></span></span>
+                        <span class="xp-eq__tag">(2)</span>
+                    </div>
+                    <div class="xp-prose">
+                        <p>End points of redox titrations are found with a self indicator (as with permanganate), an internal indicator added to the flask, an external indicator tested on a spot tile, or by potentiometric methods.</p>
+
+                        <h3>Potassium dichromate</h3>
+                        <p>Potassium dichromate is a strong oxidising agent (<span class="m"><var>E</var>°<sub>red</sub> = +1.33 V</span>), though not as strong as permanganate (<span class="m"><var>E</var>°<sub>red</sub> = +1.51 V</span>). It is still widely used because it has several advantages over permanganate. It is available in high purity and is stable up to its melting point. Its aqueous solutions are not attacked by oxidisable impurities such as rubber or other organic matter, so their composition does not change on keeping, and they are stable towards light. It is therefore an excellent primary standard: a standard solution can be made by weighing it directly and dissolving it in a known volume of distilled water.</p>
+
+                        <h4>Dichromate oxidises only in acid medium</h4>
+                        <p>In water, dichromate is in equilibrium with chromate:</p>
+                    </div>
+                    <div class="xp-eq" role="math" aria-label="Dichromate, orange, plus water is in equilibrium with two chromate, yellow, plus two hydrogen ions">
+                        <span class="xp-eq__body">Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup> (orange) + H<sub>2</sub>O ⇌ 2CrO<sub>4</sub><sup>2−</sup> (yellow) + 2H<sup>+</sup></span>
+                        <span class="xp-eq__tag">(3)</span>
+                    </div>
+                    <div class="xp-prose">
+                        <p>Chromate is a weaker oxidising agent than dichromate, so the oxidising strength falls as the solution becomes neutral. Adding acid drives the equilibrium back towards dichromate, which is why the reaction needs an acidic medium. The reduction half-reaction also consumes H<sup>+</sup> ions:</p>
+                    </div>
+                    <div class="xp-eq" role="math" aria-label="Dichromate, chromium plus 6, orange, plus 14 hydrogen ions plus 6 electrons gives 2 chromium 3 plus, green, plus 7 water">
+                        <span class="xp-eq__body">Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup> + 14H<sup>+</sup> + 6e<sup>−</sup> → 2Cr<sup>3+</sup> + 7H<sub>2</sub>O &nbsp; <var>E</var>°<sub>red</sub> = +1.33 V<br>Cr(+VI), orange &nbsp;→&nbsp; Cr(+III), green</span>
+                        <span class="xp-eq__tag">(4)</span>
+                    </div>
+                    <div class="xp-prose">
+                        <p>The medium is usually acidified with dilute H<sub>2</sub>SO<sub>4</sub>. Unlike in permanganate titrations, cold HCl can also be used, provided its concentration does not rise above 1 to 2 M.</p>
+                        <p>Dichromate solutions are intensely orange, and a single drop gives a colourless solution a yellow tint, but dichromate cannot act as its own indicator as permanganate does. Its reduction product, Cr<sup>3+</sup>, is green, and the green masks the colour of the excess dichromate at the end point. An indicator is therefore essential. It must be redox active and chosen to suit the electrode potential of the reducing agent being titrated. Suitable indicators for dichromate titrations are diphenylamine (specifically sodium diphenylamine sulphonate, 0.2% aqueous solution) in the presence of orthophosphoric acid, and N-phenylanthranilic acid (0.1% solution in 0.005 M NaOH).</p>
+
+                        <h3>Mohr’s salt</h3>
+                        <p>The reducing agent in this titration is Mohr’s salt, the double salt FeSO<sub>4</sub>·(NH<sub>4</sub>)<sub>2</sub>SO<sub>4</sub>·6H<sub>2</sub>O (molar mass 392.14 g mol<sup>−1</sup>). The redox-active species is Fe<sup>2+</sup>, which is oxidised as Fe<sup>2+</sup> → Fe<sup>3+</sup> + e<sup>−</sup>. Because each formula unit gives one electron, its equivalent mass equals its molar mass, about 392.</p>
+                        <p>Mohr’s salt is a primary standard, so its standard solution can be made by weighing a known mass and dissolving it in a known volume of distilled water. Ferrous ions in water, however, hydrolyse:</p>
+                    </div>
+                    <div class="xp-eq" role="math" aria-label="Hexaaquairon 2 plus is in equilibrium with pentaaquahydroxoiron 1 plus plus a hydrogen ion">
+                        <span class="xp-eq__body">[Fe(H<sub>2</sub>O)<sub>6</sub>]<sup>2+</sup> ⇌ [Fe(H<sub>2</sub>O)<sub>5</sub>(OH)]<sup>+</sup> + H<sup>+</sup></span>
+                        <span class="xp-eq__tag">(5)</span>
+                    </div>
+                    <div class="xp-prose">
+                        <p>Further hydrolysis gives a precipitate of Fe(OH)<sub>2</sub>, which is oxidised in air to brown hydrated iron(III) oxide. Adding acid reverses the hydrolysis, so a little sulphuric acid is added to the measuring flask when the standard Mohr’s salt solution is prepared. Plain ferrous sulphate is not a primary standard and must never be used to make a standard solution: the solid contains a large and unknown proportion of ferric ions formed by aerial oxidation.</p>
+
+                        <h3>The reaction</h3>
+                        <p>The reaction between potassium dichromate and Mohr’s salt in sulphuric acid is</p>
+                    </div>
+                    <div class="xp-eq" role="math" aria-label="K2Cr2O7 plus 6 FeSO4 plus 7 H2SO4 gives K2SO4 plus Cr2(SO4)3 plus 3 Fe2(SO4)3 plus 7 water">
+                        <span class="xp-eq__body">K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub> + 6FeSO<sub>4</sub> + 7H<sub>2</sub>SO<sub>4</sub> → K<sub>2</sub>SO<sub>4</sub> + Cr<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub> + 3Fe<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub> + 7H<sub>2</sub>O</span>
+                        <span class="xp-eq__tag">(6)</span>
+                    </div>
+                    <div class="xp-prose">
+                        <p>In ionic form:</p>
+                    </div>
+                    <div class="xp-eq" role="math" aria-label="Dichromate, orange, plus 6 iron 2 plus plus 14 hydrogen ions gives 2 chromium 3 plus, green, plus 6 iron 3 plus plus 7 water">
+                        <span class="xp-eq__body">Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup> (orange) + 6Fe<sup>2+</sup> + 14H<sup>+</sup> → 2Cr<sup>3+</sup> (green) + 6Fe<sup>3+</sup> + 7H<sub>2</sub>O</span>
+                        <span class="xp-eq__tag">(7)</span>
+                    </div>
+                    <div class="xp-prose">
+                        <p>It can be split into a reduction and an oxidation:</p>
+                    </div>
+                    <div class="xp-table-wrap">
+                        <table class="xp-table">
+                            <caption>Table 2. The two half-reactions and the change in oxidation number</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col" class="t-left">Half-reaction</th>
+                                    <th scope="col">Oxidation number</th>
+                                    <th scope="col" class="t-left">Process</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td class="t-left">Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup> + 14H<sup>+</sup> + 6e<sup>−</sup> → 2Cr<sup>3+</sup> + 7H<sub>2</sub>O</td><td>Cr: +6 → +3</td><td class="t-left">Reduction (oxidation number decreases)</td></tr>
+                                <tr><td class="t-left">6Fe<sup>2+</sup> → 6Fe<sup>3+</sup> + 6e<sup>−</sup></td><td>Fe: +2 → +3</td><td class="t-left">Oxidation (oxidation number increases)</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="xp-prose">
+                        <p>One mole of dichromate takes six electrons and so oxidises six moles of Fe<sup>2+</sup>. The equivalent mass of K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub> is therefore 294.18/6 = 49.03.</p>
+
+                        <h3>The end point</h3>
+                        <p>The end point is found with an indicator. Diphenylamine is an internal indicator, added to the reaction mixture, and the end point is marked by an intense blue-violet colour. Diphenylamine is first oxidised to colourless diphenylbenzidine, the real indicator, which is then reversibly oxidised further to diphenylbenzidine violet.</p>
+                        <p>The reduction potential of the indicator system (<span class="m"><var>E</var>°<sub>red</sub> = +0.76 V</span>) is very close to that of the ferric–ferrous system (<span class="m"><var>E</var>°<sub>red</sub> = +0.77 V</span>). Phosphoric acid is therefore added: it combines with the yellow Fe<sup>3+</sup> ions produced to form the complex ion [Fe(HPO<sub>4</sub>)]<sup>+</sup>, which lowers the formal potential of the Fe(III)/Fe(II) system and increases its reducing power. The indicator then changes colour only after the Fe<sup>2+</sup> has been used up, and the end point is sharper. Removing the yellow Fe<sup>3+</sup> colour also makes the violet easier to see.</p>
+                        <p>With potassium ferricyanide as an external indicator, a drop of the reaction mixture is tested on a grooved tile. Ferricyanide gives an intense Prussian (Turnbull’s) blue with Fe<sup>2+</sup> but not with Fe<sup>3+</sup>, so the end point is reached when a drop of the mixture no longer gives a blue colour.</p>
+
+                        <h3>A double titration</h3>
+                        <p>Two titrations are done. In the first, the K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub> solution is standardised by titrating it against the standard Mohr’s salt solution you prepare. In the second, this standardised K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub> is titrated against the given Mohr’s salt solution of unknown strength.</p>
+                    </div>
+                </section>
+
+                <section class="xp-section" id="procedure" aria-labelledby="procedure-title">
+                    <h2 id="procedure-title"><span id="animation">Procedure</span></h2>
+                    <div class="xp-prose">
+                        <h3>Stage 1. Prepare the standard Mohr’s salt solution (about N/40)</h3>
+                        <p>For 100 mL of N/40 solution you need about 0.025 × 392 × 0.1 ≈ 0.98 g of Mohr’s salt.</p>
+                    </div>
+                    <ol class="xp-steps">
+                        <li><p><strong>Weigh the empty bottle.</strong> Take a clean, dry weighing bottle and weigh it without its lid. This is <var>w</var><sub>1</sub>.</p></li>
+                        <li>
+                            <p><strong>Add the salt.</strong> Put roughly the required amount of Mohr’s salt in the bottle and weigh again. If there is too much, take some out with a clean spatula; if too little, add more. Note the final reading as <var>w</var><sub>2</sub>.</p>
+                            <p>Never add or remove the compound while the bottle is on the balance pan. Always take the bottle off first.</p>
                         </li>
+                        <li><p><strong>Transfer.</strong> Tip the salt through a funnel into a 100 mL measuring flask and put the weighing bottle back on the pan. This reading is <var>w</var><sub>3</sub>. The mass actually transferred is <span class="m"><var>w</var><sub>2</sub> − <var>w</var><sub>3</sub></span>.</p></li>
+                        <li><p><strong>Make up the solution.</strong> Dissolve the solid in a little distilled water, add a few drops of concentrated H<sub>2</sub>SO<sub>4</sub> to stop hydrolysis, and make the volume up to the 100 mL mark. Stopper the flask and invert it several times to mix thoroughly.</p></li>
                     </ol>
+                    <div class="xp-prose">
+                        <h3>Stage 2. Standardise the K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub> solution</h3>
+                        <h4>With the internal indicator diphenylamine</h4>
+                    </div>
+                    <ol class="xp-steps">
+                        <li><p><strong>Fill the burette</strong> with the potassium dichromate solution and note the initial reading.</p></li>
+                        <li><p><strong>Pipette 10 mL</strong> of the standard Mohr’s salt solution into a conical flask.</p></li>
+                        <li><p><strong>Acidify.</strong> Add about 10 mL of dilute H<sub>2</sub>SO<sub>4</sub>.</p></li>
+                        <li><p><strong>Add the indicator.</strong> Add 2 drops of diphenylamine and 2 mL of 1:1 orthophosphoric acid.</p></li>
+                        <li><p><strong>Titrate</strong> with the dichromate, swirling constantly, until the light green colour changes to blue-violet. Note the final reading.</p></li>
+                        <li><p><strong>Repeat</strong> until you have three concordant readings (agreeing within 0.1 mL).</p></li>
+                    </ol>
+                    <div class="xp-prose">
+                        <h4>With the external indicator potassium ferricyanide</h4>
+                    </div>
+                    <ol class="xp-steps">
+                        <li><p><strong>Prepare the tile.</strong> Put 2 drops of potassium ferricyanide (2% aqueous) in each groove of a clean grooved tile.</p></li>
+                        <li><p><strong>Prepare the flask.</strong> Pipette 10 mL of the standard Mohr’s salt solution into a conical flask and add about 10 mL of dilute H<sub>2</sub>SO<sub>4</sub>.</p></li>
+                        <li><p><strong>Titrate roughly.</strong> Add dichromate from the burette and stop when a green colour starts to appear in the solution.</p></li>
+                        <li><p><strong>Spot test.</strong> Dip a clean glass rod in the mixture and touch it to the indicator in one groove. A Prussian (Turnbull’s) blue colour or precipitate shows that Fe<sup>2+</sup> is still present.</p></li>
+                        <li><p><strong>Continue.</strong> Add about 1 mL more dichromate and test again. Repeat until a drop of the mixture no longer gives a blue colour.</p></li>
+                        <li><p><strong>Titrate accurately.</strong> Repeat the titration, now testing near the end point after every 0.1 mL of dichromate.</p></li>
+                        <li><p><strong>Repeat</strong> until you have three concordant readings.</p></li>
+                    </ol>
+                    <div class="xp-prose">
+                        <h3>Stage 3. Titrate the unknown Mohr’s salt solution</h3>
+                    </div>
+                    <ol class="xp-steps">
+                        <li><p><strong>Repeat Stage 2</strong> with the standardised K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub>, now pipetting 10 mL of the Mohr’s salt solution of unknown strength in place of the standard solution, until you have three concordant readings.</p></li>
+                    </ol>
+                </section>
+
+                <section class="xp-section" id="simulation" aria-labelledby="simulation-title">
+                    <h2 id="simulation-title"><span id="simulator">Simulation</span></h2>
+                    <div class="xp-launch">
+                        <div class="xp-launch__art graph-paper" aria-hidden="true">
+                            <svg viewBox="0 0 96 72" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M44 4h8v34h-8z"/><path d="M44 38l4 6 4-6"/><path d="M40 30h16"/><path d="M48 46v4" stroke-dasharray="1 4"/><path d="M42 52h12l10 16H32z"/><path d="M36 62h24" stroke-opacity=".5"/></svg>
+                        </div>
+                        <div class="xp-launch__body">
+                            <h3>Titration bench</h3>
+                            <p>Work at the chemistry bench in full screen: weigh the salt, make up the solution and titrate it yourself.</p>
+                            <ul>
+                                <li>Weigh Mohr’s salt by difference on the balance, then transfer it through the funnel and make up the standard solution</li>
+                                <li>Pipette the aliquot into the conical flask and add the acid and the indicator</li>
+                                <li>Fill the burette and run in the dichromate with the stopcock until the end point</li>
+                            </ul>
+                            <a class="button" href="redox-titration-sim.html">Open the simulation</a>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="xp-section" id="observations" aria-labelledby="observations-title">
+                    <h2 id="observations-title"><span id="observation">Observations</span></h2>
+                    <div class="xp-prose">
+                        <h3>1. Weighing</h3>
+                    </div>
+                    <dl class="xp-symbols">
+                        <dt><var>w</var><sub>1</sub></dt><dd>Mass of the empty weighing bottle = ………… g</dd>
+                        <dt><var>w</var><sub>2</sub></dt><dd>Mass of the weighing bottle with Mohr’s salt = ………… g</dd>
+                        <dt><var>w</var><sub>3</sub></dt><dd>Mass of the weighing bottle after transferring the salt = ………… g</dd>
+                    </dl>
+                    <div class="xp-prose">
+                        <p>Mass of Mohr’s salt transferred to the 100 mL measuring flask = (<var>w</var><sub>2</sub> − <var>w</var><sub>3</sub>) g, so</p>
+                    </div>
+                    <div class="xp-eq" role="math" aria-label="Strength equals w2 minus w3 times 10 grams per litre; normality equals w2 minus w3 times 10 over 392">
+                        <span class="xp-eq__body">Strength = (<var>w</var><sub>2</sub> − <var>w</var><sub>3</sub>) × 10 g L<sup>−1</sup> &nbsp;&nbsp; <var>N</var><sub>Mohr</sub> = <span class="frac"><span>(<var>w</var><sub>2</sub> − <var>w</var><sub>3</sub>) × 10</span><span>392</span></span></span>
+                        <span class="xp-eq__tag">(8)</span>
+                    </div>
+                    <div class="xp-prose">
+                        <p>The molarity has the same value, since the equivalent mass of Mohr’s salt equals its molar mass.</p>
+                        <h3>2. Titration of K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub> against the standard Mohr’s salt solution</h3>
+                        <p>Volume of Mohr’s salt solution in each titration = 10 mL. Indicator: diphenylamine (2 drops) with 2 mL of 1:1 H<sub>3</sub>PO<sub>4</sub>. Colour change at the end point: green to blue-violet.</p>
+                    </div>
+                    <div class="xp-table-wrap">
+                        <table class="xp-table xp-table--blank">
+                            <caption>Table 3. Standardisation of potassium dichromate</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">S. no.</th>
+                                    <th scope="col">Initial burette reading <var>R</var><sub>1</sub><span class="t-unit">mL</span></th>
+                                    <th scope="col">Final burette reading <var>R</var><sub>2</sub><span class="t-unit">mL</span></th>
+                                    <th scope="col">Volume of K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub> used, <var>R</var><sub>2</sub> − <var>R</var><sub>1</sub><span class="t-unit">mL</span></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>1</td><td></td><td></td><td></td></tr>
+                                <tr><td>2</td><td></td><td></td><td></td></tr>
+                                <tr><td>3</td><td></td><td></td><td></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="xp-prose">
+                        <p>Applying the normality relation:</p>
+                    </div>
+                    <div class="xp-eq" role="math" aria-label="N Mohr times V Mohr equals N dichromate times V dichromate, so N dichromate equals N Mohr V Mohr over V dichromate">
+                        <span class="xp-eq__body"><var>N</var><sub>Mohr</sub><var>V</var><sub>Mohr</sub> = <var>N</var><sub>dichr</sub><var>V</var><sub>dichr</sub> &nbsp;⇒&nbsp; <var>N</var><sub>dichr</sub> = <span class="frac"><span><var>N</var><sub>Mohr</sub><var>V</var><sub>Mohr</sub></span><span><var>V</var><sub>dichr</sub></span></span></span>
+                        <span class="xp-eq__tag">(9)</span>
+                    </div>
+                    <div class="xp-prose">
+                        <p>Or, with molarities, since one mole of dichromate reacts with six moles of Fe<sup>2+</sup>:</p>
+                    </div>
+                    <div class="xp-eq" role="math" aria-label="6 M dichromate V dichromate equals M Mohr V Mohr, so M dichromate equals M Mohr V Mohr over 6 V dichromate">
+                        <span class="xp-eq__body">6<var>M</var><sub>dichr</sub><var>V</var><sub>dichr</sub> = <var>M</var><sub>Mohr</sub><var>V</var><sub>Mohr</sub> &nbsp;⇒&nbsp; <var>M</var><sub>dichr</sub> = <span class="frac"><span><var>M</var><sub>Mohr</sub><var>V</var><sub>Mohr</sub></span><span>6<var>V</var><sub>dichr</sub></span></span></span>
+                        <span class="xp-eq__tag">(10)</span>
+                    </div>
+                    <div class="xp-prose">
+                        <h3>3. Titration of the standardised K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub> against the unknown Mohr’s salt solution</h3>
+                        <p>Volume of Mohr’s salt solution in each titration = 10 mL. Indicator: diphenylamine (2 drops) with 2 mL of 1:1 H<sub>3</sub>PO<sub>4</sub>. Colour change at the end point: green to blue-violet.</p>
+                    </div>
+                    <div class="xp-table-wrap">
+                        <table class="xp-table xp-table--blank">
+                            <caption>Table 4. Titration of the unknown Mohr’s salt solution</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">S. no.</th>
+                                    <th scope="col">Initial burette reading <var>R</var><sub>1</sub><span class="t-unit">mL</span></th>
+                                    <th scope="col">Final burette reading <var>R</var><sub>2</sub><span class="t-unit">mL</span></th>
+                                    <th scope="col">Volume of K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub> used, <var>R</var><sub>2</sub> − <var>R</var><sub>1</sub><span class="t-unit">mL</span></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>1</td><td></td><td></td><td></td></tr>
+                                <tr><td>2</td><td></td><td></td><td></td></tr>
+                                <tr><td>3</td><td></td><td></td><td></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="xp-eq" role="math" aria-label="N Mohr equals N dichromate V dichromate over V Mohr, or M Mohr equals 6 M dichromate V dichromate over V Mohr">
+                        <span class="xp-eq__body"><var>N</var><sub>Mohr</sub> = <span class="frac"><span><var>N</var><sub>dichr</sub><var>V</var><sub>dichr</sub></span><span><var>V</var><sub>Mohr</sub></span></span> &nbsp; or &nbsp; <var>M</var><sub>Mohr</sub> = <span class="frac"><span>6<var>M</var><sub>dichr</sub><var>V</var><sub>dichr</sub></span><span><var>V</var><sub>Mohr</sub></span></span></span>
+                        <span class="xp-eq__tag">(11)</span>
+                    </div>
+                    <div class="xp-eq" role="math" aria-label="Strength in grams per litre equals normality times equivalent mass, or molarity times molar mass">
+                        <span class="xp-eq__body">Strength (g L<sup>−1</sup>) = <var>N</var> × equivalent mass = <var>M</var> × molar mass</span>
+                        <span class="xp-eq__tag">(12)</span>
+                    </div>
+                </section>
+
+                <section class="xp-section" id="result" aria-labelledby="result-title">
+                    <h2 id="result-title">Result</h2>
+                    <div class="xp-prose">
+                        <p>The strength of the given Mohr’s salt solution was found to be ………… g L<sup>−1</sup>.</p>
+                    </div>
+                </section>
+
+                <section class="xp-section" id="precautions" aria-labelledby="precautions-title">
+                    <h2 id="precautions-title">Precautions</h2>
+                    <div class="xp-prose">
+                        <ol>
+                            <li>Never add or remove the compound while the weighing bottle is on the balance pan.</li>
+                            <li>Add a little sulphuric acid to the Mohr’s salt solution so that Fe<sup>2+</sup> does not hydrolyse or oxidise.</li>
+                            <li>Rinse the burette with the dichromate solution and the pipette with the Mohr’s salt solution before use, and remove any air bubble from the burette tip.</li>
+                            <li>Read the burette with your eye level with the meniscus to avoid parallax.</li>
+                            <li>Add the orthophosphoric acid before titrating with diphenylamine, and add dichromate drop by drop near the end point while swirling.</li>
+                            <li>Take three concordant readings.</li>
+                        </ol>
+                    </div>
+                    <p class="xp-note xp-note--warn"><strong>Potassium dichromate is toxic.</strong> Chromium(VI) compounds are carcinogenic and strong oxidisers. Wear gloves and safety goggles, avoid skin contact and dust, and collect chromium waste in the container provided rather than pouring it down the sink.</p>
+                    <p class="xp-note xp-note--warn"><strong>Concentrated sulphuric acid is corrosive.</strong> Handle it with care, and when diluting always add the acid slowly to water, never water to acid.</p>
+                    <p class="xp-note xp-note--warn"><strong>Diphenylamine is toxic.</strong> Avoid contact and wash your hands after use. Never pipette by mouth: use a pipette filler.</p>
+                </section>
+
+                <section class="xp-section" id="references" aria-labelledby="references-title">
+                    <h2 id="references-title">References</h2>
+                    <ol class="xp-refs">
+                        <li><span><cite>Vogel’s Textbook of Quantitative Chemical Analysis</cite>, Pearson Education.</span></li>
+                        <li><span>G. D. Christian, <cite>Analytical Chemistry</cite>, John Wiley &amp; Sons.</span></li>
+                    </ol>
+                </section>
+
+                <nav class="xp-end" aria-label="Experiment navigation">
+                    <a href="../chemistry.html">All chemistry experiments</a>
+                    <a href="redox-titration-sim.html">Open the simulation</a>
+                </nav>
+            </article>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="site-footer__grid">
+                <div class="college">
+                    <img src="../../images/optimized/andc-seal.webp" width="64" height="64" loading="lazy" alt="Acharya Narendra Dev College seal">
+                    <div>
+                        <h2>Acharya Narendra Dev College</h2>
+                        <address>University of Delhi<br>Govindpuri, Kalkaji, New Delhi 110019</address>
+                        <p>Accredited ‘A’ grade by NAAC with a score of 3.31. DBT Star College.</p>
+                    </div>
                 </div>
+                <div>
+                    <h2 class="footer-title">V-Lab @ ANDC</h2>
+                    <ul>
+                        <li><a href="../../index.html#labs_section">All experiments</a></li>
+                        <li><a href="../../index.html#about">About the virtual lab</a></li>
+                        <li><a href="../../team.html">Team</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2 class="footer-title">College</h2>
+                    <ul>
+                        <li><a href="https://www.andcollege.du.ac.in/" target="_blank" rel="noopener noreferrer">College website<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://www.andcollege.du.ac.in/contact" target="_blank" rel="noopener noreferrer">Contact<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="site-footer__base">
+                <p>&copy; 2026 V-Lab @ ANDC. All rights reserved.</p>
+                <p>Created and maintained by Vaibhav Thapliyal</p>
             </div>
         </div>
-    </section>
-    <!-- VideoJS to beautify video player -->
-    <script src="https://vjs.zencdn.net/7.17.0/video.min.js"></script>
+    </footer>
 </body>
 
 </html>

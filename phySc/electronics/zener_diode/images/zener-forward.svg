@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 260" width="520" height="260" role="img" aria-labelledby="t d">
+<title id="t">Forward-bias circuit for the Zener diode</title>
+<desc id="d">A variable DC supply (0–2 V) drives a current-limiting series resistor Rs, a milliammeter and the Zener diode in series; the diode is forward biased. A voltmeter is connected across the diode.</desc>
+<style>
+.w{fill:none;stroke:#15232b;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.p{fill:none;stroke:#15232b;stroke-width:2.5;stroke-linecap:round}
+.m{fill:#fff;stroke:#15232b;stroke-width:2}
+.a{fill:none;stroke:#0f4c54;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.z{fill:#e4eeee;stroke:#0f4c54;stroke-width:2;stroke-linejoin:round}
+.zb{fill:none;stroke:#0f4c54;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.dot{fill:#15232b}
+text{font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:#15232b;font-size:15px}
+.l{font-weight:600;font-size:16px}
+.s{fill:#33434c;font-size:13px}
+.i{font-style:italic}
+</style>
+<rect width="520" height="260" fill="#fff"/>
+<path class="w" d="M60 108v6M60 146v6"/>
+<line class="p" x1="38" y1="114" x2="82" y2="114"/>
+<line class="p" x1="48" y1="124" x2="72" y2="124" stroke-width="4"/>
+<line class="p" x1="38" y1="135" x2="82" y2="135"/>
+<line class="p" x1="48" y1="145" x2="72" y2="145" stroke-width="4"/>
+<path class="a" d="M32 154L88 104M88 104l-11 2M88 104l-2 11"/>
+<text class="l" x="26" y="120">+</text>
+<text class="l" x="26" y="152">−</text><path class="w" d="M60 108V50H110M190 50H246M294 50H360M404 50H480V214H60V152"/><path class="w" d="M110 50l8-12 16 24 16-24 16 24 16-24 8 12"/><text class="i" x="146" y="30" text-anchor="middle">R</text><text class="i s" x="152" y="34">s</text><circle class="m" cx="270" cy="50" r="22"/><text class="l" x="270" y="56" text-anchor="middle">mA</text>
+<text class="s" x="240" y="34" text-anchor="middle">+</text><text class="s" x="300" y="34" text-anchor="middle">−</text><path class="z" d="M360 30v40l40-20z"/><path class="zb" d="M394 24l6 6v40l6 6"/><path class="w" d="M340 50V138H360M404 138H424V50"/><circle class="dot" cx="340" cy="50" r="4"/><circle class="dot" cx="424" cy="50" r="4"/><circle class="m" cx="382" cy="138" r="22"/><text class="l" x="382" y="144" text-anchor="middle">V</text>
+<text class="s" x="352" y="122" text-anchor="middle">+</text><text class="s" x="412" y="122" text-anchor="middle">−</text><text class="s" x="60" y="244" text-anchor="middle">0–2 V</text></svg>

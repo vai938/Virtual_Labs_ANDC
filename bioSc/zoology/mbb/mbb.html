@@ -2,197 +2,283 @@
 <html lang="en">
 
 <head>
-    <link href="https://vjs.zencdn.net/7.17.0/video-js.css" rel="stylesheet" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="shortcut icon" href="../../../images/vlab-logo.png" type="image/x-icon">
-    <title>
-        Proteins by MBB
-    </title>
-    <link rel="stylesheet" href="../mbb/style_dna-extract.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Proteins by mercuric bromophenol blue | Zoology | V-Lab @ ANDC</title>
+    <meta name="description" content="Demonstrate total protein in ciliates with mercuric bromophenol blue: principle, requirements, step-by-step procedure, expected result and an interactive staining simulation with a live microscope field.">
+    <link rel="canonical" href="https://vai938.github.io/Virtual_Labs_ANDC/bioSc/zoology/mbb/mbb.html">
+    <meta name="theme-color" content="#ffffff">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="V-Lab @ ANDC">
+    <meta property="og:title" content="Proteins by mercuric bromophenol blue | V-Lab @ ANDC">
+    <meta property="og:description" content="Stain fixed ciliates with mercuric bromophenol blue and see the total protein of the cells as a blue colour.">
+    <meta property="og:url" content="https://vai938.github.io/Virtual_Labs_ANDC/bioSc/zoology/mbb/mbb.html">
+    <meta property="og:image" content="https://vai938.github.io/Virtual_Labs_ANDC/images/logo.png">
+    <link rel="icon" href="../../../images/vlab-logo.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap">
+    <link rel="stylesheet" href="../../../assets/css/portal.css">
+    <link rel="stylesheet" href="../../../assets/css/experiment.css">
+    <script>document.documentElement.classList.add("js");</script>
+    <script src="../../../assets/js/portal.js" defer></script>
+    <script src="../../../assets/js/experiment.js" defer></script>
 </head>
 
 <body>
-    <header>
-        <div>
-            <img class="logo" src="../../../images/logo.png">
-            <h1>V-Lab @ ANDC</h1>
-        </div>
-        <ul class="navigation">
-            <li><a href="../../../index.html">Home</a></li>
-            <li><a href="../../../index.html#labs_section">Labs</a></li>
-            <li><a href="../../../index.html#team">Team</a></li>
-            <li><a href="https://www.andcollege.du.ac.in/" target="_blank" rel="noopener noreferrer">College Website</a>
-            </li>
-        </ul>
-    </header>
-    <div class="exp-heading">
-        <h1>Proteins by Mercuric Bromophenol Blue</em></h1>
-    </div>
-    <nav>
-        <div class="boxq">
-            <a class="internal_link" href="#aim">
-                <img class="icon"
-                    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBmpbB3jSjMF-FDgIL1E-eRN6eeCDLSsvoAQ&usqp=CAU"><br>
-                Aim</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#theory">
-                <img class="icon" src="https://cdn-icons-png.flaticon.com/512/1648/1648697.png"><br>
-                Theory</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#procedure">
-                <img class="icon"
-                    src="https://cdn4.iconfinder.com/data/icons/project-management-1-11/65/23-512.png"><br>
-                Procedure</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#animation">
-                <img class="icon"
-                    src="https://static.rfstat.com/renderforest/images/v2/landing-pics/logo-animation/editable-minimal.png?v=6"><br>
-                Animation</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#simulator">
-                <img class="icon"
-                    src="https://thumbs.dreamstime.com/b/computer-simulation-icon-flat-style-vr-device-vector-illustration-black-round-background-long-shadow-technology-149360530.jpg"><br>
-                Simulator</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#observation">
-                <img class="icon"
-                    src="https://img.freepik.com/free-vector/business-management-vector_53876-44131.jpg?size=338&ext=jpg"><br>
-                Observations</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#result">
-                <img class="icon"
-                    src="https://cdn4.iconfinder.com/data/icons/collection-of-online-business-icons/64/Board_Chart_Results_Business-512.png"><br>
-                Result</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#references">
-                <img class="icon" src="https://image.pngaaa.com/134/5592134-middle.png"><br>
-                References</a>
-        </div>
-    </nav>
-    <section id="exp">
-        <div class="container">
-            <div class="box" id="aim">
-                <div class="title">
-                    <h2 class="heading">Aim</h2>
-                </div>
-                <div class="desc1">
-                    <p class="desc">To cytochemically demonstrate the total proteins in the ciliates using Mercuric Bromophenol Blue (MBB).</p>
-                </div>
-            </div>
-            <div class="box" id="apparatus">
-                <div class="title">
-                    <h2 class="heading">Apparatus</h2>
-                </div>
-                <div class="desc1">
-                    <h2 class="desc">Biological</h2>
-                    <p class="desc">Carnoy's fixed ciliates on slides</p>
-                </div>
-                <div class="desc1">
-                    <h2 class="desc">Chemicals</h2>
-                    <p class="desc">
-                        <ol class="desc">
-                            <li>Distilled water(DW)</li>
-                            <li>Mercuric Bromophenol Blue</li>
-                            <li>Grades of alcohol</li>
-                            <li>Acetone</li>
-                            <li>Xylene</li>
-                            <li>DPX</li>
-                        </ol>
-                    </p>
-                    
-                </div>
-                <div class="desc1">
-                    <h2 class="desc">Glassware/Plastic ware</h2>
-                    <p class="desc">All glassware and plastic ware used should be sterilized:</p>
-                    <ol class="desc">
-                        <li>Coverslips</li>
-                        <li>Forceps</li>
-                        
-                    </ol>
-                </div>
-                <div class="desc1">
-                    <h2 class="desc">Instruments/ equipment</h2>
-                    <ol class="desc">
-                        <li>Microscope</li>
-                        
-                    </ol>
-                </div>
-            </div>
-            <div class="box" id="theory">
-                <div class="title">
-                    <h1 class="heading">Principle</h1>
-                </div>
-                <div class="desc1">
-                    <p class="desc">
-                    <p class="desc">Solutions of short chain alcohols and acetic acid have been commonly used for fixing proteins as insoluble aggregates within gel matrix. The combination of low pH and high organic solvent content disrupts the hydrogen bonding which holds protein structures together, and exposes hydrophobic portions of the protein core.
-                    Bromophenol Blue is used as an acid-base indicator, a color marker and a dye within the range between pH 3.0 and 4.6. It changes from yellow at pH 3.0 to blue or purple after pH 4.6; this reaction is reversible. Bromophenol Blue acts as an acidic dye in aqueous medium and is capable of reacting with the basic reactive groups. The acidic groups of the dye react with basic groups of the protein to give blue colour. 
-                    </p>
-                    <p class="desc">
-                        Solutions of short chain alcohols and acetic acid have been commonly used for fixing proteins as insoluble aggregates within gel matrix. The combination of low pH and high organic solvent content disrupts the hydrogen bonding which holds protein structures together, and exposes hydrophobic portions of the protein core.
-                        Bromophenol Blue is used as an acid-base indicator, a color marker and a dye within the range between pH 3.0 and 4.6. It changes from yellow at pH 3.0 to blue or purple after pH 4.6; this reaction is reversible. Bromophenol Blue acts as an acidic dye in aqueous medium and is capable of reacting with the basic reactive groups. The acidic groups of the dye react with basic groups of the protein to give blue colour. 
-                    </p>
-                </div>
-            </div>
-            <div class="box" id="procedure">
-                <div class="title">
-                    <h2 class="heading">Procedure</h2>
-                </div>
-                <div class="desc1">
-                    <ol class="desc">
-                        <li>Wash the fixed material with distilled water.</li>
-                        <li>Stain the slides with mercuric bromophenol blue for 30 minutes.</li>
-                        <li>Rinse the slides in tap water.</li>                            
-                        <li>Wash the slides in distilled water.</li>
-                        <li>Air dry the slides, clear in xylene and mount with DPX.</li>
-                    </ol>
-                </div>
-            </div>
-            <div class="box" id="animation">
-                <div class="title">
-                    <h2 class="heading">Animation</h2>
-                </div>
-                <div class="desc1">
-                    <p class="desc">Animation of the experiment:--</p>
-                </div>
-                <video id="my-video" class="video-js" controls width="600" poster=""
-                    data-setup="{}">
-                    <source src="MBB.mp4" type="video/mp4" />
-                </video>
-            </div>
-            <div class="box" id="simulator">
-                <div class="title">
-                    <h2 class="heading">Simulator</h2>
-                </div>
-                <a href="#">
-                    <div class="desc1">
-                        <p class="desc">Click here to perform the simulation</p>
-                    </div>
-                </a>
-            </div>
-            <div class="box" id="result">
-                <div class="title">
-                    <h2 class="heading">Result & Discussion</h2>
-                </div>
-                <div class="desc1">
-                </div>
-                <div class="desc1">
-                    <p class="desc">
-                        The cells stain blue, showing the presence of protein.
-                    </p>
-                </div>
+    <a class="skip-link" href="#main">Skip to content</a>
 
+    <header class="site-header">
+        <div class="wrap site-header__inner">
+            <a class="brand" href="../../../index.html" aria-label="V-Lab @ ANDC home">
+                <img src="../../../images/optimized/vlab-logo.webp" width="40" height="38" alt="">
+                <span class="brand__text">
+                    <span class="brand__name">V-Lab @ ANDC</span>
+                    <span class="brand__sub">Acharya Narendra Dev College, University of Delhi</span>
+                </span>
+            </a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+                <span class="nav-toggle__bars" aria-hidden="true"></span>Menu
+            </button>
+            <nav id="site-nav" class="site-nav" aria-label="Main">
+                <ul>
+                    <li><a href="../../../index.html#labs_section" aria-current="true">Experiments</a></li>
+                    <li><a href="../../../index.html#about">About</a></li>
+                    <li><a href="../../../team.html">Team</a></li>
+                    <li><a href="../../../index.html#resources">Resources</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+        <main id="main">
+        <header class="xp-head graph-paper">
+            <div class="wrap xp-head__inner">
+                <nav class="breadcrumb" aria-label="Breadcrumb">
+                    <ol>
+                        <li><a href="../../../index.html">Home</a></li>
+                        <li><a href="../../zoo.html">Zoology</a></li>
+                        <li><span aria-current="page">Proteins by mercuric bromophenol blue</span></li>
+                    </ol>
+                </nav>
+                <h1>Proteins by mercuric bromophenol blue</h1>
+                <p class="xp-head__lede">Stain fixed ciliates with mercuric bromophenol blue and see the total protein of the cells as a blue colour.</p>
+                <div class="xp-head__actions">
+                    <a class="button" href="mbb-sim.html">Open the simulation</a>
+                    <a class="button button--quiet" href="#theory">Read the principle</a>
+                </div>
+                <dl class="xp-meta">
+                    <div><dt>Department</dt><dd>Zoology</dd></div>
+                    <div><dt>Technique</dt><dd>Cytochemistry, mercuric bromophenol blue</dd></div>
+                    <div><dt>Simulation</dt><dd>Staining bench with live microscope field</dd></div>
+                </dl>
+            </div>
+        </header>
+
+        <div class="wrap xp-layout">
+            <nav class="xp-toc" aria-label="On this page">
+                <p class="xp-toc__title">On this page</p>
+                <ol>
+                    <li><a href="#aim">Aim</a></li>
+                    <li><a href="#requirements">Requirements</a></li>
+                    <li><a href="#theory">Principle</a></li>
+                    <li><a href="#procedure">Procedure</a></li>
+                    <li><a href="#simulation">Simulation</a></li>
+                    <li><a href="#result">Observations and result</a></li>
+                    <li><a href="#precautions">Precautions</a></li>
+                    <li><a href="#self-check">Self-check</a></li>
+                </ol>
+                <p class="xp-toc__sim"><a class="button button--small" href="mbb-sim.html">Open the simulation</a></p>
+            </nav>
+
+            <article class="xp-body">
+                <section class="xp-section" id="aim" aria-labelledby="aim-title">
+                    <h2 id="aim-title">Aim</h2>
+                    <div class="xp-prose">
+                        <p class="xp-lead">To demonstrate the total proteins in ciliates cytochemically, using mercuric bromophenol blue (MBB).</p>
+                    </div>
+                </section>
+
+                <section class="xp-section" id="requirements" aria-labelledby="requirements-title">
+                    <h2 id="requirements-title">Requirements</h2>
+                    <div class="xp-prose">
+                        <h3>Biological material</h3>
+                    </div>
+                    <ul class="xp-list">
+                        <li>Ciliates fixed in Carnoy’s fluid, on slides</li>
+                    </ul>
+                    <div class="xp-prose">
+                        <h3>Reagents</h3>
+                    </div>
+                    <ul class="xp-list xp-list--cols">
+                        <li>Distilled water</li>
+                        <li>Mercuric bromophenol blue stain</li>
+                        <li>Graded alcohols</li>
+                        <li>Acetone</li>
+                        <li>Xylene</li>
+                        <li>DPX mountant</li>
+                    </ul>
+                    <div class="xp-prose">
+                        <h3>Equipment</h3>
+                    </div>
+                    <ul class="xp-list xp-list--cols">
+                        <li>Staining jars</li>
+                        <li>Clean coverslips</li>
+                        <li>Forceps</li>
+                        <li>Compound microscope</li>
+                    </ul>
+                </section>
+
+                <section class="xp-section" id="theory" aria-labelledby="theory-title">
+                    <h2 id="theory-title">Principle</h2>
+                    <div class="xp-prose">
+                        <p>Solutions of short-chain alcohols and acetic acid, such as Carnoy’s fluid, are commonly used to fix proteins as insoluble aggregates. The combination of low pH and a high content of organic solvent disrupts the hydrogen bonds that hold protein structures together and exposes the hydrophobic parts of the protein core. The proteins stay in place in the cell and their reactive groups are open to stains.</p>
+                        <p>Bromophenol blue is an acid–base indicator, used also as a colour marker and a dye, with a transition range between pH 3.0 and 4.6: it is yellow at pH 3.0 and turns blue to purple above pH 4.6, and the change is reversible. In aqueous solution it behaves as an <strong>acidic dye</strong>: its acidic groups combine with the basic groups of proteins, such as the side chains of lysine, arginine and histidine, and colour them blue. The mercuric chloride in the stain helps bind the dye to the proteins.</p>
+                        <p>Because almost every protein carries basic groups, the stain shows the <strong>total protein</strong> of the cell rather than any one protein.</p>
+                    </div>
+                </section>
+
+                <section class="xp-section" id="procedure" aria-labelledby="procedure-title">
+                    <h2 id="procedure-title">Procedure</h2>
+                    <ol class="xp-steps">
+                        <li><p><strong>Wash.</strong> Wash the fixed material in distilled water.</p></li>
+                        <li><p><strong>Stain.</strong> Stain the slides with mercuric bromophenol blue for 30 minutes.</p></li>
+                        <li><p><strong>Rinse.</strong> Rinse the slides in tap water to remove the unbound dye.</p></li>
+                        <li><p><strong>Wash.</strong> Wash the slides in distilled water.</p></li>
+                        <li><p><strong>Dry.</strong> Air-dry the slides completely.</p></li>
+                        <li><p><strong>Clear and mount.</strong> Clear in xylene and mount in DPX under a coverslip.</p></li>
+                        <li><p><strong>Observe.</strong> Examine the slides under the microscope and note the colour of the cells.</p></li>
+                    </ol>
+                </section>
+
+                <section class="xp-section" id="simulation" aria-labelledby="simulation-title">
+                    <h2 id="simulation-title">Simulation</h2>
+                    <div class="xp-launch">
+                        <div class="xp-launch__art graph-paper" aria-hidden="true">
+                            <svg viewBox="0 0 96 72" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="48" cy="36" r="28"/><path d="M30 34c0-8 10-11 20-10s16 4 16 10-8 9-16 9-20 0-20-9z" fill="currentColor" fill-opacity=".3"/><ellipse cx="49" cy="33" rx="7" ry="4" fill="currentColor" fill-opacity=".85"/></svg>
+                        </div>
+                        <div class="xp-launch__body">
+                            <h3>Mercuric bromophenol blue bench</h3>
+                            <p>Take a slide of fixed ciliates through each step of the stain and watch the cells turn blue in the microscope field.</p>
+                            <ul>
+                                <li>Choose the specimen, <i>Paramecium</i> or <i>Euplotes</i>, and set the staining time</li>
+                                <li>Skip the rinse or the drying step and see what goes wrong</li>
+                                <li>Get a record of every step and a table of the colours you observed</li>
+                            </ul>
+                            <a class="button" href="mbb-sim.html">Open the simulation</a>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="xp-section" id="result" aria-labelledby="result-title">
+                    <h2 id="result-title">Observations and result</h2>
+                    <div class="xp-table-wrap">
+                        <table class="xp-table">
+                            <caption>Expected observations after mercuric bromophenol blue staining</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col" class="t-left">Structure</th>
+                                    <th scope="col" class="t-left">Colour</th>
+                                    <th scope="col" class="t-left">Inference</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td class="t-left">Whole cell</td><td class="t-left">Blue</td><td class="t-left">Protein present</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="xp-prose">
+                        <h3>Result</h3>
+                        <p>The cells stain blue, showing the presence of protein.</p>
+                    </div>
+                </section>
+
+                <section class="xp-section" id="precautions" aria-labelledby="precautions-title">
+                    <h2 id="precautions-title">Precautions</h2>
+                    <p class="xp-note xp-note--warn"><strong>The stain contains mercuric chloride, which is highly toxic.</strong> Wear gloves, a lab coat and eye protection, avoid all contact with skin, and never pour the stain or its rinses down the sink: collect mercury waste separately for disposal.</p>
+                    <div class="xp-prose">
+                        <ol>
+                            <li>Rinse off the unbound dye thoroughly, or the background stays blue.</li>
+                            <li>Let the slides dry completely before clearing, or the xylene turns milky.</li>
+                            <li>Use xylene in a fume hood, away from flames: it is flammable and its vapour is harmful.</li>
+                            <li>Wash your hands after the practical, even if you wore gloves.</li>
+                        </ol>
+                    </div>
+                </section>
+
+                <section class="xp-section" id="self-check" aria-labelledby="self-check-title">
+                    <h2 id="self-check-title">Self-check</h2>
+                    <form class="xp-quiz" novalidate>
+                        <fieldset class="xp-quiz__q" data-answer="b">
+                            <legend>1. Which groups of the protein does bromophenol blue combine with?</legend>
+                            <label class="xp-quiz__opt"><input type="radio" name="q1" value="a"> Acidic groups</label>
+                            <label class="xp-quiz__opt"><input type="radio" name="q1" value="b"> Basic groups</label>
+                            <label class="xp-quiz__opt"><input type="radio" name="q1" value="c"> Aldehyde groups</label>
+                            <p class="xp-quiz__why" hidden>Bromophenol blue acts as an acidic dye, so its acidic groups combine with the basic groups of proteins.</p>
+                        </fieldset>
+                        <fieldset class="xp-quiz__q" data-answer="a">
+                            <legend>2. What does a blue colour throughout the cell show?</legend>
+                            <label class="xp-quiz__opt"><input type="radio" name="q2" value="a"> Protein is present throughout the cell</label>
+                            <label class="xp-quiz__opt"><input type="radio" name="q2" value="b"> DNA is present throughout the cell</label>
+                            <label class="xp-quiz__opt"><input type="radio" name="q2" value="c"> Polysaccharide is present throughout the cell</label>
+                            <p class="xp-quiz__why" hidden>The stain shows total protein, which is found in every part of the cell.</p>
+                        </fieldset>
+                        <fieldset class="xp-quiz__q" data-answer="c">
+                            <legend>3. Why must the slide be completely dry before it goes into xylene?</legend>
+                            <label class="xp-quiz__opt"><input type="radio" name="q3" value="a"> Xylene removes the stain from wet cells</label>
+                            <label class="xp-quiz__opt"><input type="radio" name="q3" value="b"> Water makes the stain turn yellow</label>
+                            <label class="xp-quiz__opt"><input type="radio" name="q3" value="c"> Xylene does not mix with water and turns milky</label>
+                            <p class="xp-quiz__why" hidden>Any water left on the slide clouds the xylene and the mountant, and the cells cannot be seen clearly.</p>
+                        </fieldset>
+                        <div class="xp-quiz__actions">
+                            <button class="button" type="submit">Check answers</button>
+                            <button class="button button--quiet" type="reset">Clear</button>
+                            <p class="xp-quiz__score" aria-live="polite"></p>
+                        </div>
+                    </form>
+                </section>
+
+                <nav class="xp-end" aria-label="Experiment navigation">
+                    <a href="../../zoo.html">All zoology experiments</a>
+                    <a href="mbb-sim.html">Open the simulation</a>
+                </nav>
+            </article>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="site-footer__grid">
+                <div class="college">
+                    <img src="../../../images/optimized/andc-seal.webp" width="64" height="64" loading="lazy" alt="Acharya Narendra Dev College seal">
+                    <div>
+                        <h2>Acharya Narendra Dev College</h2>
+                        <address>University of Delhi<br>Govindpuri, Kalkaji, New Delhi 110019</address>
+                        <p>Accredited ‘A’ grade by NAAC with a score of 3.31. DBT Star College.</p>
+                    </div>
+                </div>
+                <div>
+                    <h2 class="footer-title">V-Lab @ ANDC</h2>
+                    <ul>
+                        <li><a href="../../../index.html#labs_section">All experiments</a></li>
+                        <li><a href="../../../index.html#about">About the virtual lab</a></li>
+                        <li><a href="../../../team.html">Team</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2 class="footer-title">College</h2>
+                    <ul>
+                        <li><a href="https://www.andcollege.du.ac.in/" target="_blank" rel="noopener noreferrer">College website<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://www.andcollege.du.ac.in/contact" target="_blank" rel="noopener noreferrer">Contact<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="site-footer__base">
+                <p>&copy; 2026 V-Lab @ ANDC. All rights reserved.</p>
+                <p>Created and maintained by Vaibhav Thapliyal</p>
             </div>
         </div>
-    </section>
-    <!-- VideoJS to beautify video player -->
-    <script src="https://vjs.zencdn.net/7.17.0/video.min.js"></script>
+    </footer>
 </body>
 
 </html>

@@ -1,0 +1,463 @@
+/*
+ * Casting bench: the sand tray, the cross-section, the step list and the
+ * timer. Layout, controls and tables come from assets/css/experiment.css.
+ */
+
+.bench-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 1rem;
+  align-items: stretch;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin: 0;
+  padding: 0.75rem;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-m);
+}
+
+.panel svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-inline: auto;
+}
+
+.panel .tray {
+  max-width: 15rem;
+}
+
+.panel figcaption {
+  margin-top: 0.5rem;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+@media (max-width: 40rem) {
+  .bench-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .panel .tray {
+    max-width: 12rem;
+  }
+}
+
+/* Sand tray, top view */
+.sand {
+  fill: #e2d3b4;
+}
+
+.grains circle {
+  fill: #c9b48c;
+}
+
+.frame {
+  fill: none;
+  stroke: #8f7a57;
+  stroke-width: 5;
+  opacity: 0;
+  transition: opacity 0.5s var(--ease);
+}
+
+.frame.is-on {
+  opacity: 1;
+}
+
+.print__hollow {
+  fill: #cdb98f;
+  stroke: #b49f74;
+  stroke-width: 1.5;
+}
+
+.tread line {
+  stroke: #ad976a;
+  stroke-width: 4;
+  stroke-linecap: round;
+  transition: opacity 0.6s var(--ease);
+}
+
+.mist {
+  fill: var(--petrol);
+  opacity: 0;
+  transition: opacity 0.6s var(--ease);
+}
+
+.mist.is-on {
+  opacity: 0.16;
+}
+
+.mist.is-wet {
+  opacity: 0.1;
+}
+
+.cast {
+  opacity: 0;
+  transition: opacity 0.7s var(--ease);
+}
+
+.cast.is-poured,
+.cast.is-lifted {
+  opacity: 1;
+}
+
+.cast__body {
+  fill: #f6f3ec;
+  stroke: #cfc8b8;
+  stroke-width: 1.5;
+}
+
+.cast.is-poured .cast__tread {
+  opacity: 0;
+}
+
+.cast__tread line {
+  stroke: #b9b1a0;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.cast__flaw {
+  fill: #ffffff;
+  stroke: #b9b1a0;
+  stroke-width: 1;
+}
+
+.cast__wear {
+  fill: #e2d3b4;
+  opacity: 0.85;
+}
+
+.cast__edge {
+  fill: #e2d3b4;
+}
+
+.cast__crack {
+  fill: none;
+  stroke: var(--ink-soft);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.spill {
+  fill: #f6f3ec;
+  opacity: 0;
+  transition: opacity 0.6s var(--ease);
+}
+
+.spill.is-on {
+  opacity: 0.9;
+}
+
+/* Cross-section */
+.air {
+  fill: #fbfaf6;
+}
+
+.section .sand {
+  fill: #e2d3b4;
+}
+
+.section__fix {
+  fill: none;
+  stroke: var(--petrol);
+  stroke-width: 3;
+  opacity: 0;
+  transition: opacity 0.5s var(--ease);
+}
+
+.section__fix.is-on {
+  opacity: 0.5;
+}
+
+.section__plaster {
+  fill: #f6f3ec;
+  stroke: #cfc8b8;
+  stroke-width: 1;
+  opacity: 0;
+  transform-box: view-box;
+  transition: opacity 0.6s var(--ease), transform 0.8s var(--ease);
+}
+
+.section__plaster.is-on {
+  opacity: 1;
+}
+
+.section__plaster.is-lifted {
+  opacity: 1;
+  transform: translateY(-56px);
+}
+
+.bowl {
+  opacity: 0;
+  transition: opacity 0.4s var(--ease);
+}
+
+.bowl.is-on {
+  opacity: 1;
+}
+
+.bowl__body {
+  fill: #ffffff;
+  stroke: var(--ink-soft);
+  stroke-width: 1.5;
+}
+
+.bowl__mix {
+  fill: #f6f3ec;
+}
+
+#lumps circle {
+  fill: #e3dccd;
+  stroke: #cfc8b8;
+}
+
+.stream {
+  fill: none;
+  stroke: #ece6da;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 160;
+  stroke-dashoffset: 160;
+  opacity: 0;
+}
+
+.stream.is-on {
+  opacity: 1;
+  animation: pour 1.2s var(--ease) forwards;
+}
+
+@keyframes pour {
+  to { stroke-dashoffset: 0; }
+}
+
+/* Reagent timer */
+.timer {
+  margin-top: 1rem;
+  padding: 0.75rem 0.9rem;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-m);
+}
+
+.timer__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
+
+.timer__label {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.timer__time {
+  font-variant-numeric: tabular-nums;
+}
+
+.timer__track {
+  height: 6px;
+  margin-top: 0.5rem;
+  border-radius: 3px;
+  background: var(--grid-major);
+  overflow: hidden;
+}
+
+.timer__fill {
+  width: 0;
+  height: 100%;
+  background: var(--petrol);
+}
+
+/* Step list in the panel */
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: st;
+  border-top: 1px solid var(--rule);
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 0.9375rem;
+  counter-increment: st;
+}
+
+.steps li::before {
+  content: counter(st);
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 50%;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.steps li::after {
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.steps li[data-state="current"] {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.steps li[data-state="current"]::before {
+  border-color: var(--petrol);
+  background: var(--petrol);
+  color: #fff;
+}
+
+.steps li[data-state="done"] {
+  color: var(--ink-soft);
+}
+
+.steps li[data-state="done"]::before {
+  content: "✓";
+  border-color: var(--petrol);
+  color: var(--petrol);
+}
+
+.steps li[data-state="warn"] {
+  color: var(--ink-soft);
+}
+
+.steps li[data-state="warn"]::before {
+  content: "!";
+  border-color: var(--warn);
+  color: var(--warn);
+}
+
+.steps li[data-state="warn"]::after {
+  content: "check";
+  color: var(--warn);
+}
+
+.steps li[data-state="skipped"] {
+  color: var(--muted);
+  text-decoration: line-through;
+  text-decoration-color: var(--rule-strong);
+}
+
+.steps li[data-state="skipped"]::after {
+  content: "skipped";
+  color: var(--warn);
+}
+
+.step-card {
+  display: grid;
+  gap: 0.85rem;
+  padding: 1rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-m);
+  background: var(--wash);
+}
+
+.step-card h3 {
+  font-size: 1.0625rem;
+}
+
+.step-card p {
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.step-card .field__hint {
+  font-size: var(--step--1);
+}
+
+.step-facts {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.25rem 0.75rem;
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.step-facts dt {
+  color: var(--muted);
+}
+
+.step-facts dd {
+  margin: 0;
+  color: var(--ink);
+}
+
+.verdict {
+  padding: 1rem 1.15rem;
+  border-left: 3px solid var(--ok);
+  background: var(--ok-tint);
+  color: var(--ink);
+  margin-bottom: 1rem;
+}
+
+.verdict[data-tone="warn"] {
+  border-left-color: var(--warn);
+  background: var(--warn-tint);
+}
+
+.verdict[data-tone="error"] {
+  border-left-color: var(--error);
+  background: var(--error-tint);
+}
+
+.verdict strong {
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frame,
+  .tread line,
+  .mist,
+  .cast,
+  .spill,
+  .section__fix,
+  .section__plaster,
+  .bowl {
+    transition: none;
+  }
+
+  .stream.is-on {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
+
+.posts rect {
+  fill: #8f7a57;
+}
+
+.posts {
+  opacity: 0;
+  transition: opacity 0.5s var(--ease);
+}
+
+.posts.is-on {
+  opacity: 1;
+}
+
+.section__plaster.is-spread {
+  transform: scaleX(1.12);
+  transform-origin: 113px 90px;
+}

@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>The lac operon | Zoology | V-Lab @ ANDC</title>
+    <meta name="description" content="How lactose and glucose regulate the lac operon of E. coli through the repressor and CAP–cAMP, what the lacI⁻, lacOᶜ and lacIˢ mutants do, and an interactive predict-and-observe simulation.">
+    <link rel="canonical" href="https://vai938.github.io/Virtual_Labs_ANDC/bioSc/zoology/lac_operon/lac_operon.html">
+    <meta name="theme-color" content="#ffffff">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="V-Lab @ ANDC">
+    <meta property="og:title" content="The lac operon | V-Lab @ ANDC">
+    <meta property="og:description" content="Find out how glucose and lactose switch the lactose genes of E. coli on and off, and what regulatory mutations do to that control.">
+    <meta property="og:url" content="https://vai938.github.io/Virtual_Labs_ANDC/bioSc/zoology/lac_operon/lac_operon.html">
+    <meta property="og:image" content="https://vai938.github.io/Virtual_Labs_ANDC/images/logo.png">
+    <link rel="icon" href="../../../images/vlab-logo.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap">
+    <link rel="stylesheet" href="../../../assets/css/portal.css">
+    <link rel="stylesheet" href="../../../assets/css/experiment.css">
+    <script>document.documentElement.classList.add("js");</script>
+    <script src="../../../assets/js/portal.js" defer></script>
+    <script src="../../../assets/js/experiment.js" defer></script>
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="wrap site-header__inner">
+            <a class="brand" href="../../../index.html" aria-label="V-Lab @ ANDC home">
+                <img src="../../../images/optimized/vlab-logo.webp" width="40" height="38" alt="">
+                <span class="brand__text">
+                    <span class="brand__name">V-Lab @ ANDC</span>
+                    <span class="brand__sub">Acharya Narendra Dev College, University of Delhi</span>
+                </span>
+            </a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+                <span class="nav-toggle__bars" aria-hidden="true"></span>Menu
+            </button>
+            <nav id="site-nav" class="site-nav" aria-label="Main">
+                <ul>
+                    <li><a href="../../../index.html#labs_section" aria-current="true">Experiments</a></li>
+                    <li><a href="../../../index.html#about">About</a></li>
+                    <li><a href="../../../team.html">Team</a></li>
+                    <li><a href="../../../index.html#resources">Resources</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        <header class="xp-head graph-paper">
+            <div class="wrap xp-head__inner">
+                <nav class="breadcrumb" aria-label="Breadcrumb">
+                    <ol>
+                        <li><a href="../../../index.html">Home</a></li>
+                        <li><a href="../../zoo.html">Zoology</a></li>
+                        <li><span aria-current="page">The lac operon</span></li>
+                    </ol>
+                </nav>
+                <h1>The lac operon</h1>
+                <p class="xp-head__lede">Find out how glucose and lactose switch the lactose genes of <i>E. coli</i> on and off, and what regulatory mutations do to that control.</p>
+                <div class="xp-head__actions">
+                    <a class="button" href="lac_operon-sim.html">Open the simulation</a>
+                    <a class="button button--quiet" href="#theory">Read the principle</a>
+                </div>
+                <dl class="xp-meta">
+                    <div><dt>Department</dt><dd>Zoology</dd></div>
+                    <div><dt>Topic</dt><dd>Gene regulation in prokaryotes</dd></div>
+                    <div><dt>Simulation</dt><dd>Drag-and-drop matching board of the operon</dd></div>
+                </dl>
+            </div>
+        </header>
+
+        <div class="wrap xp-layout">
+            <nav class="xp-toc" aria-label="On this page">
+                <p class="xp-toc__title">On this page</p>
+                <ol>
+                    <li><a href="#aim">Aim</a></li>
+                    <li><a href="#theory">Principle</a></li>
+                    <li><a href="#procedure">Procedure</a></li>
+                    <li><a href="#simulation">Simulation</a></li>
+                    <li><a href="#result">Observations and result</a></li>
+                    <li><a href="#self-check">Self-check</a></li>
+                </ol>
+                <p class="xp-toc__sim"><a class="button button--small" href="lac_operon-sim.html">Open the simulation</a></p>
+            </nav>
+
+            <article class="xp-body">
+                <section class="xp-section" id="aim" aria-labelledby="aim-title">
+                    <h2 id="aim-title">Aim</h2>
+                    <div class="xp-prose">
+                        <p class="xp-lead">To study how the lac operon of <i>Escherichia coli</i> is regulated by lactose and glucose, in the wild type and in the regulatory mutants lacI⁻, lacOᶜ and lacIˢ.</p>
+                    </div>
+                </section>
+
+                <section class="xp-section" id="theory" aria-labelledby="theory-title">
+                    <h2 id="theory-title">Principle</h2>
+                    <div class="xp-prose">
+                        <p>An <strong>operon</strong> is a group of genes transcribed together from one promoter into a single mRNA and controlled as a unit. François Jacob and Jacques Monod proposed the operon model in 1961 from their work on how <i>E. coli</i> uses lactose. The lac operon is the classic example of an <strong>inducible</strong> operon: it is expressed only when its substrate, lactose, is present.</p>
+
+                        <h3>Parts of the lac region</h3>
+                    </div>
+                    <ul class="xp-list">
+                        <li><strong>lacI</strong>, with its own promoter, is expressed all the time at a low level. It codes for the lac repressor, a protein of four identical subunits.</li>
+                        <li>The <strong>CAP site</strong> is where the catabolite activator protein (CAP, also called CRP) binds when it carries cAMP.</li>
+                        <li>The <strong>promoter</strong> (P) is where RNA polymerase binds to start transcription.</li>
+                        <li>The <strong>operator</strong> (O) overlaps the start of transcription. The repressor binds here.</li>
+                        <li><strong>lacZ</strong> codes for β-galactosidase, which splits lactose into glucose and galactose and also converts some lactose into allolactose.</li>
+                        <li><strong>lacY</strong> codes for lactose permease, which carries lactose into the cell.</li>
+                        <li><strong>lacA</strong> codes for thiogalactoside transacetylase.</li>
+                    </ul>
+                    <div class="xp-prose">
+                        <h3>Negative control by the repressor</h3>
+                        <p>Without lactose, the repressor binds the operator and prevents RNA polymerase from transcribing lacZ, lacY and lacA. A few molecules of each enzyme are still made (basal expression). When lactose enters the cell, some of it is converted into <strong>allolactose</strong>, the natural inducer. Allolactose binds the repressor and changes its shape, so it lets go of the operator and transcription can begin. In the laboratory the synthetic inducer IPTG is often used, because the cell cannot break it down.</p>
+
+                        <h3>Positive control by CAP–cAMP</h3>
+                        <p>Removing the repressor is not enough for strong expression. The lac promoter is weak, and RNA polymerase binds it well only with the help of CAP–cAMP. When glucose is scarce, the level of cAMP in the cell rises, cAMP binds CAP, and CAP–cAMP binds the CAP site next to the promoter, helping RNA polymerase to bind and start transcription. When glucose is available, cAMP stays low, CAP does not bind, and the operon is expressed only weakly even with lactose present. This preference for glucose is called <strong>catabolite repression</strong>. Glucose also reduces the uptake of lactose through the permease (inducer exclusion).</p>
+                        <p>Together the two controls make the operon work like a logic gate: it is strongly expressed only when lactose is present <em>and</em> glucose is absent.</p>
+                    </div>
+                    <div class="xp-table-wrap">
+                        <table class="xp-table">
+                            <caption>Table 1. The wild-type lac operon in four media</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Glucose</th>
+                                    <th scope="col">Lactose</th>
+                                    <th scope="col" class="t-left">Repressor</th>
+                                    <th scope="col" class="t-left">CAP–cAMP</th>
+                                    <th scope="col" class="t-left">Expression</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Present</td><td>Absent</td><td class="t-left">On the operator</td><td class="t-left">Not bound</td><td class="t-left">Off (basal)</td></tr>
+                                <tr><td>Present</td><td>Present</td><td class="t-left">Released by allolactose</td><td class="t-left">Not bound</td><td class="t-left">Low</td></tr>
+                                <tr><td>Absent</td><td>Present</td><td class="t-left">Released by allolactose</td><td class="t-left">Bound</td><td class="t-left">High</td></tr>
+                                <tr><td>Absent</td><td>Absent</td><td class="t-left">On the operator</td><td class="t-left">Bound</td><td class="t-left">Off (basal)</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="xp-prose">
+                        <h3>Diauxie</h3>
+                        <p>Monod observed that <i>E. coli</i> grown on a mixture of glucose and lactose grows in two phases, separated by a short lag. It uses glucose first; only when the glucose runs out are the lac genes fully expressed, and growth resumes on lactose. This two-phase growth is called <strong>diauxie</strong>, and catabolite repression explains it.</p>
+
+                        <h3>Regulatory mutants</h3>
+                        <p>Mutants with altered regulation helped Jacob and Monod work out the model. Partial diploids, which carry a second copy of the lac region on an F′ plasmid, showed which parts act on any DNA in the cell (<em>trans</em>) and which act only on the DNA they are part of (<em>cis</em>).</p>
+                    </div>
+                    <ul class="xp-list">
+                        <li><strong>lacI⁻</strong> makes no working repressor, so the operon is expressed whether or not lactose is present (constitutive). A normal lacI⁺ gene on an F′ plasmid restores regulation, because the repressor it makes diffuses and acts in trans: lacI⁻ is recessive.</li>
+                        <li><strong>lacOᶜ</strong> has an altered operator that the repressor cannot bind, so the genes next to it are constitutive. It affects only the genes on the same DNA molecule: lacOᶜ is <em>cis</em>-dominant.</li>
+                        <li><strong>lacIˢ</strong> (super-repressor) makes a repressor that cannot bind the inducer. It stays on the operator even with lactose, so the operon cannot be induced. lacIˢ is dominant over lacI⁺.</li>
+                    </ul>
+                    <p class="xp-note"><strong>CAP still matters in the mutants.</strong> In lacI⁻ and lacOᶜ cells the operator is always free, but strong transcription still needs CAP–cAMP, so expression is high without glucose and low with it.</p>
+                </section>
+
+                <section class="xp-section" id="procedure" aria-labelledby="procedure-title">
+                    <h2 id="procedure-title"><span id="animation">Procedure</span></h2>
+                    <div class="xp-prose">
+                        <p>The simulation follows the logic of a classical induction experiment, in which cultures of each strain are grown in different media and β-galactosidase activity is measured as a read-out of lac expression.</p>
+                    </div>
+                    <ol class="xp-steps">
+                        <li><p><strong>Choose the strain.</strong> Start with the wild type, then try lacI⁻, lacOᶜ and lacIˢ.</p></li>
+                        <li><p><strong>Set the medium.</strong> Turn glucose and lactose on or off to make one of the four media.</p></li>
+                        <li><p><strong>Predict.</strong> Decide whether lacZ, lacY and lacA will be off (basal), low or high, and why.</p></li>
+                        <li><p><strong>Grow and assay.</strong> Run the culture. The drawing shows where the repressor, CAP–cAMP and RNA polymerase are, and the meter shows the relative β-galactosidase activity.</p></li>
+                        <li><p><strong>Check and record.</strong> Compare the result with your prediction and read the explanation. Each culture is added to the record.</p></li>
+                        <li><p><strong>Complete the table.</strong> Repeat until you have tried all four media for all four strains, and compare your record with Table 2.</p></li>
+                    </ol>
+                </section>
+
+                <section class="xp-section" id="simulation" aria-labelledby="simulation-title">
+                    <h2 id="simulation-title"><span id="simulator">Simulation</span></h2>
+                    <div class="xp-launch">
+                        <div class="xp-launch__art graph-paper" aria-hidden="true">
+                            <svg viewBox="0 0 96 72" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 46H90"/><rect x="10" y="40" width="14" height="12" rx="2"/><rect x="30" y="40" width="10" height="12" rx="2"/><rect x="40" y="40" width="10" height="12" rx="2"/><rect x="50" y="40" width="36" height="12" rx="2"/><rect x="40" y="24" width="7" height="7" rx="2" fill="currentColor"/><rect x="48" y="24" width="7" height="7" rx="2" fill="currentColor"/><rect x="40" y="32" width="7" height="6" rx="2" fill="currentColor"/><rect x="48" y="32" width="7" height="6" rx="2" fill="currentColor"/><path d="M52 60q3-3 6 0t6 0 6 0 6 0 6 0"/></svg>
+                        </div>
+                        <div class="xp-launch__body">
+                            <h3>Lac operon matching board</h3>
+                            <p>Match the parts of the operon on the board in full screen.</p>
+                            <ul>
+                                <li>Click the full-screen icon to start</li>
+                                <li>Drag each box to the place where it belongs</li>
+                                <li>Check your arrangement against the theory section</li>
+                            </ul>
+                            <a class="button" href="lac_operon-sim.html">Open the simulation</a>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="xp-section" id="result" aria-labelledby="result-title">
+                    <h2 id="result-title"><span id="observation">Observations and result</span></h2>
+                    <div class="xp-prose">
+                        <p>Table 2 gives the expected expression of lacZ, lacY and lacA for each strain in each medium. Levels are qualitative: off means basal expression only.</p>
+                    </div>
+                    <div class="xp-table-wrap">
+                        <table class="xp-table">
+                            <caption>Table 2. Expected expression of the lac genes</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Strain</th>
+                                    <th scope="col">Glucose only</th>
+                                    <th scope="col">Glucose and lactose</th>
+                                    <th scope="col">Lactose only</th>
+                                    <th scope="col">Neither sugar</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Wild type</td><td>Off (basal)</td><td>Low</td><td>High</td><td>Off (basal)</td></tr>
+                                <tr><td>lacI⁻</td><td>Low</td><td>Low</td><td>High</td><td>High</td></tr>
+                                <tr><td>lacOᶜ</td><td>Low</td><td>Low</td><td>High</td><td>High</td></tr>
+                                <tr><td>lacIˢ</td><td>Off (basal)</td><td>Off (basal)</td><td>Off (basal)</td><td>Off (basal)</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="xp-prose">
+                        <h3>Result</h3>
+                        <p>In the wild type the lac genes are strongly expressed only when lactose is present and glucose is absent. Lactose acts through the repressor (negative control) and glucose through CAP–cAMP (positive control). lacI⁻ and lacOᶜ mutants are constitutive but still subject to catabolite repression, while lacIˢ mutants cannot be induced.</p>
+                    </div>
+                </section>
+
+                <section class="xp-section" id="self-check" aria-labelledby="self-check-title">
+                    <h2 id="self-check-title">Self-check</h2>
+                    <form class="xp-quiz" novalidate>
+                        <fieldset class="xp-quiz__q" data-answer="b">
+                            <legend>1. What is the natural inducer of the lac operon?</legend>
+                            <label class="xp-quiz__opt"><input type="radio" name="q1" value="a"> Glucose</label>
+                            <label class="xp-quiz__opt"><input type="radio" name="q1" value="b"> Allolactose</label>
+                            <label class="xp-quiz__opt"><input type="radio" name="q1" value="c"> cAMP</label>
+                            <p class="xp-quiz__why" hidden>Allolactose, made from lactose by β-galactosidase, binds the repressor and releases it from the operator.</p>
+                        </fieldset>
+                        <fieldset class="xp-quiz__q" data-answer="c">
+                            <legend>2. Wild-type cells are grown with both glucose and lactose. How strongly are the lac genes expressed?</legend>
+                            <label class="xp-quiz__opt"><input type="radio" name="q2" value="a"> High</label>
+                            <label class="xp-quiz__opt"><input type="radio" name="q2" value="b"> Off</label>
+                            <label class="xp-quiz__opt"><input type="radio" name="q2" value="c"> Low</label>
+                            <p class="xp-quiz__why" hidden>Lactose releases the repressor, but glucose keeps cAMP low, so CAP–cAMP does not help RNA polymerase: expression is low (catabolite repression).</p>
+                        </fieldset>
+                        <fieldset class="xp-quiz__q" data-answer="a">
+                            <legend>3. Which mutation affects only the genes on the same DNA molecule?</legend>
+                            <label class="xp-quiz__opt"><input type="radio" name="q3" value="a"> lacOᶜ</label>
+                            <label class="xp-quiz__opt"><input type="radio" name="q3" value="b"> lacI⁻</label>
+                            <label class="xp-quiz__opt"><input type="radio" name="q3" value="c"> lacIˢ</label>
+                            <p class="xp-quiz__why" hidden>The operator is a DNA site, not a diffusible product, so a lacOᶜ operator affects only the genes next to it: it is cis-dominant.</p>
+                        </fieldset>
+                        <fieldset class="xp-quiz__q" data-answer="b">
+                            <legend>4. lacIˢ cells are grown with lactose and no glucose. What happens?</legend>
+                            <label class="xp-quiz__opt"><input type="radio" name="q4" value="a"> High expression</label>
+                            <label class="xp-quiz__opt"><input type="radio" name="q4" value="b"> Basal expression only</label>
+                            <label class="xp-quiz__opt"><input type="radio" name="q4" value="c"> Low expression</label>
+                            <p class="xp-quiz__why" hidden>The super-repressor cannot bind allolactose, so it stays on the operator and blocks transcription even though CAP–cAMP is bound.</p>
+                        </fieldset>
+                        <div class="xp-quiz__actions">
+                            <button class="button" type="submit">Check answers</button>
+                            <button class="button button--quiet" type="reset">Clear</button>
+                            <p class="xp-quiz__score" aria-live="polite"></p>
+                        </div>
+                    </form>
+                </section>
+
+                <nav class="xp-end" id="references" aria-label="Experiment navigation">
+                    <a href="../../zoo.html">All zoology experiments</a>
+                    <a href="lac_operon-sim.html">Open the simulation</a>
+                </nav>
+            </article>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="site-footer__grid">
+                <div class="college">
+                    <img src="../../../images/optimized/andc-seal.webp" width="64" height="64" loading="lazy" alt="Acharya Narendra Dev College seal">
+                    <div>
+                        <h2>Acharya Narendra Dev College</h2>
+                        <address>University of Delhi<br>Govindpuri, Kalkaji, New Delhi 110019</address>
+                        <p>Accredited ‘A’ grade by NAAC with a score of 3.31. DBT Star College.</p>
+                    </div>
+                </div>
+                <div>
+                    <h2 class="footer-title">V-Lab @ ANDC</h2>
+                    <ul>
+                        <li><a href="../../../index.html#labs_section">All experiments</a></li>
+                        <li><a href="../../../index.html#about">About the virtual lab</a></li>
+                        <li><a href="../../../team.html">Team</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2 class="footer-title">College</h2>
+                    <ul>
+                        <li><a href="https://www.andcollege.du.ac.in/" target="_blank" rel="noopener noreferrer">College website<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://www.andcollege.du.ac.in/contact" target="_blank" rel="noopener noreferrer">Contact<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="site-footer__base">
+                <p>&copy; 2026 V-Lab @ ANDC. All rights reserved.</p>
+                <p>Created and maintained by Vaibhav Thapliyal</p>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>

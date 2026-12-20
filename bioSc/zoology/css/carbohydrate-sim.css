@@ -1,0 +1,293 @@
+/*
+ * Carbohydrate test bench: the test tube, the water bath and rack, the
+ * step list and the boiling timer. Layout, controls and tables come from
+ * assets/css/experiment.css.
+ */
+
+.bench-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 1rem;
+  align-items: stretch;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin: 0;
+  padding: 0.75rem;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-m);
+}
+
+.panel svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-inline: auto;
+}
+
+.panel .tube {
+  max-width: 8rem;
+}
+
+.panel .bath {
+  max-width: 18rem;
+}
+
+.panel figcaption {
+  margin-top: 0.5rem;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+@media (max-width: 40rem) {
+  .bench-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .panel .tube {
+    max-width: 6.5rem;
+  }
+}
+
+/* Test tube */
+.tube__air {
+  fill: #fbfaf6;
+}
+
+.tube__upper,
+.tube__lower {
+  transition: fill 0.5s var(--ease), height 0.5s var(--ease), y 0.5s var(--ease);
+}
+
+.tube__ring {
+  opacity: 0;
+  transition: opacity 0.6s var(--ease);
+}
+
+.tube__glass {
+  fill: none;
+  stroke: #9fb0b4;
+  stroke-width: 2.5;
+}
+
+.tube__lip {
+  fill: #cfdada;
+}
+
+.ppt {
+  stroke: rgba(0, 0, 0, 0.12);
+  stroke-width: 0.5;
+}
+
+/* Water bath */
+.bath__body {
+  fill: #ffffff;
+  stroke: var(--ink-soft);
+  stroke-width: 2;
+}
+
+.bath__water {
+  fill: #dbe8ea;
+}
+
+.bath__boil circle {
+  fill: #ffffff;
+  opacity: 0.85;
+}
+
+.bath__stand {
+  stroke: var(--ink-soft);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.rack__tube {
+  stroke: #9fb0b4;
+  stroke-width: 1.5;
+}
+
+/* Boiling timer */
+.timer {
+  margin-top: 1rem;
+  padding: 0.75rem 0.9rem;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-m);
+}
+
+.timer__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
+
+.timer__label {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.timer__time {
+  font-variant-numeric: tabular-nums;
+}
+
+.timer__track {
+  height: 6px;
+  margin-top: 0.5rem;
+  border-radius: 3px;
+  background: var(--grid-major);
+  overflow: hidden;
+}
+
+.timer__fill {
+  width: 0;
+  height: 100%;
+  background: var(--petrol);
+}
+
+/* Step list in the panel */
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: ct;
+  border-top: 1px solid var(--rule);
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 0.9375rem;
+  counter-increment: ct;
+}
+
+.steps li::before {
+  content: counter(ct);
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 50%;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.steps li::after {
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.steps li[data-state="current"] {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.steps li[data-state="current"]::before {
+  border-color: var(--petrol);
+  background: var(--petrol);
+  color: #fff;
+}
+
+.steps li[data-state="done"] {
+  color: var(--ink-soft);
+}
+
+.steps li[data-state="done"]::before {
+  content: "✓";
+  border-color: var(--petrol);
+  color: var(--petrol);
+}
+
+.steps li[data-state="skipped"] {
+  color: var(--muted);
+  text-decoration: line-through;
+  text-decoration-color: var(--rule-strong);
+}
+
+.steps li[data-state="skipped"]::after {
+  content: "skipped";
+  color: var(--warn);
+  text-decoration: none;
+}
+
+.step-card {
+  display: grid;
+  gap: 0.85rem;
+  padding: 1rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-m);
+  background: var(--wash);
+}
+
+.step-card h3 {
+  font-size: 1.0625rem;
+}
+
+.step-card p {
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.step-card .field__hint {
+  font-size: var(--step--1);
+}
+
+.step-facts {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.25rem 0.75rem;
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.step-facts dt {
+  color: var(--muted);
+}
+
+.step-facts dd {
+  margin: 0;
+  color: var(--ink);
+}
+
+.verdict {
+  padding: 1rem 1.15rem;
+  border-left: 3px solid var(--ok);
+  background: var(--ok-tint);
+  color: var(--ink);
+}
+
+.verdict[data-tone="warn"] {
+  border-left-color: var(--warn);
+  background: var(--warn-tint);
+}
+
+.verdict strong {
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tube__upper,
+  .tube__lower,
+  .tube__ring {
+    transition: none;
+  }
+}
+
+.rack__rail {
+  fill: #cfdada;
+}

@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>First-order low-pass filter simulation | V-Lab @ ANDC</title>
+    <meta name="description" content="Build a first-order active low-pass filter with an IC 741, sweep a function generator from 10 Hz to 100 kHz, read the output on a two-channel CRO and find the cut-off frequency and the roll-off.">
+    <link rel="canonical" href="https://vai938.github.io/Virtual_Labs_ANDC/phySc/electronics/low_pass_filter/lpf-sim.html">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="icon" href="../../../images/vlab-logo.png" type="image/png">
+    <link rel="stylesheet" href="../../../assets/css/portal.css">
+    <link rel="stylesheet" href="../../../assets/css/experiment.css">
+    <link rel="stylesheet" href="css/lpf-sim.css">
+    <link rel="stylesheet" href="css/bench-controls.css">
+    <script>document.documentElement.classList.add("js");</script>
+    <script src="../../../assets/js/portal.js" defer></script>
+    <script src="../../../assets/js/experiment.js" defer></script>
+    <script src="js/bench-controls.js" defer></script>
+    <script src="js/lpf-sim.js" defer></script>
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="wrap site-header__inner">
+            <a class="brand" href="../../../index.html" aria-label="V-Lab @ ANDC home">
+                <img src="../../../images/optimized/vlab-logo.webp" width="40" height="38" alt="">
+                <span class="brand__text">
+                    <span class="brand__name">V-Lab @ ANDC</span>
+                    <span class="brand__sub">Acharya Narendra Dev College, University of Delhi</span>
+                </span>
+            </a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+                <span class="nav-toggle__bars" aria-hidden="true"></span>Menu
+            </button>
+            <nav id="site-nav" class="site-nav" aria-label="Main">
+                <ul>
+                    <li><a href="../../../index.html#labs_section" aria-current="true">Experiments</a></li>
+                    <li><a href="../../../index.html#about">About</a></li>
+                    <li><a href="../../../team.html">Team</a></li>
+                    <li><a href="../../../index.html#resources">Resources</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        <header class="sim-head">
+            <div class="wrap sim-head__inner">
+                <nav class="breadcrumb" aria-label="Breadcrumb">
+                    <ol>
+                        <li><a href="../../../index.html">Home</a></li>
+                        <li><a href="../../electronics.html">Electronics</a></li>
+                        <li><a href="low_pass_filter.html">First-order low-pass filter</a></li>
+                        <li><span aria-current="page">Simulation</span></li>
+                    </ol>
+                </nav>
+                <div class="sim-head__row">
+                    <div>
+                        <h1>Low-pass filter frequency response</h1>
+                        <p class="sim-head__sub">Choose the components, vary the input frequency and record the output on the CRO to find the cut-off frequency and the roll-off.</p>
+                    </div>
+                    <div class="sim-head__links">
+                        <a class="button button--quiet button--small" href="low_pass_filter.html#theory">Theory</a>
+                        <a class="button button--quiet button--small" href="low_pass_filter.html#procedure">Procedure</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="wrap sim">
+            <section class="sim__stage" aria-labelledby="stage-title">
+                <div class="sim__stage-bar">
+                    <h2 class="sim__stage-title" id="stage-title">Cathode ray oscilloscope</h2>
+                    <span id="stage-state"><var>f</var><sub>c</sub> = 1 kHz</span>
+                </div>
+                <div class="operating-bench" id="operating-bench" data-knobs="logf,vi,r,r1,rf" data-records="record">
+                    <div class="bench-switches"><button type="button" id="bench-power" aria-pressed="false">Power OFF</button><button type="button" id="bench-switch" aria-pressed="false">Circuit OPEN</button></div>
+                    <div class="instrument-rack"></div>
+                    <div class="bench-records"></div>
+                    <p class="bench-help" id="bench-help">Drag a knob up/right to increase; down/left to decrease. Keyboard: arrows, Page Up/Down, Home/End. Sliders also support touch. Switch on, close the circuit, then record each meter reading.</p>
+                    <p class="idealized-note">Idealized simulation: displayed readings are calculated from the circuit model, not real measured data. No readings are recorded automatically.</p>
+                </div>
+                <div class="sim__canvas graph-paper">
+                    <figure class="scope">
+                        <svg class="scope__screen" viewBox="0 0 500 400" role="img" aria-labelledby="scope-desc">
+                            <desc id="scope-desc">Oscilloscope screen with ten horizontal and eight vertical divisions. Channel 1 shows the input sine wave and channel 2 the filter output, which shrinks and lags behind the input as the frequency rises.</desc>
+                            <rect class="scope__bg" x="0" y="0" width="500" height="400"/>
+                            <g id="scope-grid"></g>
+                            <path class="scope__trace scope__trace--in" id="trace-in" d="M0 200H500"/>
+                            <path class="scope__trace scope__trace--out" id="trace-out" d="M0 200H500"/>
+                        </svg>
+                        <figcaption class="scope__legend">
+                            <span class="scope__ch scope__ch--in">CH1 input <strong id="ch1-scale">0.2 V/div</strong></span>
+                            <span class="scope__ch scope__ch--out">CH2 output <strong id="ch2-scale">0.5 V/div</strong></span>
+                            <span class="scope__ch">Time base <strong id="time-scale">0.2 ms/div</strong></span>
+                        </figcaption>
+                    </figure>
+                    <p class="scope__clip" id="clip-note" hidden>The output is clipped at the supply limit of about ±13.5 V. Reduce the input amplitude.</p>
+                </div>
+                <dl class="readouts" aria-live="polite">
+                    <div class="readout"><dt>Frequency <var>f</var></dt><dd id="ro-f">1<small>kHz</small></dd></div>
+                    <div class="readout"><dt>Cut-off <var>f</var><sub>c</sub> (theory)</dt><dd id="ro-fc">–</dd></div>
+                    <div class="readout readout--key"><dt>Output <var>V</var><sub>o</sub></dt><dd id="ro-vo">–</dd></div>
+                    <div class="readout"><dt>Gain <var>V</var><sub>o</sub>/<var>V</var><sub>in</sub></dt><dd id="ro-gain">–</dd></div>
+                    <div class="readout"><dt>Gain in dB</dt><dd id="ro-db">–</dd></div>
+                    <div class="readout"><dt>Phase <var>φ</var></dt><dd id="ro-phase">–</dd></div>
+                </dl>
+            </section>
+
+            <aside class="sim__panel" aria-labelledby="panel-title">
+                <div class="sim__panel-head">
+                    <h2 id="panel-title">Bench setup &amp; notes</h2>
+                    <p>Set the filter components first. Then keep the input amplitude fixed, change the frequency and record the output.</p>
+                </div>
+                <div class="sim__panel-body">
+                    <fieldset class="fieldset">
+                        <legend>RC network</legend>
+                        <div class="field-row">
+                            <div class="field">
+                                <label class="field__label" for="r"><span>Resistor <var>R</var></span></label>
+                                <div class="input-unit"><input class="input" id="r" type="number" min="1" max="100" step="0.1" inputmode="decimal" value="15.9" aria-describedby="r-hint"><span>kΩ</span></div>
+                                <p class="field__hint" id="r-hint">1 to 100 kΩ</p>
+                            </div>
+                            <div class="field">
+                                <label class="field__label" for="c"><span>Capacitor <var>C</var></span></label>
+                                <select class="select" id="c">
+                                    <option value="1e-9">1 nF</option>
+                                    <option value="2.2e-9">2.2 nF</option>
+                                    <option value="4.7e-9">4.7 nF</option>
+                                    <option value="1e-8" selected>10 nF (0.01 μF)</option>
+                                    <option value="2.2e-8">22 nF</option>
+                                    <option value="4.7e-8">47 nF</option>
+                                    <option value="1e-7">100 nF (0.1 μF)</option>
+                                    <option value="2.2e-7">220 nF</option>
+                                    <option value="4.7e-7">470 nF</option>
+                                    <option value="1e-6">1 μF</option>
+                                </select>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="fieldset">
+                        <legend>Pass-band gain <var>A</var><sub>F</sub> = 1 + <var>R</var><sub>F</sub>/<var>R</var><sub>1</sub></legend>
+                        <div class="field-row">
+                            <div class="field">
+                                <label class="field__label" for="r1"><span><var>R</var><sub>1</sub></span></label>
+                                <div class="input-unit"><input class="input" id="r1" type="number" min="1" max="100" step="0.1" inputmode="decimal" value="10" aria-describedby="r1-hint"><span>kΩ</span></div>
+                                <p class="field__hint" id="r1-hint">1 to 100 kΩ</p>
+                            </div>
+                            <div class="field">
+                                <label class="field__label" for="rf"><span><var>R</var><sub>F</sub></span></label>
+                                <div class="input-unit"><input class="input" id="rf" type="number" min="0" max="100" step="0.1" inputmode="decimal" value="10" aria-describedby="rf-hint"><span>kΩ</span></div>
+                                <p class="field__hint" id="rf-hint">0 to 100 kΩ; 0 makes a voltage follower</p>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <label class="check"><input type="checkbox" id="gbw" aria-describedby="gbw-hint"> Include the 741 gain–bandwidth limit (about 1 MHz)</label>
+                    <p class="field__hint" id="gbw-hint">Adds a second pole at 1 MHz/<var>A</var><sub>F</sub>, as a real 741 does. Off: an ideal op-amp.</p>
+                    <p class="field__hint" id="lock-hint" hidden>Components are locked while there are readings. Clear the readings to change them.</p>
+
+                    <hr class="divider">
+
+                    <div class="field">
+                        <label class="field__label" for="vi"><span>Input amplitude <var>V</var><sub>in</sub></span> <output class="field__value" id="vi-out" for="vi">1 V</output></label>
+                        <input class="range" type="range" id="vi" min="0.1" max="5" step="0.1" value="1" aria-describedby="vi-hint">
+                        <div class="range-scale" aria-hidden="true"><span>0.1 V</span><span>2.5 V</span><span>5 V</span></div>
+                        <p class="field__hint" id="vi-hint">Peak to peak, from the function generator.</p>
+                    </div>
+
+                    <div class="field">
+                        <label class="field__label" for="logf"><span>Frequency <var>f</var></span> <output class="field__value" id="f-out" for="logf">1 kHz</output></label>
+                        <input class="range" type="range" id="logf" min="1" max="5" step="0.01" value="3" aria-describedby="logf-hint" aria-valuetext="1 kHz">
+                        <div class="range-scale" aria-hidden="true"><span>10 Hz</span><span>1 kHz</span><span>100 kHz</span></div>
+                        <p class="field__hint" id="logf-hint">Logarithmic scale, 10 Hz to 100 kHz.</p>
+                        <div class="sim__actions">
+                            <button class="button button--quiet button--small" type="button" data-factor="0.5" aria-label="Halve the frequency">÷ 2</button>
+                            <button class="button button--quiet button--small" type="button" data-factor="0.9090909090909091" aria-label="Divide the frequency by 1.1">÷ 1.1</button>
+                            <button class="button button--quiet button--small" type="button" data-factor="1.1" aria-label="Multiply the frequency by 1.1">× 1.1</button>
+                            <button class="button button--quiet button--small" type="button" data-factor="2" aria-label="Double the frequency">× 2</button>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label class="field__label" for="f-num">Exact frequency</label>
+                        <div class="input-unit"><input class="input" id="f-num" type="number" min="10" max="100000" step="any" inputmode="decimal" value="1000" aria-describedby="f-num-hint"><span>Hz</span></div>
+                        <p class="field__hint" id="f-num-hint">10 to 100 000 Hz; press Enter or leave the box to apply.</p>
+                    </div>
+
+                    <hr class="divider">
+
+                    <div class="fieldset">
+                        <button class="button" type="button" id="record">Record reading</button>
+                    </div>
+
+                    <p class="sim-status" id="status" role="status"></p>
+
+                    <div class="sim__actions">
+                        <button class="button button--quiet" type="button" id="reset">Reset</button>
+                    </div>
+                </div>
+            </aside>
+
+            <div class="sim__results">
+                <section class="sim-block" aria-labelledby="obs-title">
+                    <div class="sim-block__head">
+                        <h2 id="obs-title">Table 1. Observations</h2>
+                        <div class="sim__actions">
+                            <button class="button button--quiet button--small" type="button" id="clear" disabled>Clear readings</button>
+                            <button class="button button--quiet button--small" type="button" id="download" disabled>Download CSV</button>
+                        </div>
+                    </div>
+                    <dl class="readouts readouts--boxed">
+                        <div class="readout"><dt><var>f</var><sub>c</sub> = 1/(2π<var>RC</var>)</dt><dd id="sum-fc">–</dd></div>
+                        <div class="readout readout--key"><dt><var>f</var><sub>c</sub> from readings</dt><dd id="sum-fcm">–</dd></div>
+                        <div class="readout"><dt>Difference</dt><dd id="sum-err">–</dd></div>
+                        <div class="readout"><dt><var>A</var><sub>F</sub> = 1 + <var>R</var><sub>F</sub>/<var>R</var><sub>1</sub></dt><dd id="sum-af">–</dd></div>
+                        <div class="readout readout--small"><dt>Gain at the lowest frequency</dt><dd id="sum-pass">–</dd></div>
+                        <div class="readout"><dt>Roll-off above 10 <var>f</var><sub>c</sub></dt><dd id="sum-roll">–</dd></div>
+                    </dl>
+                    <p class="field__hint obs-note"><var>f</var><sub>c</sub> from readings is where the gain falls through 0.707 <var>A</var><sub>F</sub> (−3 dB), interpolated on a log-frequency scale. The roll-off is the least-squares slope of gain (dB) against log<sub>10</sub> <var>f</var> for readings at 10 <var>f</var><sub>c</sub> and above; theory gives −20 dB/decade. Clipped readings are left out.</p>
+                    <div class="xp-table-wrap obs-table">
+                        <table class="xp-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">S. no.</th>
+                                    <th scope="col"><var>f</var><span class="t-unit">Hz</span></th>
+                                    <th scope="col"><var>V</var><sub>in</sub><span class="t-unit">V p-p</span></th>
+                                    <th scope="col"><var>V</var><sub>o</sub><span class="t-unit">V p-p</span></th>
+                                    <th scope="col">Gain <var>V</var><sub>o</sub>/<var>V</var><sub>in</sub></th>
+                                    <th scope="col">Gain<span class="t-unit">dB</span></th>
+                                    <th scope="col">Phase<span class="t-unit">degrees</span></th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-body">
+                                <tr><td colspan="7" class="t-left"><span class="field__hint">Record readings, or record a sweep, to fill the table.</span></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="sim-block" aria-labelledby="graphs-title">
+                    <div class="sim-block__head">
+                        <h2 id="graphs-title">Frequency response</h2>
+                        <p>Recorded readings against the theory (dashed)</p>
+                    </div>
+                    <div class="sim-grid-2">
+                        <figure class="plot-figure">
+                            <div id="plot-gain"><p class="sim-empty">Record readings to plot the gain against frequency.</p></div>
+                            <figcaption class="plot__caption">Gain in dB against log<sub>10</sub> <var>f</var>: 1 is 10 Hz, 2 is 100 Hz, 3 is 1 kHz, 4 is 10 kHz, 5 is 100 kHz</figcaption>
+                        </figure>
+                        <figure class="plot-figure">
+                            <div id="plot-phase"><p class="sim-empty">Record readings to plot the phase against frequency.</p></div>
+                            <figcaption class="plot__caption">Phase of the output against log<sub>10</sub> <var>f</var>; −45° at <var>f</var><sub>c</sub></figcaption>
+                        </figure>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer site-footer--slim">
+        <div class="wrap">
+            <div class="site-footer__base">
+                <p>&copy; 2026 V-Lab @ ANDC, Acharya Narendra Dev College, University of Delhi.</p>
+                <p><a href="low_pass_filter.html">Back to the experiment</a></p>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>

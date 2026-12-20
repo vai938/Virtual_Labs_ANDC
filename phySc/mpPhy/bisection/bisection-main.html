@@ -2,256 +2,330 @@
 <html lang="en">
 
 <head>
-    <script src="https://cdn.jsdelivr.net/gh/CDNSFree2/PrismJS@latest/prism.min.js"></script>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>
-        Finding roots by Bisection-Method
-    </title>
-    <link rel="stylesheet" href="css/style-bisection-main.css" />
-    <link rel="shortcut icon" href="../../../images/vlab-logo.png" type="image/x-icon">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/CDNSFree2/PrismJS@latest/prism.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bisection method | Physics | V-Lab @ ANDC</title>
+    <meta name="description" content="Find the root of a polynomial or transcendental equation by the bisection method: theory, procedure, a C++ program and an interactive root finder with plots.">
+    <link rel="canonical" href="https://vai938.github.io/Virtual_Labs_ANDC/phySc/mpPhy/bisection/bisection-main.html">
+    <meta name="theme-color" content="#ffffff">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="V-Lab @ ANDC">
+    <meta property="og:title" content="Bisection method | V-Lab @ ANDC">
+    <meta property="og:description" content="Find the root of a polynomial or transcendental equation by repeatedly halving an interval that brackets it.">
+    <meta property="og:url" content="https://vai938.github.io/Virtual_Labs_ANDC/phySc/mpPhy/bisection/bisection-main.html">
+    <meta property="og:image" content="https://vai938.github.io/Virtual_Labs_ANDC/images/logo.png">
+    <link rel="icon" href="../../../images/vlab-logo.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap">
+    <link rel="stylesheet" href="../../../assets/css/portal.css">
+    <link rel="stylesheet" href="../../../assets/css/experiment.css">
+    <script>document.documentElement.classList.add("js");</script>
+    <script src="../../../assets/js/portal.js" defer></script>
+    <script src="../../../assets/js/experiment.js" defer></script>
+    <script src="../../../assets/vendor/prism/prism.js" defer></script>
 </head>
 
 <body>
-    <header>
-        <div>
-            <img class="logo" src="../../../images/logo.png">
-            <h1>V-Lab @ ANDC</h1>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="wrap site-header__inner">
+            <a class="brand" href="../../../index.html" aria-label="V-Lab @ ANDC home">
+                <img src="../../../images/optimized/vlab-logo.webp" width="40" height="38" alt="">
+                <span class="brand__text">
+                    <span class="brand__name">V-Lab @ ANDC</span>
+                    <span class="brand__sub">Acharya Narendra Dev College, University of Delhi</span>
+                </span>
+            </a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+                <span class="nav-toggle__bars" aria-hidden="true"></span>Menu
+            </button>
+            <nav id="site-nav" class="site-nav" aria-label="Main">
+                <ul>
+                    <li><a href="../../../index.html#labs_section" aria-current="true">Experiments</a></li>
+                    <li><a href="../../../index.html#about">About</a></li>
+                    <li><a href="../../../team.html">Team</a></li>
+                    <li><a href="../../../index.html#resources">Resources</a></li>
+                </ul>
+            </nav>
         </div>
-        <ul class="navigation">
-            <li><a href="../../../index.html">Home</a></li>
-            <li><a href="../../../index.html#labs_section">Labs</a></li>
-            <li><a href="../../../index.html#team">Team</a></li>
-            <li><a href="https://www.andcollege.du.ac.in/" target="_blank" rel="noopener noreferrer">College Website</a>
-            </li>
-        </ul>
     </header>
-    <div class="exp-heading">
-        <h1> Bisection-Method for finding roots of polynomials</h1>
-    </div>
-    <nav>
-        <div class="boxq">
-            <a class="internal_link" href="#aim">
-                <img class="icon"
-                    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBmpbB3jSjMF-FDgIL1E-eRN6eeCDLSsvoAQ&usqp=CAU"><br>
-                Aim</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#theory">
-                <img class="icon" src="https://cdn-icons-png.flaticon.com/512/1648/1648697.png"><br>
-                Theory</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#procedure">
-                <img class="icon"
-                    src="https://cdn4.iconfinder.com/data/icons/project-management-1-11/65/23-512.png"><br>
-                Procedure</a>
-        </div>
-        <div class="boxq">
-            <a onclick="openTab()" class="internal_link" href="#code">
-                <img class="icon"
-                    src="data:image/png;base64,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"><br>
-                C++ Code</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#simulator">
-                <img class="icon"
-                    src="https://thumbs.dreamstime.com/b/computer-simulation-icon-flat-style-vr-device-vector-illustration-black-round-background-long-shadow-technology-149360530.jpg"><br>
-                Simulator</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#observation">
-                <img class="icon"
-                    src="https://img.freepik.com/free-vector/business-management-vector_53876-44131.jpg?size=338&ext=jpg"><br>
-                Observations</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#result">
-                <img class="icon"
-                    src="https://cdn4.iconfinder.com/data/icons/collection-of-online-business-icons/64/Board_Chart_Results_Business-512.png"><br>
-                Result</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#references">
-                <img class="icon" src="https://image.pngaaa.com/134/5592134-middle.png"><br>
-                References</a>
-        </div>
-    </nav>
-    <section id="exp">
-        <div class="container">
-            <div class="box" id="aim">
-                <div class="title">
-                    <h2 class="heading">Aim</h2>
-                </div>
-                <div class="desc1">
-                    <p class="desc">For finding the roots of linear, quadratic and third degree polynomial from
-                        Bisection-Method</p>
-                </div>
-            </div>
-            <div class="box" id="theory">
-                <div class="title">
-                    <h1 class="heading">Theory</h1>
-                </div>
-                <div class="desc1">
-                    <p class="desc">
-                    <h2 class="desc-heading">What is Bisection Method?</h2>
-                    <p class="desc">The method is also called the interval halving method, the binary search method or
-                        the dichotomy method. This method is used to find root of an equation in a given interval that
-                        is value of 'x' for which f(x) = 0. The method is based on The Intermediate Value Theorem which
-                        states that if f(x) is a continuous function and there are two real numbers a and b such that
-                        f(a)*f(b) 0 and f(b) < 0), then it is guaranteed that it has at least one root between them.</p>
-                            <!-- <p class="desc">It is the area of the unit circle (i.e. the circle with radius 1) or half
-                                the
-                                perimeter of the unit circle.</p> -->
-                            <h2 class="desc">Assumptions: </h2>
-                            <p class="desc">1. f(x) is a continuous function in interval [a, b]. <br>
-                                2. f(a) * f(b) < 0 </p>
-                            </p>
-                </div>
-            </div>
-            <div class="box" id="procedure">
-                <div class="title">
-                    <h2 class="heading">Procedure</h2>
-                </div>
-                <div class="desc1">
-                    <ol class="desc">
-                        <li>Enter the coefficients of the polynomial. </li>
-                        <li>Enter the iterations you want. </li>
-                        <li>Enter the values of interval</li>
-                        <li>If f(a) * f(b) >0 then enter different intervals.</li>
-                        <li>Else root(c)= (a + b)/2</li>
-                        <li>If f(a) * f(b) < 0 then b=c</li>
-                        <li>Else a = c</li>
-                        <li>Process will run until the desired iteration is reached.</li>
-                        <li>Terminate.</li>
+
+    <main id="main">
+        <header class="xp-head graph-paper">
+            <div class="wrap xp-head__inner">
+                <nav class="breadcrumb" aria-label="Breadcrumb">
+                    <ol>
+                        <li><a href="../../../index.html">Home</a></li>
+                        <li><a href="../../physics.html">Physics</a></li>
+                        <li><span aria-current="page">Bisection method</span></li>
                     </ol>
+                </nav>
+                <h1>Bisection method</h1>
+                <p class="xp-head__lede">Find a root of an equation by repeatedly halving an interval in which the function changes sign.</p>
+                <div class="xp-head__actions">
+                    <a class="button" href="bisection-sim.html">Open the simulation</a>
+                    <a class="button button--quiet" href="#program">Read the C++ program</a>
                 </div>
+                <dl class="xp-meta">
+                    <div><dt>Paper</dt><dd>Mathematical physics</dd></div>
+                    <div><dt>Method</dt><dd>Root finding, bracketing</dd></div>
+                    <div><dt>Simulation</dt><dd>Root finder for cubic and transcendental equations, with a plot</dd></div>
+                </dl>
             </div>
-            <div class="box" id="code">
-                <div class="title">
-                    <h2 class="heading">C++ Code</h2>
-                </div>
-                <pre>
-                        <code class="language-cpp line-numbers">
-                            // C++ program for implementation of Bisection Method for transcendental equations 
-#include&ltiostream&gt
-#include&ltiomanip&gt
-#include&ltmath.h&gt 
-using namespace std; 
-#define EPSILON 0.000001 
-  
-// An example function whose solution is determined using 
-// Bisection Method. The function is x^3 - x^2  + 2 
-double func(double x) 
-{ 
-    return x*x*x+4*x*x+8.0; 
-} 
-  
-// Prints root of func(x) with error of EPSILON 
-void bisection(double a, double b) 
-{ 
-    if (func(a) * func(b) >= 0) 
-    { 
-        cout << "You have not assumed right a and b\n"; 
-        return; 
-    } 
-  
-    double c = a;
-    int step=1; 
-    while ((b-a) >= EPSILON) 
-    { 
-        cout.setf(ios::fixed);
-        // Find middle point 
-        c = (a+b)/2; 
+        </header>
 
-        if (func(c)*func(a) < 0){ 
-            cout&lt;&lt;step&lt;&lt;setw(20)&lt;&lt;a&lt;&lt;setw(20)&lt;&lt;b&lt;&lt;setw(20)&lt;&lt;c&lt;&lt;setw(20)&lt;&lt;func(c)&lt;&lt;endl; 
-            b = c;
-        }
-        else if (func(c)*func(a) > 0){
-            cout&lt;&lt;step&lt;&lt;setw(20)&lt;&lt;a&lt;&lt;setw(20)&lt;&lt;b&lt;&lt;setw(20)&lt;&lt;c&lt;&lt;setw(20)&lt;&lt;func(c)&lt;&lt;endl;
-            a = c;
-        } 
-        step+=1;
-    } 
-    cout &lt;&lt; "The value of root is : " &lt;&lt; c; 
-} 
-  
-// Driver program to tes above function 
-int main() 
-{ 
-    double x,y,r;
-    cout.setf(ios::fixed);
-    cout&lt;&lt;setw(35)&lt;&lt;"Bisection Method"&lt;&lt;endl;
-    cout&lt;&lt;"********************"&lt;&lt;endl;
-    cout&lt;&lt;"The equation is x^3+4x^2+8=0"&lt;&lt;endl;
-    cout&lt;&lt;"Enter the intervals...."&lt;&lt;endl;
-    cin&gt;&gt;x&gt;&gt;y;
-    r=(x+y)/2;
-    cout&lt;&lt;"---------------------------------------------------------------------------------"&lt;&lt;endl;
-    cout&lt;&lt;"Iteration"&lt;&lt;setw(8)&lt;&lt;"a"&lt;&lt;setw(20)&lt;&lt;"b"&lt;&lt;setw(20)&lt;&lt;"c"&lt;&lt;setw(23)&lt;&lt;"fun(c)"&lt;&lt;endl;
-    cout&lt;&lt;"---------------------------------------------------------------------------------"&lt;&lt;endl;
-    cout&lt;&lt;0&lt;&lt;setw(20)&lt;&lt;x&lt;&lt;setw(20)&lt;&lt;y&lt;&lt;setw(20)&lt;&lt;r&lt;&lt;setw(20)&lt;&lt;func(r)&lt;&lt;endl;
-    bisection(x,y);
-}
-                        </code>
-                    </pre>
+        <div class="wrap xp-layout">
+            <nav class="xp-toc" aria-label="On this page">
+                <p class="xp-toc__title">On this page</p>
+                <ol>
+                    <li><a href="#aim">Aim</a></li>
+                    <li><a href="#theory">Theory</a></li>
+                    <li><a href="#procedure">Procedure</a></li>
+                    <li><a href="#program">Program</a></li>
+                    <li><a href="#simulation">Simulation</a></li>
+                    <li><a href="#result">Observations and result</a></li>
+                    <li><a href="#references">References</a></li>
+                </ol>
+                <p class="xp-toc__sim"><a class="button button--small" href="bisection-sim.html">Open the simulation</a></p>
+            </nav>
 
-            </div>
-            <div class="box" id="simulator">
-                <div class="title">
-                    <h2 class="heading">Simulator</h2>
-                </div>
-                <a href="bisection-sim.html" target=_blank>
-                    <div class="desc1">
-                        <p class="desc">To calculate value of roots from Bisection method.</p>
+            <article class="xp-body">
+                <section class="xp-section" id="aim" aria-labelledby="aim-title">
+                    <h2 id="aim-title">Aim</h2>
+                    <div class="xp-prose">
+                        <p class="xp-lead">To find the roots of linear, quadratic and third-degree polynomials, and of transcendental equations, by the bisection method.</p>
                     </div>
-                </a>
+                </section>
+
+                <section class="xp-section" id="theory" aria-labelledby="theory-title">
+                    <h2 id="theory-title">Theory</h2>
+                    <div class="xp-prose">
+                        <h3>What is the bisection method?</h3>
+                        <p>The bisection method is also called the interval halving method, the binary search method or the dichotomy method. It finds a root of an equation in a given interval: a value of <var>x</var> for which <span class="m"><var>f</var>(<var>x</var>) = 0</span>.</p>
+                        <p>The method is based on the intermediate value theorem. If <var>f</var>(<var>x</var>) is continuous on [<var>a</var>, <var>b</var>] and <var>f</var>(<var>a</var>) and <var>f</var>(<var>b</var>) have opposite signs, so that</p>
+                    </div>
+                    <div class="xp-eq" role="math" aria-label="f of a times f of b is less than zero">
+                        <span class="xp-eq__body"><var>f</var>(<var>a</var>) · <var>f</var>(<var>b</var>) &lt; 0,</span>
+                        <span class="xp-eq__tag">(1)</span>
+                    </div>
+                    <div class="xp-prose">
+                        <p>then the function has at least one root between <var>a</var> and <var>b</var>.</p>
+
+                        <h3>The iteration</h3>
+                        <p>Each step takes the midpoint of the current interval as the new estimate of the root:</p>
+                    </div>
+                    <div class="xp-eq" role="math" aria-label="c equals a plus b over 2">
+                        <span class="xp-eq__body"><var>c</var> = <span class="frac"><span><var>a</var> + <var>b</var></span><span>2</span></span></span>
+                        <span class="xp-eq__tag">(2)</span>
+                    </div>
+                    <div class="xp-prose">
+                        <p>If <span class="m"><var>f</var>(<var>a</var>) · <var>f</var>(<var>c</var>) &lt; 0</span>, the root lies in [<var>a</var>, <var>c</var>] and <var>b</var> is replaced by <var>c</var>. Otherwise the root lies in [<var>c</var>, <var>b</var>] and <var>a</var> is replaced by <var>c</var>. If <span class="m"><var>f</var>(<var>c</var>) = 0</span>, <var>c</var> is the root and the process stops.</p>
+                        <p>Every step halves the interval, so after <var>n</var> steps the root is known to within</p>
+                    </div>
+                    <div class="xp-eq" role="math" aria-label="the absolute error is at most b minus a over 2 to the power n">
+                        <span class="xp-eq__body">|<var>c</var><sub><var>n</var></sub> − <var>x</var>*| ≤ <span class="frac"><span><var>b</var> − <var>a</var></span><span>2<sup><var>n</var></sup></span></span></span>
+                        <span class="xp-eq__tag">(3)</span>
+                    </div>
+                    <div class="xp-prose">
+                        <p>where <var>x</var>* is the true root and [<var>a</var>, <var>b</var>] is the starting interval.</p>
+
+                        <h3>Assumptions</h3>
+                        <ol>
+                            <li><var>f</var>(<var>x</var>) is a continuous function in the interval [<var>a</var>, <var>b</var>].</li>
+                            <li><span class="m"><var>f</var>(<var>a</var>) · <var>f</var>(<var>b</var>) &lt; 0</span>.</li>
+                        </ol>
+                    </div>
+                    <p class="xp-note"><strong>Watch for poles.</strong> A function such as tan <var>x</var> changes sign across a discontinuity without passing through zero. The method still converges to that point, but it is not a root, because the first assumption does not hold.</p>
+                </section>
+
+                <section class="xp-section" id="procedure" aria-labelledby="procedure-title">
+                    <h2 id="procedure-title">Procedure</h2>
+                    <ol class="xp-steps">
+                        <li><p>Enter the coefficients of the polynomial, or type the function <var>f</var>(<var>x</var>).</p></li>
+                        <li><p>Enter the number of iterations you want.</p></li>
+                        <li><p>Enter the end points <var>a</var> and <var>b</var> of the interval.</p></li>
+                        <li><p>If <span class="m"><var>f</var>(<var>a</var>) · <var>f</var>(<var>b</var>) &gt; 0</span>, the interval does not bracket a root: enter a different interval.</p></li>
+                        <li><p>Otherwise find the midpoint <span class="m"><var>c</var> = (<var>a</var> + <var>b</var>) / 2</span>.</p></li>
+                        <li><p>If <span class="m"><var>f</var>(<var>a</var>) · <var>f</var>(<var>c</var>) &lt; 0</span>, set <span class="m"><var>b</var> = <var>c</var></span>.</p></li>
+                        <li><p>Otherwise set <span class="m"><var>a</var> = <var>c</var></span>.</p></li>
+                        <li><p>Repeat from step 5 until the chosen number of iterations is reached, or the interval is smaller than the required accuracy.</p></li>
+                        <li><p>Stop. The last midpoint <var>c</var> is the approximate root.</p></li>
+                    </ol>
+                </section>
+
+                <section class="xp-section" id="program" aria-labelledby="program-title">
+                    <h2 id="program-title">Program</h2>
+                    <div class="xp-prose">
+                        <p>The program below finds a root of <span class="m"><var>x</var><sup>3</sup> + 4<var>x</var><sup>2</sup> + 8 = 0</span>, printing the interval, the midpoint and <var>f</var>(<var>c</var>) at every step until the interval is narrower than 10<sup>−6</sup>.</p>
+                    </div>
+                    <figure class="xp-code">
+                        <figcaption class="xp-code__bar">
+                            <span class="xp-code__name">bisection.cpp</span>
+                            <button class="xp-code__copy" type="button">Copy</button>
+                        </figcaption>
+<pre><code class="language-cpp">// Bisection method for f(x) = x^3 + 4x^2 + 8
+#include &lt;iostream&gt;
+#include &lt;iomanip&gt;
+using namespace std;
+
+#define EPSILON 0.000001
+
+double func(double x)
+{
+    return x * x * x + 4 * x * x + 8.0;
+}
+
+// Prints the root of func(x) to within EPSILON
+void bisection(double a, double b)
+{
+    if (func(a) * func(b) &gt;= 0)
+    {
+        cout &lt;&lt; "You have not assumed right a and b\n";
+        return;
+    }
+
+    double c = a;
+    int step = 1;
+    while ((b - a) &gt;= EPSILON)
+    {
+        c = (a + b) / 2;    // midpoint
+        cout &lt;&lt; step &lt;&lt; setw(20) &lt;&lt; a &lt;&lt; setw(20) &lt;&lt; b
+             &lt;&lt; setw(20) &lt;&lt; c &lt;&lt; setw(20) &lt;&lt; func(c) &lt;&lt; endl;
+
+        if (func(c) == 0.0)
+            break;          // c is an exact root
+        else if (func(c) * func(a) &lt; 0)
+            b = c;          // root lies in [a, c]
+        else
+            a = c;          // root lies in [c, b]
+        step++;
+    }
+    cout &lt;&lt; "The value of root is : " &lt;&lt; c &lt;&lt; endl;
+}
+
+int main()
+{
+    double x, y;
+    cout.setf(ios::fixed);
+    cout &lt;&lt; setw(35) &lt;&lt; "Bisection Method" &lt;&lt; endl;
+    cout &lt;&lt; "The equation is x^3+4x^2+8=0" &lt;&lt; endl;
+    cout &lt;&lt; "Enter the interval end points a and b: ";
+    cin &gt;&gt; x &gt;&gt; y;
+    cout &lt;&lt; "Iteration" &lt;&lt; setw(12) &lt;&lt; "a" &lt;&lt; setw(20) &lt;&lt; "b"
+         &lt;&lt; setw(20) &lt;&lt; "c" &lt;&lt; setw(20) &lt;&lt; "f(c)" &lt;&lt; endl;
+    bisection(x, y);
+    return 0;
+}</code></pre>
+                    </figure>
+                    <div class="xp-prose">
+                        <p>With <span class="m"><var>a</var> = −5</span> and <span class="m"><var>b</var> = 1</span> the program takes 23 steps and prints a root of −4.411139.</p>
+                    </div>
+                </section>
+
+                <section class="xp-section" id="simulation" aria-labelledby="simulation-title">
+                    <h2 id="simulation-title">Simulation</h2>
+                    <div class="xp-launch">
+                        <div class="xp-launch__art graph-paper" aria-hidden="true">
+                            <svg viewBox="0 0 96 72" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 36h84" stroke-opacity=".35"/><path d="M8 62c18-4 26-18 34-30s18-24 46-26"/><path d="M14 30v12M80 30v12M47 30v12" stroke-opacity=".6"/><circle cx="47" cy="29" r="3.5" fill="currentColor"/></svg>
+                        </div>
+                        <div class="xp-launch__body">
+                            <h3>Bisection root finder</h3>
+                            <p>Choose an algebraic or a transcendental equation, then give the interval that brackets the root.</p>
+                            <ul>
+                                <li>Algebraic: the four coefficients of a cubic, the number of iterations and the interval [<var>g</var>, <var>h</var>]</li>
+                                <li>Transcendental: type the function with a space between its terms, with a lower and an upper limit</li>
+                                <li>Shows the root with a plot of <var>f</var>(<var>a</var>), <var>f</var>(<var>b</var>) and the root at every iteration; File Download on the algebraic form saves the iterations as a CSV file</li>
+                            </ul>
+                            <a class="button" href="bisection-sim.html">Open the simulation</a>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="xp-section" id="result" aria-labelledby="result-title">
+                    <h2 id="result-title">Observations and result</h2>
+                    <div class="xp-prose">
+                        <p>Tabulate the observations for the given interval and plot a graph of the function against the root. The first ten iterations for <span class="m"><var>f</var>(<var>x</var>) = <var>x</var><sup>3</sup> + 4<var>x</var><sup>2</sup> + 8</span> on [−5, 1] are shown below.</p>
+                    </div>
+                    <div class="xp-table-wrap xp-table-wrap--measure">
+                        <table class="xp-table">
+                            <caption>Bisection of <var>x</var><sup>3</sup> + 4<var>x</var><sup>2</sup> + 8 on [−5, 1]</caption>
+                            <thead>
+                                <tr><th scope="col">Iteration</th><th scope="col"><var>a</var></th><th scope="col"><var>b</var></th><th scope="col"><var>c</var></th><th scope="col"><var>f</var>(<var>c</var>)</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>1</td><td>−5.000000</td><td>1.000000</td><td>−2.000000</td><td>16.000000</td></tr>
+                                <tr><td>2</td><td>−5.000000</td><td>−2.000000</td><td>−3.500000</td><td>14.125000</td></tr>
+                                <tr><td>3</td><td>−5.000000</td><td>−3.500000</td><td>−4.250000</td><td>3.484375</td></tr>
+                                <tr><td>4</td><td>−5.000000</td><td>−4.250000</td><td>−4.625000</td><td>−5.369141</td></tr>
+                                <tr><td>5</td><td>−4.625000</td><td>−4.250000</td><td>−4.437500</td><td>−0.614990</td></tr>
+                                <tr><td>6</td><td>−4.437500</td><td>−4.250000</td><td>−4.343750</td><td>1.514069</td></tr>
+                                <tr><td>7</td><td>−4.437500</td><td>−4.343750</td><td>−4.390625</td><td>0.469692</td></tr>
+                                <tr><td>8</td><td>−4.437500</td><td>−4.390625</td><td>−4.414062</td><td>−0.067572</td></tr>
+                                <tr><td>9</td><td>−4.414062</td><td>−4.390625</td><td>−4.402344</td><td>0.202324</td></tr>
+                                <tr><td>10</td><td>−4.414062</td><td>−4.402344</td><td>−4.408203</td><td>0.067693</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="xp-prose">
+                        <h3>Result</h3>
+                        <p>The root of the given polynomial is found to the required accuracy. For <span class="m"><var>x</var><sup>3</sup> + 4<var>x</var><sup>2</sup> + 8 = 0</span> the root in [−5, 1] is <strong><var>x</var> ≈ −4.411139</strong>.</p>
+                        <h3>Discussion</h3>
+                        <p>The advantage of the bisection method is that it is guaranteed to converge. Its disadvantage is that it cannot detect multiple roots: a root at which the graph only touches the axis gives no change of sign. Convergence is also slow, since each step gains only one binary digit of accuracy.</p>
+                        <p>In general, the bisection method is used to get an initial rough approximation of the solution. Faster converging methods, such as the <a href="../newtonRaphson/newton-main.html">Newton-Raphson</a> and <a href="../secant/secant-main.html">secant</a> methods, are then used to refine it.</p>
+                    </div>
+                </section>
+
+                <section class="xp-section" id="references" aria-labelledby="references-title">
+                    <h2 id="references-title">References</h2>
+                    <ol class="xp-refs">
+                        <li><span><a href="https://en.wikipedia.org/wiki/Bisection_method" target="_blank" rel="noopener noreferrer">Bisection method<span class="visually-hidden"> (opens in a new tab)</span></a>, Wikipedia.</span></li>
+                        <li><span><a href="https://www.geeksforgeeks.org/program-for-bisection-method/" target="_blank" rel="noopener noreferrer">Program for bisection method<span class="visually-hidden"> (opens in a new tab)</span></a>, GeeksforGeeks.</span></li>
+                    </ol>
+                </section>
+
+                <nav class="xp-end" aria-label="Experiment navigation">
+                    <a href="../../physics.html">All physics experiments</a>
+                    <a href="bisection-sim.html">Open the simulation</a>
+                </nav>
+            </article>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="site-footer__grid">
+                <div class="college">
+                    <img src="../../../images/optimized/andc-seal.webp" width="64" height="64" loading="lazy" alt="Acharya Narendra Dev College seal">
+                    <div>
+                        <h2>Acharya Narendra Dev College</h2>
+                        <address>University of Delhi<br>Govindpuri, Kalkaji, New Delhi 110019</address>
+                        <p>Accredited ‘A’ grade by NAAC with a score of 3.31. DBT Star College.</p>
+                    </div>
+                </div>
+                <div>
+                    <h2 class="footer-title">V-Lab @ ANDC</h2>
+                    <ul>
+                        <li><a href="../../../index.html#labs_section">All experiments</a></li>
+                        <li><a href="../../../index.html#about">About the virtual lab</a></li>
+                        <li><a href="../../../team.html">Team</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2 class="footer-title">College</h2>
+                    <ul>
+                        <li><a href="https://www.andcollege.du.ac.in/" target="_blank" rel="noopener noreferrer">College website<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://www.andcollege.du.ac.in/contact" target="_blank" rel="noopener noreferrer">Contact<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                    </ul>
+                </div>
             </div>
-            <div class="box" id="observation">
-                <div class="title">
-                    <h2 class="heading">Observations</h2>
-                </div>
-                <div class="desc1">
-                    <p class="desc">Take Observations from the method and tabulate it for the given intervals.
-                </div>
-                <div class="desc1">
-                    <p class="desc">Plot a graph also. (function vs root).
-                </div>
-                <img src="images/Bisection-plot.png" class="obsv-image"/>
-            </div>
-            <div class="box" id="result">
-                <div class="title">
-                    <h2 class="heading">Result</h2>
-                </div>
-                <div class="desc1">
-                    <p class="desc">Hence we findout the roots for the given polynomial.</p>
-                </div>
-                <div class="desc1">
-                    <p class="desc">Advantage of the bisection method is that it is guaranteed to be converged.
-                        Disadvantage of bisection method is that it cannot detect multiple roots.
-                        In general, Bisection method is used to get an initial rough approximation of solution. Then
-                        faster converging methods are used to find the solution.
-                        We will soon be discussing other methods to solve algebraic and transcendental equations</p>
-                </div>
-                <!-- <div class="desc1">
-                    <p class="desc">Any result coming in range 3.13 to 3.15 may be considered as successful simulation
-                        of the method. </p>
-                </div> -->
-            </div>
-            <div class="box">
-                <div class="title" id="references">
-                    <h2 class="heading">References</h2>
-                </div>
-                <div class="desc1">
-                    <p class="desc"><a href='https://en.wikipedia.org/wiki/Bisection_method'>Bisection-Method
-                            Wikipedia</a></p>
-                    <p class="desc"><a href="https://www.geeksforgeeks.org/program-for-bisection-method/">Bisection
-                            method-on
-                            geeksforgeeks</a></p>
-                </div>
+            <div class="site-footer__base">
+                <p>&copy; 2026 V-Lab @ ANDC. All rights reserved.</p>
+                <p>Created and maintained by Vaibhav Thapliyal</p>
             </div>
         </div>
-    </section>
+    </footer>
 </body>
+
 </html>
