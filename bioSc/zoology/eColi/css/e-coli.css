@@ -1,4 +1,4 @@
-
+@import url('https://fonts.googleapis.com/css?family=Press+Start+2P&display=swap');
 
 * {
     margin: 0;
@@ -924,9 +924,4 @@ nav{
         z-index: 10000;
         transition: all 0.5s;
       }
-}
-body{font-family:system-ui,sans-serif;overflow:hidden;background:#fff}.sim--head-full{background:#fff;color:#15232b;font-family:inherit;border-bottom:1px solid #dce4e7}.instruct-info,.instruct{font-family:inherit!important}.full-sc,.full-sc-click{display:none}.hide .btnOk1{display:none!important}button:focus-visible,input:focus-visible,[role="button"]:focus-visible{outline:3px solid #087c86;outline-offset:3px}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }

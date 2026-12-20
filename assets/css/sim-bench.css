@@ -1,0 +1,386 @@
+/*
+ * Shared finish for the full-screen bench simulators.
+ *
+ * Each simulator keeps its own stylesheet, markup and script. This file is
+ * loaded after the page's stylesheet and changes only type, colour, borders
+ * and shadows. It never moves or resizes the bench, the apparatus or the
+ * control panel, because the drag targets depend on those positions.
+ */
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap");
+
+:root {
+  --sb-font: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --sb-ink: #15232b;
+  --sb-ink-soft: #33434c;
+  --sb-muted: #51616a;
+  --sb-petrol: #0f4c54;
+  --sb-petrol-deep: #0a363c;
+  --sb-tint: #e4eeee;
+  --sb-wash: #f3f6f5;
+  --sb-rule: rgba(21, 35, 43, 0.1);
+  --sb-shadow: 0 1px 2px rgba(21, 35, 43, 0.06), 0 14px 32px -18px rgba(21, 35, 43, 0.3);
+  --sb-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+body {
+  font-family: var(--sb-font);
+  color: var(--sb-ink);
+  background: var(--sb-wash);
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+/* Site bar */
+header.htt-ja {
+  background: var(--sb-petrol-deep);
+}
+
+header.htt-ja h1 {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+header.htt-ja .navigation li {
+  border-radius: 8px;
+  transition: background-color 0.2s var(--sb-ease);
+}
+
+header.htt-ja .navigation li:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+header.htt-ja .navigation li a {
+  font-weight: 500;
+}
+
+header.htt-ja .navigation li a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 6px;
+}
+
+/* Title bar with the full-screen control */
+.sim--head,
+.sim--head-full {
+  background: var(--sb-petrol);
+  border-color: var(--sb-petrol);
+}
+
+.sim--head {
+  border-radius: 10px;
+}
+
+.head--det,
+.sim--head-full {
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+.full-sc,
+.full-sc-click {
+  opacity: 0.85;
+  transition: opacity 0.2s var(--sb-ease), transform 0.2s var(--sb-ease);
+}
+
+.full-sc:hover,
+.full-sc-click:hover {
+  opacity: 1;
+  transform: scale(1.06);
+}
+
+/* Bench artwork */
+#sim--img {
+  border-radius: 12px;
+  box-shadow: var(--sb-shadow);
+}
+
+/* Section tiles */
+body > nav {
+  background: var(--sb-petrol-deep);
+  border-radius: 14px;
+  color: #fff;
+  font-weight: 500;
+  box-shadow: var(--sb-shadow);
+}
+
+body > nav .ins {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+body > nav > .ins:last-child,
+body > nav .bbbt ~ .ins {
+  font-weight: 400;
+  opacity: 0.7;
+}
+
+body > nav .boxq {
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  transition: background-color 0.2s var(--sb-ease), border-color 0.2s var(--sb-ease), transform 0.2s var(--sb-ease);
+}
+
+body > nav .boxq:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.55);
+  transform: translateY(-2px);
+}
+
+body > nav .boxq a {
+  width: 100%;
+  font-weight: 500;
+  letter-spacing: 0.005em;
+}
+
+body > nav .boxq a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 14px;
+  border-radius: 4px;
+}
+
+body > nav .icon {
+  border-radius: 0;
+}
+
+/* Control panel */
+.container-background {
+  background: #fff;
+  border: 1px solid var(--sb-rule);
+  border-radius: 16px;
+  box-shadow: var(--sb-shadow);
+}
+
+.rpm-val {
+  font-weight: 500;
+  color: var(--sb-ink);
+}
+
+.rpm-val span {
+  font-variant-numeric: tabular-nums;
+  color: var(--sb-petrol);
+  font-weight: 600;
+}
+
+.instruct {
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--sb-muted);
+}
+
+.instruct-info {
+  color: var(--sb-ink-soft);
+}
+
+.btn,
+.btnYo {
+  border: 1px solid var(--sb-petrol);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--sb-petrol);
+  font-weight: 600;
+  box-shadow: none;
+  transition: background-color 0.18s var(--sb-ease), color 0.18s var(--sb-ease), transform 0.18s var(--sb-ease);
+}
+
+.btn:hover:not(:disabled),
+.btnYo:hover:not(:disabled) {
+  background: var(--sb-petrol);
+  color: #fff;
+}
+
+.btn:active:not(:disabled),
+.btnYo:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn:disabled,
+.btnYo:disabled {
+  border-color: var(--sb-rule);
+  color: var(--sb-muted);
+  cursor: not-allowed;
+}
+
+.btn:focus-visible,
+.btnYo:focus-visible,
+.slider:focus-visible {
+  outline: 2px solid var(--sb-petrol);
+  outline-offset: 3px;
+}
+
+.slider {
+  background: #d3dfdc;
+  opacity: 1;
+  cursor: pointer;
+}
+
+.slider::-webkit-slider-thumb {
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--sb-petrol);
+  box-shadow: 0 1px 4px rgba(21, 35, 43, 0.35);
+}
+
+.slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--sb-petrol);
+  box-shadow: 0 1px 4px rgba(21, 35, 43, 0.35);
+}
+
+.container select,
+.container #select-eqn {
+  border: 1px solid var(--sb-petrol);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--sb-ink);
+  font-family: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.container select:focus-visible {
+  outline: 2px solid var(--sb-petrol);
+  outline-offset: 3px;
+}
+
+/* Step button: grey until the bench unlocks it */
+.forward {
+  border: 1px solid var(--sb-rule);
+  border-radius: 8px;
+  background: #e9eeed;
+  color: var(--sb-muted);
+  font-weight: 600;
+  box-shadow: none;
+}
+
+.forward:focus-visible {
+  outline: 2px solid var(--sb-petrol);
+  outline-offset: 3px;
+}
+
+/* Wrong-step dialog */
+.error {
+  max-width: min(26rem, 90vw);
+  padding: 24px 28px;
+  border-radius: 14px;
+  background: #fff;
+  color: var(--sb-ink);
+  font-size: 1rem;
+  line-height: 1.5;
+  box-shadow: 0 24px 60px -20px rgba(21, 35, 43, 0.5);
+}
+
+.error p:first-child {
+  color: var(--sb-petrol);
+}
+
+.error .btnOk,
+.error .btnOk1 {
+  min-width: 84px;
+  padding: 9px 18px;
+  border: 1px solid var(--sb-petrol);
+  border-radius: 8px;
+  background: var(--sb-petrol);
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.error .btnOk:hover,
+.error .btnOk1:hover {
+  background: var(--sb-petrol-deep);
+}
+
+.overlay {
+  background-color: rgba(10, 54, 60, 0.45);
+}
+
+/*
+ * Sizes change only on desktop widths. Below 1200px each simulator has its
+ * own compact sizes for small screens, and those are left as they are.
+ */
+@media (min-width: 1201px) {
+  header.htt-ja h1 {
+    font-size: 1.3rem;
+  }
+
+  header.htt-ja .navigation li {
+    font-size: 1rem;
+  }
+
+  .sim--head .head--det {
+    font-size: 1.3rem;
+    white-space: nowrap;
+  }
+
+  body > nav .ins {
+    font-size: 1.15rem;
+    line-height: 1.35;
+  }
+
+  body > nav .boxq a {
+    font-size: 0.9rem;
+  }
+
+  body > nav .icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .rpm-val {
+    font-size: clamp(1.05rem, 1.45vw, 1.25rem);
+  }
+
+  .instruct {
+    font-size: 0.9rem;
+    margin-bottom: 3%;
+  }
+
+  .instruct-info {
+    font-size: clamp(0.95rem, 1.3vw, 1.1rem);
+    line-height: 1.5;
+  }
+
+  .btn,
+  .btnYo,
+  .forward {
+    font-size: 0.95rem;
+  }
+
+  .container select {
+    padding: 6px 10px;
+    font-size: 0.95rem;
+  }
+
+  .slider {
+    height: 6px;
+  }
+
+  .slider::-webkit-slider-thumb {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .full-sc,
+  .full-sc-click,
+  body > nav .boxq,
+  .btn,
+  .btnYo {
+    transition: none;
+  }
+
+  body > nav .boxq:hover,
+  .full-sc:hover,
+  .full-sc-click:hover {
+    transform: none;
+  }
+}

@@ -15,7 +15,7 @@ and one shared script:
 Reference conversions, copy from these:
 
 - `phySc/mpPhy/bisection/` - theory with equations, a C++ program, a worked table, an input-driven simulator with a plot and an iteration stepper.
-- `phySc/electronics/malus/` - figures, symbol lists, a blank record table, a laser note, an apparatus simulator with SVG drawings, readings table, CSV export and fitted graphs.
+- `phySc/electronics/malus/` - figures, symbol lists, a blank record table, a laser note, and the original full-screen bench simulator finished with the shared `assets/css/sim-bench.css`.
 - `bioSc/botany/gram-staining/` - requirements, reagent steps, an expected-results table, a self-check quiz and a hands-on staining bench.
 
 The site is plain HTML, CSS and JavaScript served by GitHub Pages. There
@@ -28,6 +28,26 @@ Read the original simulator before changing it. Preserve its apparatus,
 drag-and-drop mechanics, switches, measurement controls and observable results.
 Keep the improved page frame, but never replace a working bench with a sequence
 of pictures or a Next button.
+
+### Full-screen bench simulators
+
+The bench simulators (plasmid and genomic DNA isolation, redox titration, DNA
+quantification, lac operon, Malus's law, Boltzmann constant, Zener diode) keep
+their original page: the title bar with the full-screen icon, the tile panel,
+the apparatus markup and the script. Do not rebuild or re-lay them out.
+
+- Styling goes in `assets/css/sim-bench.css`, which is loaded after the page's
+  own stylesheet. It changes type, colour, borders and shadows only.
+- Never move or resize the bench, the apparatus or the control panel: the drag
+  targets depend on those positions. Size changes belong inside the
+  `min-width: 1201px` block so each page's small-screen sizes stay as they are.
+- GSAP and Draggable stay on the version the bench was written for (3.2.6),
+  loaded with `integrity` and `crossorigin` attributes.
+- The tiles link to `#aim`, `#theory`, `#procedure`, `#animation`,
+  `#simulator`, `#observation`, `#result` and `#references` on the experiment
+  page. Keep those ids there.
+- After any change, click the full-screen icon and perform the experiment from
+  the first instruction to the last.
 
 Students must perform meaningful actions: place the specimen, choose and apply
 a reagent, set a time or speed, operate the equipment and take a reading. Offer
