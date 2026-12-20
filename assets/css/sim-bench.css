@@ -249,6 +249,15 @@ body > nav .icon {
   outline-offset: 3px;
 }
 
+/*
+ * Redox titration: the weighing-bottle lid has to sit above the bottle
+ * (z-index 10) or it cannot be picked up on tall windows. The page's own
+ * rule targets #dhakkan, but the lid is class="dhakkan".
+ */
+.dhakkan {
+  z-index: 11;
+}
+
 /* Step button: grey until the bench unlocks it */
 .forward {
   border: 1px solid var(--sb-rule);
