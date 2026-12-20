@@ -27,6 +27,22 @@
   white-space: nowrap;
 }
 
+@media (max-width: 40rem) {
+  .bench {
+    padding-bottom: 2.4rem;
+  }
+
+  .bench__label {
+    top: calc(100% - 2.3rem);
+    bottom: auto;
+    width: 5.5em;
+    font-size: 0.6875rem;
+    line-height: 1.2;
+    text-align: center;
+    white-space: normal;
+  }
+}
+
 .bench__top {
   stroke: var(--ink-soft);
   stroke-width: 3;
