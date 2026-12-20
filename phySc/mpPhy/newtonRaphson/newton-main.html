@@ -71,7 +71,7 @@
                 <dl class="xp-meta">
                     <div><dt>Paper</dt><dd>Mathematical physics</dd></div>
                     <div><dt>Method</dt><dd>Root finding, open method using the derivative</dd></div>
-                    <div><dt>Simulation</dt><dd>Root finder with tangent steps and a diffraction application</dd></div>
+                    <div><dt>Simulation</dt><dd>Root finder for a cubic, and for the single-slit diffraction maxima</dd></div>
                 </dl>
             </div>
         </header>
@@ -250,11 +250,11 @@ The root is: 4.493409</pre>
                         </div>
                         <div class="xp-launch__body">
                             <h3>Newton-Raphson root finder</h3>
-                            <p>Enter a polynomial or any differentiable function and a starting guess, then follow each tangent to the axis.</p>
+                            <p>Choose an algebraic or a transcendental equation and give an initial guess.</p>
                             <ul>
-                                <li>Type the derivative, or let the simulator estimate it numerically</li>
-                                <li>Every iteration is tabulated, with a plot of the error showing quadratic convergence</li>
-                                <li>Find the secondary maxima of single-slit diffraction and download both tables as CSV</li>
+                                <li>Algebraic: the four coefficients of a cubic, the number of iterations and the initial guess <var>x</var><sub>0</sub>; shows the root and plots it at every iteration</li>
+                                <li>Transcendental: solves <span class="m"><var>x</var> − tan <var>x</var> = 0</span> from your guess, for the secondary maxima of single-slit diffraction</li>
+                                <li>Enter four roots to get the intensity <var>I</var>/<var>I</var><sub>0</sub> at each and a plot of the intensity; each part has a CSV download</li>
                             </ul>
                             <a class="button" href="newton-rapson.html">Open the simulation</a>
                         </div>
