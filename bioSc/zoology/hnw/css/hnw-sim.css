@@ -1,0 +1,79 @@
+/*
+ * Height and weight variation simulation: numbered procedure steps in the
+ * panel, the shaded median class and small text blocks. Everything else
+ * comes from assets/css/experiment.css.
+ */
+
+.hnw-steps {
+  display: grid;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: hnw;
+}
+
+.hnw-steps > li {
+  display: grid;
+  gap: 0.9rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+  counter-increment: hnw;
+}
+
+.hnw-steps > li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.hnw-steps__title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1rem;
+}
+
+.hnw-steps__title::before {
+  content: counter(hnw);
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.6rem;
+  height: 1.6rem;
+  border: 1px solid var(--petrol);
+  border-radius: 50%;
+  color: var(--petrol);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.xp-table tbody tr.is-median td {
+  background: var(--wash);
+}
+
+.hnw-formula {
+  margin: 0.75rem 0 0.5rem;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.hnw-formula:empty {
+  display: none;
+}
+
+.hnw-mine {
+  margin-top: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-left: 3px solid var(--series-4);
+  background: var(--wash);
+}
+
+.plot-figure {
+  margin: 0 0 1rem;
+}
+
+#interpretation:not(.sim-empty) {
+  max-width: var(--measure, 68ch);
+  line-height: 1.6;
+}
