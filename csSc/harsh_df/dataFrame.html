@@ -2,359 +2,583 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Adding columns to an empty DataFrame | Computer science | V-Lab @ ANDC</title>
-    <meta name="description" content="Create an empty pandas DataFrame and add columns to it, here prime numbers and their squares: theory, the program with its output and a line-by-line simulation.">
-    <link rel="canonical" href="https://vai938.github.io/Virtual_Labs_ANDC/csSc/harsh_df/dataFrame.html">
-    <meta name="theme-color" content="#ffffff">
-    <meta property="og:type" content="article">
-    <meta property="og:site_name" content="V-Lab @ ANDC">
-    <meta property="og:title" content="Adding columns to an empty DataFrame | V-Lab @ ANDC">
-    <meta property="og:description" content="Start from an empty pandas DataFrame and add a column of prime numbers and a column of their squares.">
-    <meta property="og:url" content="https://vai938.github.io/Virtual_Labs_ANDC/csSc/harsh_df/dataFrame.html">
-    <meta property="og:image" content="https://vai938.github.io/Virtual_Labs_ANDC/images/logo.png">
-    <link rel="icon" href="../../images/vlab-logo.png" type="image/png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap">
-    <link rel="stylesheet" href="../../assets/css/portal.css">
-    <link rel="stylesheet" href="../../assets/css/experiment.css">
-    <script>document.documentElement.classList.add("js");</script>
-    <script src="../../assets/js/portal.js" defer></script>
-    <script src="../../assets/js/experiment.js" defer></script>
-    <script src="../../assets/vendor/prism/prism.js" defer></script>
+
+     <!-- setting colour in text  --> 
+     <script language="javascript" type="text/javascript" src="https://codemirror.net/lib/codemirror.js"></script>
+     <script language="javascript" type="text/javascript" src="https://codemirror.net/mode/perl/perl.js"></script>
+     
+     <link rel="stylesheet" type="text/css" href="https://codemirror.net/lib/codemirror.css"></link>
+     <link rel="stylesheet" type="text/css" href="https://codemirror.net/theme/abbott.css"></link>
+ 
+      <!-- ended here  -->
+
+    <script src="https://cdn.jsdelivr.net/gh/CDNSFree2/PrismJS@latest/prism.min.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        Empty Data Frame
+    </title>
+    <link rel="stylesheet" href="dataFrame.css" />
+    <link rel="shortcut icon" href="../../images/vlab-logo.png" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/CDNSFree2/PrismJS@latest/prism.min.css">
+
+           
 </head>
 
 <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-
-    <header class="site-header">
-        <div class="wrap site-header__inner">
-            <a class="brand" href="../../index.html" aria-label="V-Lab @ ANDC home">
-                <img src="../../images/optimized/vlab-logo.webp" width="40" height="38" alt="">
-                <span class="brand__text">
-                    <span class="brand__name">V-Lab @ ANDC</span>
-                    <span class="brand__sub">Acharya Narendra Dev College, University of Delhi</span>
-                </span>
-            </a>
-            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
-                <span class="nav-toggle__bars" aria-hidden="true"></span>Menu
-            </button>
-            <nav id="site-nav" class="site-nav" aria-label="Main">
-                <ul>
-                    <li><a href="../../index.html#labs_section" aria-current="true">Experiments</a></li>
-                    <li><a href="../../index.html#about">About</a></li>
-                    <li><a href="../../team.html">Team</a></li>
-                    <li><a href="../../index.html#resources">Resources</a></li>
-                </ul>
-            </nav>
-        </div>
+    <header>
+        <div class="logo"><img class="logo" src="../../images/logo.png"></div>
+        <h1>V-Lab @ ANDC</h1>
+        <ul class="navigation">
+            <li><a href="../../index.html">Home</a></li>
+            <li><a href="../../index.html#labs_section">Labs</a></li>
+            <li><a href="../../index.html#team">Team</a></li>
+            <li><a href="https://www.andcollege.du.ac.in/" target="_blank" rel="noopener noreferrer">College
+                    Website</a>
+            </li>
+        </ul>
     </header>
-
-    <main id="main">
-        <header class="xp-head graph-paper">
-            <div class="wrap xp-head__inner">
-                <nav class="breadcrumb" aria-label="Breadcrumb">
+    <div class="exp-heading">
+        <h1>Creation of DataFrame</h1>
+    </div>
+    <nav>
+        <div class="boxq">
+            <a class="internal_link" href="#aim">
+                <img class="icon"
+                    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBmpbB3jSjMF-FDgIL1E-eRN6eeCDLSsvoAQ&usqp=CAU"><br>
+                Aim</a>
+        </div>
+        <div class="boxq">
+            <a class="internal_link" href="#theory">
+                <img class="icon" src="https://cdn-icons-png.flaticon.com/512/1648/1648697.png"><br>
+                Theory</a>
+        </div>
+        <div class="boxq">
+            <a class="internal_link" href="#procedure">
+                <img class="icon"
+                    src="https://cdn4.iconfinder.com/data/icons/project-management-1-11/65/23-512.png"><br>
+                Procedure</a>
+        </div>
+        <div class="boxq">
+            <a class="internal_link" href="#practice">
+                <img class="icon"
+                    src="https://static.rfstat.com/renderforest/images/v2/landing-pics/logo-animation/editable-minimal.png?v=6"><br>
+                Practice</a>
+        </div>
+        <div class="boxq">
+            <a class="internal_link" href="#code">
+                <img class="icon"
+                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Python-logo-notext.svg/110px-Python-logo-notext.svg.png"><br>
+                Python Code</a>
+        </div>
+        <div class="boxq">
+            <a class="internal_link" href="#quiz">
+                <img class="icon"
+                    src="https://img.favpng.com/21/11/8/new-york-city-fotolia-stock-photography-sales-png-favpng-f9ZiUMqBcZK0LNfZPfC674ZxZ_t.jpg"><br>
+                Quiz</a>
+        </div>
+        <!-- <div class="boxq">
+            <a class="internal_link" href="#observation">
+                <img class="icon"
+                    src="https://img.freepik.com/free-vector/business-management-vector_53876-44131.jpg?size=338&ext=jpg"><br>
+                Observations</a>
+        </div> -->
+        <div class="boxq">
+            <a class="internal_link" href="#result">
+                <img class="icon"
+                    src="https://cdn4.iconfinder.com/data/icons/collection-of-online-business-icons/64/Board_Chart_Results_Business-512.png"><br>
+                Result</a>
+        </div>
+        <div class="boxq">
+            <a class="internal_link" href="#references">
+                <img class="icon" src="https://image.pngaaa.com/134/5592134-middle.png"><br>
+                References</a>
+        </div>
+    </nav>
+    <section id="exp">
+        <div class="container">
+            <div class="box" id="aim">
+                <div class="title">
+                    <h2 class="heading">Aim</h2>
+                </div>
+                <div class="desc1">
+                    <p class="desc">To create an empty data frame and add new columns in it (prime number and its square)</p>
+                </div>
+            </div>
+            <div class="box" id="theory">
+                <div class="title">
+                    <h1 class="heading">Theory</h1>
+                </div>
+                <div class="desc1">
+                    <h4>A DataFrame is similar to an in-memory spreadsheet. Like a spreadsheet:
+                    </h4>
+                    <ul>
+                        <li>A DataFrame stores data in cells.
+                        </li>
+                        <li>A DataFrame has named columns (usually) and numbered rows.
+                        </li>
+                    </ul>
+                    <h4>Features of DataFrame
+                    </h4>
+                    <ul>
+                        <li>Potentially columns are of different types
+                        </li>
+                        <li>Size - Mutable
+                        </li>
+                        <li>Labeled axes (rows and columns)
+                        </li>
+                        <li>Can Perform Arithmetic operations on rows and columns
+                        </li>
+                    </ul><br>
+                    <h2>pandas.DataFrame         </h2>
+                    <h4>A pandas DataFrame can be created using the following constructor -
+                    </h4>
+                    <span>pandas.DataFrame( data, index, columns, dtype, copy)
+                    </span>
+                    <h4>The parameters of the constructor are as follows -
+                    </h4>
                     <ol>
-                        <li><a href="../../index.html">Home</a></li>
-                        <li><a href="../comp.html">Computer science</a></li>
-                        <li><span aria-current="page">DataFrame, set II</span></li>
-                    </ol>
-                </nav>
-                <h1>Adding columns to an empty DataFrame</h1>
-                <p class="xp-head__lede">Start from an empty pandas DataFrame, add a column of prime numbers and a column of their squares, and watch the table grow one line of the program at a time.</p>
-                <div class="xp-head__actions">
-                    <a class="button" href="dataframe-sim.html">Open the simulation</a>
-                    <a class="button button--quiet" href="#program">Read the program</a>
+                        <li>data:- data takes various forms like ndarray, series, map, lists, dict, constants and also another DataFrame.</li>
+                        <li>index:- For the row labels, the Index to be used for the resulting frame is Optional Default np.arange(n) if no index is passed.
+                        </li>
+                        <li>columns:- For column labels, the optional default syntax is - np.arange(n). This is only true if no index is passed.
+                        </li>
+                        <li>Dtype:- Data type of each column.
+                        </li>
+                        <li>copy:- This command  is used for copying of data, if the default is False.
+                        </li>
+                    </ol><br>
+                    <h2>Create an Empty DataFrame
+                    </h2>
+                    <span>A basic DataFrame, which can be created is an Empty Dataframe.
+                    </span>
+                    <p class="code_view">import pandas as pd <br>
+                        df =pd.DataFrame() <br>
+                        print(df) <br>
+                        </p><br>
+                        <h2>Column Addition
+                        </h2>
+                        <span>We will understand this by adding  column to an existing data frame.</span>
+                        <p class="code_view">import pandas as pd <br>
+                            df =pd.DataFrame()<br>
+                             
+                            # Adding a column to an existing DataFrame<br>
+                            df['Rollno']=[1,2,3,4,5]<br>
+                            df['Name']=['Kunal','Ram','Sahil','Preeti','Raj']<br>
+                            print(df)<br>
+                            </p>
+                            <h3>output</h3>
+                            <table>
+                                <tr>
+                                  <th> </th>
+                                  <th>Rollno</th>
+                                  <th>Name</th>
+                                </tr>
+                                <tr>
+                                  <td>0</td>
+                                  <td>1</td>
+                                  <td>kunal</td>
+                                </tr>
+                                <tr>
+                                  <td>1</td>
+                                  <td>2</td>
+                                  <td>Ram</td>
+                                </tr>
+                                <tr>
+                                  <td>2</td>
+                                  <td>3</td>
+                                  <td>sahil</td>
+                                </tr>
+                                <tr>
+                                  <td>3</td>
+                                  <td>4</td>
+                                  <td>preeti</td>
+                                </tr>
+                                <tr>
+                                  <td>4</td>
+                                  <td>5</td>
+                                  <td>Raj</td>
+                                </tr>
+                              </table> <br>
                 </div>
-                <dl class="xp-meta">
-                    <div><dt>Paper</dt><dd>Data handling with pandas</dd></div>
-                    <div><dt>Language</dt><dd>Python 3 with pandas</dd></div>
-                    <div><dt>Simulation</dt><dd>Line-by-line run of the program in the browser</dd></div>
-                </dl>
             </div>
-        </header>
-
-        <div class="wrap xp-layout">
-            <nav class="xp-toc" aria-label="On this page">
-                <p class="xp-toc__title">On this page</p>
+            <div class="box" id="procedure">
+                <div class="title"><br>
+                    <h2 class="heading">Procedure</h2>
+                </div>
+                <div class="desc2">
                 <ol>
-                    <li><a href="#aim">Aim</a></li>
-                    <li><a href="#theory">Theory</a></li>
-                    <li><a href="#procedure">Procedure</a></li>
-                    <li><a href="#program">Program</a></li>
-                    <li><a href="#simulation">Simulation</a></li>
-                    <li><a href="#result">Result</a></li>
-                    <li><a href="#self-check">Self-check</a></li>
-                    <li><a href="#references">References</a></li>
-                </ol>
-                <p class="xp-toc__sim"><a class="button button--small" href="dataframe-sim.html">Open the simulation</a></p>
-            </nav>
-
-            <article class="xp-body">
-                <section class="xp-section" id="aim" aria-labelledby="aim-title">
-                    <h2 id="aim-title">Aim</h2>
-                    <div class="xp-prose">
-                        <p class="xp-lead">To create an empty DataFrame and add new columns to it: prime numbers and their squares.</p>
+                    <li>Press start to start the experiment 
+                    </li>
+                    <li>Press next to see the execution of the code
+                    </li>
+                    <li>Relevant line in the code is shown here
+                    </li>
+                    <li>The output of the code shown in the right
+                    </li>
+                </ol><br>
+                <h3>Manual</h3>
+                <span>In this experiment you will understand how to create a data frame and add columns to the data frame.<br>
+                </span>
+                
+                </div>
+            </div>
+            <div class="box" id="practice">
+                <div class="title">
+                    <h2 class="heading">Practice</h2>
+                </div>
+                <div class="desc1">
+                    <h1 class="instruc">Instructions:</h1>
+                    <p class="detl">Just click the next button to see which element goes to which position.</p>
+                    <h2 class="detl-1">On runing: pandas.DataFrame([[1,2,3],[4,5,6],[7,8,9]],
+                        [0,1,2],['One','Two','Three'] )</h2>
+                    <div class="cont">
+                        <h1 class="anim an--1">[</h1>
+                        <h1 class="anim an--2">[</h1>
+                        <h1 class="anim an--3">1</h1>
+                        <h1>,</h1>
+                        <h1 class="anim an--4">2</h1>
+                        <h1>,</h1>
+                        <h1 class="anim an--5">3</h1>
+                        <h1 class="anim an--6">]</h1>
+                        <h1>,</h1>
+                        <h1 class="anim an--7">[</h1>
+                        <h1 class="anim an--8">4</h1>
+                        <h1>,</h1>
+                        <h1 class="anim an--9">5</h1>
+                        <h1>,</h1>
+                        <h1 class="anim an--10">6</h1>
+                        <h1 class="anim an--11">]</h1>
+                        <h1>,</h1>
+                        <h1 class="anim an--12">[</h1>
+                        <h1 class="anim an--13">7</h1>
+                        <h1>,</h1>
+                        <h1 class="anim an--14">8</h1>
+                        <h1>,</h1>
+                        <h1 class="anim an--15">9</h1>
+                        <h1 class="anim an--16">]</h1>
+                        <h1 class="anim an--17">]</h1>
                     </div>
-                </section>
-
-                <section class="xp-section" id="theory" aria-labelledby="theory-title">
-                    <h2 id="theory-title">Theory</h2>
-                    <div class="xp-prose">
-                        <p class="xp-lead">A DataFrame is similar to an in-memory spreadsheet.</p>
-                        <p>Like a spreadsheet, a DataFrame stores data in cells, and it usually has named columns and numbered rows.</p>
-                        <h3>Features of a DataFrame</h3>
+                    <div class="tbl">
+                        <table class="table-anim">
+                            <tr>
+                                <td colspan="4">Name of Columns</td>
+                            </tr>
+                            <tr>
+                                <td>Row Index</td>
+                                <td>'One'</td>
+                                <td>'Two'</td>
+                                <td>'Three'</td>
+                            </tr>
+                            <tr class="rw--1">
+                                <td>0</td>
+                                <td class="tblDt dt--3">1</td>
+                                <td class="tblDt dt--4">2</td>
+                                <td class="tblDt dt--5">3</td>
+                            </tr>
+                            <tr class="rw--7">
+                                <td>1</td>
+                                <td class="tblDt dt--8">4</td>
+                                <td class="tblDt dt--9">5</td>
+                                <td class="tblDt dt--10">6</td>
+                            </tr>
+                            <tr class="rw--12">
+                                <td>2</td>
+                                <td class="tblDt dt--13">7</td>
+                                <td class="tblDt dt--14">8</td>
+                                <td class="tblDt dt--15">9</td>
+                            </tr>
+                        </table>
                     </div>
-                    <ul class="xp-list">
-                        <li>Columns can be of different types.</li>
-                        <li>Its size is mutable: rows and columns can be added and removed.</li>
-                        <li>Both axes, rows and columns, are labelled.</li>
-                        <li>Arithmetic can be done on whole rows and columns at once.</li>
-                    </ul>
-                    <div class="xp-prose">
-                        <h3>The pandas.DataFrame constructor</h3>
-                        <p>A pandas DataFrame is created with the constructor <code>pandas.DataFrame(data, index, columns, dtype, copy)</code>. Its parameters are:</p>
+                    <h1 class="obs">Observation</h1>
+                    <span class="observ">
+                        <p class="det det--1"></p>
+                        <p class="det det--2">The start of row 0</p>
+                        <p class="det det--3">The element 1 of sub-list 1 is assigned to [ 0 , 0 ] in the DataFrame</p>
+                        <p class="det det--4">The element 2 of sub-list 1 is assigned to [ 0 , 1 ] in the DataFrame</p>
+                        <p class="det det--5">The element 3 of sub-list 2 is assigned to [ 0 , 2 ] in the DataFrame</p>
+                        <p class="det det--6">The end of row 0</p>
+                        <p class="det det--7">The start of row 1</p>
+                        <p class="det det--8">The element 4 of sub-list 2 is assigned to [ 1 , 0 ] in the DataFrame</p>
+                        <p class="det det--9">The element 5 of sub-list 2 is assigned to [ 1 , 1 ] in the DataFrame</p>
+                        <p class="det det--10">The element 6 of sub-list 3 is assigned to [ 1 , 2 ] in the DataFrame</p>
+                        <p class="det det--11">The end of row 1</p>
+                        <p class="det det--12">The start of row 2</p>
+                        <p class="det det--13">The element 7 of sub-list 3 is assigned to [ 2 , 0 ] in the DataFrame</p>
+                        <p class="det det--14">The element 8 of sub-list 3 is assigned to [ 2 , 1 ] in the DataFrame</p>
+                        <p class="det det--15">The element 9 of sub-list 4 is assigned to [ 2 , 2 ] in the DataFrame</p>
+                        <p class="det det--16">The end of row 2</p>
+                        <p class="det det--17">The end of row 3</p>
+                    </span>
+                    <button class="nxt">Next</button>
+                </div>
+            </div>
+            <div class="box" id="code">
+                <div class="title">
+                    <h2 class="heading">Python Code</h2>
+                    <select name="select methods" id="method">
+                        <option value="m1" class="methods">Method 1</option>
+                        <option value="m2" class="methods">Method 2</option>
+                        <option value="m3" class="methods">Method 3</option>
+                        <option value="m4" class="methods">Method 4</option>
+                        <option value="m5" class="methods">Method 5</option>
+                        <option value="m6" class="methods">Method 6</option>
+                    </select>
+                    <span class="desc-p2">Adding columns using lists.</span>
+                    <!-- <iframe id="frame" src="https://www.online-python.com/rIVlbs6AC7" width="100%" height="700" frameborder="2" 
+                        marginwidth="0" marginheight="0" allowfullscreen class="code-1 codes"></iframe>
+                    <iframe src="https://www.online-python.com/vIzhYrkgNJ" width="100%" height="700" frameborder="2"
+                        marginwidth="0" marginheight="0" allowfullscreen class="code-2 codes"></iframe>
+                    <iframe src="https://www.online-python.com/96PIXZ7SxC" width="100%" height="700" frameborder="2"
+                        marginwidth="0" marginheight="0" allowfullscreen class="code-3 codes"></iframe>
+                    <iframe src="https://www.online-python.com/rB2YdXTGgW" width="100%" height="700" frameborder="2"
+                        marginwidth="0" marginheight="0" allowfullscreen class="code-4 codes"></iframe>
+                    <iframe src="https://www.online-python.com/9Ed4ieI5w0" width="100%" height="700" frameborder="2"
+                        marginwidth="0" marginheight="0" allowfullscreen class="code-5 codes"></iframe>
+                    <iframe src="https://www.online-python.com/GYnCs8OJVW" width="100%" height="700" frameborder="2"
+                        marginwidth="0" marginheight="0" allowfullscreen class="code-6 codes"></iframe>
+                    <div style="height: 100px; width: 100px;"></div> -->
+
+                    <form action="/runcode" method="post">
+                        <!-- {% csrf_token %} -->
+                        <div class="main">
+                    <div class="form-group" >
+                      <div class="label">
+                      <label for="codearea" id="lb">Code Area</label>
                     </div>
-                    <dl class="xp-symbols">
-                        <dt><code>data</code></dt><dd>the values, in forms such as an ndarray, a Series, a map, lists, a dict, constants or another DataFrame</dd>
-                        <dt><code>index</code></dt><dd>the row labels; optional, by default 0, 1, 2, … (a RangeIndex) when none is passed</dd>
-                        <dt><code>columns</code></dt><dd>the column labels; optional, by default 0, 1, 2, … when the data carries no labels of its own</dd>
-                        <dt><code>dtype</code></dt><dd>a data type to force on the values; only a single dtype is allowed, and by default pandas infers it</dd>
-                        <dt><code>copy</code></dt><dd>whether to copy the input data instead of referring to it</dd>
-                    </dl>
-                    <div class="xp-prose">
-                        <h3>Creating an empty DataFrame</h3>
-                        <p>The most basic DataFrame is an empty one, with no rows and no columns.</p>
+                      <div class="input">
+                       
+                      <textarea type="text" class="form-control" id="icodearea" name="codearea" rows="10" onkeydown="if(event.keyCode===9){var v=this.value,s=this.selectionStart,e=this.selectionEnd;this.value=v.substring(0, s)+'\t'+v.substring(e);this.selectionStart=this.selectionEnd=s+1;return false;}">import pandas as pd
+df =pd.DataFrame()
+df['Rollno']=[1,2,3,4,5]
+df['Name']=['Kunal','Ram','Sahil','Preeti','Raj']
+print(df)</textarea>
                     </div>
-                    <figure class="xp-code">
-                        <figcaption class="xp-code__bar">
-                            <span class="xp-code__name">empty.py</span>
-                            <button class="xp-code__copy" type="button">Copy</button>
-                        </figcaption>
-<pre><code class="language-python">import pandas as pd
-
-df = pd.DataFrame()
-print(df)</code></pre>
-                    </figure>
-<pre class="xp-output">Empty DataFrame
-Columns: []
-Index: []</pre>
-                    <div class="xp-prose">
-                        <h3>Adding a column</h3>
-                        <p>Assigning a list to a new column label, <code>df['Rollno'] = [1, 2, 3, 4, 5]</code>, adds a column. The first column added to an empty DataFrame also sets its rows. Every later column must have one value per row, or pandas raises <code>ValueError: Length of values (3) does not match length of index (5)</code>.</p>
                     </div>
-                    <figure class="xp-code">
-                        <figcaption class="xp-code__bar">
-                            <span class="xp-code__name">add_columns.py</span>
-                            <button class="xp-code__copy" type="button">Copy</button>
-                        </figcaption>
-<pre><code class="language-python">import pandas as pd
-
-df = pd.DataFrame()
-# Adding columns to an existing DataFrame
-df['Rollno'] = [1, 2, 3, 4, 5]
-df['Name'] = ['Kunal', 'Ram', 'Sahil', 'Preeti', 'Raj']
-print(df)</code></pre>
-                    </figure>
-<pre class="xp-output">   Rollno    Name
-0       1   Kunal
-1       2     Ram
-2       3   Sahil
-3       4  Preeti
-4       5     Raj</pre>
-                    <div class="xp-prose">
-                        <p>A new column can also be computed from an existing one. <code>df['Square'] = df['Prime'] ** 2</code> squares every value of the <code>Prime</code> column at once, without a loop.</p>
+                  
+                    <div class="form-group" >
+                      
+                      <label for="output" id="out">Output</label>
+                      <div class="output">
+                  
+                      <textarea type="text" class="form-control" id="output" name="output" rows="4" disabled> {{ output }} 
+                      </textarea>
                     </div>
-                </section>
+                  </div>
+                  </div>
+                    <button type="submit" id="btn1" class="btn btn-primary">Submit</button><br>
+                    <button type="reset" id="btn2" class="btn btn-primary">Reset</button> 
+                    <button type="submit" id="btn3" class="btn btn-primary">Next</button>
+                  </form>
+                </div>
+            </div>
 
-                <section class="xp-section" id="procedure" aria-labelledby="procedure-title">
-                    <h2 id="procedure-title">Procedure</h2>
-                    <ol class="xp-steps">
-                        <li><p><strong>Set up the program.</strong> In the simulation, choose how many prime numbers to put in the DataFrame and, if you like, add a column of your own. Press <em>Load the program</em>.</p></li>
-                        <li><p><strong>Run it line by line.</strong> Press <em>Next line</em> to execute the program one line at a time. The line just run is marked in the listing.</p></li>
-                        <li><p><strong>Watch the DataFrame.</strong> The table beside the listing shows the DataFrame after that line, and the output panel shows everything printed so far.</p></li>
-                        <li><p><strong>Try an error.</strong> Add a list column with the wrong number of values and see the error pandas raises.</p></li>
-                    </ol>
-                </section>
+            <div class="box" id="quiz">
+                <div class="title">
+                    <h2 class="heading" id="quiz1">Quiz</h2>
+                </div>
 
-                <section class="xp-section" id="program" aria-labelledby="program-title">
-                    <h2 id="program-title">Program</h2>
-                    <div class="xp-prose">
-                        <p>The program creates an empty DataFrame, adds the first ten prime numbers as the column <code>Prime</code>, and computes their squares in the column <code>Square</code>. A number is prime if no smaller prime divides it.</p>
-                    </div>
-                    <figure class="xp-code">
-                        <figcaption class="xp-code__bar">
-                            <span class="xp-code__name">prime_squares.py</span>
-                            <button class="xp-code__copy" type="button">Copy</button>
-                        </figcaption>
-<pre><code class="language-python">import pandas as pd
+                <br>
+                <div class="quiz_cont" id="quiz">
+                    <div class="quiz_head">
+                        <h2 class="ques">Q1. Which of the following python libraries are used to create a dataframe:-
+                            <br><br>
 
+                            <!-- &nbsp &nbsp import pandas as pd <br>
+                            &nbsp &nbsp LoD = [{‘a’:10, ‘b’:20}, {‘a’:5, ‘b’:10, ‘c’:20},{‘a’:7, ‘d’:10, ‘e’:20}] <br>
+                            &nbsp &nbsp D1 = pd.DataFrame(LoD) <br> -->
+                            <ul type="none" class="opts"><br>
+                                <li onclick="selected(this)" class="wrng-ans">
+                                    matplotlib
+                                </li>
 
-def first_primes(n):
-    """Return a list of the first n prime numbers."""
-    primes = []
-    num = 2
-    while len(primes) &lt; n:
-        # num is prime if no smaller prime divides it
-        if all(num % p != 0 for p in primes):
-            primes.append(num)
-        num += 1
-    return primes
+                                <li onclick="selected(this)" class="wrng-ans">
+                                    numpy
+                                </li>
+                                <li onclick="selected(this)" class="rigt-ans">
+                                    pandas
+                                </li>
 
-
-df = pd.DataFrame()      # an empty DataFrame
-print(df)
-
-df['Prime'] = first_primes(10)
-df['Square'] = df['Prime'] ** 2
-print(df)</code></pre>
-                    </figure>
-                    <p class="xp-note"><strong>Output.</strong> The program prints the empty DataFrame, then the table of primes and squares.</p>
-<pre class="xp-output">Empty DataFrame
-Columns: []
-Index: []
-   Prime  Square
-0      2       4
-1      3       9
-2      5      25
-3      7      49
-4     11     121
-5     13     169
-6     17     289
-7     19     361
-8     23     529
-9     29     841</pre>
-                </section>
-
-                <section class="xp-section" id="simulation" aria-labelledby="simulation-title">
-                    <h2 id="simulation-title">Simulation</h2>
-                    <div class="xp-launch">
-                        <div class="xp-launch__art graph-paper" aria-hidden="true">
-                            <svg viewBox="0 0 96 72" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="14" width="44" height="44" rx="3"/><path d="M14 26h44M36 14v44M14 38h44M14 48h44"/><path d="M66 36h16M74 28v16" stroke-width="3"/></svg>
-                        </div>
-                        <div class="xp-launch__body">
-                            <h3>Adding columns, line by line</h3>
-                            <p>Run the program one line at a time and watch an empty DataFrame gain its columns.</p>
-                            <ul>
-                                <li>Choose how many primes, and add a column from an expression or a list</li>
-                                <li>The current line is marked; the table shows the DataFrame after it</li>
-                                <li>Printed output as Python shows it, errors included, and a CSV download</li>
                             </ul>
-                            <a class="button" href="dataframe-sim.html">Open the simulation</a>
-                        </div>
+                        </h2>
+                        <h2 class="ques"><br> Q2. Which of the following is the correct syntax to create an empty dataframe :-<br>
+                            <br>
+                            <ul type="none" class="opts">
+                                <li  onclick="selected(this)" class="wrng-ans">
+                                    pd.dataframe(data)
+                                </li>
+
+                                <li onclick="selected(this)" class="wrng-ans">
+                                    pd.df(data)
+                                </li>
+                                <li onclick="selected(this)" class="rigt-ans">
+                                    pd.DataFrame(date)
+                                </li>
+
+                            </ul>
+                        </h2>
+                        <h2 class="ques"> <br> Q3. What is the correct syntax to add a column in a dataframe :-<br>
+                            <br>
+                            <ul type="none" class="opts">
+                                <li onclick="selected(this)" class="rigt-ans">
+                                    df[“Name”] = np.arange(10)
+                                </li>
+
+                                <li onclick="selected(this)" class="wrng-ans">
+                                    df.Name = np.arange(10)
+                                </li>
+                                <li onclick="selected(this)" class="wrng-ans">
+                                    df[Name] = np.arange(10)
+                                </li>
+
+                            </ul>
+                        </h2>
+                        <h2 class="ques"><br>Q4. What is  the output of the following code:-
+                            <br>
+                            &nbsp &nbsp Df = pd.DataFrame() <br>
+                            &nbsp &nbsp  Df[“Numbers”] = np.arange(3)<br>
+                            &nbsp &nbsp Df[“Square”] = Df[“Numbers”]*Df[“Numbers”]<br>
+                            &nbsp &nbsp print(Df)
+                            <br>
+                            <ul type="none" class="opts">
+                                <li onclick="selected(this)" class="rigt-ans">
+                                    <table >
+                                        <tr>
+                                          <th> </th>
+                                          <th>Number</th>
+                                          <th>Square</th>
+                                        </tr>
+                                        <tr>
+                                          <td>0</td>
+                                          <td>1</td>
+                                          <td>1</td>
+                                        </tr>
+                                        <tr>
+                                          <td>1</td>
+                                          <td>2</td>
+                                          <td>4</td>
+                                        </tr>
+                                        <tr>
+                                          <td>2</td>
+                                          <td>3</td>
+                                          <td>9</td>
+                                        </tr>
+                                      </table> 
+                                </li>
+
+                                <li onclick="selected(this)" class="wrng-ans">
+                                    <table>
+                                        <tr>
+                                          <th>Number</th>
+                                          <th>Square</th>
+                                          <th> </th>
+                                        </tr>
+                                        <tr>
+                                          <td>0</td>
+                                          <td>1</td>
+                                          <td>1</td>
+                                        </tr>
+                                        <tr>
+                                          <td>1</td>
+                                          <td>2</td>
+                                          <td>4</td>
+                                        </tr>
+                                        <tr>
+                                          <td>2</td>
+                                          <td>3</td>
+                                          <td>9</td>
+                                        </tr>
+                                      </table> 
+                                </li>
+
+
+                                <li onclick="selected(this)" class="wrng-ans">
+                                    <table>
+                                        <tr>
+                                          <th>Square</th>
+                                          <th>Number</th>
+                                          <th> </th>
+                                        </tr>
+                                        <tr>
+                                          <td>0</td>
+                                          <td>1</td>
+                                          <td>1</td>
+                                        </tr>
+                                        <tr>
+                                          <td>1</td>
+                                          <td>2</td>
+                                          <td>4</td>
+                                        </tr>
+                                        <tr>
+                                          <td>2</td>
+                                          <td>3</td>
+                                          <td>9</td>
+                                        </tr>
+                                      </table> 
+                                </li>
+
+                            </ul>
+                        </h2>
+                        <h2 class="ques"><br> Q5. We can use the __ method to merge two DataFrames <br>
+
+
+                            <br>
+                            <ol type="none" class="opts">
+                                <li onclick="selected(this)" class="wrng-ans">
+                                    join()
+                                </li>
+
+                                <li onclick="selected(this)" class="wrng-ans">
+                                    drop()
+                                </li>
+
+
+                                <li onclick="selected(this)" class="rigt-ans">
+                                    append()
+                                </li>
+
+                            </ol>
+                        </h2>
+
                     </div>
-                </section>
 
-                <section class="xp-section" id="result" aria-labelledby="result-title">
-                    <h2 id="result-title">Result</h2>
-                    <div class="xp-prose">
-                        <p>An empty DataFrame was created and two columns were added to it: the prime numbers, and their squares computed from the first column.</p>
-                    </div>
-                </section>
-
-                <section class="xp-section" id="self-check" aria-labelledby="self-check-title">
-                    <h2 id="self-check-title">Self-check</h2>
-                    <form class="xp-quiz" novalidate>
-                        <fieldset class="xp-quiz__q" data-answer="c">
-                            <legend>1. Which of these Python libraries is used to create a DataFrame?</legend>
-                            <label class="xp-quiz__opt"><input type="radio" name="q1" value="a"> matplotlib</label>
-                            <label class="xp-quiz__opt"><input type="radio" name="q1" value="b"> numpy</label>
-                            <label class="xp-quiz__opt"><input type="radio" name="q1" value="c"> pandas</label>
-                            <p class="xp-quiz__why" hidden>DataFrame is a pandas class. NumPy provides arrays and matplotlib draws graphs.</p>
-                        </fieldset>
-                        <fieldset class="xp-quiz__q" data-answer="c">
-                            <legend>2. Which is the correct way to create an empty DataFrame (with <code>import pandas as pd</code>)?</legend>
-                            <label class="xp-quiz__opt"><input type="radio" name="q2" value="a"> <code>pd.dataframe()</code></label>
-                            <label class="xp-quiz__opt"><input type="radio" name="q2" value="b"> <code>pd.df()</code></label>
-                            <label class="xp-quiz__opt"><input type="radio" name="q2" value="c"> <code>pd.DataFrame()</code></label>
-                            <p class="xp-quiz__why" hidden>Python names are case-sensitive: the class is <code>DataFrame</code>, and calling it with no data gives an empty DataFrame.</p>
-                        </fieldset>
-                        <fieldset class="xp-quiz__q" data-answer="a">
-                            <legend>3. Which statement adds a column called Name to an empty DataFrame <code>df</code>?</legend>
-                            <label class="xp-quiz__opt"><input type="radio" name="q3" value="a"> <code>df["Name"] = np.arange(10)</code></label>
-                            <label class="xp-quiz__opt"><input type="radio" name="q3" value="b"> <code>df.Name = np.arange(10)</code></label>
-                            <label class="xp-quiz__opt"><input type="radio" name="q3" value="c"> <code>df[Name] = np.arange(10)</code></label>
-                            <p class="xp-quiz__why" hidden>Columns are added with square brackets and the label as a string. <code>df.Name = …</code> only sets an attribute (pandas warns that it does not create a column), and <code>df[Name]</code> fails because <code>Name</code> is not a defined variable.</p>
-                        </fieldset>
-                        <fieldset class="xp-quiz__q" data-answer="b">
-                            <legend>4. What does this program print?</legend>
-<pre class="xp-output">import pandas as pd
-import numpy as np
-Df = pd.DataFrame()
-Df["Numbers"] = np.arange(3)
-Df["Square"] = Df["Numbers"] * Df["Numbers"]
-print(Df)</pre>
-                            <label class="xp-quiz__opt"><input type="radio" name="q4" value="a"> Rows 0, 1, 2 with Numbers 1, 2, 3 and Square 1, 4, 9</label>
-                            <label class="xp-quiz__opt"><input type="radio" name="q4" value="b"> Rows 0, 1, 2 with Numbers 0, 1, 2 and Square 0, 1, 4</label>
-                            <label class="xp-quiz__opt"><input type="radio" name="q4" value="c"> Rows 0, 1, 2 with Square as the first column and Numbers as the second</label>
-                            <p class="xp-quiz__why" hidden><code>np.arange(3)</code> gives 0, 1 and 2, so the squares are 0, 1 and 4. Columns appear in the order they were added.</p>
-                        </fieldset>
-                        <fieldset class="xp-quiz__q" data-answer="c">
-                            <legend>5. Which function stacks the rows of one DataFrame below another?</legend>
-                            <label class="xp-quiz__opt"><input type="radio" name="q5" value="a"> <code>df.drop()</code></label>
-                            <label class="xp-quiz__opt"><input type="radio" name="q5" value="b"> <code>df.join()</code></label>
-                            <label class="xp-quiz__opt"><input type="radio" name="q5" value="c"> <code>pd.concat()</code></label>
-                            <p class="xp-quiz__why" hidden><code>pd.concat([df1, df2])</code> stacks rows. <code>DataFrame.append()</code> used to do this but was removed in pandas 2.0. <code>join()</code> combines columns side by side on the index, and <code>drop()</code> removes rows or columns.</p>
-                        </fieldset>
-                        <div class="xp-quiz__actions">
-                            <button class="button" type="submit">Check answers</button>
-                            <button class="button button--quiet" type="reset">Clear</button>
-                            <p class="xp-quiz__score" aria-live="polite"></p>
-                        </div>
-                    </form>
-                </section>
-
-                <section class="xp-section" id="references" aria-labelledby="references-title">
-                    <h2 id="references-title">References</h2>
-                    <ol class="xp-refs">
-                        <li><span><a href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html" target="_blank" rel="noopener noreferrer">pandas.DataFrame<span class="visually-hidden"> (opens in a new tab)</span></a>, pandas API reference.</span></li>
-                        <li><span><a href="https://www.w3schools.com/python/pandas/pandas_dataframes.asp" target="_blank" rel="noopener noreferrer">Pandas DataFrames<span class="visually-hidden"> (opens in a new tab)</span></a>, W3Schools.</span></li>
-                    </ol>
-                </section>
-
-                <nav class="xp-end" aria-label="Experiment navigation">
-                    <a href="../comp.html">All computer science experiments</a>
-                    <a href="dataframe-sim.html">Open the simulation</a>
-                </nav>
-            </article>
-        </div>
-    </main>
-
-    <footer class="site-footer">
-        <div class="wrap">
-            <div class="site-footer__grid">
-                <div class="college">
-                    <img src="../../images/optimized/andc-seal.webp" width="64" height="64" loading="lazy" alt="Acharya Narendra Dev College seal">
-                    <div>
-                        <h2>Acharya Narendra Dev College</h2>
-                        <address>University of Delhi<br>Govindpuri, Kalkaji, New Delhi 110019</address>
-                        <p>Accredited ‘A’ grade by NAAC with a score of 3.31. DBT Star College.</p>
-                    </div>
-                </div>
-                <div>
-                    <h2 class="footer-title">V-Lab @ ANDC</h2>
-                    <ul>
-                        <li><a href="../../index.html#labs_section">All experiments</a></li>
-                        <li><a href="../../index.html#about">About the virtual lab</a></li>
-                        <li><a href="../../team.html">Team</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h2 class="footer-title">College</h2>
-                    <ul>
-                        <li><a href="https://www.andcollege.du.ac.in/" target="_blank" rel="noopener noreferrer">College website<span class="visually-hidden"> (opens in a new tab)</span></a></li>
-                        <li><a href="https://www.andcollege.du.ac.in/contact" target="_blank" rel="noopener noreferrer">Contact<span class="visually-hidden"> (opens in a new tab)</span></a></li>
-                    </ul>
                 </div>
             </div>
-            <div class="site-footer__base">
-                <p>&copy; 2026 V-Lab @ ANDC. All rights reserved.</p>
-                <p>Created and maintained by Vaibhav Thapliyal</p>
+            <div class="box">
+                <div class="title" id="references">
+                    <h2 class="heading">References</h2>
+                </div>
+                <div class="desc1">
+                    <p class="desc"><a href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html">Python
+                            docs - DataFrame</a></p>
+                    <p class="desc"><a href="https://www.w3schools.com/python/pandas/pandas_dataframes.asp">DataFrame on
+                            w3schools</a></p>
+                </div>
             </div>
         </div>
-    </footer>
+    </section>
+    <script src="dataFrame.js"></script>
+    <script >
+         
+        // simulation part 
+
+    // function to change the colour of the text area 
+    var editor = CodeMirror.fromTextArea(document.getElementById('codearea'), {
+    lineNumbers: true,
+    mode: 'text/x-perl',
+    theme: 'abbott',
+});
+// function ends here 
+
+(async function (){return await output})().then(data => {
+    console.log(data);
+    
+},error => {
+    console.log(error);
+    throw error;
+});
+  
+    
+    </script>
 </body>
 
 </html>

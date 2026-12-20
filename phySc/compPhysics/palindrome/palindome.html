@@ -1,29 +1,89 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Palindrome checker | V-Lab @ ANDC</title><link rel="icon" href="../../../images/vlab-logo.png"><link rel="stylesheet" href="../../../assets/css/portal.css"><link rel="stylesheet" href="../../../assets/css/experiment.css"><link rel="stylesheet" href="css/palindrome.css"><script>document.documentElement.classList.add("js");</script><script src="../../../assets/js/portal.js" defer></script><script src="../../../assets/js/experiment.js" defer></script><script src="../../../assets/vendor/prism/prism.js" defer></script><script src="js/palindrome.js" defer></script></head><body><a class="skip-link" href="#main">Skip to content</a>
-    <header class="site-header">
-        <div class="wrap site-header__inner">
-            <a class="brand" href="../../../index.html" aria-label="V-Lab @ ANDC home">
-                <img src="../../../images/optimized/vlab-logo.webp" width="40" height="38" alt="">
-                <span class="brand__text">
-                    <span class="brand__name">V-Lab @ ANDC</span>
-                    <span class="brand__sub">Acharya Narendra Dev College, University of Delhi</span>
-                </span>
-            </a>
-            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
-                <span class="nav-toggle__bars" aria-hidden="true"></span>Menu
-            </button>
-            <nav id="site-nav" class="site-nav" aria-label="Main">
-                <ul>
-                    <li><a href="../../../index.html#labs_section" aria-current="true">Experiments</a></li>
-                    <li><a href="../../../index.html#about">About</a></li>
-                    <li><a href="../../../team.html">Team</a></li>
-                    <li><a href="../../../index.html#resources">Resources</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
+<html lang="en">
 
-<main class="wrap algorithm-page" id="main"><nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../../index.html">Home</a></li><li><a href="../../physics.html">Physics</a></li><li><span aria-current="page">Palindrome checker</span></li></ol></nav><h1>Palindrome checker</h1><nav class="algorithm-nav" aria-label="Experiment sections"><a href="#aim">Aim</a><a href="#theory">Theory</a><a href="#procedure">Procedure</a><a href="#practice">Simulation</a><a href="#code">Code</a><a href="#quiz">Quiz</a><a href="#result">Result</a><a href="#references">References</a></nav><section id="exp">
+<head>
+    <script src="https://cdn.jsdelivr.net/gh/CDNSFree2/PrismJS@latest/prism.min.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        Palindrome
+    </title>
+    <link rel="stylesheet" href="css/palindrome.css" />
+    <link rel="shortcut icon" href="../../../images/vlab-logo.png" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/CDNSFree2/PrismJS@latest/prism.min.css">
+</head>
+
+<body>
+    <header>
+        <div>
+            <img class="logo" src="../../../images/logo.png">
+            <h1>V-Lab @ ANDC</h1>
+        </div>
+        <ul class="navigation">
+            <li><a href="../../../index.html">Home</a></li>
+            <li><a href="../../../index.html#labs_section">Labs</a></li>
+            <li><a href="../../../index.html#team">Team</a></li>
+            <li><a href="https://www.andcollege.du.ac.in/" target="_blank" rel="noopener noreferrer">College Website</a>
+            </li>
+        </ul>
+    </header>
+    <div class="exp-heading">
+        <h1>To check whether a word is palindrome or not</h1>
+    </div>
+    <nav>
+        <div class="boxq">
+            <a class="internal_link" href="#aim">
+                <img class="icon"
+                    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBmpbB3jSjMF-FDgIL1E-eRN6eeCDLSsvoAQ&usqp=CAU"><br>
+                Aim</a>
+        </div>
+        <div class="boxq">
+            <a class="internal_link" href="#theory">
+                <img class="icon" src="https://cdn-icons-png.flaticon.com/512/1648/1648697.png"><br>
+                Theory</a>
+        </div>
+        <div class="boxq">
+            <a class="internal_link" href="#procedure">
+                <img class="icon"
+                    src="https://cdn4.iconfinder.com/data/icons/project-management-1-11/65/23-512.png"><br>
+                Procedure</a>
+        </div>
+        <div class="boxq">
+            <a class="internal_link" href="#practice">
+                <img class="icon"
+                    src="https://static.rfstat.com/renderforest/images/v2/landing-pics/logo-animation/editable-minimal.png?v=6"><br>
+                Practice</a>
+        </div>
+        <div class="boxq">
+            <a class="internal_link" href="#code">
+                <img class="icon"
+                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Python-logo-notext.svg/110px-Python-logo-notext.svg.png"><br>
+                Python Code</a>
+        </div>
+        <div class="boxq">
+            <a class="internal_link" href="#quiz">
+                <img class="icon"
+                    src="https://img.favpng.com/21/11/8/new-york-city-fotolia-stock-photography-sales-png-favpng-f9ZiUMqBcZK0LNfZPfC674ZxZ_t.jpg"><br>
+                Quiz</a>
+        </div>
+        <!-- <div class="boxq">
+            <a class="internal_link" href="#observation">
+                <img class="icon"
+                    src="https://img.freepik.com/free-vector/business-management-vector_53876-44131.jpg?size=338&ext=jpg"><br>
+                Observations</a>
+        </div> -->
+        <div class="boxq">
+            <a class="internal_link" href="#result">
+                <img class="icon"
+                    src="https://cdn4.iconfinder.com/data/icons/collection-of-online-business-icons/64/Board_Chart_Results_Business-512.png"><br>
+                Result</a>
+        </div>
+        <div class="boxq">
+            <a class="internal_link" href="#references">
+                <img class="icon" src="https://image.pngaaa.com/134/5592134-middle.png"><br>
+                References</a>
+        </div>
+    </nav>
+    <section id="exp">
         <div class="container">
             <div class="box" id="aim">
                 <div class="title">
@@ -64,8 +124,21 @@
                     </ol>
                 </div>
             </div>
-            <div class="box" id="practice"><h2>Interactive algorithm</h2><p>Compare the first and last Unicode code points, moving inward until a mismatch or the middle. Comparison is case-sensitive and includes spaces and punctuation.</p><form id="setup" novalidate><div class="field"><label class="field__label" for="word">Word, phrase or digits (1–200 code points)</label><input class="input input--mono" id="word" value="racecar" maxlength="400"  autocomplete="off"></div><div class="sim__actions"><button class="button" type="submit">Prepare &amp; run</button><button class="button button--quiet" type="reset">Reset</button></div></form><p class="sim-status" id="status" role="status" aria-live="polite"></p><div class="algorithm-controls"><button class="button button--quiet" id="algorithm-step" type="button">Step</button><button class="button" id="algorithm-run" type="button">Run</button><button class="button button--quiet" id="algorithm-pause" type="button">Pause</button></div><p id="algorithm-state" role="status" aria-live="polite">Ready</p><p class="algorithm-answer" id="answer" aria-live="polite"></p><div class="xp-table-wrap"><table class="xp-table"><thead><tr><th scope="col">Comparison</th><th scope="col">Left index</th><th scope="col">Right index</th><th scope="col">Left character</th><th scope="col">Right character</th><th scope="col">Match?</th></tr></thead><tbody id="algorithm-table"></tbody></table></div></div>
-<div class="box" id="code">
+            <div class="box" id="practice">
+                <div class="title">
+                    <h2 class="heading">Practice</h2>
+                </div>
+                <div class="desc1">
+                    <p class="desc">Enter the word or number: <br> <input type="text" class="inp"></p>
+                    <button class="submit">Click here</button>
+                </div>
+                <div class="desc1">
+                    <p class="desc">Here's the result</p>
+                    <p class="desc answer"></p>
+                    <br><br><br>
+                </div>
+            </div>
+            <div class="box" id="code">
                 <div class="title">
                     <h2 class="heading">Python Code</h2>
                     <pre>
@@ -87,7 +160,11 @@ else:
                     </pre>
                 </div>
             </div>
-                <div class="box" id="quiz"><h2>Self-check</h2><p>Is “Racecar” a palindrome under exact comparison?</p><details><summary>Show answer and explanation</summary><p>No. Uppercase R differs from lowercase r. “racecar” is a palindrome.</p></details></div>
+                <!-- <div class="box" id="quiz">
+                <div class="title">
+                    <h2 class="heading">Quiz</h2>
+                </div>
+            </div> -->
                 <div class="box" id="result">
                     <div class="title">
                         <h2 class="heading">Result</h2>
@@ -106,4 +183,8 @@ else:
                     </div>
                 </div>
             </div>
-    </section></main><footer class="site-footer"><div class="wrap">V-Lab @ ANDC · Acharya Narendra Dev College</div></footer></body></html>
+    </section>
+    <script src="js/palindrome.js?v=1"></script>
+</body>
+
+</html>
