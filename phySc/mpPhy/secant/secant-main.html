@@ -2,213 +2,304 @@
 <html lang="en">
 
 <head>
-    <script src="https://cdn.jsdelivr.net/gh/CDNSFree2/PrismJS@latest/prism.min.js"></script>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>
-        Finding roots by Secant-Method
-    </title>
-    <link rel="stylesheet" href="css/secant-main.css" />
-    <link rel="shortcut icon" href="../../../images/vlab-logo.png" type="image/x-icon">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/CDNSFree2/PrismJS@latest/prism.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Secant method | Physics | V-Lab @ ANDC</title>
+    <meta name="description" content="Find roots of polynomial and transcendental equations by the secant method: derivation, procedure, a Python program and an interactive root finder with secant lines, an iteration table and a convergence plot.">
+    <link rel="canonical" href="https://vai938.github.io/Virtual_Labs_ANDC/phySc/mpPhy/secant/secant-main.html">
+    <meta name="theme-color" content="#ffffff">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="V-Lab @ ANDC">
+    <meta property="og:title" content="Secant method | V-Lab @ ANDC">
+    <meta property="og:description" content="Find a root by drawing the chord through the last two estimates and taking the point where it crosses the x-axis, without needing the derivative.">
+    <meta property="og:url" content="https://vai938.github.io/Virtual_Labs_ANDC/phySc/mpPhy/secant/secant-main.html">
+    <meta property="og:image" content="https://vai938.github.io/Virtual_Labs_ANDC/images/logo.png">
+    <link rel="icon" href="../../../images/vlab-logo.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap">
+    <link rel="stylesheet" href="../../../assets/css/portal.css">
+    <link rel="stylesheet" href="../../../assets/css/experiment.css">
+    <script>document.documentElement.classList.add("js");</script>
+    <script src="../../../assets/js/portal.js" defer></script>
+    <script src="../../../assets/js/experiment.js" defer></script>
+    <script src="../../../assets/vendor/prism/prism.js" defer></script>
 </head>
 
 <body>
-    <header>
-        <div>
-            <img class="logo" src="../../../images/logo.png">
-            <h1>V-Lab @ ANDC</h1>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="wrap site-header__inner">
+            <a class="brand" href="../../../index.html" aria-label="V-Lab @ ANDC home">
+                <img src="../../../images/optimized/vlab-logo.webp" width="40" height="38" alt="">
+                <span class="brand__text">
+                    <span class="brand__name">V-Lab @ ANDC</span>
+                    <span class="brand__sub">Acharya Narendra Dev College, University of Delhi</span>
+                </span>
+            </a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+                <span class="nav-toggle__bars" aria-hidden="true"></span>Menu
+            </button>
+            <nav id="site-nav" class="site-nav" aria-label="Main">
+                <ul>
+                    <li><a href="../../../index.html#labs_section" aria-current="true">Experiments</a></li>
+                    <li><a href="../../../index.html#about">About</a></li>
+                    <li><a href="../../../team.html">Team</a></li>
+                    <li><a href="../../../index.html#resources">Resources</a></li>
+                </ul>
+            </nav>
         </div>
-        <ul class="navigation">
-            <li><a href="../../../index.html">Home</a></li>
-            <li><a href="../../../index.html#labs_section">Labs</a></li>
-            <li><a href="../../../index.html#team">Team</a></li>
-            <li><a href="https://www.andcollege.du.ac.in/" target="_blank" rel="noopener noreferrer">College Website</a>
-            </li>
-        </ul>
     </header>
-    <div class="exp-heading">
-        <h1> Secant-Method for finding roots of polynomials</h1>
-    </div>
-    <nav>
-        <div class="boxq">
-            <a class="internal_link" href="#aim">
-                <img class="icon"
-                    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBmpbB3jSjMF-FDgIL1E-eRN6eeCDLSsvoAQ&usqp=CAU"><br>
-                Aim</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#theory">
-                <img class="icon" src="https://cdn-icons-png.flaticon.com/512/1648/1648697.png"><br>
-                Theory</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#procedure">
-                <img class="icon"
-                    src="https://cdn4.iconfinder.com/data/icons/project-management-1-11/65/23-512.png"><br>
-                Procedure</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#code">
-                <img class="icon"
-                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Python-logo-notext.svg/110px-Python-logo-notext.svg.png"><br>
-                Python Code</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#simulator">
-                <img class="icon"
-                    src="https://thumbs.dreamstime.com/b/computer-simulation-icon-flat-style-vr-device-vector-illustration-black-round-background-long-shadow-technology-149360530.jpg"><br>
-                Simulator</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#observation">
-                <img class="icon"
-                    src="https://img.freepik.com/free-vector/business-management-vector_53876-44131.jpg?size=338&ext=jpg"><br>
-                Observations</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#result">
-                <img class="icon"
-                    src="https://cdn4.iconfinder.com/data/icons/collection-of-online-business-icons/64/Board_Chart_Results_Business-512.png"><br>
-                Result</a>
-        </div>
-        <div class="boxq">
-            <a class="internal_link" href="#references">
-                <img class="icon" src="https://image.pngaaa.com/134/5592134-middle.png"><br>
-                References</a>
-        </div>
-    </nav>
-    <section id="exp">
-        <div class="container">
-            <div class="box" id="aim">
-                <div class="title">
-                    <h2 class="heading">Aim</h2>
-                </div>
-                <div class="desc1">
-                    <p class="desc">For finding the roots of linear, quadratic and third degree polynomial using
-                        Secant-Method</p>
-                </div>
-            </div>
-            <div class="box" id="theory">
-                <div class="title">
-                    <h1 class="heading">Theory</h1>
-                </div>
-                <div class="desc1">
-                    <p class="desc">
-                    <h2 class="desc-heading">What is Secant Method ?</h2>
-                    <p class="desc">Secant method is also a recursive method for finding the roots of the polynomials by successive approximation. Similar to the Regular-falsi method but in this method we don't need to check for f(x1)*f(x2)< 0 after every approximation. In this method, the neighbourhood roots are approximated by secant line or chord to the function f(x). Advantage of this method is that we don't need to differentiate the given function f(x), as we do in Newton-raphson method. </p>
-                    <img src="images/secant-img1.png" class="sec-img1">
-                            <h2 class="desc">We can derive the formula for Secant method here: </h2>
-                            <p class="desc">&nbsp;&nbsp; As we know the line equation:</p>
-                            <p style="font-weight: bold; margin-left: 100px;line-height: 25px;">y-y<sub>1</sub> = m(x-x<sub>1</sub>) <br>
-                                Here m is the slope. <br>
-                                Applying (x<sub>0</sub>, f(x<sub>0</sub>)) and (x<sub>1</sub>, f(x<sub>1</sub>)) <br>
-                                Y - f(x1) = [f(x0)-f(x1)/(x0-x1)] (x-x1) &nbsp;&nbsp;   ...eq(1)
-                            </p>
-                            <p class="desc">
-                                As we're finding root of function f(x) so, Y=f(x)=0 in Equation (1) and the point where the secant line cut the x-axis is,  <br>
-                                x= x1 - [(x0 - x1)/ (f(x0) - f(x1)]f(x1) <br><br>
-                                We use the above result for successive approximation for the root of function f(x). Let's say the first approximation is x=x2: <br>
-                                x2= x1 - [(x0 - x1)/ (f(x0)-f(x1))]f(x1) <br><br>
-                                Similarly, the second approximation would be x =x3:  <br>
-                                x3= x2 - [(x1-x2)/ (f(x1)-f(x2))]f(x2) <br><br>
-                                And so on, till nth iteration, <br>
-                                xn+1= xn - [(xn-1 - xn) / (f(xn-1) - f(xn))]f(xn)
-                            </p>
-                            </p>
-                </div>
-            </div>
-            <div class="box" id="procedure">
-                <div class="title">
-                    <h2 class="heading">Procedure</h2>
-                </div>
-                <div class="desc1">
-                    <ol class="desc">
-                        <li>Enter the coefficients of the polynomial. </li>
-                        <li>Enter the values of interval</li>
-                        <li>Compute f(a) and f(b). [..... Here a=x0 and b=x1 ]</li>
-                        <li>Calculate x2= (x0*f(x1) - x1*f(x0))/ (f(x1)-f(x0))</li>
-                        <li>Assign x0=x1 and x1=x2</li>
-                        <li>Process will run until the desired iteration is reached.</li>
-                        <li>Terminate.</li>
+
+    <main id="main">
+        <header class="xp-head graph-paper">
+            <div class="wrap xp-head__inner">
+                <nav class="breadcrumb" aria-label="Breadcrumb">
+                    <ol>
+                        <li><a href="../../../index.html">Home</a></li>
+                        <li><a href="../../physics.html">Physics</a></li>
+                        <li><span aria-current="page">Secant method</span></li>
                     </ol>
+                </nav>
+                <h1>Secant method</h1>
+                <p class="xp-head__lede">Find a root by drawing the chord through the last two estimates and taking the point where it crosses the x-axis, without needing the derivative.</p>
+                <div class="xp-head__actions">
+                    <a class="button" href="secant-sim.html">Open the simulation</a>
+                    <a class="button button--quiet" href="#program">Read the Python program</a>
                 </div>
+                <dl class="xp-meta">
+                    <div><dt>Paper</dt><dd>Mathematical physics</dd></div>
+                    <div><dt>Method</dt><dd>Root finding, open method using two points</dd></div>
+                    <div><dt>Simulation</dt><dd>Root finder with secant lines, table and convergence plot</dd></div>
+                </dl>
             </div>
-            <div class="box" id="code">
-                <div class="title">
-                    <h2 class="heading">Python Code</h2>
-                </div>
-                <pre>
-                        <code class="language-python line-numbers">
-                            # Python program for implementation of Secant Method for algebraic equations 
-                            # Taking input of the intervals for the guess
-                            a= int(input("Enter the interval a: "))
-                            b= int(input("Enter the interval b: "))
-                            
-                            # Function is defined here:
-                            def secant(x):
-                                return x**3-2*x-5
-                            
-                            # Root of the function is calculated here..
-                            for i in range(11):
-                                x0,x1=a,b
-                                fx0,fx1=secant(x0),secant(x1)
-                                x2= (x0*secant(x1)-x1*secant(x0))/(secant(x1)-secant(x0))
-                                a,b=x1,x2
-                            
-                            # Root is displayed here.
-                            print("Root of the given function is ",x2)
+        </header>
 
-                        </code>
-                    </pre>
+        <div class="wrap xp-layout">
+            <nav class="xp-toc" aria-label="On this page">
+                <p class="xp-toc__title">On this page</p>
+                <ol>
+                    <li><a href="#aim">Aim</a></li>
+                    <li><a href="#theory">Theory</a></li>
+                    <li><a href="#procedure">Procedure</a></li>
+                    <li><a href="#program">Program</a></li>
+                    <li><a href="#simulation">Simulation</a></li>
+                    <li><a href="#result">Observations and result</a></li>
+                    <li><a href="#references">References</a></li>
+                </ol>
+                <p class="xp-toc__sim"><a class="button button--small" href="secant-sim.html">Open the simulation</a></p>
+            </nav>
 
-            </div>
-            <div class="box" id="simulator">
-                <div class="title">
-                    <h2 class="heading">Simulator</h2>
-                </div>
-                <a href="secant-sim.html" target=_blank>
-                    <div class="desc1">
-                        <p class="desc">To calculate value of roots from Secant method.</p>
+            <article class="xp-body">
+                <section class="xp-section" id="aim" aria-labelledby="aim-title">
+                    <h2 id="aim-title">Aim</h2>
+                    <div class="xp-prose">
+                        <p class="xp-lead">To find the roots of linear, quadratic and third-degree polynomials, and of transcendental equations, using the secant method.</p>
                     </div>
-                </a>
+                </section>
+
+                <section class="xp-section" id="theory" aria-labelledby="theory-title">
+                    <h2 id="theory-title">Theory</h2>
+                    <div class="xp-prose">
+                        <h3>What is the secant method?</h3>
+                        <p>The secant method is a recursive method for finding a root of a function by successive approximation. It is similar to the regula falsi method, but it does not check after every approximation that <span class="m"><var>f</var>(<var>x</var><sub>1</sub>) · <var>f</var>(<var>x</var><sub>2</sub>) &lt; 0</span>, so the root need not stay bracketed. Near the root the function is approximated by a secant line, or chord, through two points of the curve (Figure 1). Its advantage over the <a href="../newtonRaphson/newton-main.html">Newton-Raphson method</a> is that the function does not need to be differentiated.</p>
+                    </div>
+                    <figure class="xp-figure xp-figure--narrow">
+                        <img src="images/secant-img1.png" width="400" height="350" loading="lazy" decoding="async" alt="Graph of a curve crossing the x-axis between 4 and 6. A chord joins the points of the curve above a0 and b0 and meets the axis at a1; a second chord through the points at a1 and b0 meets the axis at a2, closer to the root.">
+                        <figcaption>Figure 1. Successive secant lines approach the root of the curve.</figcaption>
+                    </figure>
+                    <div class="xp-prose">
+                        <h3>Derivation of the formula</h3>
+                        <p>The straight line through a point (<var>x</var><sub>1</sub>, <var>y</var><sub>1</sub>) with slope <var>m</var> is <span class="m"><var>y</var> − <var>y</var><sub>1</sub> = <var>m</var>(<var>x</var> − <var>x</var><sub>1</sub>)</span>. For the line through (<var>x</var><sub>0</sub>, <var>f</var>(<var>x</var><sub>0</sub>)) and (<var>x</var><sub>1</sub>, <var>f</var>(<var>x</var><sub>1</sub>)) this becomes</p>
+                    </div>
+                    <div class="xp-eq" role="math" aria-label="y minus f of x 1 equals, f of x 0 minus f of x 1, over, x 0 minus x 1, times x minus x 1">
+                        <span class="xp-eq__body"><var>y</var> − <var>f</var>(<var>x</var><sub>1</sub>) = <span class="frac"><span><var>f</var>(<var>x</var><sub>0</sub>) − <var>f</var>(<var>x</var><sub>1</sub>)</span><span><var>x</var><sub>0</sub> − <var>x</var><sub>1</sub></span></span>(<var>x</var> − <var>x</var><sub>1</sub>)</span>
+                        <span class="xp-eq__tag">(1)</span>
+                    </div>
+                    <div class="xp-prose">
+                        <p>The secant line cuts the <var>x</var>-axis where <span class="m"><var>y</var> = 0</span>. Calling that point <var>x</var><sub>2</sub>, the first approximation to the root,</p>
+                    </div>
+                    <div class="xp-eq" role="math" aria-label="x 2 equals x 1 minus, x 0 minus x 1, over, f of x 0 minus f of x 1, times f of x 1">
+                        <span class="xp-eq__body"><var>x</var><sub>2</sub> = <var>x</var><sub>1</sub> − <span class="frac"><span><var>x</var><sub>0</sub> − <var>x</var><sub>1</sub></span><span><var>f</var>(<var>x</var><sub>0</sub>) − <var>f</var>(<var>x</var><sub>1</sub>)</span></span><var>f</var>(<var>x</var><sub>1</sub>)</span>
+                        <span class="xp-eq__tag">(2)</span>
+                    </div>
+                    <div class="xp-prose">
+                        <p>Similarly, the second approximation uses <var>x</var><sub>1</sub> and <var>x</var><sub>2</sub>:</p>
+                    </div>
+                    <div class="xp-eq" role="math" aria-label="x 3 equals x 2 minus, x 1 minus x 2, over, f of x 1 minus f of x 2, times f of x 2">
+                        <span class="xp-eq__body"><var>x</var><sub>3</sub> = <var>x</var><sub>2</sub> − <span class="frac"><span><var>x</var><sub>1</sub> − <var>x</var><sub>2</sub></span><span><var>f</var>(<var>x</var><sub>1</sub>) − <var>f</var>(<var>x</var><sub>2</sub>)</span></span><var>f</var>(<var>x</var><sub>2</sub>)</span>
+                        <span class="xp-eq__tag">(3)</span>
+                    </div>
+                    <div class="xp-prose">
+                        <p>and so on, until the <var>n</var>th iteration:</p>
+                    </div>
+                    <div class="xp-eq" role="math" aria-label="x n plus 1 equals x n minus, x n minus 1 minus x n, over, f of x n minus 1 minus f of x n, times f of x n">
+                        <span class="xp-eq__body"><var>x</var><sub><var>n</var>+1</sub> = <var>x</var><sub><var>n</var></sub> − <span class="frac"><span><var>x</var><sub><var>n</var>−1</sub> − <var>x</var><sub><var>n</var></sub></span><span><var>f</var>(<var>x</var><sub><var>n</var>−1</sub>) − <var>f</var>(<var>x</var><sub><var>n</var></sub>)</span></span><var>f</var>(<var>x</var><sub><var>n</var></sub>)</span>
+                        <span class="xp-eq__tag">(4)</span>
+                    </div>
+                    <div class="xp-prose">
+                        <p>Equation (4) can also be written <span class="m"><var>x</var><sub><var>n</var>+1</sub> = [<var>x</var><sub><var>n</var>−1</sub><var>f</var>(<var>x</var><sub><var>n</var></sub>) − <var>x</var><sub><var>n</var></sub><var>f</var>(<var>x</var><sub><var>n</var>−1</sub>)] / [<var>f</var>(<var>x</var><sub><var>n</var></sub>) − <var>f</var>(<var>x</var><sub><var>n</var>−1</sub>)]</span>, the form used in the procedure. The fraction in equation (4) is the reciprocal of the slope of the chord, which replaces <span class="m">1/<var>f</var>′(<var>x</var><sub><var>n</var></sub>)</span> in Newton’s formula.</p>
+                        <h3>Convergence</h3>
+                        <p>Near a simple root the order of convergence is about 1.618 (the golden ratio): faster than bisection and regula falsi, slower than Newton-Raphson per step, but each step needs only one new function value. Because the root is not bracketed, convergence is not guaranteed, and the method stops if <span class="m"><var>f</var>(<var>x</var><sub><var>n</var>−1</sub>) = <var>f</var>(<var>x</var><sub><var>n</var></sub>)</span>, when the chord is horizontal.</p>
+                    </div>
+                </section>
+
+                <section class="xp-section" id="procedure" aria-labelledby="procedure-title">
+                    <h2 id="procedure-title">Procedure</h2>
+                    <ol class="xp-steps">
+                        <li><p><strong>Define the equation.</strong> Enter the coefficients of the polynomial, or type the function.</p></li>
+                        <li><p><strong>Starting values.</strong> Enter two starting values <span class="m"><var>x</var><sub>0</sub> = <var>a</var></span> and <span class="m"><var>x</var><sub>1</sub> = <var>b</var></span>, close to the root. They need not bracket it.</p></li>
+                        <li><p><strong>Evaluate.</strong> Compute <var>f</var>(<var>x</var><sub>0</sub>) and <var>f</var>(<var>x</var><sub>1</sub>). If they are equal the chord is horizontal: choose other values.</p></li>
+                        <li><p><strong>New estimate.</strong> Calculate <span class="m"><var>x</var><sub>2</sub> = [<var>x</var><sub>0</sub><var>f</var>(<var>x</var><sub>1</sub>) − <var>x</var><sub>1</sub><var>f</var>(<var>x</var><sub>0</sub>)] / [<var>f</var>(<var>x</var><sub>1</sub>) − <var>f</var>(<var>x</var><sub>0</sub>)]</span>.</p></li>
+                        <li><p><strong>Shift.</strong> Assign <span class="m"><var>x</var><sub>0</sub> = <var>x</var><sub>1</sub></span> and <span class="m"><var>x</var><sub>1</sub> = <var>x</var><sub>2</sub></span>.</p></li>
+                        <li><p><strong>Repeat.</strong> Continue from step 3 until |<var>x</var><sub>2</sub> − <var>x</var><sub>1</sub>| is smaller than the required accuracy, or the iteration limit is reached.</p></li>
+                        <li><p><strong>Stop.</strong> The last value of <var>x</var><sub>2</sub> is the approximate root.</p></li>
+                    </ol>
+                </section>
+
+                <section class="xp-section" id="program" aria-labelledby="program-title">
+                    <h2 id="program-title">Program</h2>
+                    <div class="xp-prose">
+                        <p>The program finds a root of <span class="m"><var>x</var><sup>3</sup> − 2<var>x</var> − 5 = 0</span> from two starting values, printing each new estimate until successive values agree to within 10<sup>−6</sup>.</p>
+                    </div>
+                    <figure class="xp-code">
+                        <figcaption class="xp-code__bar">
+                            <span class="xp-code__name">secant.py</span>
+                            <button class="xp-code__copy" type="button">Copy</button>
+                        </figcaption>
+<pre><code class="language-python"># Secant method for f(x) = x^3 - 2x - 5
+def f(x):
+    return x**3 - 2*x - 5
+
+x0 = float(input("Enter the first guess x0: "))
+x1 = float(input("Enter the second guess x1: "))
+tol = 1e-6          # stop when successive values agree to this
+
+for i in range(1, 51):
+    f0, f1 = f(x0), f(x1)
+    if f1 == f0:
+        print("f(x0) = f(x1): the secant line is horizontal. Try other guesses.")
+        break
+    x2 = (x0 * f1 - x1 * f0) / (f1 - f0)
+    print(f"{i:2d}  x = {x2:.6f}  f(x) = {f(x2):.6e}")
+    if abs(x2 - x1) &lt; tol:
+        print("Root of the given function is", round(x2, 6))
+        break
+    x0, x1 = x1, x2
+else:
+    print("No convergence in 50 iterations.")</code></pre>
+                    </figure>
+                    <div class="xp-prose">
+                        <p>With the starting values 2 and 3 the program prints</p>
+                    </div>
+<pre class="xp-output"> 1  x = 2.058824  f(x) = -3.907999e-01
+ 2  x = 2.081264  f(x) = -1.472041e-01
+ 3  x = 2.094824  f(x) = 3.043796e-03
+ 4  x = 2.094549  f(x) = -2.288658e-05
+ 5  x = 2.094551  f(x) = -3.512811e-09
+ 6  x = 2.094551  f(x) = 9.769963e-15
+Root of the given function is 2.094551</pre>
+                    <p class="xp-note"><strong>Why the stopping test matters.</strong> An earlier version of this program always ran eleven iterations. Once the estimates agree exactly, <span class="m"><var>f</var>(<var>x</var><sub>1</sub>) − <var>f</var>(<var>x</var><sub>0</sub>)</span> becomes zero and the division fails; with the starting values 2 and 3 that happens at the ninth iteration.</p>
+                </section>
+
+                <section class="xp-section" id="simulation" aria-labelledby="simulation-title">
+                    <h2 id="simulation-title">Simulation</h2>
+                    <div class="xp-launch">
+                        <div class="xp-launch__art graph-paper" aria-hidden="true">
+                            <svg viewBox="0 0 96 72" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 44h84" stroke-opacity=".35"/><path d="M8 66C28 62 42 52 54 38S76 12 90 6"/><path d="M20 62 88 8" stroke-opacity=".6"/><circle cx="20" cy="62" r="3"/><circle cx="88" cy="8" r="3"/><circle cx="43" cy="44" r="3.5" fill="currentColor"/></svg>
+                        </div>
+                        <div class="xp-launch__body">
+                            <h3>Secant root finder</h3>
+                            <p>Enter a polynomial or any continuous function and two starting values.</p>
+                            <ul>
+                                <li>Step through the secant lines and see where each meets the axis</li>
+                                <li>Every iteration is tabulated, with a plot of the convergence</li>
+                                <li>Download the table as a CSV file for your practical record</li>
+                            </ul>
+                            <a class="button" href="secant-sim.html">Open the simulation</a>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="xp-section" id="result" aria-labelledby="result-title">
+                    <h2 id="result-title">Observations and result</h2>
+                    <div class="xp-prose">
+                        <p>Tabulate the iterations for the given starting values and plot the function with the root. For <span class="m"><var>x</var><sup>3</sup> − 2<var>x</var> − 5</span> with <span class="m"><var>x</var><sub>0</sub> = 2</span> and <span class="m"><var>x</var><sub>1</sub> = 3</span>:</p>
+                    </div>
+                    <div class="xp-table-wrap xp-table-wrap--measure">
+                        <table class="xp-table">
+                            <caption>Secant iterations for <var>x</var><sup>3</sup> − 2<var>x</var> − 5 = 0</caption>
+                            <thead>
+                                <tr><th scope="col">Iteration</th><th scope="col"><var>x</var><sub><var>n</var>−1</sub></th><th scope="col"><var>x</var><sub><var>n</var></sub></th><th scope="col"><var>x</var><sub><var>n</var>+1</sub></th><th scope="col"><var>f</var>(<var>x</var><sub><var>n</var>+1</sub>)</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>1</td><td>2.000000</td><td>3.000000</td><td>2.058824</td><td>−0.390800</td></tr>
+                                <tr><td>2</td><td>3.000000</td><td>2.058824</td><td>2.081264</td><td>−0.147204</td></tr>
+                                <tr><td>3</td><td>2.058824</td><td>2.081264</td><td>2.094824</td><td>0.003044</td></tr>
+                                <tr><td>4</td><td>2.081264</td><td>2.094824</td><td>2.094549</td><td>−2.29 × 10<sup>−5</sup></td></tr>
+                                <tr><td>5</td><td>2.094824</td><td>2.094549</td><td>2.094551</td><td>−3.51 × 10<sup>−9</sup></td></tr>
+                                <tr class="is-final"><td>6</td><td>2.094549</td><td>2.094551</td><td>2.094551</td><td>9.8 × 10<sup>−15</sup></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="xp-prose">
+                        <h3>Result</h3>
+                        <p>The root of the given polynomial is found to the required accuracy. For <span class="m"><var>x</var><sup>3</sup> − 2<var>x</var> − 5 = 0</span> the root is <strong><var>x</var> ≈ 2.094551</strong>.</p>
+                        <h3>Discussion</h3>
+                        <p>The secant method converges faster than the bisection and regula falsi methods. It uses the two most recent approximations of the root to find a new one, instead of only those approximations that bound an interval enclosing the root.</p>
+                    </div>
+                </section>
+
+                <section class="xp-section" id="references" aria-labelledby="references-title">
+                    <h2 id="references-title">References</h2>
+                    <ol class="xp-refs">
+                        <li><span><a href="https://en.wikipedia.org/wiki/Secant_method" target="_blank" rel="noopener noreferrer">Secant method<span class="visually-hidden"> (opens in a new tab)</span></a>, Wikipedia.</span></li>
+                        <li><span><a href="https://www.geeksforgeeks.org/secant-method-of-numerical-analysis/" target="_blank" rel="noopener noreferrer">Secant method of numerical analysis<span class="visually-hidden"> (opens in a new tab)</span></a>, GeeksforGeeks.</span></li>
+                    </ol>
+                </section>
+
+                <nav class="xp-end" aria-label="Experiment navigation">
+                    <a href="../../physics.html">All physics experiments</a>
+                    <a href="secant-sim.html">Open the simulation</a>
+                </nav>
+            </article>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="site-footer__grid">
+                <div class="college">
+                    <img src="../../../images/optimized/andc-seal.webp" width="64" height="64" loading="lazy" alt="Acharya Narendra Dev College seal">
+                    <div>
+                        <h2>Acharya Narendra Dev College</h2>
+                        <address>University of Delhi<br>Govindpuri, Kalkaji, New Delhi 110019</address>
+                        <p>Accredited ‘A’ grade by NAAC with a score of 3.31. DBT Star College.</p>
+                    </div>
+                </div>
+                <div>
+                    <h2 class="footer-title">V-Lab @ ANDC</h2>
+                    <ul>
+                        <li><a href="../../../index.html#labs_section">All experiments</a></li>
+                        <li><a href="../../../index.html#about">About the virtual lab</a></li>
+                        <li><a href="../../../team.html">Team</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2 class="footer-title">College</h2>
+                    <ul>
+                        <li><a href="https://www.andcollege.du.ac.in/" target="_blank" rel="noopener noreferrer">College website<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://www.andcollege.du.ac.in/contact" target="_blank" rel="noopener noreferrer">Contact<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                    </ul>
+                </div>
             </div>
-            <div class="box" id="observation">
-                <div class="title">
-                    <h2 class="heading">Observations</h2>
-                </div>
-                <div class="desc1">
-                    <p class="desc">Take Observations from the method and tabulate it for the given intervals.
-                </div>
-                <div class="desc1">
-                    <p class="desc">Plot a graph also. (function vs root).
-                </div>
-                <img src="images/secant-img2.png" class="sec-img2"/>
-            </div>
-            <div class="box" id="result">
-                <div class="title">
-                    <h2 class="heading">Result</h2>
-                </div>
-                <div class="desc1">
-                    <p class="desc">Hence we findout the roots for the given polynomial.</p>
-                </div>
-                <div class="desc1">
-                    <p class="desc">Advantage of the Secant method is that the speed of convergence of is faster than that of Bisection and Regula falsi method. <br>
-                        It uses the two most recent approximations of root to find new approximations, instead of using only those approximations which bound the interval to enclose root.</p>
-                </div>
-            </div>
-            <div class="box">
-                <div class="title" id="references">
-                    <h2 class="heading">References</h2>
-                </div>
-                <div class="desc1">
-                    <p class="desc"><a href='https://en.wikipedia.org/wiki/Secant_method'>Secant-Method
-                            Wikipedia</a></p>
-                    <p class="desc"><a href="https://www.geeksforgeeks.org/secant-method-of-numerical-analysis/#:~:text=Secant%20method%20is%20also%20a,and%20again%20after%20every%20approximation.">Secant
-                            method-on
-                            geeksforgeeks</a></p>
-                </div>
+            <div class="site-footer__base">
+                <p>&copy; 2026 V-Lab @ ANDC. All rights reserved.</p>
+                <p>Created and maintained by Vaibhav Thapliyal</p>
             </div>
         </div>
-    </section>
+    </footer>
 </body>
+
 </html>
