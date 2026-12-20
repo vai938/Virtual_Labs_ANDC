@@ -1,0 +1,219 @@
+/*
+ * DataFrame simulators (sets I, II and III): the literal view, the table
+ * view with step highlights, the program listing and output blocks.
+ * Layout, controls and tables come from assets/css/experiment.css.
+ */
+
+.build-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.build-panel {
+  margin: 0;
+  min-width: 0;
+  padding: 0.75rem;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-m);
+}
+
+.build-panel__title {
+  margin-bottom: 0.5rem;
+  color: var(--ink-soft);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.source {
+  margin: 0;
+  max-height: 22rem;
+  overflow: auto;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--ink-soft);
+}
+
+.source:empty::before {
+  content: "Create a DataFrame to see its input here.";
+  font-family: var(--font);
+  color: var(--muted);
+}
+
+.lit {
+  padding: 0.05em 0.15em;
+  border-radius: 3px;
+  color: var(--ink);
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+.lit.is-done {
+  color: var(--ink-soft);
+}
+
+.lit.is-current {
+  background: var(--petrol);
+  color: #fff;
+}
+
+.frame-wrap {
+  margin: 0;
+  max-height: 22rem;
+  overflow: auto;
+}
+
+.frame-wrap .xp-table {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+}
+
+.frame-wrap .xp-table th,
+.frame-wrap .xp-table td {
+  white-space: nowrap;
+}
+
+.frame-wrap .xp-table tbody th {
+  color: var(--ink-soft);
+  font-weight: 500;
+  text-align: left;
+}
+
+.cell {
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+.cell.is-pending {
+  color: transparent;
+}
+
+.cell.is-current {
+  background: var(--petrol-tint);
+  box-shadow: inset 0 0 0 2px var(--petrol);
+  color: var(--ink);
+}
+
+.cell.is-changed {
+  background: var(--petrol-tint);
+}
+
+.cell.is-missing {
+  color: var(--muted);
+}
+
+.cell.is-pending.is-missing {
+  color: transparent;
+}
+
+.col-head.is-current,
+.row-head.is-current {
+  color: var(--petrol);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.data-input {
+  min-height: 7.5rem;
+  padding: 0.6rem 0.75rem;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  resize: vertical;
+}
+
+.input--mono {
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+}
+
+.output-label {
+  margin: 0.75rem 0 0;
+  font-family: var(--mono);
+}
+
+.output-label + .xp-output {
+  margin-top: 0.35rem;
+  max-width: none;
+}
+
+.xp-output.is-error {
+  border-color: var(--error);
+  background: var(--error-tint);
+  color: var(--ink);
+}
+
+.sim-block .xp-code {
+  max-width: none;
+  margin: 0.75rem 0 0;
+}
+
+/* Program listing with a current-line marker (sets II and III). */
+.listing {
+  margin: 0;
+  padding: 0.5rem 0;
+  list-style: none;
+  counter-reset: ln;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  overflow-x: auto;
+}
+
+.listing li {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  padding-right: 0.75rem;
+  counter-increment: ln;
+  white-space: pre;
+  color: var(--ink-soft);
+}
+
+.listing li::before {
+  content: counter(ln);
+  padding-right: 0.75rem;
+  color: var(--muted);
+  text-align: right;
+}
+
+.listing li.is-done {
+  color: var(--ink);
+}
+
+.listing li.is-current {
+  background: var(--petrol-tint);
+  box-shadow: inset 3px 0 0 var(--petrol);
+  color: var(--ink);
+}
+
+.listing li.is-error {
+  background: var(--error-tint);
+  box-shadow: inset 3px 0 0 var(--error);
+}
+
+.listing-wrap {
+  max-height: 22rem;
+  overflow: auto;
+}
+
+.console {
+  max-height: 26rem;
+  overflow: auto;
+}
+
+@media (max-width: 40rem) {
+  .build-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lit,
+  .cell {
+    transition: none;
+  }
+}
